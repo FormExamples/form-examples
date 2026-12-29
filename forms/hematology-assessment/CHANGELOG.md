@@ -13,26 +13,10 @@ file only records changes scoped to the **Hematology Assessment** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
-
-### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
-
-### Deprecated
-- _Pending._
-
-### Removed
-- _Pending._
+- `examples/engine-checks.cjs` covering `FLAG-CBC-002` (severe leukopenia `WBC < 1.0`), `FLAG-CBC-003` (polycythemia `Hb > 18.5`), `FLAG-CBC-006` (severe leukocytosis `WBC > 30.0`), core CBC omissions (`hemoglobin`, `whiteBloodCellCount`, `plateletCount` withholding `normal` as `draft`), provisional higher abnormality when a core count is missing, and `gradeAssessment()`.
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
-
-### Security
-- _Pending — record fixes affecting PHI handling, audit logging, or access
-  control._
+- Updated `spec/index.md` §5 artefact table to reflect implemented HTML and SvelteKit front-ends.
 
 ## Versioning policy
 
