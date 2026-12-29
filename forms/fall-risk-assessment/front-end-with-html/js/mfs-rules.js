@@ -164,8 +164,11 @@ function missingAnswers(d) {
   const missing = mfsItems
     .filter((item) => (d.mfs[item.field] ?? null) === null)
     .map((item) => item.label);
-  if (!d.fallHistory.recurrentFallsWithInjury && d.fallHistory.hasFallenInPastYear !== 'no') {
-    missing.push('Recurrent falls with injury');
+  if (!d.fallHistory.hasFallenInPastYear) {
+    missing.push('Fall in past year');
+  } else if (d.fallHistory.hasFallenInPastYear === 'yes') {
+    if (!d.fallHistory.mostRecentFallInjurious) missing.push('Most recent fall injurious');
+    if (!d.fallHistory.recurrentFallsWithInjury) missing.push('Recurrent falls with injury');
   }
   if (!d.medicationReview.anticoagulants) missing.push('Anticoagulants');
   return missing;

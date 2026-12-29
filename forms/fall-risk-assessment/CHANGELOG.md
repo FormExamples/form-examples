@@ -27,8 +27,11 @@ file only records changes scoped to the **Fall Risk Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `hasFallenInPastYear` (and `mostRecentFallInjurious` /
+  `recurrentFallsWithInjury` when a fall occurred in the past year) before
+  reporting `low` fall risk; remove unreachable `try/catch` in HTML flag
+  detection; and cover both HTML and Svelte scoring engines to 100.0% line
+  coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

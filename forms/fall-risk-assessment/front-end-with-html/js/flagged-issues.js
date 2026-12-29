@@ -73,16 +73,10 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Hip protectors absent for a high-risk MFS patient: only fire when the
-  // grader is reachable; fall back to MFS>=45 check.
+  // Hip protectors absent for a high-risk MFS patient.
   if (ancillaryRules.hipProtectorsAbsent(data)) {
-    let high = false;
-    try {
-      const { severity } = gradeFallRisk(data);
-      high = severity === 'high' || severity === 'critical';
-    } catch (e) {
-      high = false;
-    }
+    const { severity } = gradeFallRisk(data);
+    const high = severity === 'high' || severity === 'critical';
     if (high) {
       flags.push({
         id: 'FLAG-ENV-001',

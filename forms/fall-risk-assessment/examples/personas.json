@@ -282,7 +282,7 @@
         "mfsScore": 40,
         "partialScore": 40,
         "severity": "moderate",
-        "provisional": false,
+        "provisional": true,
         "criticalOverride": false,
         "criticalReasons": [],
         "answeredCount": 6,
@@ -324,7 +324,14 @@
             "score": 0
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Fall risk not fully assessed — not recorded: Most recent fall injurious.",
+            "priority": "medium"
+          }
+        ]
       }
     },
     {
@@ -442,7 +449,7 @@
         "mfsScore": 60,
         "partialScore": 60,
         "severity": "high",
-        "provisional": false,
+        "provisional": true,
         "criticalOverride": false,
         "criticalReasons": [],
         "answeredCount": 6,
@@ -484,7 +491,14 @@
             "score": 0
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Fall risk not fully assessed — not recorded: Most recent fall injurious.",
+            "priority": "medium"
+          }
+        ]
       }
     },
     {
@@ -966,7 +980,7 @@
           {
             "id": "FLAG-INCOMPLETE-001",
             "category": "Incomplete",
-            "message": "Fall risk not fully assessed — not recorded: Secondary diagnosis, Ambulatory aid, IV / heparin lock, Gait / transferring, Mental status.",
+            "message": "Fall risk not fully assessed — not recorded: Secondary diagnosis, Ambulatory aid, IV / heparin lock, Gait / transferring, Mental status, Most recent fall injurious.",
             "priority": "medium"
           }
         ]

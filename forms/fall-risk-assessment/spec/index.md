@@ -35,8 +35,10 @@ Critical level is this form's own addition.
 While an answer is missing:
 
 - `mfsScore` is `null` until all six items are answered; `partialScore` holds the points so far.
-- Low needs the six items, anticoagulant use, and (if there was a fall in the past year)
-  recurrent falls with injury. Until then the severity is `''`, shown "Incomplete".
+- Low needs the six MFS items, anticoagulant use, whether the patient has fallen in the past
+  year (`hasFallenInPastYear`), and (when there was a fall in the past year) whether the most
+  recent fall was injurious and whether there were recurrent falls with injury. Until then the
+  severity is `''`, shown "Incomplete".
 - Moderate and High are shown as "At least …" (`provisional`). Critical is final.
 - `FLAG-INCOMPLETE-001` (medium) names the missing answers. Other flags do not wait.
 
@@ -57,8 +59,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit + Lily (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 
