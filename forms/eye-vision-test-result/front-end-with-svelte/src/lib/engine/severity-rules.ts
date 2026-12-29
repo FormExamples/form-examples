@@ -54,7 +54,7 @@ function reportingCategoryFor(r: EyeVisionResult): string {
  */
 export function gradeSeverity(
   r: EyeVisionResult,
-  classification: ResultClassification
+  _classification: ResultClassification
 ): {
   abnormalitySeverity: AbnormalitySeverity;
   reportingCategory: string;
@@ -110,16 +110,6 @@ export function gradeSeverity(
         'A minor structured abnormal finding (e.g. reduced acuity, unilateral field defect, or background retinopathy) is present; abnormality severity graded minor.'
     });
     return { abnormalitySeverity: 'minor', reportingCategory, firedRules };
-  }
-
-  if (classification === 'inconclusive') {
-    firedRules.push({
-      ruleId: 'R-SEV-NONE-02',
-      axis: 'severity',
-      category: 'inconclusive',
-      description: 'Inconclusive study; abnormality severity not established.'
-    });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.

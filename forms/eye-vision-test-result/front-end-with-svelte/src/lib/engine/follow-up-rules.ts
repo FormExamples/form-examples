@@ -79,22 +79,6 @@ export function gradeFollowUp(
     };
   }
 
-  if (classification === 'inconclusive') {
-    firedRules.push({
-      ruleId: 'R-FU-RECOMMENDED-02',
-      axis: 'follow-up',
-      category: 'inconclusive',
-      description: 'Inconclusive study; repeat or alternative examination recommended.'
-    });
-    return {
-      followUpUrgency: 'recommended',
-      targetTimeframe: 'within 4 weeks',
-      recommendedAction:
-        'Recommend repeat or alternative examination to resolve the inconclusive study.',
-      firedRules
-    };
-  }
-
   if (severity === 'minor') {
     firedRules.push({
       ruleId: 'R-FU-RECOMMENDED-03',

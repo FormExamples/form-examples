@@ -28,18 +28,35 @@ export const RAISED_IOP_MMHG = 24;
 // Structured-findings predicates
 // ──────────────────────────────────────────────
 
+/** Whether an intraocular pressure value is finite and within 0–100 mmHg. */
+export function isValidIop(v: number | null): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
+}
+
+/** Whether either recorded intraocular pressure value is outside 0–100 mmHg or non-finite. */
+export function hasInvalidIop(r: EyeVisionResult): boolean {
+  return (
+    (r.intraocularPressureRightMmhg !== null && !isValidIop(r.intraocularPressureRightMmhg)) ||
+    (r.intraocularPressureLeftMmhg !== null && !isValidIop(r.intraocularPressureLeftMmhg))
+  );
+}
+
 /** Whether either eye has an acutely raised intraocular pressure (>= 40 mmHg). */
 export function hasAcuteRaisedIop(r: EyeVisionResult): boolean {
   const right = r.intraocularPressureRightMmhg;
   const left = r.intraocularPressureLeftMmhg;
-  return (right !== null && right >= ACUTE_IOP_MMHG) || (left !== null && left >= ACUTE_IOP_MMHG);
+  return (
+    (isValidIop(right) && right >= ACUTE_IOP_MMHG) || (isValidIop(left) && left >= ACUTE_IOP_MMHG)
+  );
 }
 
 /** Whether either eye has an intraocular pressure at or above the NG81 threshold. */
 export function hasElevatedIop(r: EyeVisionResult): boolean {
   const right = r.intraocularPressureRightMmhg;
   const left = r.intraocularPressureLeftMmhg;
-  return (right !== null && right >= RAISED_IOP_MMHG) || (left !== null && left >= RAISED_IOP_MMHG);
+  return (
+    (isValidIop(right) && right >= RAISED_IOP_MMHG) || (isValidIop(left) && left >= RAISED_IOP_MMHG)
+  );
 }
 
 /**
@@ -73,7 +90,10 @@ export function hasAnyAbnormalFinding(r: EyeVisionResult): boolean {
     // boolean checkboxes above — so Axis A must agree even when those
     // checkboxes are unset.
     hasReferableRetinopathy(r) ||
+    r.retinopathyGrade === 'background' ||
     hasElevatedIop(r) ||
+    r.visualFieldResult === 'defect-right' ||
+    r.visualFieldResult === 'defect-left' ||
     r.visualFieldResult === 'bilateral-defect'
   );
 }

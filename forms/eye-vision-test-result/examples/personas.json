@@ -239,7 +239,7 @@
             "flagId": "F-INCOMPLETE-REPORT-001",
             "category": "other",
             "priority": "medium",
-            "description": "Report incomplete. Not recorded: impression.",
+            "description": "Report incomplete. Not recorded: retinopathy grade (or not applicable); impression.",
             "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]

@@ -932,7 +932,7 @@
           "reference": "urn:uuid:1cdd782e-25fe-5d89-bd64-cdafba591d14"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "Report incomplete. Not recorded: impression.",
+        "detail": "Report incomplete. Not recorded: retinopathy grade (or not applicable); impression.",
         "mitigation": [
           {
             "action": {

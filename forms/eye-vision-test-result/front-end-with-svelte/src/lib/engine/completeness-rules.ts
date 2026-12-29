@@ -1,4 +1,5 @@
 import type { EyeVisionResult, FiredRule } from './types';
+import { hasAnyAbnormalFinding, hasInvalidIop, isValidIop } from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -86,13 +87,29 @@ export function gradeCompleteness(r: EyeVisionResult): {
  */
 const conclusionItems: { label: string; recorded: (r: EyeVisionResult) => boolean }[] = [
   {
+    label: 'test type',
+    recorded: (r) => r.testType !== ''
+  },
+  {
+    label: 'confirmation of a normal examination or a structured abnormal finding',
+    recorded: (r) => r.normalExamination === true || hasAnyAbnormalFinding(r)
+  },
+  {
     label: 'measurements (visual acuity, intraocular pressure or visual fields)',
     recorded: (r) =>
       r.visualAcuityRight.trim() !== '' ||
       r.visualAcuityLeft.trim() !== '' ||
-      r.intraocularPressureRightMmhg !== null ||
-      r.intraocularPressureLeftMmhg !== null ||
+      isValidIop(r.intraocularPressureRightMmhg) ||
+      isValidIop(r.intraocularPressureLeftMmhg) ||
       r.visualFieldResult !== ''
+  },
+  {
+    label: 'valid intraocular pressure (0-100 mmHg)',
+    recorded: (r) => !hasInvalidIop(r)
+  },
+  {
+    label: 'retinopathy grade (or not applicable)',
+    recorded: (r) => r.retinopathyGrade !== ''
   },
   {
     label: 'findings narrative',

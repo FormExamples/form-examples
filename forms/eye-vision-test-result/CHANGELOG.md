@@ -27,8 +27,13 @@ file only records changes scoped to the **Eye Vision Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `testType`, `normalExamination` confirmation (when no abnormal
+  finding is recorded), valid intraocular pressures (`0-100 mmHg`), and
+  `retinopathyGrade` (including `none` or `not-applicable`) before reporting a
+  normal eye vision test result; treat unilateral visual-field defects
+  (`defect-right`, `defect-left`) and `background` retinopathy as abnormal even
+  without checkboxes ticked; and cover both HTML and Svelte engines to 100.0%
+  line coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

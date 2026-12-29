@@ -37,6 +37,17 @@ const RAISED_IOP_MMHG = 24;
 // Structured-findings predicates (mirror `utils.ts`)
 // ----------------------------------------------------------------------
 
+function isValidIop(v) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
+}
+
+function hasInvalidIop(r) {
+  return (
+    (r.intraocularPressureRightMmhg !== null && !isValidIop(r.intraocularPressureRightMmhg)) ||
+    (r.intraocularPressureLeftMmhg !== null && !isValidIop(r.intraocularPressureLeftMmhg))
+  );
+}
+
 /**
  * Whether either eye has an acutely raised intraocular pressure (>= 40 mmHg).
  * @param {EyeVisionResult} r
@@ -46,8 +57,8 @@ function hasAcuteRaisedIop(r) {
   const right = r.intraocularPressureRightMmhg;
   const left = r.intraocularPressureLeftMmhg;
   return (
-    (right !== null && right >= ACUTE_IOP_MMHG) ||
-    (left !== null && left >= ACUTE_IOP_MMHG)
+    (isValidIop(right) && right >= ACUTE_IOP_MMHG) ||
+    (isValidIop(left) && left >= ACUTE_IOP_MMHG)
   );
 }
 
@@ -60,8 +71,8 @@ function hasElevatedIop(r) {
   const right = r.intraocularPressureRightMmhg;
   const left = r.intraocularPressureLeftMmhg;
   return (
-    (right !== null && right >= RAISED_IOP_MMHG) ||
-    (left !== null && left >= RAISED_IOP_MMHG)
+    (isValidIop(right) && right >= RAISED_IOP_MMHG) ||
+    (isValidIop(left) && left >= RAISED_IOP_MMHG)
   );
 }
 
@@ -102,7 +113,10 @@ function hasAnyAbnormalFinding(r) {
     // checkboxes above — so Axis A must agree even when those checkboxes are
     // unset.
     hasReferableRetinopathy(r) ||
+    r.retinopathyGrade === 'background' ||
     hasElevatedIop(r) ||
+    r.visualFieldResult === 'defect-right' ||
+    r.visualFieldResult === 'defect-left' ||
     r.visualFieldResult === 'bilateral-defect'
   );
 }
@@ -296,16 +310,6 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'minor', reportingCategory, firedRules };
   }
 
-  if (classification === 'inconclusive') {
-    firedRules.push({
-      ruleId: 'R-SEV-NONE-02',
-      axis: 'severity',
-      category: 'inconclusive',
-      description: 'Inconclusive study; abnormality severity not established.'
-    });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
-  }
-
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
   if (missingForConclusion(r).length > 0) {
     firedRules.push({
@@ -486,22 +490,6 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
-  if (classification === 'inconclusive') {
-    firedRules.push({
-      ruleId: 'R-FU-RECOMMENDED-02',
-      axis: 'follow-up',
-      category: 'inconclusive',
-      description: 'Inconclusive study; repeat or alternative examination recommended.'
-    });
-    return {
-      followUpUrgency: 'recommended',
-      targetTimeframe: 'within 4 weeks',
-      recommendedAction:
-        'Recommend repeat or alternative examination to resolve the inconclusive study.',
-      firedRules
-    };
-  }
-
   if (severity === 'minor') {
     firedRules.push({
       ruleId: 'R-FU-RECOMMENDED-03',
@@ -552,8 +540,29 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'test type',
+    recorded: (r) => r.testType !== ''
+  },
+  {
+    label: 'confirmation of a normal examination or a structured abnormal finding',
+    recorded: (r) => r.normalExamination === true || hasAnyAbnormalFinding(r)
+  },
+  {
     label: 'measurements (visual acuity, intraocular pressure or visual fields)',
-    recorded: (r) => r.visualAcuityRight.trim() !== '' || r.visualAcuityLeft.trim() !== '' || r.intraocularPressureRightMmhg !== null || r.intraocularPressureLeftMmhg !== null || r.visualFieldResult !== ''
+    recorded: (r) =>
+      r.visualAcuityRight.trim() !== '' ||
+      r.visualAcuityLeft.trim() !== '' ||
+      isValidIop(r.intraocularPressureRightMmhg) ||
+      isValidIop(r.intraocularPressureLeftMmhg) ||
+      r.visualFieldResult !== ''
+  },
+  {
+    label: 'valid intraocular pressure (0-100 mmHg)',
+    recorded: (r) => !hasInvalidIop(r)
+  },
+  {
+    label: 'retinopathy grade (or not applicable)',
+    recorded: (r) => r.retinopathyGrade !== ''
   },
   {
     label: 'findings narrative',
