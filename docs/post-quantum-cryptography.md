@@ -100,10 +100,14 @@ zeroize
 - **The risk register.** Record the date the hybrid was turned on, and who reviews this
   yearly.
 
-## Not done
+## Measured in CI (spec rule 9)
 
-- No server was measured: the crates' tests run against a local PostgreSQL 19 without
-  TLS, so the negotiated group was not observed end to end here. axa's own
-  `tests/post_quantum.rs` measures what sqlx offers.
-- A test that fails when a connection falls back to a classical group (spec rule 9)
-  needs a TLS-enabled PostgreSQL in CI; it is a task in [`tasks.md`](../tasks.md).
+- `bin/test-pq-tls` runs an Axum crate's tests over `sslmode=verify-full` through
+  a passive TLS 1.3 handshake observer against a TLS-enabled PostgreSQL server
+  configured with `ssl_groups = 'X25519MLKEM768:X25519:prime256v1'`, parses the
+  ServerHello `key_share` extension (`0x0033`), and fails if zero handshakes are
+  observed or if any connection settles on a classical group instead of
+  `X25519MLKEM768` (`0x11ec`).
+- Verified locally against TLS 1.3 PostgreSQL (passing with `X25519MLKEM768` and
+  failing when the server is restricted to `X25519:prime256v1`) and wired as the
+  `pq-tls` job against `postgres:19` in `.github/workflows/ci.yml`.

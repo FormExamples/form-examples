@@ -858,3 +858,60 @@ jobs:
           else
             echo "no changed forms in this shard; nothing to sweep"
           fi
+
+  # spec/post-quantum-cryptography/ rule 9: verify a real Axum crate negotiates
+  # X25519MLKEM768 (0x11ec) against a TLS 1.3 PostgreSQL 19 server and fails on
+  # classical fallback.
+  pq-tls:
+    name: Post-quantum TLS (PostgreSQL 19)
+    if: github.event_name != 'schedule' || github.event.schedule != '17 5 * * 1'
+    runs-on: ubuntu-latest
+    needs: [changes]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Start TLS 1.3 PostgreSQL 19 with X25519MLKEM768
+        run: |
+          mkdir -p /tmp/pq-tls
+          openssl req -new -x509 -days 1 -nodes \
+            -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
+            -subj "/CN=PQ-TLS-CI-CA" \
+            -addext "basicConstraints=critical,CA:TRUE" \
+            -addext "keyUsage=critical,keyCertSign,cRLSign" \
+            -keyout /tmp/pq-tls/ca.key -out /tmp/pq-tls/ca.crt
+          openssl req -new -nodes \
+            -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
+            -subj "/CN=localhost" \
+            -keyout /tmp/pq-tls/server.key -out /tmp/pq-tls/server.csr
+          printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:localhost,IP:127.0.0.1\n' > /tmp/pq-tls/server.ext
+          openssl x509 -req -days 1 -in /tmp/pq-tls/server.csr \
+            -CA /tmp/pq-tls/ca.crt -CAkey /tmp/pq-tls/ca.key -CAcreateserial \
+            -extfile /tmp/pq-tls/server.ext -out /tmp/pq-tls/server.crt
+          sudo chown 999:999 /tmp/pq-tls/server.key /tmp/pq-tls/server.crt
+          sudo chmod 600 /tmp/pq-tls/server.key
+          docker run -d --name pq-pg19 -p 127.0.0.1:5432:5432 \
+            -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres \
+            -v /tmp/pq-tls:/tls:ro \
+            postgres:19 \
+            -c ssl=on \
+            -c ssl_cert_file=/tls/server.crt \
+            -c ssl_key_file=/tls/server.key \
+            -c ssl_min_protocol_version=TLSv1.3 \
+            -c ssl_groups=X25519MLKEM768:X25519:prime256v1
+          for _ in $(seq 1 30); do
+            pg_isready -h 127.0.0.1 -p 5432 -U postgres && break
+            sleep 1
+          done
+      - name: Measure negotiated X25519MLKEM768 group on real crate traffic
+        run: |
+          python3 bin/test-pq-tls \
+            --crate qrisk3-cardiovascular-disease-risk-score \
+            --target-host 127.0.0.1 \
+            --target-port 5432 \
+            --ca-cert /tmp/pq-tls/ca.crt \
+            --db-password postgres
+      - name: Stop TLS PostgreSQL container
+        if: always()
+        run: docker rm -f pq-pg19 || true

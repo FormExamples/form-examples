@@ -563,11 +563,13 @@ works. P1-06 now tests both failure paths.
 
 ### Post-quantum cryptography follow-ups (2026-12-10)
 
-- [ ] Measure the negotiated group (spec rule 9): run one crate's tests in CI
+- [x] Measure the negotiated group (spec rule 9): run one crate's tests in CI
   against a TLS-enabled PostgreSQL 19 with `ssl_groups =
   'X25519MLKEM768:X25519:prime256v1'`, and fail if the connection settles on a
-  classical group. Today no test sees the group; see
-  `docs/post-quantum-cryptography.md` §Not done.
+  classical group. Implemented in `bin/test-pq-tls` (verified locally passing on
+  `X25519MLKEM768` and failing on `X25519:prime256v1` fallback) and wired as the
+  `pq-tls` job in `.github/workflows/ci.yml`; updated
+  `docs/post-quantum-cryptography.md`.
 
 ### Update 2026-12-10 — work in progress
 

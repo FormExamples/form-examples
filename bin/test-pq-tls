@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""bin/test-pq-tls — measure the negotiated TLS 1.3 key-exchange group between an
+Axum crate and a TLS-enabled PostgreSQL server (spec/post-quantum-cryptography/ rule 9).
+
+Starts (or connects to) a TLS 1.3 PostgreSQL server configured with:
+  ssl = on
+  ssl_min_protocol_version = 'TLSv1.3'
+  ssl_groups = 'X25519MLKEM768:X25519:prime256v1'
+
+Places a transparent, passive TCP relay in front of PostgreSQL that parses the
+unencrypted TLS 1.3 ServerHello `key_share` extension (0x0033) on every
+connection, runs the target Axum crate's tests over `sslmode=verify-full`, and
+fails if zero TLS handshakes occurred or if ANY connection settled on a
+classical group instead of `X25519MLKEM768` (IANA named group 0x11ec).
+
+Usage:
+  bin/test-pq-tls [--crate <slug>] [--target-host HOST --target-port PORT --ca-cert PATH]
+  bin/test-pq-tls --help
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+EXPECTED_GROUP = 0x11EC  # X25519MLKEM768 (RFC 10024)
+GROUP_NAMES = {
+    0x11EC: "X25519MLKEM768",
+    0x001D: "X25519",
+    0x0017: "secp256r1",
+    0x0018: "secp384r1",
+    0x0019: "secp521r1",
+    0x001E: "X448",
+}
+
+
+def parse_server_hello_group(data: bytes) -> int | None:
+    """Return the IANA NamedGroup selected in a TLS 1.3 ServerHello key_share extension."""
+    # TLS record header: type(1)=0x16 Handshake, ver(2), len(2)
+    idx = 0
+    while idx + 5 <= len(data):
+        rec_type = data[idx]
+        rec_len = struct.unpack("!H", data[idx + 3 : idx + 5])[0]
+        rec_end = idx + 5 + rec_len
+        if rec_end > len(data):
+            return None
+        if rec_type == 0x16:
+            payload = data[idx + 5 : rec_end]
+            p = 0
+            while p + 4 <= len(payload):
+                hs_type = payload[p]
+                hs_len = int.from_bytes(payload[p + 1 : p + 4], "big")
+                hs_end = p + 4 + hs_len
+                if hs_end > len(payload):
+                    break
+                if hs_type == 0x02:  # ServerHello
+                    body = payload[p + 4 : hs_end]
+                    # legacy_version(2) + random(32) + session_id_len(1)
+                    if len(body) < 35:
+                        return None
+                    sid_len = body[34]
+                    off = 35 + sid_len + 2 + 1  # cipher_suite(2) + compression(1)
+                    if off + 2 > len(body):
+                        return None
+                    ext_total = struct.unpack("!H", body[off : off + 2])[0]
+                    off += 2
+                    ext_end = min(len(body), off + ext_total)
+                    while off + 4 <= ext_end:
+                        ext_type, ext_len = struct.unpack("!HH", body[off : off + 4])
+                        off += 4
+                        if ext_type == 0x0033 and ext_len >= 2 and off + ext_len <= ext_end:
+                            return struct.unpack("!H", body[off : off + 2])[0]
+                        off += ext_len
+                p = hs_end
+        idx = rec_end
+    return None
+
+
+class TlsGroupObserverProxy:
+    """Transparent TCP proxy that inspects PostgreSQL SSL ServerHello key_share groups."""
+
+    def __init__(self, target_host: str, target_port: int):
+        self.target_host = target_host
+        self.target_port = target_port
+        self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        self.sock.bind(("127.0.0.1", 0))
+        self.sock.listen(64)
+        self.port = self.sock.getsockname()[1]
+        self.stop_event = threading.Event()
+        self.lock = threading.Lock()
+        self.observed_groups: list[int] = []
+        self.accept_thread = threading.Thread(target=self._accept_loop, daemon=True)
+
+    def start(self) -> None:
+        self.accept_thread.start()
+
+    def stop(self) -> None:
+        self.stop_event.set()
+        try:
+            self.sock.close()
+        except OSError:
+            pass
+
+    def _accept_loop(self) -> None:
+        while not self.stop_event.is_set():
+            try:
+                client, _ = self.sock.accept()
+            except OSError:
+                break
+            threading.Thread(target=self._handle, args=(client,), daemon=True).start()
+
+    def _handle(self, client: socket.socket) -> None:
+        try:
+            upstream = socket.create_connection((self.target_host, self.target_port), timeout=10)
+        except OSError:
+            client.close()
+            return
+
+        def pipe(src: socket.socket, dst: socket.socket, inspect_server: bool) -> None:
+            buf = bytearray()
+            saw_pg_ssl_ack = False
+            recorded = False
+            try:
+                while True:
+                    chunk = src.recv(16384)
+                    if not chunk:
+                        break
+                    dst.sendall(chunk)
+                    if inspect_server and not recorded:
+                        if not saw_pg_ssl_ack:
+                            if chunk[:1] == b"S":
+                                saw_pg_ssl_ack = True
+                                buf.extend(chunk[1:])
+                            else:
+                                # Non-SSL connection (e.g. pg_isready or plaintext)
+                                recorded = True
+                        else:
+                            buf.extend(chunk)
+                        if saw_pg_ssl_ack and len(buf) >= 5:
+                            group = parse_server_hello_group(bytes(buf))
+                            if group is not None:
+                                with self.lock:
+                                    self.observed_groups.append(group)
+                                recorded = True
+                            elif len(buf) > 32768:
+                                recorded = True
+            except OSError:
+                pass
+            finally:
+                try:
+                    dst.shutdown(socket.SHUT_WR)
+                except OSError:
+                    pass
+
+        t1 = threading.Thread(target=pipe, args=(client, upstream, False), daemon=True)
+        t2 = threading.Thread(target=pipe, args=(upstream, client, True), daemon=True)
+        t1.start()
+        t2.start()
+        t1.join()
+        t2.join()
+        client.close()
+        upstream.close()
+
+
+def start_local_tls_postgres(tmpdir: Path, ssl_groups: str) -> tuple[Path, int, Path]:
+    pgdata = tmpdir / "pgdata"
+    pglog = tmpdir / "pg.log"
+    ca_key = tmpdir / "ca.key"
+    ca_cert = tmpdir / "ca.crt"
+    srv_key = pgdata / "server.key"
+    srv_csr = tmpdir / "server.csr"
+    srv_cert = pgdata / "server.crt"
+    ext_file = tmpdir / "server.ext"
+
+    subprocess.run(
+        ["initdb", "-D", str(pgdata), "-U", "postgres", "--auth=trust", "--no-locale", "--encoding=UTF8"],
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    # Generate a distinct CA cert and end-entity server cert (rustls-webpki rejects CaUsedAsEndEntity).
+    subprocess.run(
+        [
+            "openssl", "req", "-new", "-x509", "-days", "1", "-nodes",
+            "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+            "-subj", "/CN=PQ-TLS-Test-CA",
+            "-addext", "basicConstraints=critical,CA:TRUE",
+            "-addext", "keyUsage=critical,keyCertSign,cRLSign",
+            "-keyout", str(ca_key),
+            "-out", str(ca_cert),
+        ],
+        check=True,
+        stderr=subprocess.DEVNULL,
+    )
+    subprocess.run(
+        [
+            "openssl", "req", "-new", "-nodes",
+            "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+            "-subj", "/CN=localhost",
+            "-keyout", str(srv_key),
+            "-out", str(srv_csr),
+        ],
+        check=True,
+        stderr=subprocess.DEVNULL,
+    )
+    ext_file.write_text(
+        "basicConstraints=critical,CA:FALSE\n"
+        "keyUsage=critical,digitalSignature\n"
+        "extendedKeyUsage=serverAuth\n"
+        "subjectAltName=DNS:localhost,IP:127.0.0.1\n",
+        encoding="utf-8",
+    )
+    subprocess.run(
+        [
+            "openssl", "x509", "-req", "-days", "1",
+            "-in", str(srv_csr),
+            "-CA", str(ca_cert),
+            "-CAkey", str(ca_key),
+            "-CAcreateserial",
+            "-extfile", str(ext_file),
+            "-out", str(srv_cert),
+        ],
+        check=True,
+        stderr=subprocess.DEVNULL,
+    )
+    os.chmod(srv_key, 0o600)
+
+    with (pgdata / "postgresql.conf").open("a", encoding="utf-8") as conf:
+        conf.write(
+            "\nssl = on\n"
+            "ssl_cert_file = 'server.crt'\n"
+            "ssl_key_file = 'server.key'\n"
+            "ssl_min_protocol_version = 'TLSv1.3'\n"
+            f"ssl_groups = '{ssl_groups}'\n"
+            "log_connections = on\n"
+        )
+
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+
+    subprocess.run(
+        ["pg_ctl", "-D", str(pgdata), "-l", str(pglog), "-o", f"-p {port} -k {tmpdir}", "start"],
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    return pgdata, port, ca_cert
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--crate", default="qrisk3-cardiovascular-disease-risk-score")
+    parser.add_argument("--target-host", default="")
+    parser.add_argument("--target-port", type=int, default=0)
+    parser.add_argument("--ca-cert", default="")
+    parser.add_argument("--db-user", default="postgres")
+    parser.add_argument("--db-password", default="")
+    parser.add_argument("--ssl-groups", default="X25519MLKEM768:X25519:prime256v1")
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args()
+
+    crate_dir = REPO_ROOT / "forms" / args.crate / "back-end-with-axum"
+    if not (crate_dir / "Cargo.toml").is_file():
+        print(f"error: crate not found: {crate_dir}", file=sys.stderr)
+        return 2
+
+    tmpdir = Path(tempfile.mkdtemp(prefix="pq-tls-"))
+    pgdata: Path | None = None
+    try:
+        if args.target_host and args.target_port:
+            pg_host = args.target_host
+            pg_port = args.target_port
+            ca_cert = Path(args.ca_cert) if args.ca_cert else None
+        else:
+            pg_host = "127.0.0.1"
+            pgdata, pg_port, ca_cert = start_local_tls_postgres(tmpdir, args.ssl_groups)
+
+        db_name = args.crate.replace("-", "_") + "_pq_test"
+        pw_env = dict(os.environ)
+        if args.db_password:
+            pw_env["PGPASSWORD"] = args.db_password
+        subprocess.run(
+            ["createdb", "-h", pg_host, "-p", str(pg_port), "-U", args.db_user, db_name],
+            check=True,
+            env=pw_env,
+        )
+
+        proxy = TlsGroupObserverProxy(pg_host, pg_port)
+        proxy.start()
+        try:
+            auth = f"{args.db_user}:{args.db_password}" if args.db_password else args.db_user
+            ssl_query = (
+                f"sslmode=verify-full&sslrootcert={ca_cert}"
+                if ca_cert
+                else "sslmode=require"
+            )
+            db_url = f"postgres://{auth}@localhost:{proxy.port}/{db_name}?{ssl_query}"
+            env = dict(os.environ)
+            env["DB_URL"] = db_url
+            cmd = [
+                "cargo", "test",
+                "--manifest-path", str(crate_dir / "Cargo.toml"),
+                "--test", "main", "readiness",
+            ]
+            if args.offline:
+                cmd.append("--offline")
+            res = subprocess.run(cmd, env=env)
+            if res.returncode != 0:
+                print("FAIL: crate test failed over TLS PostgreSQL", file=sys.stderr)
+                return res.returncode
+        finally:
+            proxy.stop()
+
+        groups = proxy.observed_groups
+        if not groups:
+            print("FAIL: no TLS 1.3 ServerHello key_share observed", file=sys.stderr)
+            return 1
+        bad = [g for g in groups if g != EXPECTED_GROUP]
+        names = [GROUP_NAMES.get(g, f"0x{g:04x}") for g in groups]
+        if bad:
+            bad_names = [GROUP_NAMES.get(g, f"0x{g:04x}") for g in bad]
+            print(
+                f"FAIL: connection fell back to non-PQ group(s): {bad_names} (all observed: {names})",
+                file=sys.stderr,
+            )
+            return 1
+
+        print(
+            f"PASS test-pq-tls: {len(groups)} TLS 1.3 handshake(s) for {args.crate} "
+            f"negotiated {GROUP_NAMES[EXPECTED_GROUP]} (0x{EXPECTED_GROUP:04x})"
+        )
+        return 0
+    finally:
+        if pgdata is not None:
+            subprocess.run(["pg_ctl", "-D", str(pgdata), "-m", "immediate", "stop"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
