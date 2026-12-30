@@ -195,10 +195,10 @@ medical-error-report	100.0	100.0
 medical-fit-note	100.0	100.0
 medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request	96.0	100.0
 medical-human-leukocyte-and-disease-association-request	100.0	100.0
-medical-information-form-for-air-travel	96.4	99.0
+medical-information-form-for-air-travel	100.0	100.0
 medical-language-speaking-assessment-for-cymraeg	84.4	89.0
 medical-language-speaking-assessment-for-english	88.9	89.5
-medical-operation-note	90.2	92.0
+medical-operation-note	100.0	100.0
 medical-records-release-permission	75.3	78.7
 medical-renal-living-donor-request	80.7	91.9
 medical-renal-transplant-recipient-request	91.1	94.7

@@ -33,15 +33,17 @@ Resume B10 and B14 together. Completed in this session:
 `histopathology-test-result` (`2b0083a6c7`), `holter-monitor-test-result`
 (`5783f6f156`), `inpatient-clinical-note` (`a70e3b485f`),
 `lumbar-puncture-test-request` (`15c4a3095f`), `lumbar-puncture-test-result`
-(`d559250945`), `medical-error-report` (`5593e7142a`), and
-`medical-human-leukocyte-and-disease-association-request` (`f8f9bf49ae`), all
-at >=99% HTML and Svelte line coverage, with 299 new single-cleared-answer
-checks (652 total across 48 forms), Playwright edited-report browser tests, and
-updated `etc/engine-coverage-baseline.tsv` (92 forms at >=99% on both stacks).
+(`d559250945`), `medical-error-report` (`5593e7142a`),
+`medical-human-leukocyte-and-disease-association-request` (`f8f9bf49ae`),
+`medical-information-form-for-air-travel` (`1a0215147e`), and
+`medical-operation-note` (`d5b20f5433`), all
+at >=99% HTML and Svelte line coverage, with 343 new single-cleared-answer
+checks (696 total across 50 forms), Playwright edited-report browser tests, and
+updated `etc/engine-coverage-baseline.tsv` (94 forms at >=99% on both stacks).
 
-Of the 22 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with `medical-information-form-for-air-travel`
-and `medical-operation-note`.
+Of the 20 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, continue alphabetically with `microbiology-culture-test-result`
+and `model-for-end-stage-liver-disease-score`.
 
 - [ ] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec

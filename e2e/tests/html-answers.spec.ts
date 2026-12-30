@@ -5,6 +5,50 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['medical-information-form-for-air-travel', 'medical-operation-note']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const air = slug === 'medical-information-form-for-air-travel';
+      const name = air ? 'Fit to fly - no findings' : 'routine-lap-chole';
+      const key = slug + '.front-end-form-with-html.v1';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.addInitScript(
+        ([k, data]) => { localStorage.setItem(k as string, JSON.stringify(data)); },
+        [key, state] as const
+      );
+      await page.goto(server.url + '/index.html');
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (air) {
+        const badge = report.locator('.band-badge').first();
+        await expect(badge).toContainText('Fit to fly');
+        await page.fill('#restingSpo2Percent', '');
+        await submit.click();
+        await expect(badge).toContainText('Incomplete');
+        await expect(report).toContainText('resting SpO2');
+        await page.fill('#restingSpo2Percent', '80');
+        await submit.click();
+        await expect(badge).toContainText('Unfit to fly');
+      } else {
+        await expect(report).toContainText('Routine');
+        await page.fill('#safety-estimatedBloodLossMl', '');
+        await submit.click();
+        await expect(report).toContainText('Incomplete');
+        await expect(report).toContainText('estimated blood loss');
+        await page.fill('#safety-estimatedBloodLossMl', '3500');
+        await submit.click();
+        await expect(report).toContainText('Critical');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['medical-error-report', 'medical-human-leukocyte-and-disease-association-request']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

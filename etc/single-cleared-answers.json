@@ -1017,5 +1017,93 @@
       "flag": "F-REPORT-DEST-001",
       "required": {"referrer": ["reportEmail"]}
     }
+  ],
+  "medical-information-form-for-air-travel": [
+    {
+      "persona": "Fit to fly - no findings",
+      "before": {"band": "fit", "provisional": false},
+      "after": {"band": "", "provisional": false},
+      "flag": "F-INCOMPLETE",
+      "required": {
+        "$": [
+          "outboundDate",
+          "reasonEquipment",
+          "reasonRecentAcuteEvent",
+          "reasonUnstableCondition",
+          "reasonCommunicableDisease",
+          "reasonPregnancy",
+          "reasonPsychiatric",
+          "unstableAngina",
+          "nyhaClass",
+          "restingSpo2Percent",
+          "asthmaSeverity",
+          "copdSeverity",
+          "cabinGasRisk",
+          "recentFractureCast",
+          "scubaDivingWithin24h",
+          "communicableDiseaseStatus",
+          "isolationRequired",
+          "requiresSupplementalOxygen",
+          "requiresPoc",
+          "requiresStretcher",
+          "requiresIncubator",
+          "requiresIvPump",
+          "requiresMedicalEscort",
+          "dangerousGoodsBatteryDeclaration",
+          "physicianDeclaration",
+          "physicianSignatureDate"
+        ]
+      }
+    },
+    {
+      "persona": "Fit to fly - no findings",
+      "set": {"$": {"passengerSex": "female"}},
+      "before": {"band": "fit", "provisional": false},
+      "after": {"band": "", "provisional": false},
+      "flag": "F-INCOMPLETE",
+      "required": {"$": ["isPregnant"]}
+    },
+    {
+      "persona": "Fit to fly - no findings",
+      "set": {"$": {"requiresStretcher": "yes"}},
+      "before": {"band": "requires-review", "provisional": false},
+      "after": {"band": "requires-review", "provisional": true},
+      "flag": "F-INCOMPLETE",
+      "required": {"$": ["isolationRequired"]}
+    }
+  ],
+  "medical-operation-note": [
+    {
+      "persona": "routine-lap-chole",
+      "before": {"compositeRisk": "routine", "computedCompositeRisk": "routine", "provisional": false},
+      "after": {"compositeRisk": "", "computedCompositeRisk": "", "provisional": false},
+      "flag": "F-INCOMPLETE",
+      "required": {
+        "anaesthesia": ["anaestheticEvent"],
+        "safety": [
+          "swabCountAgreed",
+          "needleCountAgreed",
+          "instrumentCountAgreed",
+          "estimatedBloodLossMl",
+          "transfusionPrbcUnits",
+          "massiveHaemorrhageProtocolActivated",
+          "intraOpComplication",
+          "neverEventFlagged",
+          "retainedItemSuspected",
+          "conversionToOpen",
+          "intraOpArrest"
+        ],
+        "postOp": ["preOpPlannedDestination", "recoveryDestination"],
+        "summary": ["asaPhysicalStatus"]
+      }
+    },
+    {
+      "persona": "routine-lap-chole",
+      "set": {"safety": {"intraOpComplication": "yes", "clavienDindoGrade": "I"}},
+      "before": {"compositeRisk": "complicated", "provisional": false},
+      "after": {"compositeRisk": "complicated", "provisional": true},
+      "flag": "F-INCOMPLETE",
+      "required": {"safety": ["clavienDindoGrade"]}
+    }
   ]
 }

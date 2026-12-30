@@ -18,6 +18,9 @@ for them.
 
 ### Fixed
 
+- Add 44 single-cleared-answer omission checks, Playwright edited-report tests,
+  and `examples/engine-checks.cjs` for `medical-information-form-for-air-travel`
+  and `medical-operation-note`, covering both engines to 100.0% on both stacks.
 - Raise `R-ID-VOL-02` (`caution`) when `sampleVolumeMl` is unrecorded and
   require `completenessPercent === 100` before recommending `accept` in
   `medical-human-leukocyte-and-disease-association-request`; remove the
