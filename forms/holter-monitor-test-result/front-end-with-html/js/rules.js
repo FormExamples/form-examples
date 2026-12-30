@@ -70,6 +70,24 @@ function hasFastAtrialFibrillation(r) {
 }
 
 /**
+ * Whether an analysed-recording percentage is a valid number in 0..100.
+ * @param {number | null | undefined} v
+ * @returns {boolean}
+ */
+function hasValidAnalysedPercent(v) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
+}
+
+/**
+ * Whether a heart-rate measurement is a valid positive bpm value (1..400).
+ * @param {number | null | undefined} v
+ * @returns {boolean}
+ */
+function hasValidHeartRate(v) {
+  return typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= 400;
+}
+
+/**
  * Whether any structured abnormal finding is present.
  * @param {HolterMonitorResult} r
  * @returns {boolean}
@@ -77,10 +95,12 @@ function hasFastAtrialFibrillation(r) {
 function hasAnyAbnormalFinding(r) {
   return (
     r.atrialFibrillationDetected ||
+    r.predominantRhythm === 'atrial-fibrillation' ||
     r.significantPauses ||
     r.ventricularTachycardia ||
     r.supraventricularTachycardia ||
     r.highGradeAvBlock ||
+    r.symptomRhythmCorrelation ||
     hasSignificantPause(r) ||
     hasHighEctopyBurden(r)
   );
@@ -132,17 +152,6 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.analysedPercent !== null && r.analysedPercent < 50) {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'inadequate-recording',
-      description:
-        'Less than 50% of the recording was analysable; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -151,6 +160,17 @@ function classifyResult(r) {
       description: 'One or more abnormal structured findings are present; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (hasValidAnalysedPercent(r.analysedPercent) && r.analysedPercent < 50) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'inadequate-recording',
+      description:
+        'Less than 50% of the recording was analysable; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
@@ -223,7 +243,7 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'major', reportingCategory: 'critical-actionable', firedRules };
   }
 
-  if (r.atrialFibrillationDetected) {
+  if (r.atrialFibrillationDetected || r.predominantRhythm === 'atrial-fibrillation') {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-01',
       axis: 'severity',
@@ -254,13 +274,13 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'moderate', reportingCategory: 'high-ectopy', firedRules };
   }
 
-  if (r.symptomRhythmCorrelation || r.significantPauses) {
+  if (r.symptomRhythmCorrelation) {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
       category: 'minor-finding',
       description:
-        'A minor finding (symptom-rhythm correlation or low-level pause) is present; abnormality severity graded minor.'
+        'A minor finding (symptom-rhythm correlation) is present; abnormality severity graded minor.'
     });
     return { abnormalitySeverity: 'minor', reportingCategory: 'minor-finding', firedRules };
   }
@@ -272,7 +292,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -416,22 +436,6 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
-  // ─── urgent ───
-  if (severity === 'major') {
-    firedRules.push({
-      ruleId: 'R-FU-URGENT-01',
-      axis: 'follow-up',
-      category: 'major-abnormality',
-      description: 'Major abnormality present; follow-up urgency graded urgent.'
-    });
-    return {
-      followUpUrgency: 'urgent',
-      targetTimeframe: 'within 24 hours',
-      recommendedAction: 'Arrange urgent cardiology review and expedite onward referral.',
-      firedRules
-    };
-  }
-
   // ─── recommended ───
   if (severity === 'moderate') {
     firedRules.push({
@@ -514,8 +518,12 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'monitor type',
+    recorded: (r) => r.monitorType !== ''
+  },
+  {
     label: 'percentage of recording analysed',
-    recorded: (r) => r.analysedPercent !== null
+    recorded: (r) => hasValidAnalysedPercent(r.analysedPercent)
   },
   {
     label: 'predominant rhythm',
@@ -523,7 +531,7 @@ const conclusionItems = [
   },
   {
     label: 'mean heart rate',
-    recorded: (r) => r.meanHeartRateBpm !== null
+    recorded: (r) => hasValidHeartRate(r.meanHeartRateBpm)
   },
   {
     label: 'findings narrative',
@@ -543,4 +551,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { FAST_AF_MAX_HR_BPM, SIGNIFICANT_PAUSE_SECONDS, hasCriticalFinding, hasSignificantPause, hasFastAtrialFibrillation, hasAnyAbnormalFinding, hasHighEctopyBurden, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { FAST_AF_MAX_HR_BPM, SIGNIFICANT_PAUSE_SECONDS, hasValidAnalysedPercent, hasValidHeartRate, hasCriticalFinding, hasSignificantPause, hasFastAtrialFibrillation, hasAnyAbnormalFinding, hasHighEctopyBurden, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

@@ -43,12 +43,12 @@ See [`index.md`](../index.md) for the scoring instrument, ranges, and categories
 
 A blank or partly filled report must not say that the test was normal. This
 rule is the same in every `-test-result` form, and follows [incomplete
-assessments](../../../spec/incomplete-assessment/index.md). In this form, a
-normal result rests on:
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a normal result rests on:
 
-- percentage of recording analysed
+- monitor type
+- percentage of recording analysed (within `0` to `100`)
 - predominant rhythm
-- mean heart rate
+- mean heart rate (within `1` to `400` bpm)
 - findings narrative
 - impression
 
@@ -63,7 +63,12 @@ While any of these is missing:
 
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank.
+outcome, not a synonym for blank: an inadequate recording (`analysedPercent < 50`)
+is classified `inconclusive` only when no critical or abnormal finding is
+recorded, and withholds `abnormalitySeverity` (`''`) rather than reporting
+`none`. Structured abnormal findings (`predominantRhythm === 'atrial-fibrillation'`
+and `symptomRhythmCorrelation`) are included in `hasAnyAbnormalFinding` so Axis A
+agrees with Axis B and never classifies them as `normal`.
 
 `F-UNEXPECTED-FINDING-001` checked only atrial fibrillation, ventricular tachycardia, and high-grade AV block — not a significant pause (> 3 s) — even though `hasSignificantPause` is one of `hasCriticalFinding`'s own four triggers. Fixed by adding `hasSignificantPause(r)` to the flag's predicate in both `js/flags.js` and `src/lib/engine/flagged-issues.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
@@ -83,8 +88,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

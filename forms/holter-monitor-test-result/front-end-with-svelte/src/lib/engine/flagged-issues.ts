@@ -1,5 +1,5 @@
 import type { HolterMonitorResult, Flag, FlagPriority } from './types';
-import { hasCriticalFinding, hasSignificantPause } from './utils';
+import { hasCriticalFinding, hasSignificantPause, hasValidAnalysedPercent } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -59,7 +59,7 @@ export function detectFlags(r: HolterMonitorResult): Flag[] {
   }
 
   // ─── inadequate-recording ───
-  if (r.analysedPercent !== null && r.analysedPercent < 70) {
+  if (hasValidAnalysedPercent(r.analysedPercent) && r.analysedPercent < 70) {
     flags.push({
       flagId: 'F-INADEQUATE-RECORDING-001',
       category: 'inadequate-recording',

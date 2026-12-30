@@ -257,6 +257,7 @@ describe('while the report is incomplete', () => {
   });
 
   it.each<[string, Partial<HolterMonitorResult>]>([
+    ['monitor type', { monitorType: '' }],
     ['percentage of recording analysed', { analysedPercent: null }],
     ['predominant rhythm', { predominantRhythm: '' }],
     ['mean heart rate', { meanHeartRateBpm: null }],

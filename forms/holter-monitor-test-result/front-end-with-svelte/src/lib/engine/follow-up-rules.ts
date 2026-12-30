@@ -46,22 +46,6 @@ export function gradeFollowUp(
     };
   }
 
-  // ─── urgent ───
-  if (severity === 'major') {
-    firedRules.push({
-      ruleId: 'R-FU-URGENT-01',
-      axis: 'follow-up',
-      category: 'major-abnormality',
-      description: 'Major abnormality present; follow-up urgency graded urgent.'
-    });
-    return {
-      followUpUrgency: 'urgent',
-      targetTimeframe: 'within 24 hours',
-      recommendedAction: 'Arrange urgent cardiology review and expedite onward referral.',
-      firedRules
-    };
-  }
-
   // ─── recommended ───
   if (severity === 'moderate') {
     firedRules.push({

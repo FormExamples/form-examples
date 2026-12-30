@@ -13,26 +13,13 @@ file only records changes scoped to the **Holter Monitor Test Result** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
-
-### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
-
-### Deprecated
-- _Pending._
-
-### Removed
-- _Pending._
+- `examples/engine-checks.cjs` covering SVT (`R-SEV-MODERATE-02`, `F-ABNORMAL-ACTION-001`), high ventricular ectopy (`R-SEV-MODERATE-03`), symptom-rhythm correlation (`R-SEV-MINOR-01`, `R-FU-RECOMMENDED-03`), `predominantRhythm === 'atrial-fibrillation'` without checkbox, inadequate (`< 50%`) and borderline (`50-69%`) recordings (`R-CLASS-INCONCLUSIVE-01`, `R-SEV-NONE-02`, `R-FU-RECOMMENDED-02`, `F-INADEQUATE-RECORDING-001`), abnormal finding preserved over `< 50%` analysed recording, `normalStudy: false` normal path (`R-CLASS-NORMAL-02`), missing mean heart rate (`F-MISSING-MEASUREMENT-001`), invalid numeric bounds, and required conclusion omissions (`monitorType`, `analysedPercent`, `predominantRhythm`, `meanHeartRateBpm`, `findingsNarrative`, `impression`).
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
-
-### Security
-- _Pending — record fixes affecting PHI handling, audit logging, or access
-  control._
+- Preserve abnormal findings over `analysedPercent < 50` so an inadequate recording cannot hide an arrhythmia as `inconclusive`.
+- Withhold `abnormalitySeverity` (`''`) on `inconclusive` studies instead of reporting `'none'`.
+- Include `predominantRhythm === 'atrial-fibrillation'` and `symptomRhythmCorrelation` in `hasAnyAbnormalFinding` (and `predominantRhythm === 'atrial-fibrillation'` in `R-SEV-MODERATE-01`) so Axis A agrees with Axis B.
+- Require `monitorType` and valid `analysedPercent` (`0..100`) and `meanHeartRateBpm` (`1..400`) bounds before reporting `normal`; remove unreachable `R-FU-URGENT-01` and `deriveRecommendation` fallback branches on both HTML and Svelte engines.
 
 ## Versioning policy
 

@@ -1,4 +1,4 @@
-import { hasCriticalFinding, hasSignificantPause, missingForConclusion } from './rules.js';
+import { hasCriticalFinding, hasSignificantPause, hasValidAnalysedPercent, missingForConclusion } from './rules.js';
 
 // Safety-critical flag detection for the Holter Monitor Test Result.
 //
@@ -74,7 +74,7 @@ function detectFlags(r) {
   }
 
   // ─── inadequate-recording ───
-  if (r.analysedPercent !== null && r.analysedPercent < 70) {
+  if (hasValidAnalysedPercent(r.analysedPercent) && r.analysedPercent < 70) {
     flags.push({
       flagId: 'F-INADEQUATE-RECORDING-001',
       category: 'inadequate-recording',

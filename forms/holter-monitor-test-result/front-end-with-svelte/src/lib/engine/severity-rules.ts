@@ -43,7 +43,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'major', reportingCategory: 'critical-actionable', firedRules };
   }
 
-  if (r.atrialFibrillationDetected) {
+  if (r.atrialFibrillationDetected || r.predominantRhythm === 'atrial-fibrillation') {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-01',
       axis: 'severity',
@@ -74,13 +74,13 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'moderate', reportingCategory: 'high-ectopy', firedRules };
   }
 
-  if (r.symptomRhythmCorrelation || r.significantPauses) {
+  if (r.symptomRhythmCorrelation) {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
       category: 'minor-finding',
       description:
-        'A minor finding (symptom-rhythm correlation or low-level pause) is present; abnormality severity graded minor.'
+        'A minor finding (symptom-rhythm correlation) is present; abnormality severity graded minor.'
     });
     return { abnormalitySeverity: 'minor', reportingCategory: 'minor-finding', firedRules };
   }
@@ -92,7 +92,7 @@ export function gradeSeverity(
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.

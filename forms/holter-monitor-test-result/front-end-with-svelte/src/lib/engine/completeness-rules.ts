@@ -1,4 +1,5 @@
 import type { HolterMonitorResult, FiredRule } from './types';
+import { hasValidAnalysedPercent, hasValidHeartRate } from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -81,8 +82,12 @@ export function gradeCompleteness(r: HolterMonitorResult): {
  */
 const conclusionItems: { label: string; recorded: (r: HolterMonitorResult) => boolean }[] = [
   {
+    label: 'monitor type',
+    recorded: (r) => r.monitorType !== ''
+  },
+  {
     label: 'percentage of recording analysed',
-    recorded: (r) => r.analysedPercent !== null
+    recorded: (r) => hasValidAnalysedPercent(r.analysedPercent)
   },
   {
     label: 'predominant rhythm',
@@ -90,7 +95,7 @@ const conclusionItems: { label: string; recorded: (r: HolterMonitorResult) => bo
   },
   {
     label: 'mean heart rate',
-    recorded: (r) => r.meanHeartRateBpm !== null
+    recorded: (r) => hasValidHeartRate(r.meanHeartRateBpm)
   },
   {
     label: 'findings narrative',

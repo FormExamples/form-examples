@@ -48,14 +48,26 @@ export function hasFastAtrialFibrillation(r: HolterMonitorResult): boolean {
   );
 }
 
+/** Whether an analysed-recording percentage is a valid number in 0..100. */
+export function hasValidAnalysedPercent(v: number | null | undefined): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
+}
+
+/** Whether a heart-rate measurement is a valid positive bpm value (1..400). */
+export function hasValidHeartRate(v: number | null | undefined): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= 400;
+}
+
 /** Whether any structured abnormal finding is present. */
 export function hasAnyAbnormalFinding(r: HolterMonitorResult): boolean {
   return (
     r.atrialFibrillationDetected ||
+    r.predominantRhythm === 'atrial-fibrillation' ||
     r.significantPauses ||
     r.ventricularTachycardia ||
     r.supraventricularTachycardia ||
     r.highGradeAvBlock ||
+    r.symptomRhythmCorrelation ||
     hasSignificantPause(r) ||
     hasHighEctopyBurden(r)
   );

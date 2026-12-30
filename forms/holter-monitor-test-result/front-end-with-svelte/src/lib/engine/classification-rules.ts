@@ -1,5 +1,5 @@
 import type { HolterMonitorResult, ResultClassification, FiredRule } from './types';
-import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
+import { hasCriticalFinding, hasAnyAbnormalFinding, hasValidAnalysedPercent } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -34,16 +34,6 @@ export function classifyResult(r: HolterMonitorResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.analysedPercent !== null && r.analysedPercent < 50) {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'inadequate-recording',
-      description: 'Less than 50% of the recording was analysable; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -52,6 +42,16 @@ export function classifyResult(r: HolterMonitorResult): {
       description: 'One or more abnormal structured findings are present; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (hasValidAnalysedPercent(r.analysedPercent) && r.analysedPercent < 50) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'inadequate-recording',
+      description: 'Less than 50% of the recording was analysable; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
