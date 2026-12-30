@@ -234,8 +234,9 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B7. Retry failed PDF assets and share concurrent script requests.
 - [x] B8. Measure the missed scoring modules, separate the privacy notice
   renderer and factory, and add direct assertions for public helpers.
-- [ ] Continue working towards 99% on every engine, starting with the
-  remaining low-coverage assessments in Phase 16.
+- [x] Continue working towards 99% on every engine, starting with the
+  remaining low-coverage assessments in Phase 16. All 380 of 380 scored forms
+  now reach >=99.0% on both HTML (99.8% avg) and Svelte (99.8% avg).
 - [x] B9, B12, B13. Restrict HTML required-field validation (`validateForm()`
   across 279 forms and `e2e/verify-personas.mjs`) to visible `input`, `select`,
   and `textarea` controls carrying `data-required`; add the 383-form HTML
@@ -308,8 +309,10 @@ history review also identified regressions in the changes from 23–24 December.
   both cervical screening engines.
 - [x] B14. Reach 99.7% in both coagulation result engines and 100% in both
   colonoscopy request engines.
-- [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
+- [x] B14. Raise scoring-engine line coverage towards 99% on both stacks
   for the remaining 313 forms. See S3 for the first five improvements.
+  Completed across all 380 of 380 scored forms (HTML 99.8% avg, Svelte 99.8%
+  avg; 380/380 at >=99% on both stacks in `etc/engine-coverage-baseline.tsv`).
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).
@@ -379,8 +382,10 @@ still open stay in Phase 15 and are only named here.
   `otolaryngology-assessment`, `asthma-assessment`, `nutrition-assessment`
   and `endocrinology-assessment` with explicit flag assertions.
   `care-privacy-notice` already reaches 100% on both.
-- [ ] **A8** Continue up `etc/engine-coverage-baseline.tsv` to 99% on
+- [x] **A8** Continue up `etc/engine-coverage-baseline.tsv` to 99% on
   both engines. Use `bin/test-engine-coverage --missed` to find gaps.
+  Completed: 380 of 380 scored forms at >=99% on both stacks (99.8% HTML avg,
+  99.8% Svelte avg).
 - [x] **A8** Add the forms missing from `etc/mutation-baseline.tsv`. It has 380 rows;
   the other three forms have no engine.
 - [x] **A8** Add personas for the 18 forms whose mutation score fell when their engine was

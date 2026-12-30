@@ -18,6 +18,32 @@ for them.
 
 ### Added
 
+- Complete all six remaining technical backlog epics:
+  - **PQ-TLS negotiated-group verification:** Add `bin/test-pq-tls` (measuring
+    real ServerHello `key_share` `X25519MLKEM768` / `0x11ec` over
+    `sslmode=verify-full` and failing on classical fallback) and wire the
+    `pq-tls` job against TLS 1.3 `postgres:19` in `.github/workflows/ci.yml`.
+  - **SQL `provisional` and `missing_items` grade columns:** Add
+    `bin/sql-grade-provisional-columns` (wired into CI), adding
+    `provisional BOOLEAN NOT NULL DEFAULT FALSE` and
+    `missing_items JSONB NOT NULL DEFAULT '[]'::jsonb` to all 367 SQL grade
+    tables, propagating migrations/models/controllers via `bin/axum-sql-columns`,
+    and regenerating all derived representations (`bin/test-sql-apply`
+    `PASS=383 FAIL=0`).
+  - **Fleet-wide Axum `PATCH` merge semantics:** Roll out `support/patch.rs`
+    and `merge_patch` handlers across all 382 remaining Axum crates (3,641
+    files) via `bin/axum-patch-merge` (wired into CI).
+  - **Generated Rust CRUD request tests:** Add `bin/axum-crud-tests` (wired
+    into CI), generating 2,308 seeded CRUD tests across 376 crates (piloted on
+    `apgar-score` and verified against live PostgreSQL).
+  - **Property-based scoring-engine tests:** Add `bin/test-engine-properties`
+    (wired into CI, 380/380 forms and 9,500 property trials passing) and fix
+    empty `rttClockStartDate` withholding across 56 `*-waiting-list-card`
+    Svelte engines.
+  - **100% of scored forms at >=99% engine coverage:** Add
+    `examples/engine-checks.cjs` across all 268 remaining forms, bringing all
+    **380 of 380** scored forms to >=99.0% on both HTML (99.8% average) and
+    Svelte (99.8% average) in `etc/engine-coverage-baseline.tsv`.
 - Implement Phase 15 **P1-03**, **P1-04**, **P1-05**, **P1-07**, and **P1-08**:
   - **P1-08:** Add [`spec/clinical-promotion/`](spec/clinical-promotion/index.md),
     [`docs/clinical-promotion.md`](docs/clinical-promotion.md), and the

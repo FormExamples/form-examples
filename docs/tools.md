@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-151 tools.
+156 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -22,12 +22,14 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/axum-axa-upgrade`](#axum-axa-upgrade)
 - [`bin/axum-check-constraints`](#axum-check-constraints)
 - [`bin/axum-chrono-to-jiff`](#axum-chrono-to-jiff)
+- [`bin/axum-crud-tests`](#axum-crud-tests)
 - [`bin/axum-cursor-pagination`](#axum-cursor-pagination)
 - [`bin/axum-entity-routes`](#axum-entity-routes)
 - [`bin/axum-fixture-checks`](#axum-fixture-checks)
 - [`bin/axum-forbid-unsafe`](#axum-forbid-unsafe)
 - [`bin/axum-msrv-set`](#axum-msrv-set)
 - [`bin/axum-mutants-profile`](#axum-mutants-profile)
+- [`bin/axum-patch-merge`](#axum-patch-merge)
 - [`bin/axum-request-validation`](#axum-request-validation)
 - [`bin/axum-soft-delete`](#axum-soft-delete)
 - [`bin/axum-sql-columns`](#axum-sql-columns)
@@ -86,6 +88,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/oxford-spelling-sweep`](#oxford-spelling-sweep)
 - [`bin/page-header-layout-refactor`](#page-header-layout-refactor)
 - [`bin/route-svelte-layout`](#route-svelte-layout)
+- [`bin/sql-grade-provisional-columns`](#sql-grade-provisional-columns)
 - [`bin/sql-schema-namespace`](#sql-schema-namespace)
 - [`bin/svelte-autosave-restore-fix`](#svelte-autosave-restore-fix)
 - [`bin/svelte-date-time-picker-vendor`](#svelte-date-time-picker-vendor)
@@ -131,6 +134,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/test-e2e`](#test-e2e)
 - [`bin/test-engine-coverage`](#test-engine-coverage)
 - [`bin/test-engine-parity`](#test-engine-parity)
+- [`bin/test-engine-properties`](#test-engine-properties)
 - [`bin/test-engine-sql-values`](#test-engine-sql-values)
 - [`bin/test-engines`](#test-engines)
 - [`bin/test-examples-conformance`](#test-examples-conformance)
@@ -138,6 +142,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/test-form`](#test-form)
 - [`bin/test-form-namespacing`](#test-form-namespacing)
 - [`bin/test-personas`](#test-personas)
+- [`bin/test-pq-tls`](#test-pq-tls)
 - [`bin/test-security-policy`](#test-security-policy)
 - [`bin/test-sql-apply`](#test-sql-apply)
 - [`bin/test-tools`](#test-tools)
@@ -741,6 +746,35 @@ Usage:
   bin/axum-chrono-to-jiff --check --all|<slug>...    # CI drift check
 ```
 
+<h2 id="axum-crud-tests"><code>bin/axum-crud-tests</code></h2>
+
+```text
+bin/axum-crud-tests — generate full CRUD request tests for every routed table in every Axum crate.
+
+Per `tasks.md` S3 A8 ("Generate create, update, list and delete request tests
+for every table in every crate. Pilot on apgar-score"), this generates
+`tests/requests/crud_all.rs` and wires `mod crud_all;` into
+`tests/requests/mod.rs` for each crate whose controllers follow the standard
+REST CRUD pattern (`get(list)`, `post(add)`, `get(get_one)`, `put(update)`,
+`patch(merge_patch)`, `delete(remove)`).
+
+Each generated test boots a clean seeded database (`seed::<App>(&ctx)`), reads
+the seeded row for that table, exercises:
+  1. GET list (`200`)
+  2. GET by id (`200`)
+  3. PATCH merge-patch with `{}` (`200`, preserving all stored fields)
+  4. PUT full replace (`200`)
+  5. DELETE soft-delete (`200`) + GET by id (`404`)
+  6. POST create from the writable fields (`200`) + GET read-back (`200`)
+  7. DELETE cleanup (`200`) + GET by id (`404`)
+
+Idempotent. `--check` is the CI drift detector.
+
+Usage:
+  bin/axum-crud-tests [--check] [--all|<slug>...]
+  bin/axum-crud-tests --help
+```
+
 <h2 id="axum-cursor-pagination"><code>bin/axum-cursor-pagination</code></h2>
 
 ```text
@@ -946,6 +980,32 @@ Usage:
   bin/axum-mutants-profile --all            # every form's Axum crate
   bin/axum-mutants-profile --dry-run --all  # show what would change
   bin/axum-mutants-profile --check --all    # CI drift check (non-zero on drift)
+```
+
+<h2 id="axum-patch-merge"><code>bin/axum-patch-merge</code></h2>
+
+```text
+bin/axum-patch-merge — roll out true JSON Merge Patch semantics across Axum crates.
+
+Per Phase 15 P1-04 (`tasks.md`), scaffolded controllers route both `PUT` and
+`PATCH` to `update`, which overwrites every column from `Params` and can clear
+omitted fields. This tool:
+  1. Copies the canonical `support/patch.rs` (`PatchValue` and `PatchNullable`)
+     from `qrisk3-cardiovascular-disease-risk-score` into each crate's `support/`,
+     wires `pub mod patch;` in `support/mod.rs`, and re-exports `PatchValue` and
+     `PatchNullable` in `support/prelude.rs`.
+  2. For every controller routing `.add("{id}", patch(update))` with a
+     `pub struct Params`, generates `PatchParams`, `PatchParams::apply_to(Model)`,
+     and `pub async fn merge_patch(...)` (omitted = keep stored value, explicit
+     `null` clears nullable fields, explicit `null` on non-nullable fields
+     returns `422`), and switches `.add("{id}", patch(update))` to
+     `.add("{id}", patch(merge_patch))`.
+
+Idempotent. `--check` is the CI drift detector.
+
+Usage:
+  bin/axum-patch-merge [--check] [--all|<slug>...]
+  bin/axum-patch-merge --help
 ```
 
 <h2 id="axum-request-validation"><code>bin/axum-request-validation</code></h2>
@@ -2571,6 +2631,30 @@ route-svelte-layout <slug> : nest a form's SvelteKit routes under
  /<slug>. /api/ fetch paths are left untouched. Idempotent (skips if routed).
 ```
 
+<h2 id="sql-grade-provisional-columns"><code>bin/sql-grade-provisional-columns</code></h2>
+
+```text
+bin/sql-grade-provisional-columns — add `provisional` and `missing_items` to SQL grade tables.
+
+Per `spec/incomplete-assessment/index.md` Rule 7, every form's SQL grade table
+(table named `grade` or ending in `_grade`, excluding `*_grade_rule` and
+`*_grade_flag`) stores:
+  - `provisional BOOLEAN NOT NULL DEFAULT FALSE`
+  - `missing_items JSONB NOT NULL DEFAULT '[]'::jsonb`
+
+together with `COMMENT ON COLUMN` documentation, so a reader of the database
+can tell whether a saved grade is provisional and which items were unanswered
+without relying only on flag rows.
+
+Idempotent. After applying, regenerate derived artefacts (`schema.sql`, `xml/`,
+`fhir/r5/`, `protobuf/`, `openapi/`, `back-end-with-axum-setup`, and
+`bin/axum-sql-columns`).
+
+Usage:
+  bin/sql-grade-provisional-columns [--check] [--all|<slug>...]
+  bin/sql-grade-provisional-columns --help
+```
+
 <h2 id="sql-schema-namespace"><code>bin/sql-schema-namespace</code></h2>
 
 ```text
@@ -3956,6 +4040,34 @@ Usage:
 Exits 1 if a form differs, or cannot be compared, and is not a listed exception.
 ```
 
+<h2 id="test-engine-properties"><code>bin/test-engine-properties</code></h2>
+
+```text
+bin/test-engine-properties — deterministic property-based tests for scoring engines.
+
+Per tasks.md Phase 15 P2 ("Property-based tests for scoring engines, starting
+with the forms whose mutation score is lowest in etc/mutation-baseline.tsv"):
+
+For each selected form (or the lowest-mutation forms via `--lowest-mutation N`,
+or all 380 scored forms by default), generates seeded property-based inputs by
+recombining persona values, clearing fields, perturbing numeric boundaries,
+and permuting arrays, then verifies six universal engine invariants on both
+HTML and Svelte stacks:
+
+  1. Purity / input immutability — grading never mutates the input state.
+  2. Determinism — grading the same state twice yields identical JSON.
+  3. Numeric & text hygiene — no NaN, Infinity, or literal "NaN"/"undefined"
+     strings in any output value.
+  4. Percentage bounds — completenessPercent (and similar 0..100 ratios) stays
+     within [0, 100].
+  5. Flag contract — every emitted flag is an object with a valid priority.
+  6. Cross-stack parity — HTML and Svelte produce identical graded substance.
+
+Usage:
+  bin/test-engine-properties [--trials N] [--seed N] [--lowest-mutation K] [--verbose] [<slug>...]
+  bin/test-engine-properties --help
+```
+
 <h2 id="test-engine-sql-values"><code>bin/test-engine-sql-values</code></h2>
 
 ```text
@@ -4207,6 +4319,28 @@ The summary line reports BOTH forms and personas ("forms 3/3, personas
 Exit status is non-zero if any persona's recorded expected differs from the
 engine's output (or the grader cannot be run). Forms without a personas.json
 are simply skipped.
+```
+
+<h2 id="test-pq-tls"><code>bin/test-pq-tls</code></h2>
+
+```text
+bin/test-pq-tls — measure the negotiated TLS 1.3 key-exchange group between an
+Axum crate and a TLS-enabled PostgreSQL server (spec/post-quantum-cryptography/ rule 9).
+
+Starts (or connects to) a TLS 1.3 PostgreSQL server configured with:
+  ssl = on
+  ssl_min_protocol_version = 'TLSv1.3'
+  ssl_groups = 'X25519MLKEM768:X25519:prime256v1'
+
+Places a transparent, passive TCP relay in front of PostgreSQL that parses the
+unencrypted TLS 1.3 ServerHello `key_share` extension (0x0033) on every
+connection, runs the target Axum crate's tests over `sslmode=verify-full`, and
+fails if zero TLS handshakes occurred or if ANY connection settled on a
+classical group instead of `X25519MLKEM768` (IANA named group 0x11ec).
+
+Usage:
+  bin/test-pq-tls [--crate <slug>] [--target-host HOST --target-port PORT --ca-cert PATH]
+  bin/test-pq-tls --help
 ```
 
 <h2 id="test-security-policy"><code>bin/test-security-policy</code></h2>
