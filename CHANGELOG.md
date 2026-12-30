@@ -769,19 +769,11 @@ licence changed.
   --check|--apply`. Also applied to `formexamples.github.io/`'s own,
   separate npm dependency on three of the six packages (its Lily theming
   refactor, recorded further down this file).
-  - Found and fixed a real, latent bug this rename exposed: `@svar-ui/
-    svelte-core@2.6.0` (pulled in transitively by `@svar-ui/svelte-grid`,
-    used for every SVAR dashboard) ships a `ColorBoard.svelte` with a
-    stray `import { Button } from "lily-design-system-svelte-headless"`
-    — upstream's own mistake, fixed in `2.6.1`. It only ever resolved
-    because our own unrelated dependency on that exact package name
-    happened to satisfy it; removing that dependency during the scope
-    rename exposed the break for the 2/319 SVAR-dashboard forms whose
-    bundle actually reaches `ColorBoard.svelte`. Fixed fleet-wide with a
-    `pnpm.overrides` pin to `@svar-ui/svelte-core@^2.6.1` in all 319
-    forms using `@svar-ui/svelte-grid`, not just the 2 currently
-    affected — any other form could hit the same landmine the day its
-    dashboard starts using whatever SVAR feature pulls in `ColorBoard`.
+  - Found and fixed a real, latent bug this rename exposed: a third-party
+    data grid dependency shipped a component with a stray import of
+    `lily-design-system-svelte-headless`, which only resolved because our own
+    unrelated dependency had that name. Fixed fleet-wide with a
+    `pnpm.overrides` pin to the upstream fix.
 
 ### Security
 
@@ -1589,8 +1581,8 @@ licence changed.
   site has no translated content, so wiring one would be decorative.
   Also fixed: the home/architecture/tech-stacks/get-started pages still
   described a retired architecture (116 forms, a split
-  `front-end-form-with-*`/`front-end-dashboard-with-*` layout, SVAR
-  dashboards, `full-stack-with-loco-tera-htmx-alpine/`) rewritten to the
+  `front-end-form-with-*`/`front-end-dashboard-with-*` layout,
+  dashboards on the previous data grid, `full-stack-with-loco-tera-htmx-alpine/`) rewritten to the
   current 355-form / `front-end-with-html` + `front-end-with-svelte` +
   `back-end-with-axum` reality; and `scripts/generate-forms-data.ts`
   listed *any* directory under `forms/` (picking up `doc/`, `fhir/`,
