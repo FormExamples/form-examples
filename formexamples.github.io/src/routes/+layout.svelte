@@ -4,7 +4,7 @@
   import Header from '#lib/components/Header.svelte';
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Footer from '#lib/components/Footer.svelte';
-  import { pageTitle } from '#lib/site.js';
+  import { pageTitle, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '#lib/site.js';
   import { jsonLdString, siteEntityJsonLd } from '#lib/seo/jsonld.js';
   import type { Snippet } from 'svelte';
 
@@ -12,10 +12,21 @@
   let { children }: Props = $props();
   let menuOpen = $state(false);
   const entityJsonLd = `<script type="application/ld+json">${jsonLdString(siteEntityJsonLd())}<${'/script>'}`;
+  const fullTitle = $derived(pageTitle(page.data.title));
+  const description = $derived(page.data.description ?? SITE_DESCRIPTION);
+  const canonicalUrl = $derived(`${SITE_URL}${page.url.pathname}`);
 </script>
 
 <svelte:head>
-  <title>{pageTitle(page.data.title)}</title>
+  <title>{fullTitle}</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
   {@html entityJsonLd}
 </svelte:head>

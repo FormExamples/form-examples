@@ -819,7 +819,7 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "characterise-lesion-thyroid-fna-borderline-platelets-incomplete",
-        "description": "Fine-needle aspiration of an indeterminate thyroid nodule found incidentally: FNA of thyroid is first-line to characterise the lesion, borderline thrombocytopenia gives a moderate (not high) bleeding-risk band — which alone does not block acceptance — and a few administrative fields were left blank on the referral form — expect usually-appropriate + moderate bleeding risk + routine + accept, completeness below 100."
+        "description": "Thyroid request with a borderline platelet count. Preserve moderate bleeding risk and query the referrer because the clinical question and urgency are missing."
       },
       {
         "name": "partly-answered-two-week-wait-suspected-malignancy-skin-punch",
@@ -1724,7 +1724,7 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "hpv-negative-routine-recall",
-        "description": "Adequate sample, high-risk HPV not detected: result class hpv-negative — return to routine recall at the age-appropriate interval."
+        "description": "Adequate sample, high-risk HPV not detected: result class hpv-negative — return to routine recall at the programme interval."
       },
       {
         "name": "hpv-positive-cytology-normal-early-repeat",
@@ -2121,7 +2121,7 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "emergency-active-rectal-bleeding-incomplete",
-        "description": "Active rectal bleeding phoned through from the emergency department: colonoscopy is first-line for rectal-bleeding, and the combination of the emergency setting with active bleeding auto-escalates triage to emergency regardless of the requested urgency; the patient is on no anticoagulation and otherwise low risk, but several administrative fields are not yet captured — expect usually-appropriate + low risk + emergency + accept, completeness below 100."
+        "description": "Active rectal bleeding in the emergency department requires immediate triage. The missing ASA grade, FIT, clinical question, NHS number and requested urgency prevent a low-risk conclusion and automatic booking. Query the referrer without delaying emergency assessment."
       }
     ]
   },
@@ -6823,7 +6823,7 @@ export const examples: ExampleEntry[] = [
   {
     "slug": "organ-donation-assessment",
     "title": "Organ Donation Assessment",
-    "description": "Organ donation assessment evaluates potential organ donors (living and deceased). Assesses medical suitability, organ function, immunological compatibility, and ethical/consent requirements. Uses donor risk index and organ-specific suitability scoring.",
+    "description": "This example applies its own rules to medical history, organ function, compatibility and consent to classify potential living and deceased donors.",
     "personas": [
       {
         "name": "suitable-low-risk",

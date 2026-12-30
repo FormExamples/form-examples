@@ -1458,7 +1458,7 @@ export const forms: Form[] = [
   {
     "slug": "organ-donation-assessment",
     "title": "Organ Donation Assessment",
-    "description": "Organ donation assessment evaluates potential organ donors (living and deceased). Assesses medical suitability, organ function, immunological compatibility, and ethical/consent requirements.",
+    "description": "This example applies its own rules to medical history, organ function, compatibility and consent to classify potential living and deceased donors.",
     "app": true
   },
   {

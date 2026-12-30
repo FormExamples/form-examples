@@ -12,6 +12,7 @@ declare global {
 			 * $lib/site.ts's pageTitle().
 			 */
 			title?: string;
+			description?: string;
 		}
 		// interface PageState {}
 		// interface Platform {}

@@ -3,8 +3,10 @@ import { forms } from './data/forms.generated.js';
 export type NavLink = { href: string; label: string };
 
 export const SITE_NAME = 'FormExamples';
+export const SITE_URL = 'https://formexamples.com';
 export const FORM_COUNT = forms.length;
 export const SITE_TAGLINE = `${FORM_COUNT} medical-form reference implementations`;
+export const SITE_DESCRIPTION = `${FORM_COUNT} medical-form reference implementations: clinical assessments, deterministic scoring engines, SQL, FHIR R5, SvelteKit and Rust.`;
 export const REPO_URL = 'https://github.com/formexamples/form-examples';
 
 export const navLinks: NavLink[] = [
