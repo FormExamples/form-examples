@@ -18,6 +18,50 @@ for them.
 
 ### Added
 
+- Add **36 public-domain clinical health calculators** (Wave 3, bringing the
+  fleet from 460 to **496** forms, with all **493 of 493** scored forms at
+  >=99.0% HTML and Svelte engine line coverage — 99.9% fleet average — and
+  **137** published clinical instruments catalogued in `docs/instruments.md`):
+  - **Renal, fluid, acid-base & cardiopulmonary calculators (9):**
+    `creatinine-clearance-cockcroft-gault-calculator` (Cockcroft-Gault CrCl),
+    `fractional-excretion-of-sodium-and-urea-calculator` (FENa & FEUrea),
+    `free-water-deficit-calculator` (Hypernatraemia Free Water Deficit),
+    `maintenance-iv-fluids-holliday-segar-calculator` (Holliday-Segar 4-2-1),
+    `winters-formula-metabolic-acidosis-calculator` (Winter's Formula PaCO2),
+    `ganzoni-iron-deficit-calculator` (Ganzoni IV Iron Deficit),
+    `mean-arterial-pressure-and-pulse-pressure-calculator` (MAP & Pulse Pressure),
+    `a-a-oxygen-gradient-and-p-f-ratio-calculator` (A-a Gradient & PaO2/FiO2),
+    and `friedewald-and-sampson-ldl-cholesterol-calculator` (Friedewald & NIH Sampson LDL).
+  - **Cardiovascular, metabolic & anthropometric calculators (9):**
+    `target-heart-rate-and-karvonen-zone-calculator` (Tanaka Max HR & Karvonen HRR),
+    `ankle-brachial-pressure-index-calculator` (ABPI / ABI),
+    `pack-years-smoking-and-lung-screening-calculator` (Pack-Years & LDCT Eligibility),
+    `basal-metabolic-rate-mifflin-st-jeor-calculator` (Mifflin-St Jeor BMR & TDEE),
+    `ideal-and-adjusted-body-weight-calculator` (Devine IBW & AdjBW),
+    `waist-to-height-and-waist-to-hip-ratio-calculator` (WHtR & WHR),
+    `homa-ir-insulin-resistance-calculator` (HOMA-IR),
+    `hba1c-to-estimated-average-glucose-calculator` (ADAG HbA1c <-> eAG), and
+    `body-fat-percentage-navy-calculator` (US Navy Body Fat %).
+  - **Pharmacology, dosing, obstetrics & paediatrics calculators (9):**
+    `morphine-milligram-equivalents-calculator` (CDC MME),
+    `corticosteroid-equivalence-calculator` (Prednisolone Equivalent Dose),
+    `paediatric-weight-based-dose-calculator` (mg/kg/day & Liquid Volume),
+    `iv-infusion-drip-rate-and-mcg-kg-min-calculator` (mL/hr, gtt/min & mcg/kg/min),
+    `warfarin-time-in-therapeutic-range-calculator` (Rosendaal TTR),
+    `corrected-phenytoin-winter-tozer-calculator` (Winter-Tozer Corrected Phenytoin),
+    `estimated-due-date-and-gestational-age-calculator` (Naegele EDD & Gestational Age),
+    `mid-parental-target-height-calculator` (Tanner Mid-Parental Target Height), and
+    `paediatric-schwartz-egfr-calculator` (Bedside Schwartz Paediatric eGFR).
+  - **Neonatology, hypertension, oncology, hepatology & CKD-MBD calculators (9):**
+    `neonate-weight-loss-percentage-calculator` (Newborn Weight Loss %),
+    `corrected-gestational-age-preterm-calculator` (Preterm Corrected Age),
+    `home-blood-pressure-monitoring-average-calculator` (HBPM 7-Day Average),
+    `carboplatin-calvert-dosing-calculator` (Calvert AUC Dosing),
+    `absolute-neutrophil-count-calculator` (ANC & CTCAE Neutropenia Grade),
+    `ukeld-liver-transplant-score-calculator` (NHSBT UKELD),
+    `mascc-febrile-neutropenia-risk-index` (MASCC Risk Index),
+    `apri-liver-fibrosis-score-calculator` (APRI Liver Fibrosis Score), and
+    `calcium-phosphate-product-and-ckd-mbd-calculator` (Ca x PO4 & CKD-MBD).
 - Add **38 additional clinical, specialty, safety, and statutory forms**
   (Wave 2, bringing the fleet from 422 to **460** forms, with all **457 of
   457** scored forms at >=99.0% HTML and Svelte engine line coverage — 99.9%

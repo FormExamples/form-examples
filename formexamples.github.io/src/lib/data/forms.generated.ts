@@ -4,6 +4,12 @@ export type Form = { slug: string; title: string; description: string; app: bool
 
 export const forms: Form[] = [
   {
+    "slug": "a-a-oxygen-gradient-and-p-f-ratio-calculator",
+    "title": "A-a Oxygen Gradient & PaO₂/FiO₂ (P/F) Ratio Calculator",
+    "description": "Public-domain respiratory physiology calculator implementing the sea-level Alveolar Gas Equation (A-a O2 gradient) and Berlin ARDS PaO2/FiO2 severity stratification.",
+    "app": true
+  },
+  {
     "slug": "abcd2-score-for-tia-stroke-risk",
     "title": "ABCD2 Score for TIA Stroke Risk",
     "description": "Published ABCD2 clinical prediction score (Johnston et al., Lancet 2007) estimating 2-day, 7-day, and 90-day stroke risk after TIA, accompanied by the NICE NG128 safety caveat that all suspected TIAs warrant urgent…",
@@ -13,6 +19,12 @@ export const forms: Form[] = [
     "slug": "abdominal-aortic-aneurysm-screening",
     "title": "Abdominal Aortic Aneurysm (AAA) Screening",
     "description": "A documentation and result-classification form for the UK NHS Abdominal Aortic Aneurysm (AAA) Screening Programme.",
+    "app": true
+  },
+  {
+    "slug": "absolute-neutrophil-count-calculator",
+    "title": "Absolute Neutrophil Count (ANC) & Neutropenic Sepsis Calculator",
+    "description": "Public-domain haematology/oncology calculator implementing ANC = WBC × (%Segs + %Bands) / 100 with NICE Clinical Guideline CG151 neutropenic sepsis escalation.",
     "app": true
   },
   {
@@ -148,6 +160,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "ankle-brachial-pressure-index-calculator",
+    "title": "Ankle-Brachial Pressure Index (ABPI / ABI) Calculator",
+    "description": "Public-domain vascular calculator aligned with NICE CG147 and AHA/ACC Lower Extremity PAD Guidelines — flagging both critical limb ischaemia (<0.50) and non-compressible calcified vessels (>1.30).",
+    "app": true
+  },
+  {
     "slug": "apfel-score-for-postoperative-nausea-and-vomiting",
     "title": "Apfel Score for Postoperative Nausea and Vomiting (PONV)",
     "description": "Bedside implementation of the published Simplified Apfel PONV Score (Apfel et al., Anesthesiology 1999; SAMBA 4th Consensus Guidelines 2020) — companion to Pre-Anaesthesia Assessment and PACU Record.",
@@ -157,6 +175,12 @@ export const forms: Form[] = [
     "slug": "apgar-score",
     "title": "Apgar Score",
     "description": "A rapid, structured assessment of a newborn's condition in the first minutes after birth.",
+    "app": true
+  },
+  {
+    "slug": "apri-liver-fibrosis-score-calculator",
+    "title": "APRI — AST-to-Platelet Ratio Index Calculator",
+    "description": "Public-domain hepatology calculator implementing the APRI Score (Wai et al., Hepatology 2003; WHO 2024 Hepatitis B & C Guidelines) — companion to FIB-4, Child-Pugh, MELD, and UKELD.",
     "app": true
   },
   {
@@ -223,6 +247,12 @@ export const forms: Form[] = [
     "slug": "barthel-index-for-activities-of-daily-living",
     "title": "Barthel Index for Activities of Daily Living",
     "description": "Public-domain implementation of the original 10-item Barthel Index (Mahoney & Barthel, Md State Med J 1965) scored 0–100 in 5-point increments across feeding, bathing, grooming, dressing, bowels, bladder, toilet use,…",
+    "app": true
+  },
+  {
+    "slug": "basal-metabolic-rate-mifflin-st-jeor-calculator",
+    "title": "Basal Metabolic Rate (Mifflin-St Jeor) & TDEE Calculator",
+    "description": "Public-domain nutrition calculator implementing the Mifflin-St Jeor Equation (Am J Clin Nutr 1990) recommended by the Academy of Nutrition and Dietetics.",
     "app": true
   },
   {
@@ -304,6 +334,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "body-fat-percentage-navy-calculator",
+    "title": "US Navy Circumference Body Fat Percentage Calculator",
+    "description": "Public-domain anthropometry calculator implementing the US Navy / Hodgdon-Beckett circumference body-density equations (Naval Health Research Center, 1984).",
+    "app": true
+  },
+  {
     "slug": "body-mass-index-and-body-surface-area-calculator",
     "title": "Body Mass Index and Body Surface Area Calculator",
     "description": "An anthropometric calculator that converts a patient's height and weight into two derived measurements used throughout clinical practice:",
@@ -346,6 +382,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "calcium-phosphate-product-and-ckd-mbd-calculator",
+    "title": "CKD-MBD Calcium-Phosphate Product (Ca × PO₄) Calculator",
+    "description": "Public-domain nephrology mineral-bone disorder calculator aligned with KDIGO CKD-MBD Guidelines and KDOQI Ca × PO4 vascular calcification thresholds — pairing with Corrected Calcium and CKD Annual Review.",
+    "app": true
+  },
+  {
     "slug": "canadian-c-spine-rule",
     "title": "Canadian C-Spine Rule",
     "description": "Bedside implementation of the published Canadian C-Spine Rule (Stiell et al., JAMA 2001; NEJM 2003) endorsed by NICE NG41 for adult blunt trauma patients who are alert (GCS 15) and haemodynamically stable.",
@@ -361,6 +403,12 @@ export const forms: Form[] = [
     "slug": "caprini-venous-thromboembolism-risk-assessment",
     "title": "Caprini Venous Thromboembolism Risk Assessment",
     "description": "A structured venous thromboembolism (VTE) risk-stratification tool for surgical and medical inpatients.",
+    "app": true
+  },
+  {
+    "slug": "carboplatin-calvert-dosing-calculator",
+    "title": "Carboplatin Calvert Formula AUC Dosing Calculator",
+    "description": "Public-domain oncology SACT calculator implementing the Calvert Formula (Calvert et al., J Clin Oncol 1989) with FDA/GOG 2010 GFR cap at 125 mL/min to prevent fatal myelosuppression.",
     "app": true
   },
   {
@@ -586,15 +634,39 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "corrected-gestational-age-preterm-calculator",
+    "title": "Preterm Infant Corrected Gestational Age Calculator",
+    "description": "Public-domain paediatric developmental calculator aligned with RCPCH UK-WHO preterm growth guidance and AAP / UK Green Book immunization rules.",
+    "app": true
+  },
+  {
+    "slug": "corrected-phenytoin-winter-tozer-calculator",
+    "title": "Corrected Phenytoin Calculator (Winter-Tozer / Sheiner-Tozer)",
+    "description": "Public-domain therapeutic drug monitoring calculator implementing the Winter-Tozer / Sheiner-Tozer Equation (Tozer & Winter, 1980) for hypoalbuminaemia and uraemia.",
+    "app": true
+  },
+  {
     "slug": "corrected-sodium-and-serum-osmolality-calculator",
     "title": "Corrected Sodium & Serum Osmolality Calculator",
     "description": "Open inpatient electrolyte calculator implementing Katz (NEJM 1973) hyperglycaemia-corrected sodium and SI calculated serum osmolality / osmolar gap — completing the acid-base & electrolyte trio alongside Anion Gap and…",
     "app": true
   },
   {
+    "slug": "corticosteroid-equivalence-calculator",
+    "title": "Systemic Corticosteroid Dose Equivalence & Adrenal Safety Calculator",
+    "description": "Public-domain pharmacology calculator implementing BNF / Society for Endocrinology glucocorticoid anti-inflammatory equivalence ratios and NHS National Patient Safety Alert (NatPSA/2020/005) adrenal-crisis guardrails.",
+    "app": true
+  },
+  {
     "slug": "craniofacial-surgery-waiting-list-card",
     "title": "Craniofacial Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a craniofacial surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming…",
+    "app": true
+  },
+  {
+    "slug": "creatinine-clearance-cockcroft-gault-calculator",
+    "title": "Creatinine Clearance Calculator (Cockcroft-Gault)",
+    "description": "Public-domain implementation of the Cockcroft-Gault Equation (Cockcroft & Gault, Nephron 1976; MHRA / BNF drug-dosing standard for elderly patients, extremes of weight, and narrow-therapeutic-index drugs).",
     "app": true
   },
   {
@@ -850,6 +922,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "estimated-due-date-and-gestational-age-calculator",
+    "title": "Estimated Due Date (Naegele's Rule) & Gestational Age Calculator",
+    "description": "Public-domain obstetric dating calculator implementing cycle-adjusted Naegele's Rule aligned with NICE NG201 (Antenatal care) and NICE NG207 (Inducing labour).",
+    "app": true
+  },
+  {
     "slug": "estimated-glomerular-filtration-rate-calculator",
     "title": "Estimated Glomerular Filtration Rate (eGFR) Calculator",
     "description": "A formula calculator that estimates the glomerular filtration rate (GFR) — the volume of blood the kidneys filter each minute — from a single serum creatinine measurement together with the patient's age and sex.",
@@ -964,15 +1042,39 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "fractional-excretion-of-sodium-and-urea-calculator",
+    "title": "Fractional Excretion of Sodium (FENa) & Urea (FEUrea) Calculator",
+    "description": "Public-domain nephrology calculator implementing FENa (Espinel, JAMA 1976) and FEUrea (Carvounis et al., Kidney Int 2002) with automatic diuretic-exposure routing.",
+    "app": true
+  },
+  {
     "slug": "framingham-risk-score-for-hard-coronary-heart-disease",
     "title": "Framingham Risk Score for Hard Coronary Heart Disease",
     "description": "Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the ATP III (NCEP 2002) Framingham equation for hard coronary heart…",
     "app": true
   },
   {
+    "slug": "free-water-deficit-calculator",
+    "title": "Free Water Deficit Calculator in Hypernatraemia",
+    "description": "Public-domain inpatient electrolyte calculator implementing the standard Total Body Water free-water deficit equation (Adrogué & Madias, NEJM 2000).",
+    "app": true
+  },
+  {
+    "slug": "friedewald-and-sampson-ldl-cholesterol-calculator",
+    "title": "LDL Cholesterol Calculator (Friedewald & NIH Sampson 2020)",
+    "description": "Public-domain lipid calculator implementing Friedewald (Clin Chem 1972) and the NIH Sampson Equation (Sampson et al., JAMA Cardiol 2020) with Familial Hypercholesterolaemia (>=4.9 mmol/L) screening alerts.",
+    "app": true
+  },
+  {
     "slug": "gad-7-anxiety-scale",
     "title": "GAD-7 Generalized Anxiety Disorder Scale",
     "description": "Standalone implementation of the GAD-7 (Spitzer, Kroenke, Williams & Löwe, Arch Intern Med 2006; developed with Pfizer grant, explicitly free to reproduce without permission).",
+    "app": true
+  },
+  {
+    "slug": "ganzoni-iron-deficit-calculator",
+    "title": "Ganzoni Formula IV Iron Deficit Calculator",
+    "description": "Public-domain haematology dosing calculator implementing the Ganzoni Equation (Ganzoni, Schweiz Med Wochenschr 1970) with ferric carboxymaltose / derisomaltose single-dose safety guards.",
     "app": true
   },
   {
@@ -1090,6 +1192,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "hba1c-to-estimated-average-glucose-calculator",
+    "title": "HbA1c (IFCC ↔ DCCT) & Estimated Average Glucose (eAG) Calculator",
+    "description": "Public-domain diabetes conversion calculator implementing the IFCC-DCCT Master Equation and Nathan et al. ADAG eAG equation (Diabetes Care 2008).",
+    "app": true
+  },
+  {
     "slug": "health-screening-questionnaire",
     "title": "Health Screening Questionnaire",
     "description": "A generic, purpose-flexible baseline health and lifestyle screen used by employers, gyms and fitness professionals, and primary-care / preventive-health services to establish a person's medical history, uncover hidden…",
@@ -1186,6 +1294,18 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "homa-ir-insulin-resistance-calculator",
+    "title": "HOMA-IR Insulin Resistance Calculator",
+    "description": "Public-domain endocrinology calculator implementing Matthews et al. HOMA-IR (Diabetologia 1985) with non-fasting invalidation guardrail.",
+    "app": true
+  },
+  {
+    "slug": "home-blood-pressure-monitoring-average-calculator",
+    "title": "Home Blood Pressure Monitoring (HBPM) Average Calculator (NICE NG136)",
+    "description": "Public-domain primary-care hypertension calculator aligned with NICE Guideline NG136 (Hypertension in adults) home blood pressure monitoring rules.",
+    "app": true
+  },
+  {
     "slug": "hormone-replacement-therapy-assessment",
     "title": "Hormone Replacement Therapy Assessment",
     "description": "HRT eligibility and symptom assessment using the MRS (Menopause Rating Scale) covering vasomotor, bone, cardiovascular, and breast health.",
@@ -1219,6 +1339,12 @@ export const forms: Form[] = [
     "slug": "hypertension-review",
     "title": "Hypertension Annual Review",
     "description": "A UK primary-care annual hypertension review that records the objective data needed to confirm blood-pressure control and complete a structured yearly review under NICE NG136 (Hypertension in adults: diagnosis and…",
+    "app": true
+  },
+  {
+    "slug": "ideal-and-adjusted-body-weight-calculator",
+    "title": "Ideal Body Weight (Devine), Adjusted BW & ARDS Tidal Volume Calculator",
+    "description": "Public-domain critical-care and clinical-pharmacy calculator implementing the Devine IBW/ARDSNet PBW equation (1974 / ARDSNet NEJM 2000) and Adjusted Body Weight.",
     "app": true
   },
   {
@@ -1273,6 +1399,12 @@ export const forms: Form[] = [
     "slug": "issue-tracker",
     "title": "Issue tracker",
     "description": "A general-purpose issue tracker that borrows the structure of a clinical SOAP-style assessment and applies it to any reportable problem — software defects, operational incidents, safety events, project blockers,…",
+    "app": true
+  },
+  {
+    "slug": "iv-infusion-drip-rate-and-mcg-kg-min-calculator",
+    "title": "IV Infusion Pump Rate (mL/hr) & mcg/kg/min Calculator",
+    "description": "Public-domain critical-care infusion calculator implementing (mcg/kg/min × kg × 60) / (drugmg × 1000 / volmL) with ISMP Smart Infusion Pump safety verification.",
     "app": true
   },
   {
@@ -1360,6 +1492,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "maintenance-iv-fluids-holliday-segar-calculator",
+    "title": "Maintenance IV Fluids Calculator (Holliday-Segar 4-2-1 Rule)",
+    "description": "Public-domain implementation of the Holliday-Segar 4-2-1 formula (Holliday & Segar, Pediatrics 1957; NICE Guideline NG29 isotonic maintenance fluid safety standard).",
+    "app": true
+  },
+  {
     "slug": "mammography-test-request",
     "title": "Mammography Test Request",
     "description": "A UK NHS–aligned breast mammography imaging request (referral) that a clinician completes to request a mammogram for a patient.",
@@ -1372,9 +1510,21 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "mascc-febrile-neutropenia-risk-index",
+    "title": "MASCC Risk Index for Febrile Neutropenia",
+    "description": "Public-domain oncology risk index (Klastersky et al., J Clin Oncol 2000; ASCO/IDSA/ESMO/NICE CG151) — higher score is lower risk (max 26).",
+    "app": true
+  },
+  {
     "slug": "mast-cell-activation-syndrome-assessment",
     "title": "Mast Cell Activation Syndrome (MCAS) Assessment",
     "description": "MCAS symptom evaluation across dermatological, gastrointestinal, cardiovascular, respiratory, and neurological systems with trigger identification.",
+    "app": true
+  },
+  {
+    "slug": "mean-arterial-pressure-and-pulse-pressure-calculator",
+    "title": "Mean Arterial Pressure (MAP), Pulse Pressure & Shock Index Calculator",
+    "description": "Public-domain emergency and critical-care haemodynamic calculator implementing MAP = (SBP + 2×DBP)/3, Pulse Pressure = SBP − DBP, and Shock Index = HR / SBP.",
     "app": true
   },
   {
@@ -1516,6 +1666,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "mid-parental-target-height-calculator",
+    "title": "Mid-Parental Target Height Calculator (Tanner Formula)",
+    "description": "Public-domain paediatric growth calculator implementing Tanner's Mid-Parental Target Height formula ((Mother + Father ± 13 cm) / 2) used on UK-WHO and CDC growth charts.",
+    "app": true
+  },
+  {
     "slug": "mobility-assessment",
     "title": "Mobility Assessment",
     "description": "Balance and gait evaluation using the Tinetti Assessment Tool (Performance-Oriented Mobility Assessment) with fall risk stratification.",
@@ -1552,6 +1708,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "morphine-milligram-equivalents-calculator",
+    "title": "Morphine Milligram Equivalents (MME/day) Calculator",
+    "description": "Public-domain opioid stewardship calculator implementing CDC 2022 Clinical Practice Guideline MME conversion factors (for risk stratification only — never for direct opioid rotation without incomplete cross-tolerance…",
+    "app": true
+  },
+  {
     "slug": "morse-fall-scale",
     "title": "Morse Fall Scale (Inpatient Fall Risk)",
     "description": "Public-domain implementation of the Morse Fall Scale (Morse, Morse & Tylko, Can J Aging 1989; AHRQ Preventing Falls in Hospitals Toolkit) — companion to Fall Risk Assessment.",
@@ -1573,6 +1735,12 @@ export const forms: Form[] = [
     "slug": "national-early-warning-score-2",
     "title": "National Early Warning Score 2 (NEWS2)",
     "description": "A UK NHS–aligned implementation of the National Early Warning Score 2 (NEWS2), the standardized track-and-trigger early warning system published by the Royal College of Physicians (RCP) in December 2017.",
+    "app": true
+  },
+  {
+    "slug": "neonate-weight-loss-percentage-calculator",
+    "title": "Newborn Postnatal Weight-Loss Percentage Calculator",
+    "description": "Public-domain neonatal midwifery and paediatric safety calculator implementing NICE Guideline NG75 (Faltering growth — early days of life) postnatal weight-loss escalation thresholds.",
     "app": true
   },
   {
@@ -1798,6 +1966,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "pack-years-smoking-and-lung-screening-calculator",
+    "title": "Smoking Pack-Years & Lung Cancer Screening Eligibility Calculator",
+    "description": "Public-domain preventive medicine calculator computing pack-years and evaluating USPSTF 2021 annual low-dose CT (LDCT) lung cancer screening thresholds (age 50–80, >=20 pack-years, current or quit <=15 years).",
+    "app": true
+  },
+  {
     "slug": "padua-venous-thromboembolism-risk-assessment",
     "title": "Padua Venous Thromboembolism Risk Assessment (Padua Prediction Score)",
     "description": "A bedside risk-stratification tool that estimates the risk of venous thromboembolism (VTE — deep-vein thrombosis and pulmonary embolism) in hospitalized medical patients.",
@@ -1810,9 +1984,21 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "paediatric-schwartz-egfr-calculator",
+    "title": "Paediatric eGFR Calculator (Bedside Schwartz Equation)",
+    "description": "Public-domain paediatric nephrology calculator implementing the Bedside Schwartz Equation (Schwartz et al., JASN 2009; KDIGO 2024 CKD Guideline) — paediatric counterpart to adult CKD-EPI eGFR.",
+    "app": true
+  },
+  {
     "slug": "paediatric-surgery-waiting-list-card",
     "title": "Paediatric Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a paediatric surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
+    "app": true
+  },
+  {
+    "slug": "paediatric-weight-based-dose-calculator",
+    "title": "Paediatric Weight-Based Dose & Liquid Volume Calculator",
+    "description": "Public-domain paediatric prescribing safety calculator implementing mg/kg/day divided dosing, liquid mL conversion, and BNFc / AAP adult-ceiling cap guardrails.",
     "app": true
   },
   {
@@ -2302,6 +2488,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "target-heart-rate-and-karvonen-zone-calculator",
+    "title": "Target Heart Rate & Karvonen Training Zone Calculator",
+    "description": "Public-domain exercise physiology and cardiac rehabilitation calculator implementing Tanaka Max HR (JACC 2001) and the Karvonen Heart Rate Reserve method (1957).",
+    "app": true
+  },
+  {
     "slug": "thoracic-surgery-waiting-list-card",
     "title": "Thoracic Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a thoracic surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -2347,6 +2539,12 @@ export const forms: Form[] = [
     "slug": "uk-nhs-digital-technology-assessment-criteria",
     "title": "UK NHS Digital Technology Assessment Criteria (DTAC)",
     "description": "A UK NHS–aligned assessment of a digital health technology against the NHS England Digital Technology Assessment Criteria (DTAC).",
+    "app": true
+  },
+  {
+    "slug": "ukeld-liver-transplant-score-calculator",
+    "title": "UKELD — UK Model for End-Stage Liver Disease Calculator",
+    "description": "Public-domain hepatology calculator implementing the official NHSBT UKELD Equation (Barber et al., Transplantation 2011) — UK counterpart to US MELD/MELD-Na.",
     "app": true
   },
   {
@@ -2650,9 +2848,21 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "waist-to-height-and-waist-to-hip-ratio-calculator",
+    "title": "Waist-to-Height Ratio (NICE NG246) & Waist-to-Hip Ratio Calculator",
+    "description": "Public-domain anthropometric screening calculator implementing NICE Guideline NG246 (2025 / CG189) Waist-to-Height Ratio and WHO Waist-to-Hip Ratio.",
+    "app": true
+  },
+  {
     "slug": "ward-round-note",
     "title": "Ward Round Note",
     "description": "A daily inpatient review entry completed at the bedside during a ward round. It captures a structured, contemporaneous record of a single review: when the patient was seen and by whom (date, time, clinician name and…",
+    "app": true
+  },
+  {
+    "slug": "warfarin-time-in-therapeutic-range-calculator",
+    "title": "Warfarin Time in Therapeutic Range (TTR %) & INR Safety Calculator",
+    "description": "Public-domain anticoagulation clinic quality calculator aligned with NICE Guideline NG196 (TTR <65%) and British Society for Haematology (BSH) over-anticoagulation guidance.",
     "app": true
   },
   {
@@ -2725,6 +2935,12 @@ export const forms: Form[] = [
     "slug": "who-surgical-safety-checklist",
     "title": "WHO Surgical Safety Checklist",
     "description": "A digital implementation of the World Health Organization Surgical Safety Checklist (WHO/IER/PSP/2008.05, Safe Surgery Saves Lives).",
+    "app": true
+  },
+  {
+    "slug": "winters-formula-metabolic-acidosis-calculator",
+    "title": "Winter's Formula Calculator for Metabolic Acidosis",
+    "description": "Public-domain acid-base calculator implementing Winter's Formula (Albert, Dell & Winters, Ann Intern Med 1967) — direct companion to Anion Gap Calculator.",
     "app": true
   },
   {

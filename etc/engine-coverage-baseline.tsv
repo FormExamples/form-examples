@@ -1,8 +1,10 @@
 # Line coverage of the scoring engines by the example cases, in percent.
 # Written by bin/test-engine-coverage --update-baseline. A figure may only rise.
 # Columns: slug, HTML engine, Svelte engine.
+a-a-oxygen-gradient-and-p-f-ratio-calculator	100.0	100.0
 abcd2-score-for-tia-stroke-risk	100.0	100.0
 abdominal-aortic-aneurysm-screening	99.4	99.4
+absolute-neutrophil-count-calculator	100.0	100.0
 accident-and-emergency-medicine-waiting-list-card	100.0	100.0
 adult-safeguarding-referral	100.0	100.0
 advance-decision-to-refuse-treatment	99.6	99.6
@@ -25,8 +27,10 @@ anesthesiology-assessment	100.0	100.0
 angiography-test-request	100.0	100.0
 angiography-test-result	99.7	99.7
 anion-gap-calculator	99.5	99.5
+ankle-brachial-pressure-index-calculator	100.0	100.0
 apfel-score-for-postoperative-nausea-and-vomiting	100.0	100.0
 apgar-score	100.0	100.0
+apri-liver-fibrosis-score-calculator	100.0	100.0
 arc42	100.0	100.0
 architecture-decision-record	-	-
 asrs-v1-1-adult-adhd-screener	100.0	100.0
@@ -38,6 +42,7 @@ audiology-assessment	99.3	99.6
 audit-alcohol-use-disorders-identification-test	100.0	100.0
 autism-assessment	100.0	100.0
 barthel-index-for-activities-of-daily-living	100.0	100.0
+basal-metabolic-rate-mifflin-st-jeor-calculator	100.0	100.0
 basdai-ankylosing-spondylitis-index	100.0	100.0
 bhutani-bilirubin-nomogram	99.6	99.6
 biopsy-test-request	100.0	100.0
@@ -51,6 +56,7 @@ blood-donation-assessment	99.8	99.8
 blood-test-request	100.0	100.0
 blood-test-result	99.7	99.7
 blood-transfusion-administration-record	100.0	100.0
+body-fat-percentage-navy-calculator	100.0	100.0
 body-mass-index-and-body-surface-area-calculator	99.4	99.5
 bone-marrow-donation-assessment	100.0	100.0
 bowel-cancer-screening-with-faecal-immunochemical-test	100.0	100.0
@@ -58,9 +64,11 @@ breast-screening	99.5	99.5
 bronchoscopy-test-request	100.0	100.0
 bronchoscopy-test-result	99.7	99.7
 cage-alcohol-questionnaire	99.2	99.2
+calcium-phosphate-product-and-ckd-mbd-calculator	100.0	100.0
 canadian-c-spine-rule	100.0	100.0
 canadian-ct-head-rule	100.0	100.0
 caprini-venous-thromboembolism-risk-assessment	99.5	99.6
+carboplatin-calvert-dosing-calculator	100.0	100.0
 cardiac-stress-test-request	100.0	100.0
 cardiac-stress-test-result	99.7	99.7
 cardiology-assessment	99.7	99.7
@@ -98,8 +106,12 @@ confusion-assessment-method	99.4	99.5
 consent-to-treatment	100.0	100.0
 contraception-assessment	100.0	100.0
 corrected-calcium-calculator	99.3	99.3
+corrected-gestational-age-preterm-calculator	100.0	100.0
+corrected-phenytoin-winter-tozer-calculator	100.0	100.0
 corrected-sodium-and-serum-osmolality-calculator	100.0	100.0
+corticosteroid-equivalence-calculator	100.0	100.0
 craniofacial-surgery-waiting-list-card	100.0	100.0
+creatinine-clearance-cockcroft-gault-calculator	100.0	100.0
 critical-care-pain-observation-tool	100.0	100.0
 ct-scan-test-request	100.0	100.0
 ct-scan-test-result	99.7	99.7
@@ -142,6 +154,7 @@ endoscopy-test-request	100.0	100.0
 endoscopy-test-result	100.0	100.0
 epilepsy-review	99.6	99.6
 ergonomic-assessment	100.0	100.0
+estimated-due-date-and-gestational-age-calculator	100.0	100.0
 estimated-glomerular-filtration-rate-calculator	99.5	99.6
 expense-reimbursement	100.0	99.7
 eye-prescription	100.0	100.0
@@ -161,8 +174,12 @@ fluoroscopy-test-request	100.0	100.0
 fluoroscopy-test-result	99.7	99.7
 four-a-test-for-delirium	99.4	99.4
 four-ts-score-for-heparin-induced-thrombocytopenia	100.0	100.0
+fractional-excretion-of-sodium-and-urea-calculator	100.0	100.0
 framingham-risk-score-for-hard-coronary-heart-disease	100.0	100.0
+free-water-deficit-calculator	100.0	100.0
+friedewald-and-sampson-ldl-cholesterol-calculator	100.0	100.0
 gad-7-anxiety-scale	100.0	100.0
+ganzoni-iron-deficit-calculator	100.0	100.0
 gastroenterologic-surgery-waiting-list-card	100.0	100.0
 gastroenterology-assessment	99.6	99.4
 gastroenterology-waiting-list-card	100.0	100.0
@@ -182,6 +199,7 @@ gout-diagnostic-rule	100.0	100.0
 grace-score-for-acute-coronary-syndrome	99.1	100.0
 gynecology-assessment	100.0	100.0
 has-bled-score-for-major-bleeding-risk	99.5	99.5
+hba1c-to-estimated-average-glucose-calculator	100.0	100.0
 health-screening-questionnaire	100.0	99.7
 hearing-aid-assessment	99.4	99.4
 hearing-test-request	100.0	100.0
@@ -198,12 +216,15 @@ histopathology-test-result	100.0	100.0
 history-and-physical-examination	99.2	99.6
 holter-monitor-test-request	100.0	100.0
 holter-monitor-test-result	100.0	100.0
+homa-ir-insulin-resistance-calculator	100.0	100.0
+home-blood-pressure-monitoring-average-calculator	100.0	100.0
 hormone-replacement-therapy-assessment	100.0	100.0
 hospital-daily-monitoring-checklist	100.0	99.1
 hospital-dashboard-metrics	100.0	100.0
 hospital-discharge	99.1	99.2
 hospital-performance-indicators	100.0	100.0
 hypertension-review	100.0	100.0
+ideal-and-adjusted-body-weight-calculator	100.0	100.0
 immunology-waiting-list-card	100.0	100.0
 infectious-diseases-waiting-list-card	100.0	100.0
 inpatient-clinical-note	100.0	100.0
@@ -213,6 +234,7 @@ international-certificate-of-vaccination-or-prophylaxis	100.0	100.0
 international-patient-summary	99.6	99.6
 international-prostate-symptom-score	100.0	100.0
 issue-tracker	100.0	100.0
+iv-infusion-drip-rate-and-mcg-kg-min-calculator	100.0	100.0
 kidney-failure-risk-equation	100.0	100.0
 kinesiology-assessment	100.0	100.0
 knee-replacement-surgery-evaluation	100.0	100.0
@@ -227,9 +249,12 @@ lumbar-puncture-test-request	100.0	100.0
 lumbar-puncture-test-result	100.0	100.0
 m-chat-rf-autism-screening	100.0	100.0
 maddrey-discriminant-function-for-alcoholic-hepatitis	100.0	100.0
+maintenance-iv-fluids-holliday-segar-calculator	100.0	100.0
 mammography-test-request	100.0	100.0
 mammography-test-result	99.7	99.8
+mascc-febrile-neutropenia-risk-index	100.0	100.0
 mast-cell-activation-syndrome-assessment	100.0	100.0
+mean-arterial-pressure-and-pulse-pressure-calculator	100.0	100.0
 medical-certificate-of-cause-of-death	99.3	99.7
 medical-device-assessment	100.0	100.0
 medical-error-report	100.0	100.0
@@ -253,16 +278,19 @@ mental-health-assessment	99.7	99.3
 mental-state-examination	100.0	100.0
 microbiology-culture-test-request	100.0	100.0
 microbiology-culture-test-result	100.0	100.0
+mid-parental-target-height-calculator	100.0	100.0
 mobility-assessment	100.0	100.0
 model-for-end-stage-liver-disease-score	100.0	100.0
 modified-aldrete-recovery-score	100.0	100.0
 modified-early-obstetric-warning-score	100.0	100.0
 modified-early-warning-score	100.0	100.0
 modified-rankin-scale	100.0	100.0
+morphine-milligram-equivalents-calculator	100.0	100.0
 morse-fall-scale	100.0	100.0
 mri-scan-test-request	100.0	100.0
 mri-scan-test-result	99.7	99.7
 national-early-warning-score-2	100.0	100.0
+neonate-weight-loss-percentage-calculator	100.0	100.0
 nephrology-waiting-list-card	100.0	100.0
 nerve-conduction-study-test-request	100.0	100.0
 nerve-conduction-study-test-result	99.7	99.7
@@ -300,9 +328,12 @@ otorhinolaryngology-waiting-list-card	100.0	100.0
 ottawa-ankle-rules	99.4	99.4
 ottawa-knee-rule	100.0	100.0
 outpatient-outcome	100.0	100.0
+pack-years-smoking-and-lung-screening-calculator	100.0	100.0
 padua-venous-thromboembolism-risk-assessment	99.0	99.5
 paediatric-early-warning-score	99.6	99.7
+paediatric-schwartz-egfr-calculator	100.0	100.0
 paediatric-surgery-waiting-list-card	100.0	100.0
+paediatric-weight-based-dose-calculator	100.0	100.0
 paediatrics-waiting-list-card	100.0	100.0
 palliative-assessment	99.0	99.1
 parkland-formula-for-burns	99.6	99.6
@@ -384,6 +415,7 @@ substance-abuse-assessment	99.7	99.7
 sundowner-syndrome-assessment	100.0	100.0
 surgical-site-infection-surveillance	100.0	100.0
 systematic-coronary-risk-evaluation-2-diabetes	99.7	99.8
+target-heart-rate-and-karvonen-zone-calculator	100.0	100.0
 thoracic-surgery-waiting-list-card	100.0	100.0
 timi-risk-score-for-acute-coronary-syndrome	99.4	99.4
 toxicology-test-request	100.0	100.0
@@ -392,6 +424,7 @@ tropical-medicine-waiting-list-card	100.0	100.0
 tumor-marker-test-request	100.0	100.0
 tumor-marker-test-result	100.0	100.0
 uk-nhs-digital-technology-assessment-criteria	100.0	100.0
+ukeld-liver-transplant-score-calculator	100.0	100.0
 ultrasound-test-request	100.0	100.0
 ultrasound-test-result	99.7	99.7
 united-kingdom-birth-registration	100.0	100.0
@@ -442,7 +475,9 @@ vaccinations-assessment	100.0	100.0
 vaccinations-checklist	100.0	100.0
 vascular-surgery-waiting-list-card	100.0	100.0
 venereology-waiting-list-card	100.0	100.0
+waist-to-height-and-waist-to-hip-ratio-calculator	100.0	100.0
 ward-round-note	99.5	99.6
+warfarin-time-in-therapeutic-range-calculator	100.0	100.0
 waterlow-pressure-ulcer-risk-assessment	100.0	100.0
 wells-score-for-deep-vein-thrombosis	99.5	99.5
 wells-score-for-pulmonary-embolism	99.4	99.4
@@ -455,6 +490,7 @@ who-emergency-unit-general-form	99.5	99.5
 who-emergency-unit-trauma-form	99.6	99.6
 who-prehospital-form	99.4	99.4
 who-surgical-safety-checklist	99.4	100.0
+winters-formula-metabolic-acidosis-calculator	100.0	100.0
 workplace-climate-assessment	100.0	100.0
 workplace-safety-assessment	99.5	99.3
 workplace-stress-assessment	100.0	100.0

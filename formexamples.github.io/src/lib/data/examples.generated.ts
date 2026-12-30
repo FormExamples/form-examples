@@ -5,6 +5,33 @@ export type ExampleEntry = { slug: string; title: string; description: string; p
 
 export const examples: ExampleEntry[] = [
   {
+    "slug": "a-a-oxygen-gradient-and-p-f-ratio-calculator",
+    "title": "A-a Oxygen Gradient & PaO₂/FiO₂ (P/F) Ratio Calculator",
+    "description": "Public-domain respiratory physiology calculator implementing the sea-level Alveolar Gas Equation (A-a O2 gradient) and Berlin ARDS PaO2/FiO2 severity stratification.",
+    "personas": [
+      {
+        "name": "normal-room-air",
+        "description": "40y, FiO2 21%, PaO2 92, PaCO2 40 -> P/F 438, A-a 7.7 (normal)."
+      },
+      {
+        "name": "mild-ards-250",
+        "description": "55y, FiO2 40%, PaO2 100, PaCO2 38 -> P/F 250 (mild ARDS + elevated A-a)."
+      },
+      {
+        "name": "moderate-ards-160",
+        "description": "62y, FiO2 50%, PaO2 80, PaCO2 42 -> P/F 160 (moderate ARDS)."
+      },
+      {
+        "name": "severe-ards-78",
+        "description": "68y, FiO2 90%, PaO2 70, PaCO2 48 -> P/F 78 (severe ARDS + elevated A-a)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank ABG inputs — withheld normal oxygenation clearance."
+      }
+    ]
+  },
+  {
     "slug": "abcd2-score-for-tia-stroke-risk",
     "title": "ABCD2 Score for TIA Stroke Risk",
     "description": "Published ABCD2 clinical prediction score (Johnston et al., Lancet 2007) estimating 2-day, 7-day, and 90-day stroke risk after TIA, accompanied by the NICE NG128 safety caveat that all suspected TIAs warrant urgent specialist review.",
@@ -43,6 +70,33 @@ export const examples: ExampleEntry[] = [
       {
         "name": "large-refer",
         "description": "Aorta 6.2 cm — at or above 5.5 cm, large category; refer to vascular surgery."
+      }
+    ]
+  },
+  {
+    "slug": "absolute-neutrophil-count-calculator",
+    "title": "Absolute Neutrophil Count (ANC) & Neutropenic Sepsis Calculator",
+    "description": "Public-domain haematology/oncology calculator implementing `ANC = WBC × (%Segs + %Bands) / 100` with NICE Clinical Guideline CG151 neutropenic sepsis escalation.",
+    "personas": [
+      {
+        "name": "normal-3-6",
+        "description": "WBC 6.0, 58% segs + 2% bands -> ANC 3.60 (normal)."
+      },
+      {
+        "name": "mild-1-2",
+        "description": "WBC 3.0, 40% segs -> ANC 1.20 (mild neutropenia)."
+      },
+      {
+        "name": "moderate-0-72",
+        "description": "WBC 1.8, 40% segs -> ANC 0.72 (moderate neutropenia)."
+      },
+      {
+        "name": "severe-febrile-sepsis",
+        "description": "WBC 0.8, 20% segs, fever 38.6 C -> ANC 0.16 (1-hour neutropenic sepsis emergency)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank FBC — withheld normal ANC clearance."
       }
     ]
   },
@@ -693,6 +747,33 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "ankle-brachial-pressure-index-calculator",
+    "title": "Ankle-Brachial Pressure Index (ABPI / ABI) Calculator",
+    "description": "Public-domain vascular calculator aligned with NICE CG147 and AHA/ACC Lower Extremity PAD Guidelines — flagging both critical limb ischaemia (<0.50) and non-compressible calcified vessels (>1.30).",
+    "personas": [
+      {
+        "name": "normal-1-05",
+        "description": "Brachial 130/126, ankle 136 -> ABPI 1.05 (normal)."
+      },
+      {
+        "name": "mild-pad-0-72",
+        "description": "Brachial 140/136, ankle 100 -> ABPI 0.71 (mild-moderate PAD)."
+      },
+      {
+        "name": "severe-cli-0-40",
+        "description": "Brachial 150/144, ankle 60 -> ABPI 0.40 (severe PAD / CLI; no compression)."
+      },
+      {
+        "name": "calcified-1-46",
+        "description": "Brachial 130/128, ankle 190 -> ABPI 1.46 (non-compressible; order TBI)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank Doppler inputs — withheld normal ABPI clearance."
+      }
+    ]
+  },
+  {
     "slug": "apfel-score-for-postoperative-nausea-and-vomiting",
     "title": "Apfel Score for Postoperative Nausea and Vomiting (PONV)",
     "description": "Bedside implementation of the published Simplified Apfel PONV Score (Apfel et al., Anesthesiology 1999; SAMBA 4th Consensus Guidelines 2020) — companion to Pre-Anaesthesia Assessment and PACU Record.",
@@ -743,6 +824,33 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-already-low",
         "description": "Appearance blank at 1 minute, the others 1+0+0+0: at most 3 whatever the missing sign is, so the low band and the resuscitation flag stand."
+      }
+    ]
+  },
+  {
+    "slug": "apri-liver-fibrosis-score-calculator",
+    "title": "APRI — AST-to-Platelet Ratio Index Calculator",
+    "description": "Public-domain hepatology calculator implementing the APRI Score (Wai et al., Hepatology 2003; WHO 2024 Hepatitis B & C Guidelines) — companion to FIB-4, Child-Pugh, MELD, and UKELD.",
+    "personas": [
+      {
+        "name": "low-0-25",
+        "description": "AST 24 (ULN 40), Plt 240 -> APRI 0.25."
+      },
+      {
+        "name": "indeterminate-0-83",
+        "description": "AST 60 (ULN 40), Plt 180 -> APRI 0.83."
+      },
+      {
+        "name": "significant-1-67",
+        "description": "AST 80 (ULN 40), Plt 120 -> APRI 1.67."
+      },
+      {
+        "name": "cirrhosis-3-00",
+        "description": "AST 120 (ULN 40), Plt 100 -> APRI 3.00."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank APRI labs — withheld low-risk clearance."
       }
     ]
   },
@@ -1005,6 +1113,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-blank",
         "description": "All 10 ADL items blank — withheld score and band."
+      }
+    ]
+  },
+  {
+    "slug": "basal-metabolic-rate-mifflin-st-jeor-calculator",
+    "title": "Basal Metabolic Rate (Mifflin-St Jeor) & TDEE Calculator",
+    "description": "Public-domain nutrition calculator implementing the Mifflin-St Jeor Equation (Am J Clin Nutr 1990) recommended by the Academy of Nutrition and Dietetics.",
+    "personas": [
+      {
+        "name": "standard-adult-male",
+        "description": "35y male, 70 kg, 175 cm, moderately active -> TDEE 2517 kcal."
+      },
+      {
+        "name": "underweight-low-tdee",
+        "description": "72y female, 45 kg, 165 cm, sedentary -> BMI 16.5, TDEE 1272 kcal + refeeding flag."
+      },
+      {
+        "name": "athlete-high-tdee",
+        "description": "26y male, 82 kg, 185 cm, very active -> TDEE 3193 kcal."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank nutrition inputs — withheld TDEE."
       }
     ]
   },
@@ -1384,6 +1515,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "body-fat-percentage-navy-calculator",
+    "title": "US Navy Circumference Body Fat Percentage Calculator",
+    "description": "Public-domain anthropometry calculator implementing the US Navy / Hodgdon-Beckett circumference body-density equations (Naval Health Research Center, 1984).",
+    "personas": [
+      {
+        "name": "healthy-male",
+        "description": "Male 178 cm, neck 38, waist 84 -> ~14.5% (healthy)."
+      },
+      {
+        "name": "elevated-female",
+        "description": "Female 164 cm, neck 34, waist 92, hip 108 -> ~35% (elevated)."
+      },
+      {
+        "name": "low-essential-fat-female",
+        "description": "Female 172 cm, neck 34, waist 60, hip 82 -> <13% (RED-S alert)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank body measurements — withheld healthy clearance."
+      }
+    ]
+  },
+  {
     "slug": "body-mass-index-and-body-surface-area-calculator",
     "title": "Body Mass Index and Body Surface Area Calculator",
     "description": "An anthropometric calculator that converts a patient's height and weight into two derived measurements used throughout clinical practice:",
@@ -1585,6 +1739,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "calcium-phosphate-product-and-ckd-mbd-calculator",
+    "title": "CKD-MBD Calcium-Phosphate Product (Ca × PO₄) Calculator",
+    "description": "Public-domain nephrology mineral-bone disorder calculator aligned with KDIGO CKD-MBD Guidelines and KDOQI Ca × PO4 vascular calcification thresholds — pairing with Corrected Calcium and CKD Annual Review.",
+    "personas": [
+      {
+        "name": "within-targets",
+        "description": "Ca 2.3, PO4 1.2 -> product 2.76 mmol2/L2 (within targets)."
+      },
+      {
+        "name": "hyperphosphataemia-only",
+        "description": "Ca 2.2, PO4 1.7 -> product 3.74 (individual PO4 elevated)."
+      },
+      {
+        "name": "high-calcification-risk",
+        "description": "Ca 2.5, PO4 2.2 -> product 5.50 mmol2/L2 / 68.3 mg2/dL2 (high vascular calcification alert)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank CKD-MBD labs — withheld target clearance."
+      }
+    ]
+  },
+  {
     "slug": "canadian-c-spine-rule",
     "title": "Canadian C-Spine Rule",
     "description": "Bedside implementation of the published Canadian C-Spine Rule (Stiell et al., JAMA 2001; NEJM 2003) endorsed by NICE NG41 for adult blunt trauma patients who are alert (GCS 15) and haemodynamically stable.",
@@ -1670,6 +1847,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-withheld",
         "description": "Age 41-60 (1) and minor surgery (1) are recorded and the rest is blank: at least 2, which would be low, so the band is withheld."
+      }
+    ]
+  },
+  {
+    "slug": "carboplatin-calvert-dosing-calculator",
+    "title": "Carboplatin Calvert Formula AUC Dosing Calculator",
+    "description": "Public-domain oncology SACT calculator implementing the Calvert Formula (Calvert et al., J Clin Oncol 1989) with FDA/GOG 2010 GFR cap at 125 mL/min to prevent fatal myelosuppression.",
+    "personas": [
+      {
+        "name": "standard-auc5-gfr80",
+        "description": "AUC 5, GFR 80 -> 525 mg standard Calvert dose."
+      },
+      {
+        "name": "capped-auc6-gfr150",
+        "description": "AUC 6, GFR 150 -> capped at 125 mL/min = 900 mg (FDA cap flag)."
+      },
+      {
+        "name": "severe-renal-gfr15",
+        "description": "AUC 5, GFR 15 -> 200 mg with severe renal SACT hold flag."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank Calvert inputs — withheld dose."
       }
     ]
   },
@@ -2817,6 +3017,52 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "corrected-gestational-age-preterm-calculator",
+    "title": "Preterm Infant Corrected Gestational Age Calculator",
+    "description": "Public-domain paediatric developmental calculator aligned with RCPCH UK-WHO preterm growth guidance and AAP / UK Green Book immunization rules.",
+    "personas": [
+      {
+        "name": "term-infant",
+        "description": "20w chronological, born 39w -> 20w (no adjustment)."
+      },
+      {
+        "name": "late-preterm-34w",
+        "description": "20w chronological, born 34w -> 14w corrected (immunization flag)."
+      },
+      {
+        "name": "very-preterm-28w",
+        "description": "20w chronological, born 28w -> 8w corrected (adjust to 2 years)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank preterm inputs — withheld age calculation."
+      }
+    ]
+  },
+  {
+    "slug": "corrected-phenytoin-winter-tozer-calculator",
+    "title": "Corrected Phenytoin Calculator (Winter-Tozer / Sheiner-Tozer)",
+    "description": "Public-domain therapeutic drug monitoring calculator implementing the Winter-Tozer / Sheiner-Tozer Equation (Tozer & Winter, 1980) for hypoalbuminaemia and uraemia.",
+    "personas": [
+      {
+        "name": "therapeutic-hypoalbumin",
+        "description": "Measured 10 mg/L, albumin 28 g/L -> corrected 15.2 mg/L (therapeutic)."
+      },
+      {
+        "name": "subtherapeutic-6-7",
+        "description": "Measured 6 mg/L, albumin 40 g/L -> corrected 6.7 mg/L."
+      },
+      {
+        "name": "toxic-esrd-33-3",
+        "description": "Measured 12 mg/L, albumin 26 g/L, CrCl < 10 -> corrected 33.3 mg/L (toxic + free-level alert)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank TDM inputs — withheld therapeutic clearance."
+      }
+    ]
+  },
+  {
     "slug": "corrected-sodium-and-serum-osmolality-calculator",
     "title": "Corrected Sodium & Serum Osmolality Calculator",
     "description": "Open inpatient electrolyte calculator implementing Katz (NEJM 1973) hyperglycaemia-corrected sodium and SI calculated serum osmolality / osmolar gap — completing the acid-base & electrolyte trio alongside Anion Gap and Corrected Calcium.",
@@ -2840,6 +3086,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "corticosteroid-equivalence-calculator",
+    "title": "Systemic Corticosteroid Dose Equivalence & Adrenal Safety Calculator",
+    "description": "Public-domain pharmacology calculator implementing BNF / Society for Endocrinology glucocorticoid anti-inflammatory equivalence ratios and NHS National Patient Safety Alert (NatPSA/2020/005) adrenal-crisis guardrails.",
+    "personas": [
+      {
+        "name": "physiologic-hydrocortisone",
+        "description": "Hydrocortisone 20 mg/day for 1 week -> 5 mg pred eq."
+      },
+      {
+        "name": "short-course-asthma-pred",
+        "description": "Prednisolone 30 mg/day for 1 week -> short-course moderate."
+      },
+      {
+        "name": "prolonged-dexamethasone",
+        "description": "Dexamethasone 6 mg/day for 6 weeks -> 40 mg pred eq + Steroid Emergency Card alert."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank steroid inputs — withheld physiologic clearance."
+      }
+    ]
+  },
+  {
     "slug": "craniofacial-surgery-waiting-list-card",
     "title": "Craniofacial Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a craniofacial surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -2855,6 +3124,33 @@ export const examples: ExampleEntry[] = [
       {
         "name": "long-wait-breach",
         "description": "P3 craniofacial surgery referral whose RTT clock started 56 weeks ago with no appointment booked — 52-week long-wait breach, harm review and booking flags expected."
+      }
+    ]
+  },
+  {
+    "slug": "creatinine-clearance-cockcroft-gault-calculator",
+    "title": "Creatinine Clearance Calculator (Cockcroft-Gault)",
+    "description": "Public-domain implementation of the Cockcroft-Gault Equation (Cockcroft & Gault, Nephron 1976; MHRA / BNF drug-dosing standard for elderly patients, extremes of weight, and narrow-therapeutic-index drugs).",
+    "personas": [
+      {
+        "name": "normal-male-109",
+        "description": "45y male, 75 kg, SCr 80 umol/L -> CrCl 109.3 mL/min."
+      },
+      {
+        "name": "moderate-female-44",
+        "description": "76y female, 60 kg, SCr 102 umol/L -> CrCl 44.1 mL/min."
+      },
+      {
+        "name": "severe-impairment-22",
+        "description": "80y female, 55 kg, SCr 175 umol/L -> CrCl 22.1 mL/min."
+      },
+      {
+        "name": "kidney-failure-12",
+        "description": "78y male, 68 kg, SCr 425 umol/L -> CrCl 12.2 mL/min."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank Cockcroft-Gault inputs — withheld normal clearance."
       }
     ]
   },
@@ -4065,6 +4361,37 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "estimated-due-date-and-gestational-age-calculator",
+    "title": "Estimated Due Date (Naegele's Rule) & Gestational Age Calculator",
+    "description": "Public-domain obstetric dating calculator implementing cycle-adjusted Naegele's Rule aligned with NICE NG201 (Antenatal care) and NICE NG207 (Inducing labour).",
+    "personas": [
+      {
+        "name": "first-trimester-9w",
+        "description": "LMP 2026-06-20, ref 2026-08-22 -> 9w+0d first trimester."
+      },
+      {
+        "name": "second-trimester-20w",
+        "description": "LMP 2026-04-04, ref 2026-08-22 -> 20w+0d anomaly scan window."
+      },
+      {
+        "name": "third-trimester-30w",
+        "description": "LMP 2026-01-24, ref 2026-08-22 -> 30w+0d third trimester."
+      },
+      {
+        "name": "term-38w",
+        "description": "LMP 2025-11-29, ref 2026-08-22 -> 38w+0d term."
+      },
+      {
+        "name": "post-term-41w",
+        "description": "LMP 2025-11-08, ref 2026-08-22 -> 41w+0d post-term induction alert."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank dating fields — withheld gestational age."
+      }
+    ]
+  },
+  {
     "slug": "estimated-glomerular-filtration-rate-calculator",
     "title": "Estimated Glomerular Filtration Rate (eGFR) Calculator",
     "description": "A formula calculator that estimates the glomerular filtration rate (GFR) — the volume of blood the kidneys filter each minute — from a single serum creatinine measurement together with the patient's age and sex. It returns an eGFR in mL/min/1.73 m² and classifies the result into a chronic kidney disease (CKD) G-stage (G1–G5). The calculator does not diagnose kidney disease; it standardizes a laboratory result into a staged estimate that prompts monitoring, medication-dose review, or referral.",
@@ -4578,6 +4905,41 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "fractional-excretion-of-sodium-and-urea-calculator",
+    "title": "Fractional Excretion of Sodium (FENa) & Urea (FEUrea) Calculator",
+    "description": "Public-domain nephrology calculator implementing FENa (Espinel, JAMA 1976) and FEUrea (Carvounis et al., Kidney Int 2002) with automatic diuretic-exposure routing.",
+    "personas": [
+      {
+        "name": "prerenal-fena-low",
+        "description": "Off diuretics, FENa 0.15% -> pre-renal azotaemia."
+      },
+      {
+        "name": "indeterminate-fena",
+        "description": "Off diuretics, FENa 1.54% -> indeterminate AKI."
+      },
+      {
+        "name": "intrinsic-fena-atn",
+        "description": "Off diuretics, FENa 4.5% -> intrinsic ATN."
+      },
+      {
+        "name": "diuretics-feurea-prerenal",
+        "description": "On furosemide, FEUrea 23.1% -> pre-renal with diuretic flag."
+      },
+      {
+        "name": "diuretics-feurea-indeterminate",
+        "description": "On furosemide, FEUrea 42.9% -> indeterminate AKI."
+      },
+      {
+        "name": "diuretics-feurea-atn",
+        "description": "On furosemide, FEUrea 64.3% -> intrinsic ATN."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank AKI biochemistry — withheld pre-renal clearance."
+      }
+    ]
+  },
+  {
     "slug": "framingham-risk-score-for-hard-coronary-heart-disease",
     "title": "Framingham Risk Score for Hard Coronary Heart Disease",
     "description": "Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the ATP III (NCEP 2002) Framingham equation for hard coronary heart disease.",
@@ -4609,6 +4971,52 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "free-water-deficit-calculator",
+    "title": "Free Water Deficit Calculator in Hypernatraemia",
+    "description": "Public-domain inpatient electrolyte calculator implementing the standard Total Body Water free-water deficit equation (Adrogué & Madias, NEJM 2000).",
+    "personas": [
+      {
+        "name": "normal-sodium",
+        "description": "Adult male 70 kg, Na 142 -> no hypernatraemic deficit."
+      },
+      {
+        "name": "moderate-elderly-female",
+        "description": "Elderly female 60 kg, Na 152 -> 2.31 L deficit."
+      },
+      {
+        "name": "severe-hypernatraemia-162",
+        "description": "Elderly male 65 kg, Na 162 -> 5.11 L deficit with cerebral-oedema rate guard."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank inputs — withheld normal clearance."
+      }
+    ]
+  },
+  {
+    "slug": "friedewald-and-sampson-ldl-cholesterol-calculator",
+    "title": "LDL Cholesterol Calculator (Friedewald & NIH Sampson 2020)",
+    "description": "Public-domain lipid calculator implementing Friedewald (Clin Chem 1972) and the NIH Sampson Equation (Sampson et al., JAMA Cardiol 2020) with Familial Hypercholesterolaemia (>=4.9 mmol/L) screening alerts.",
+    "personas": [
+      {
+        "name": "optimal-friedewald",
+        "description": "TC 4.4, HDL 1.5, TG 1.1 -> Friedewald LDL-C 2.40 mmol/L."
+      },
+      {
+        "name": "high-tg-sampson-switch",
+        "description": "TC 6.8, HDL 1.0, TG 6.0 -> TG >= 4.5 switches to NIH Sampson LDL-C."
+      },
+      {
+        "name": "severe-fh-ldl",
+        "description": "TC 7.8, HDL 1.2, TG 1.5 -> LDL-C 5.92 mmol/L (FH screening alert)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank lipid panel — withheld optimal clearance."
+      }
+    ]
+  },
+  {
     "slug": "gad-7-anxiety-scale",
     "title": "GAD-7 Generalized Anxiety Disorder Scale",
     "description": "Standalone implementation of the GAD-7 (Spitzer, Kroenke, Williams & Löwe, Arch Intern Med 2006; developed with Pfizer grant, explicitly free to reproduce without permission).",
@@ -4632,6 +5040,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-blank",
         "description": "Blank GAD-7 — withheld minimal clearance."
+      }
+    ]
+  },
+  {
+    "slug": "ganzoni-iron-deficit-calculator",
+    "title": "Ganzoni Formula IV Iron Deficit Calculator",
+    "description": "Public-domain haematology dosing calculator implementing the Ganzoni Equation (Ganzoni, Schweiz Med Wochenschr 1970) with ferric carboxymaltose / derisomaltose single-dose safety guards.",
+    "personas": [
+      {
+        "name": "stores-only-500",
+        "description": "65 kg, Hb 13.0 vs target 13.0 -> 500 mg stores only."
+      },
+      {
+        "name": "paediatric-under-35kg",
+        "description": "25 kg child, Hb 10.0 vs 13.0 -> 375 mg stores + 180 = 555 mg single infusion."
+      },
+      {
+        "name": "multi-dose-1340",
+        "description": "70 kg, Hb 8.0 vs 13.0 -> 1,340 mg requiring split IV infusions."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank Ganzoni inputs — withheld repletion band."
       }
     ]
   },
@@ -5125,6 +5556,33 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "hba1c-to-estimated-average-glucose-calculator",
+    "title": "HbA1c (IFCC ↔ DCCT) & Estimated Average Glucose (eAG) Calculator",
+    "description": "Public-domain diabetes conversion calculator implementing the IFCC-DCCT Master Equation and Nathan et al. ADAG eAG equation (Diabetes Care 2008).",
+    "personas": [
+      {
+        "name": "normal-36",
+        "description": "IFCC 36 mmol/mol -> 5.4% DCCT, eAG 6.0 mmol/L."
+      },
+      {
+        "name": "prediabetes-45",
+        "description": "IFCC 45 mmol/mol -> 6.3% DCCT, eAG 7.4 mmol/L (prediabetes)."
+      },
+      {
+        "name": "diabetes-58",
+        "description": "IFCC 58 mmol/mol -> 7.5% DCCT, eAG 9.3 mmol/L (diabetes range)."
+      },
+      {
+        "name": "marked-84-rbc-flag",
+        "description": "IFCC 84 mmol/mol with pregnancy/haemolysis flag -> urgent review + RBC caveat."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank HbA1c — withheld normal clearance."
+      }
+    ]
+  },
+  {
     "slug": "health-screening-questionnaire",
     "title": "Health Screening Questionnaire",
     "description": "A generic, purpose-flexible baseline health and lifestyle screen used by employers, gyms and fitness professionals, and primary-care / preventive-health services to establish a person's medical history, uncover hidden risk factors, and flag whether they need further medical review before starting an activity (an exercise programme, a new job role) or as a routine wellness check. The form wraps two real, validated instruments — PAR-Q+ for physical-activity readiness and AUDIT-C for alcohol use — inside a wider occupational and wellness screening questionnaire, and computes a composite risk band with a referral recommendation and a set of safety flags.",
@@ -5505,6 +5963,60 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "homa-ir-insulin-resistance-calculator",
+    "title": "HOMA-IR Insulin Resistance Calculator",
+    "description": "Public-domain endocrinology calculator implementing Matthews et al. HOMA-IR (Diabetologia 1985) with non-fasting invalidation guardrail.",
+    "personas": [
+      {
+        "name": "normal-1-28",
+        "description": "Fasting glucose 4.8, insulin 6.0 -> HOMA-IR 1.28."
+      },
+      {
+        "name": "early-ir-2-44",
+        "description": "Fasting glucose 5.5, insulin 10.0 -> HOMA-IR 2.44."
+      },
+      {
+        "name": "significant-ir-5-33",
+        "description": "Fasting glucose 6.0, insulin 20.0 -> HOMA-IR 5.33."
+      },
+      {
+        "name": "non-fasting-invalid",
+        "description": "Non-fasting sample -> flagged invalid for repeat fasting draw."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank inputs — withheld normal clearance."
+      }
+    ]
+  },
+  {
+    "slug": "home-blood-pressure-monitoring-average-calculator",
+    "title": "Home Blood Pressure Monitoring (HBPM) Average Calculator (NICE NG136)",
+    "description": "Public-domain primary-care hypertension calculator aligned with NICE Guideline NG136 (Hypertension in adults) home blood pressure monitoring rules.",
+    "personas": [
+      {
+        "name": "normotensive",
+        "description": "HBPM average 124/76 -> normotensive."
+      },
+      {
+        "name": "stage-1",
+        "description": "HBPM average 142/88 -> Stage 1 hypertension."
+      },
+      {
+        "name": "stage-2",
+        "description": "HBPM average 158/98 -> Stage 2 hypertension."
+      },
+      {
+        "name": "severe-crisis",
+        "description": "HBPM average 184/116 -> Severe hypertension same-day alert."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank HBPM diary — withheld normotensive clearance."
+      }
+    ]
+  },
+  {
     "slug": "hormone-replacement-therapy-assessment",
     "title": "Hormone Replacement Therapy Assessment",
     "description": "HRT eligibility and symptom assessment using the MRS (Menopause Rating Scale) covering vasomotor, bone, cardiovascular, and breast health.",
@@ -5643,6 +6155,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partial-ckd-without-acr",
         "description": "Partly answered: CKD with no urine ACR and clinic 134/78. The target could be 140/90 or 130/80, so the class is withheld; the stage is none."
+      }
+    ]
+  },
+  {
+    "slug": "ideal-and-adjusted-body-weight-calculator",
+    "title": "Ideal Body Weight (Devine), Adjusted BW & ARDS Tidal Volume Calculator",
+    "description": "Public-domain critical-care and clinical-pharmacy calculator implementing the Devine IBW/ARDSNet PBW equation (1974 / ARDSNet NEJM 2000) and Adjusted Body Weight.",
+    "personas": [
+      {
+        "name": "aligned-male",
+        "description": "Male 175 cm, 72 kg -> IBW 70.5 kg, ARDS Vt 423 mL."
+      },
+      {
+        "name": "underweight-female",
+        "description": "Female 165 cm, 46 kg -> IBW 56.9 kg (dose on actual weight)."
+      },
+      {
+        "name": "obese-adjusted-bw",
+        "description": "Male 180 cm, 125 kg -> IBW 75.0 kg, AdjBW 95.0 kg, ARDS Vt 450 mL."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank inputs — withheld IBW clearance."
       }
     ]
   },
@@ -5918,6 +6453,25 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Cosmetic UI bug - harm grade and failure condition not recorded",
         "description": "Same bug, but the harm grade and failure condition are not recorded: compositePriority is withheld, five fired rules and no composite rule, and only F-INCOMPLETE-001."
+      }
+    ]
+  },
+  {
+    "slug": "iv-infusion-drip-rate-and-mcg-kg-min-calculator",
+    "title": "IV Infusion Pump Rate (mL/hr) & mcg/kg/min Calculator",
+    "description": "Public-domain critical-care infusion calculator implementing `(mcg/kg/min × kg × 60) / (drug_mg × 1000 / vol_mL)` with ISMP Smart Infusion Pump safety verification.",
+    "personas": [
+      {
+        "name": "noradrenaline-high-alert",
+        "description": "75 kg, 0.1 mcg/kg/min of 4 mg/50 mL noradrenaline -> 5.63 mL/hr (high-alert)."
+      },
+      {
+        "name": "standard-infusion",
+        "description": "60 kg, 5 mcg/kg/min of 300 mg/250 mL -> 15.0 mL/hr (standard)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank infusion inputs — withheld pump rate."
       }
     ]
   },
@@ -6221,6 +6775,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "maintenance-iv-fluids-holliday-segar-calculator",
+    "title": "Maintenance IV Fluids Calculator (Holliday-Segar 4-2-1 Rule)",
+    "description": "Public-domain implementation of the Holliday-Segar 4-2-1 formula (Holliday & Segar, Pediatrics 1957; NICE Guideline NG29 isotonic maintenance fluid safety standard).",
+    "personas": [
+      {
+        "name": "infant-8kg-full",
+        "description": "8 kg infant, full maintenance -> 32 mL/hr (768 mL/24h)."
+      },
+      {
+        "name": "child-15kg-restricted",
+        "description": "15 kg child with pneumonia, 2/3 restriction -> 33.3 mL/hr."
+      },
+      {
+        "name": "adult-75kg-capped",
+        "description": "75 kg adult -> capped at 100 mL/hr (2,400 mL/24h)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank inputs — withheld maintenance rate."
+      }
+    ]
+  },
+  {
     "slug": "mammography-test-request",
     "title": "Mammography Test Request",
     "description": "A UK NHS–aligned breast mammography imaging request (referral) that a clinician completes to request a mammogram for a patient. It records the requested examination, the clinical indication and specific question, breast symptoms, breast history and risk factors, and the requested urgency — then computes a four-axis grading (appropriateness, cancer-pathway urgency, request completeness, and clinical priority) plus a set of safety-critical flags. The output is a vetting report that supports the imaging department's triage and booking decision.",
@@ -6267,6 +6844,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "mascc-febrile-neutropenia-risk-index",
+    "title": "MASCC Risk Index for Febrile Neutropenia",
+    "description": "Public-domain oncology risk index (Klastersky et al., J Clin Oncol 2000; ASCO/IDSA/ESMO/NICE CG151) — higher score is lower risk (max 26).",
+    "personas": [
+      {
+        "name": "low-risk-26",
+        "description": "MASCC 26 — low-risk outpatient eligible."
+      },
+      {
+        "name": "high-risk-19",
+        "description": "MASCC 19 — moderate symptoms, inpatient, age >=60 -> inpatient IV."
+      },
+      {
+        "name": "very-high-risk-0",
+        "description": "MASCC 0 — moribund, hypotensive, dehydrated inpatient -> critical care outreach."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank MASCC — withheld outpatient clearance."
+      }
+    ]
+  },
+  {
     "slug": "mast-cell-activation-syndrome-assessment",
     "title": "Mast Cell Activation Syndrome (MCAS) Assessment",
     "description": "MCAS symptom evaluation across dermatological, gastrointestinal, cardiovascular, respiratory, and neurological systems with trigger identification.",
@@ -6290,6 +6890,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "part-answered",
         "description": "Skin and gut sections answered, total 5; twelve severities are blank, so no category is given."
+      }
+    ]
+  },
+  {
+    "slug": "mean-arterial-pressure-and-pulse-pressure-calculator",
+    "title": "Mean Arterial Pressure (MAP), Pulse Pressure & Shock Index Calculator",
+    "description": "Public-domain emergency and critical-care haemodynamic calculator implementing MAP = (SBP + 2×DBP)/3, Pulse Pressure = SBP − DBP, and Shock Index = HR / SBP.",
+    "personas": [
+      {
+        "name": "normal-map-90",
+        "description": "BP 120/75, HR 72 -> MAP 90, SI 0.60."
+      },
+      {
+        "name": "hypertensive-map-130",
+        "description": "BP 180/105, HR 78 -> MAP 130 (hypertensive elevation)."
+      },
+      {
+        "name": "septic-shock-map-57",
+        "description": "BP 84/44, HR 118 -> MAP 57, SI 1.40 (both high flags)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank vitals — withheld normal perfusion clearance."
       }
     ]
   },
@@ -7123,6 +7746,25 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "mid-parental-target-height-calculator",
+    "title": "Mid-Parental Target Height Calculator (Tanner Formula)",
+    "description": "Public-domain paediatric growth calculator implementing Tanner's Mid-Parental Target Height formula ((Mother + Father ± 13 cm) / 2) used on UK-WHO and CDC growth charts.",
+    "personas": [
+      {
+        "name": "standard-boy",
+        "description": "Mother 164 cm, Father 178 cm, boy -> target 177.5 cm (169.0–186.0 cm)."
+      },
+      {
+        "name": "extreme-short-girl",
+        "description": "Mother 148 cm, Father 158 cm, girl -> target 146.5 cm (familial stature flag)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank parental heights — withheld target height."
+      }
+    ]
+  },
+  {
     "slug": "mobility-assessment",
     "title": "Mobility Assessment",
     "description": "Balance and gait evaluation using the Tinetti Assessment Tool (Performance-Oriented Mobility Assessment) with fall risk stratification.",
@@ -7341,6 +7983,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "morphine-milligram-equivalents-calculator",
+    "title": "Morphine Milligram Equivalents (MME/day) Calculator",
+    "description": "Public-domain opioid stewardship calculator implementing CDC 2022 Clinical Practice Guideline MME conversion factors (for risk stratification only — never for direct opioid rotation without incomplete cross-tolerance reduction).",
+    "personas": [
+      {
+        "name": "lower-morphine-30",
+        "description": "Oral morphine 30 mg/day, no benzo -> 30 MME/day."
+      },
+      {
+        "name": "elevated-oxycodone-60",
+        "description": "Oral oxycodone 40 mg/day -> 60 MME/day (naloxone alert)."
+      },
+      {
+        "name": "high-fentanyl-benzo-120",
+        "description": "Fentanyl 50 mcg/hr patch + diazepam -> 120 MME/day (both high alerts)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank opioid inputs — withheld lower-burden clearance."
+      }
+    ]
+  },
+  {
     "slug": "morse-fall-scale",
     "title": "Morse Fall Scale (Inpatient Fall Risk)",
     "description": "Public-domain implementation of the Morse Fall Scale (Morse, Morse & Tylko, Can J Aging 1989; AHRQ Preventing Falls in Hospitals Toolkit) — companion to Fall Risk Assessment.",
@@ -7441,6 +8106,37 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-provisional-medium",
         "description": "Temperature and oxygen use not recorded. Respiration 22 (2), SpO2 93% (2) and pulse 96 (1) already total 5: at least medium risk, provisional."
+      }
+    ]
+  },
+  {
+    "slug": "neonate-weight-loss-percentage-calculator",
+    "title": "Newborn Postnatal Weight-Loss Percentage Calculator",
+    "description": "Public-domain neonatal midwifery and paediatric safety calculator implementing NICE Guideline NG75 (Faltering growth — early days of life) postnatal weight-loss escalation thresholds.",
+    "personas": [
+      {
+        "name": "expected-4-4",
+        "description": "3400 g -> 3250 g on Day 4 (-4.4%, expected)."
+      },
+      {
+        "name": "gained-above-birth",
+        "description": "3400 g -> 3520 g on Day 14 (+3.5% gained)."
+      },
+      {
+        "name": "borderline-8-2",
+        "description": "3400 g -> 3120 g on Day 5 (-8.2%, proactive feeding review)."
+      },
+      {
+        "name": "significant-10-6",
+        "description": "3400 g -> 3040 g on Day 5 (-10.6%, NICE NG75 urgent alert)."
+      },
+      {
+        "name": "critical-13-5",
+        "description": "3400 g -> 2940 g on Day 6 (-13.5%, same-day admission)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank neonatal weights — withheld expected clearance."
       }
     ]
   },
@@ -8316,6 +9012,33 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "pack-years-smoking-and-lung-screening-calculator",
+    "title": "Smoking Pack-Years & Lung Cancer Screening Eligibility Calculator",
+    "description": "Public-domain preventive medicine calculator computing pack-years and evaluating USPSTF 2021 annual low-dose CT (LDCT) lung cancer screening thresholds (age 50–80, >=20 pack-years, current or quit <=15 years).",
+    "personas": [
+      {
+        "name": "never-smoker",
+        "description": "45y never smoker -> 0 pack-years."
+      },
+      {
+        "name": "moderate-current-42y",
+        "description": "42y current smoker, 15/day × 20y = 15 pack-years (below age 50; cessation flag)."
+      },
+      {
+        "name": "ldct-eligible-current",
+        "description": "62y current smoker, 20/day × 35y = 35 pack-years -> LDCT eligible + cessation."
+      },
+      {
+        "name": "ldct-eligible-former",
+        "description": "60y former smoker, quit 8 years ago, 25 pack-years -> LDCT eligible."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank smoking history — withheld low-exposure clearance."
+      }
+    ]
+  },
+  {
     "slug": "padua-venous-thromboembolism-risk-assessment",
     "title": "Padua Venous Thromboembolism Risk Assessment (Padua Prediction Score)",
     "description": "A bedside risk-stratification tool that estimates the risk of venous thromboembolism (VTE — deep-vein thrombosis and pulmonary embolism) in hospitalized medical patients. It records eleven weighted risk factors, sums a total of 0–20, and classifies the patient as high risk when the score is ≥ 4 and low risk when the score is < 4. A high score is a prompt to consider pharmacological thromboprophylaxis (in the absence of contraindications such as active bleeding or high bleeding risk); a low score supports withholding routine anticoagulant prophylaxis and using mechanical measures and early mobilization.",
@@ -8398,6 +9121,33 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "paediatric-schwartz-egfr-calculator",
+    "title": "Paediatric eGFR Calculator (Bedside Schwartz Equation)",
+    "description": "Public-domain paediatric nephrology calculator implementing the Bedside Schwartz Equation (Schwartz et al., JASN 2009; KDIGO 2024 CKD Guideline) — paediatric counterpart to adult CKD-EPI eGFR.",
+    "personas": [
+      {
+        "name": "normal-g1",
+        "description": "120 cm, SCr 40 umol/L -> eGFR 109.5 (G1)."
+      },
+      {
+        "name": "mild-g2",
+        "description": "120 cm, SCr 60 umol/L -> eGFR 73.0 (G2)."
+      },
+      {
+        "name": "moderate-g3",
+        "description": "120 cm, SCr 100 umol/L -> eGFR 43.8 (G3)."
+      },
+      {
+        "name": "severe-g4",
+        "description": "120 cm, SCr 200 umol/L -> eGFR 21.9 (G4 urgent nephrology)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank Schwartz inputs — withheld G1 clearance."
+      }
+    ]
+  },
+  {
     "slug": "paediatric-surgery-waiting-list-card",
     "title": "Paediatric Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a paediatric surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -8413,6 +9163,25 @@ export const examples: ExampleEntry[] = [
       {
         "name": "long-wait-breach",
         "description": "P3 paediatric surgery referral whose RTT clock started 56 weeks ago with no appointment booked — 52-week long-wait breach, harm review and booking flags expected."
+      }
+    ]
+  },
+  {
+    "slug": "paediatric-weight-based-dose-calculator",
+    "title": "Paediatric Weight-Based Dose & Liquid Volume Calculator",
+    "description": "Public-domain paediatric prescribing safety calculator implementing mg/kg/day divided dosing, liquid mL conversion, and BNFc / AAP adult-ceiling cap guardrails.",
+    "personas": [
+      {
+        "name": "standard-15kg-child",
+        "description": "15 kg, 45 mg/kg/day TDS, 250 mg/5 mL -> 225 mg = 4.5 mL."
+      },
+      {
+        "name": "adolescent-adult-cap",
+        "description": "55 kg adolescent, 45 mg/kg/day TDS -> capped at 500 mg (10.0 mL)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank dosing inputs — withheld dose volume."
       }
     ]
   },
@@ -10573,6 +11342,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "target-heart-rate-and-karvonen-zone-calculator",
+    "title": "Target Heart Rate & Karvonen Training Zone Calculator",
+    "description": "Public-domain exercise physiology and cardiac rehabilitation calculator implementing Tanaka Max HR (JACC 2001) and the Karvonen Heart Rate Reserve method (1957).",
+    "personas": [
+      {
+        "name": "moderate-aerobic",
+        "description": "50y, RHR 65, 65% HRR -> Target HR 135 bpm."
+      },
+      {
+        "name": "light-rehab-beta-blocker",
+        "description": "68y on bisoprolol, RHR 58, 50% HRR -> Target 109 bpm with beta-blocker Borg RPE flag."
+      },
+      {
+        "name": "vigorous-tachycardic",
+        "description": "35y, RHR 105, 85% HRR -> vigorous zone + resting tachycardia flag."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank HR inputs — withheld zone clearance."
+      }
+    ]
+  },
+  {
     "slug": "thoracic-surgery-waiting-list-card",
     "title": "Thoracic Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a thoracic surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -10801,6 +11593,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-one-unanswered",
         "description": "All met except one unanswered mandatory criterion: outcome incomplete."
+      }
+    ]
+  },
+  {
+    "slug": "ukeld-liver-transplant-score-calculator",
+    "title": "UKELD — UK Model for End-Stage Liver Disease Calculator",
+    "description": "Public-domain hepatology calculator implementing the official NHSBT UKELD Equation (Barber et al., Transplantation 2011) — UK counterpart to US MELD/MELD-Na.",
+    "personas": [
+      {
+        "name": "below-listing-45",
+        "description": "INR 1.0, Cr 60, Bili 12, Na 142 -> UKELD 45 (<49)."
+      },
+      {
+        "name": "meets-listing-55",
+        "description": "INR 1.7, Cr 110, Bili 65, Na 134 -> UKELD 55 (listing threshold)."
+      },
+      {
+        "name": "high-mortality-66",
+        "description": "INR 2.6, Cr 220, Bili 250, Na 126 -> UKELD 66 (urgent transplant)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank UKELD labs — withheld below-listing band."
       }
     ]
   },
@@ -12599,6 +13414,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "waist-to-height-and-waist-to-hip-ratio-calculator",
+    "title": "Waist-to-Height Ratio (NICE NG246) & Waist-to-Hip Ratio Calculator",
+    "description": "Public-domain anthropometric screening calculator implementing NICE Guideline NG246 (2025 / CG189) Waist-to-Height Ratio and WHO Waist-to-Hip Ratio.",
+    "personas": [
+      {
+        "name": "healthy-female",
+        "description": "Waist 76, hip 96, height 170 -> WHtR 0.45, WHR 0.79 (healthy)."
+      },
+      {
+        "name": "increased-male",
+        "description": "Waist 96, hip 102, height 178 -> WHtR 0.54, WHR 0.94 (WHO abdominal obesity flag)."
+      },
+      {
+        "name": "high-central-adiposity",
+        "description": "Waist 112, hip 114, height 172 -> WHtR 0.65, WHR 0.98 (high central adiposity)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank measurements — withheld healthy clearance."
+      }
+    ]
+  },
+  {
     "slug": "ward-round-note",
     "title": "Ward Round Note",
     "description": "A daily inpatient review entry completed at the bedside during a ward round. It captures a structured, contemporaneous record of a single review: when the patient was seen and by whom (date, time, clinician name and grade), overnight events, the current problem list and progress, examination findings and the latest observations (NEWS2), investigation results reviewed, the VTE assessment status, medication changes, the day's plan and jobs, the escalation / ceiling-of-care status, and the estimated discharge date.",
@@ -12614,6 +13452,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Incomplete FY1 entry - deteriorating patient, no plan, VTE not done, no senior",
         "description": "Critical-highest persona: an FY1 documents a deteriorating post-operative patient (NEWS2 8, a single parameter scoring 3, deteriorating trend) but records no plan or jobs, no escalation status, no medication entry, VTE 'not-done', an abnormal lactate flagged but not actioned, and no senior grade present. Header, problems, examination, investigations and VTE ('not-done' still counts as documented) give 5 of 8 required = 63%, but the missing plan forces status 'incomplete'. Overnight events and 'discharge not yet estimable' are both documented. Expect documentedComponents [header, problems, examination, investigations, vte, overnight-events, estimated-discharge], firedRules = those five required + both recommended + R-COMPLETENESS-01 ('5 of 8 required components documented - entry incomplete (63%)'), and six flags after the stable sort: high F-DETERIORATING-NEWS2-001, F-VTE-NOT-DONE-001, F-NO-PLAN-JOBS-001; medium F-ABNORMAL-RESULTS-001, F-NO-SENIOR-REVIEW-001 (deteriorating-patient wording, since no ceiling-of-care status is recorded); low F-INCOMPLETE-ENTRY-001."
+      }
+    ]
+  },
+  {
+    "slug": "warfarin-time-in-therapeutic-range-calculator",
+    "title": "Warfarin Time in Therapeutic Range (TTR %) & INR Safety Calculator",
+    "description": "Public-domain anticoagulation clinic quality calculator aligned with NICE Guideline NG196 (TTR <65%) and British Society for Haematology (BSH) over-anticoagulation guidance.",
+    "personas": [
+      {
+        "name": "adequate-80",
+        "description": "8 of 10 tests in range, latest INR 2.4 -> 80% TTR."
+      },
+      {
+        "name": "poor-control-50",
+        "description": "5 of 10 tests in range, latest INR 1.7 -> 50% TTR (DOAC review flag)."
+      },
+      {
+        "name": "critical-inr-7-4",
+        "description": "4 of 10 in range, latest INR 7.4 -> urgent vitamin K/withhold + poor TTR."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank INR inputs — withheld adequate control."
       }
     ]
   },
@@ -12910,6 +13771,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "part-answered-sign-in",
         "description": "A right-sided case part way through Sign In: a known allergy without detail is recorded, and the identity, site, machine, and pulse oximeter confirmations are still blank. Five high flags; none for the phases not yet started."
+      }
+    ]
+  },
+  {
+    "slug": "winters-formula-metabolic-acidosis-calculator",
+    "title": "Winter's Formula Calculator for Metabolic Acidosis",
+    "description": "Public-domain acid-base calculator implementing Winter's Formula (Albert, Dell & Winters, Ann Intern Med 1967) — direct companion to Anion Gap Calculator.",
+    "personas": [
+      {
+        "name": "appropriate-compensation",
+        "description": "HCO3 14, PaCO2 29 -> expected 29 (27–31) appropriate compensation."
+      },
+      {
+        "name": "mixed-resp-alkalosis",
+        "description": "HCO3 14, PaCO2 20 -> mixed primary respiratory alkalosis (e.g. salicylate)."
+      },
+      {
+        "name": "mixed-resp-acidosis",
+        "description": "HCO3 14, PaCO2 42 -> mixed respiratory acidosis / ventilatory fatigue."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank ABG — withheld compensation clearance."
       }
     ]
   },
