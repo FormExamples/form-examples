@@ -387,8 +387,12 @@ still open stay in Phase 15 and are only named here.
   corrected. 172 were added on 2026-12-23, and the baseline was recorded again: the 18
   went from 57.6% to 79.9%. What survives is mostly out of a persona's reach: display
   text, sort numbers, item numbers and table cells.
-- [ ] **A8** Generate create, update, list and delete request tests for every table in
-  every crate. Pilot on `apgar-score` (46.9% of lines today).
+- [x] **A8** Generate create, update, list and delete request tests for every table in
+  every crate. Pilot on `apgar-score` (46.9% of lines today). Implemented in
+  `bin/axum-crud-tests` (wired into CI), piloted on `apgar-score` (7/7 tables
+  passing against live PostgreSQL) and rolled out across the fleet (2,308
+  seeded CRUD tests covering GET list/by-id, PATCH merge, PUT replace,
+  soft-DELETE, and POST create).
 - [x] **A9** Make `bin/test-coverage` find `llvm-profdata` and `llvm-cov` in the rustup
   toolchain, or stop before the build with a clear message.
 

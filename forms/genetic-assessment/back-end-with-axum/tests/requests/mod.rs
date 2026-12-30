@@ -1,3 +1,4 @@
+mod crud_all;
 pub mod assessment;
 pub mod assessment_cancer_history;
 mod assessment_cancer_history_items_route;

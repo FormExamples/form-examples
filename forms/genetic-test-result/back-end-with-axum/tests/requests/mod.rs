@@ -1,3 +1,4 @@
+mod crud_all;
 pub mod clinician;
 mod db_commands;
 pub mod genetic_test_result;

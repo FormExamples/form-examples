@@ -1,3 +1,4 @@
+mod crud_all;
 mod db_commands;
 mod pagination;
 mod problem;
