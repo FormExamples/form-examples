@@ -1,0 +1,281 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for UK Deprivation of Liberty Safeguards (DoLS Form 1) Request. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "not-triggered-0",
+      "description": "Has capacity and free to leave — DoLS not triggered.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "acute-hospital"
+        },
+        "identification": {
+          "patientIdentifier": "DOL-6501"
+        },
+        "dols": {
+          "lacksCapacityForCare": "no",
+          "continuousSupervision": "no",
+          "notFreeToLeave": "no",
+          "alreadyDeprivedUrgent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient has full capacity and is free to leave."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "dols-not-triggered-review-restrictions",
+        "recommendedAction": "Cheshire West Acid Test not fully met — document least-restrictive care plan; if person has capacity and refuses care, DoLS cannot be used.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "unlawful-restriction-with-capacity",
+      "description": "Has capacity yet prevented from leaving — unlawful restriction warning.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "acute-hospital"
+        },
+        "identification": {
+          "patientIdentifier": "DOL-6501"
+        },
+        "dols": {
+          "lacksCapacityForCare": "no",
+          "continuousSupervision": "yes",
+          "notFreeToLeave": "yes",
+          "alreadyDeprivedUrgent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient has full capacity and is free to leave."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "dols-not-triggered-review-restrictions",
+        "recommendedAction": "Cheshire West Acid Test not fully met — document least-restrictive care plan; if person has capacity and refuses care, DoLS cannot be used.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DOLS-SUP",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "acid-test",
+            "description": "Continuous supervision and control present (+2)."
+          },
+          {
+            "id": "R-DOLS-FTL",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "acid-test",
+            "description": "Person is not free to leave (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DOLS-CAP-001",
+            "category": "unlawful-restriction-warning",
+            "priority": "high",
+            "description": "Restrictions reported on an adult who HAS capacity — DoLS applies ONLY where capacity is lacking.",
+            "suggestedAction": "Remove unauthorized restrictions immediately or consult legal/Mental Health Act team if applicable."
+          }
+        ]
+      }
+    },
+    {
+      "name": "standard-dols-6",
+      "description": "Planned care-home transfer meeting acid test — Standard DoLS Form 1.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "acute-hospital"
+        },
+        "identification": {
+          "patientIdentifier": "DOL-6501"
+        },
+        "dols": {
+          "lacksCapacityForCare": "yes",
+          "continuousSupervision": "yes",
+          "notFreeToLeave": "yes",
+          "alreadyDeprivedUrgent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient has full capacity and is free to leave."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "standard-dols-request-required",
+        "recommendedAction": "Cheshire West Acid Test MET — submit Standard DoLS Authorization Request (Form 1) to Supervisory Body before planned admission/restriction begins, and inform patient/family/IMCA.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DOLS-CAP",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "capacity",
+            "description": "Lacks capacity to consent to care/accommodation (+2)."
+          },
+          {
+            "id": "R-DOLS-SUP",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "acid-test",
+            "description": "Continuous supervision and control present (+2)."
+          },
+          {
+            "id": "R-DOLS-FTL",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "acid-test",
+            "description": "Person is not free to leave (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "urgent-plus-standard-8",
+      "description": "Acid test met on acute ward right now — 7-day Urgent + Standard DoLS.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "acute-hospital"
+        },
+        "identification": {
+          "patientIdentifier": "DOL-6501"
+        },
+        "dols": {
+          "lacksCapacityForCare": "yes",
+          "continuousSupervision": "yes",
+          "notFreeToLeave": "yes",
+          "alreadyDeprivedUrgent": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Patient has full capacity and is free to leave."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "urgent-and-standard-dols-required",
+        "recommendedAction": "Cheshire West Acid Test MET and deprivation occurring now — Managing Authority must immediately grant a 7-day Urgent Authorization AND submit Standard Authorization Form 1 to the Supervisory Body (Local Authority).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DOLS-CAP",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "capacity",
+            "description": "Lacks capacity to consent to care/accommodation (+2)."
+          },
+          {
+            "id": "R-DOLS-SUP",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "acid-test",
+            "description": "Continuous supervision and control present (+2)."
+          },
+          {
+            "id": "R-DOLS-FTL",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "acid-test",
+            "description": "Person is not free to leave (+2)."
+          },
+          {
+            "id": "R-DOLS-URG",
+            "instrument": "uk-mca-dols",
+            "points": 2,
+            "band": "",
+            "category": "urgency",
+            "description": "Deprivation already occurring — Urgent Authorization (max 7 days) required (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DOLS-7DAY-001",
+            "category": "seven-day-statutory-clock",
+            "priority": "high",
+            "description": "Urgent DoLS Authorization expires automatically after 7 calendar days (extendable once by Supervisory Body up to 7 more days).",
+            "suggestedAction": "Notify Supervisory Body immediately and track 7-day expiry clock on ward safeguarding board."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank DoLS screen — withheld clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "acute-hospital"
+        },
+        "identification": {
+          "patientIdentifier": "DOL-6501"
+        },
+        "dols": {
+          "lacksCapacityForCare": "",
+          "continuousSupervision": "",
+          "notFreeToLeave": "",
+          "alreadyDeprivedUrgent": ""
+        },
+        "note": {
+          "clinicalNotes": "Patient has full capacity and is free to leave."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Adult (>= 18) assessed as lacking capacity to consent to care/accommodation arrangements (MCA 2005)",
+          "Cheshire West Acid Test Part 1 — Subject to continuous supervision and control",
+          "Cheshire West Acid Test Part 2 — Not free to leave (would be prevented if attempting to leave)",
+          "Deprivation of liberty is already occurring or imminent (requires 7-day Urgent Authorization)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (4): Adult (>= 18) assessed as lacking capacity to consent to care/accommodation arrangements (MCA 2005), Cheshire West Acid Test Part 1 — Subject to continuous supervision and control, Cheshire West Acid Test Part 2 — Not free to leave (would be prevented if attempting to leave), Deprivation of liberty is already occurring or imminent (requires 7-day Urgent Authorization).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

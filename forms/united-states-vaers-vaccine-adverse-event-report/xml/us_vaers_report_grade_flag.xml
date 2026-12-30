@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_vaers_report_grade_flag SYSTEM "us_vaers_report_grade_flag.dtd">
+<us_vaers_report_grade_flag xmlns="https://formexamples.github.io/united-states-vaers-vaccine-adverse-event-report/xml">
+<id>e5584876-0f6f-5b17-9f0d-f8dc11cc870c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_vaers_report_grade_id>7cff26c9-c447-537c-9d8c-244c11004ab2</us_vaers_report_grade_id>
+<flag_id>4c9e70c2-ce68-557c-8697-0ed92e6ac4ac</flag_id>
+<category>statutory-serious-aefi</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</us_vaers_report_grade_flag>

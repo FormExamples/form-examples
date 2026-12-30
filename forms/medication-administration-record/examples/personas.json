@@ -1,0 +1,304 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Inpatient Medication Administration Record (MAR) Safety Check. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "safe-double-checked-4",
+      "description": "All 4 safety checks passed on high-alert drug.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Clark",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "MAR-6001"
+        },
+        "mar": {
+          "fiveRightsVerified": "yes",
+          "allergyChecked": "yes",
+          "highAlertDoubleChecked": "double-checked",
+          "administrationStatus": "given-on-time"
+        },
+        "note": {
+          "clinicalNotes": "Subcutaneous enoxaparin 40 mg administered after two-nurse check."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "safe-administration-complete",
+        "recommendedAction": "Medication administration safety checks complete — sign MAR chart and monitor expected clinical response.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MAR-5R",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "safety-check",
+            "description": "Five Rights verified (+1)."
+          },
+          {
+            "id": "R-MAR-ALG",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "safety-check",
+            "description": "Allergy status checked (+1)."
+          },
+          {
+            "id": "R-MAR-HA",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "high-alert",
+            "description": "High-alert drug independently double-checked (+1)."
+          },
+          {
+            "id": "R-MAR-OUT",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "outcome",
+            "description": "Dose administered on time (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "safe-standard-withheld-4",
+      "description": "Standard drug appropriately withheld for clinical reason.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Clark",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "MAR-6001"
+        },
+        "mar": {
+          "fiveRightsVerified": "yes",
+          "allergyChecked": "yes",
+          "highAlertDoubleChecked": "not-applicable",
+          "administrationStatus": "withheld-clinical-reason"
+        },
+        "note": {
+          "clinicalNotes": "Subcutaneous enoxaparin 40 mg administered after two-nurse check."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "safe-administration-complete",
+        "recommendedAction": "Medication administration safety checks complete — sign MAR chart and monitor expected clinical response.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MAR-5R",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "safety-check",
+            "description": "Five Rights verified (+1)."
+          },
+          {
+            "id": "R-MAR-ALG",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "safety-check",
+            "description": "Allergy status checked (+1)."
+          },
+          {
+            "id": "R-MAR-HA",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "high-alert",
+            "description": "Not a high-alert medication (+1)."
+          },
+          {
+            "id": "R-MAR-OUT",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "outcome",
+            "description": "Appropriately withheld with documented clinical reason (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "hold-missing-double-check-3",
+      "description": "High-alert drug missing double-check -> Hold.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Clark",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "MAR-6001"
+        },
+        "mar": {
+          "fiveRightsVerified": "yes",
+          "allergyChecked": "yes",
+          "highAlertDoubleChecked": "missing-double-check",
+          "administrationStatus": "given-on-time"
+        },
+        "note": {
+          "clinicalNotes": "Subcutaneous enoxaparin 40 mg administered after two-nurse check."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "safety-check-gap-hold",
+        "recommendedAction": "Safety verification gap — HOLD administration until Five Rights, allergy status, and independent double-check are verified.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MAR-5R",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "safety-check",
+            "description": "Five Rights verified (+1)."
+          },
+          {
+            "id": "R-MAR-ALG",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "safety-check",
+            "description": "Allergy status checked (+1)."
+          },
+          {
+            "id": "R-MAR-OUT",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "outcome",
+            "description": "Dose administered on time (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MAR-HA-001",
+            "category": "high-alert-double-check-missing",
+            "priority": "high",
+            "description": "Missing Five Rights, allergy check, or high-alert independent double-check.",
+            "suggestedAction": "STOP administration and complete mandatory verification with a second registered practitioner."
+          }
+        ]
+      }
+    },
+    {
+      "name": "critical-stop-omitted-0",
+      "description": "Unverified checks and omitted critical dose -> Critical stop.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Clark",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "MAR-6001"
+        },
+        "mar": {
+          "fiveRightsVerified": "no",
+          "allergyChecked": "no",
+          "highAlertDoubleChecked": "missing-double-check",
+          "administrationStatus": "omitted-critical-dose"
+        },
+        "note": {
+          "clinicalNotes": "Subcutaneous enoxaparin 40 mg administered after two-nurse check."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "critical-medication-safety-stop",
+        "recommendedAction": "CRITICAL MEDICATION SAFETY STOP — do not administer until discrepancy resolved; escalate omitted critical dose (Parkinson's, insulin, antimicrobials, anticoagulants) immediately.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-MAR-OMIT-001",
+            "category": "omitted-critical-medicine",
+            "priority": "high",
+            "description": "Omitted critical medication dose (NHS Never Event / Patient Safety Alert risk).",
+            "suggestedAction": "Notify prescriber and ward pharmacist immediately to prevent patient harm."
+          },
+          {
+            "id": "F-MAR-HA-001",
+            "category": "high-alert-double-check-missing",
+            "priority": "high",
+            "description": "Missing Five Rights, allergy check, or high-alert independent double-check.",
+            "suggestedAction": "STOP administration and complete mandatory verification with a second registered practitioner."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank MAR — withheld safe clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Clark",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "MAR-6001"
+        },
+        "mar": {
+          "fiveRightsVerified": "",
+          "allergyChecked": "",
+          "highAlertDoubleChecked": "",
+          "administrationStatus": ""
+        },
+        "note": {
+          "clinicalNotes": "Subcutaneous enoxaparin 40 mg administered after two-nurse check."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Five Rights verified (Right patient, drug, dose, route, time) via barcode/wristband",
+          "Allergy & contraindication status verified before administration",
+          "High-alert medication (insulin, anticoagulant, opioid, KCl, chemo) independent double-check",
+          "Dose administration outcome"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (4): Five Rights verified (Right patient, drug, dose, route, time) via barcode/wristband, Allergy & contraindication status verified before administration, High-alert medication (insulin, anticoagulant, opioid, KCl, chemo) independent double-check, Dose administration outcome.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "fae5940d-f148-565a-81e1-82fa81e18e2c"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "inpatient-ward"
+  fiveRightsVerified: "yes"
+  allergyChecked: "yes"
+  highAlertDoubleChecked: "double-checked"
+  administrationStatus: "given-on-time"
+  clinicalNotes: "Administered safely."
+  patientId: "ad54841b-e132-54c3-8808-28578c0bea79"
+  clinicianId: null

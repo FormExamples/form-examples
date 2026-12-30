@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "85531979-c939-5308-ac0b-bd329c126398"
+  deletedAt: null
+  score: 4
+  riskBand: "safe-administration-complete"
+  recommendedAction: "Sign MAR chart."
+  gradedAt: "2026-01-01T00:00:00Z"
+  marSafetyRecordId: "fae5940d-f148-565a-81e1-82fa81e18e2c"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "55001be0-244d-57ec-898b-64ff9d7782de"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "inpatient-mar"
+  points: 1
+  band: "safe-administration-complete"
+  category: "criterion"
+  description: "Sample grading rule"
+  marSafetyRecordGradeId: "85531979-c939-5308-ac0b-bd329c126398"

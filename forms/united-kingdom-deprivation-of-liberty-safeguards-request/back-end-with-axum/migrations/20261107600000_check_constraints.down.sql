@@ -1,0 +1,14 @@
+ALTER TABLE "uk_dols_request_grade_flags" DROP CONSTRAINT IF EXISTS "uk_dols_request_grade_flags_priority_check";
+ALTER TABLE "uk_dols_request_grade_flags" DROP CONSTRAINT IF EXISTS "uk_dols_request_grade_flags_category_check";
+ALTER TABLE "uk_dols_request_grade_rules" DROP CONSTRAINT IF EXISTS "uk_dols_request_grade_rules_band_check";
+ALTER TABLE "uk_dols_request_grade_rules" DROP CONSTRAINT IF EXISTS "uk_dols_request_grade_rules_instrument_check";
+ALTER TABLE "uk_dols_request_grades" DROP CONSTRAINT IF EXISTS "uk_dols_request_grades_risk_band_check";
+ALTER TABLE "uk_dols_requests" DROP CONSTRAINT IF EXISTS "uk_dols_requests_already_deprived_urgent_check";
+ALTER TABLE "uk_dols_requests" DROP CONSTRAINT IF EXISTS "uk_dols_requests_not_free_to_leave_check";
+ALTER TABLE "uk_dols_requests" DROP CONSTRAINT IF EXISTS "uk_dols_requests_continuous_supervision_check";
+ALTER TABLE "uk_dols_requests" DROP CONSTRAINT IF EXISTS "uk_dols_requests_lacks_capacity_for_care_check";
+ALTER TABLE "uk_dols_requests" DROP CONSTRAINT IF EXISTS "uk_dols_requests_care_setting_check";
+ALTER TABLE "uk_dols_requests" DROP CONSTRAINT IF EXISTS "uk_dols_requests_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

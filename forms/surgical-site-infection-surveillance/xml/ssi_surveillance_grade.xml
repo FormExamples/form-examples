@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ssi_surveillance_grade SYSTEM "ssi_surveillance_grade.dtd">
+<ssi_surveillance_grade xmlns="https://formexamples.github.io/surgical-site-infection-surveillance/xml">
+<id>100ec783-7839-5082-942c-807216304692</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ssi_surveillance_id>79ccbd1b-88f7-5d3f-b13f-466a54ccd0d1</ssi_surveillance_id>
+<score>5</score>
+<risk_band>no-ssi-identified</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</ssi_surveillance_grade>

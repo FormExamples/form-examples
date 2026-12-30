@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "cc1496ed-9dda-5e5d-9b0f-4ea055b0eff9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/ceb2eeab-8185-561b-a999-b1a1157430e1"
+  },
+  "encounter": {
+    "reference": "Encounter/ccc112f7-4ac2-52d7-a6b0-95045275f035"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United Kingdom Blue Badge Mobility Assessment grading result",
+  "summary": "Score: 5; Risk Band: eligible-for-blue-badge; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

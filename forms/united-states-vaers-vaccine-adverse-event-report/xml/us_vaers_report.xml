@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_vaers_report SYSTEM "us_vaers_report.dtd">
+<us_vaers_report xmlns="https://formexamples.github.io/united-states-vaers-vaccine-adverse-event-report/xml">
+<id>f17b80d8-f303-58b8-aab5-b9b7254db804</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>03f9f67e-fba9-57d6-8d3e-7c971c62f966</patient_id>
+<clinician_id>6c9721b9-086f-54d2-814f-3d897863b32b</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>vaccination-clinic</care_setting>
+<life_threatening_or_death>yes</life_threatening_or_death>
+<hospitalization_or_disability>yes</hospitalization_or_disability>
+<er_or_doctor_visit>yes</er_or_doctor_visit>
+<vaccine_lot_recorded>yes</vaccine_lot_recorded>
+<clinical_notes>Example text.</clinical_notes>
+</us_vaers_report>

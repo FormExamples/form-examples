@@ -1,0 +1,63 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_dols_request
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_deprivation_of_liberty_safeguards_request;
+
+enum UkDolsRequestStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UkDolsRequestCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ACUTE_HOSPITAL = 1;  // acute-hospital
+  CARESETTING_CARE_HOME = 2;  // care-home
+  CARESETTING_SAFEGUARDING_TEAM = 3;  // safeguarding-team
+}
+
+enum UkDolsRequestLacksCapacityForCareEnum {
+  LACKSCAPACITYFORCARE_UNSPECIFIED = 0;
+  LACKSCAPACITYFORCARE_YES = 1;  // yes
+  LACKSCAPACITYFORCARE_NO = 2;  // no
+}
+
+enum UkDolsRequestContinuousSupervisionEnum {
+  CONTINUOUSSUPERVISION_UNSPECIFIED = 0;
+  CONTINUOUSSUPERVISION_YES = 1;  // yes
+  CONTINUOUSSUPERVISION_NO = 2;  // no
+}
+
+enum UkDolsRequestNotFreeToLeaveEnum {
+  NOTFREETOLEAVE_UNSPECIFIED = 0;
+  NOTFREETOLEAVE_YES = 1;  // yes
+  NOTFREETOLEAVE_NO = 2;  // no
+}
+
+enum UkDolsRequestAlreadyDeprivedUrgentEnum {
+  ALREADYDEPRIVEDURGENT_UNSPECIFIED = 0;
+  ALREADYDEPRIVEDURGENT_YES = 1;  // yes
+  ALREADYDEPRIVEDURGENT_NO = 2;  // no
+}
+
+message UkDolsRequest {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UkDolsRequestStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UkDolsRequestCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UkDolsRequestLacksCapacityForCareEnum lacks_capacity_for_care = 11;  // VARCHAR(5)
+  UkDolsRequestContinuousSupervisionEnum continuous_supervision = 12;  // VARCHAR(5)
+  UkDolsRequestNotFreeToLeaveEnum not_free_to_leave = 13;  // VARCHAR(5)
+  UkDolsRequestAlreadyDeprivedUrgentEnum already_deprived_urgent = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

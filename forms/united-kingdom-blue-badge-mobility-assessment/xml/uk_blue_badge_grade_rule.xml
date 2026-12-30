@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_blue_badge_grade_rule SYSTEM "uk_blue_badge_grade_rule.dtd">
+<uk_blue_badge_grade_rule xmlns="https://formexamples.github.io/united-kingdom-blue-badge-mobility-assessment/xml">
+<id>e5ca0662-dd00-5062-aa86-0c80113b45a8</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_blue_badge_grade_id>cc1496ed-9dda-5e5d-9b0f-4ea055b0eff9</uk_blue_badge_grade_id>
+<rule_id>2d9070ad-7161-52b2-b7b4-6f0d966644db</rule_id>
+<instrument>uk-dft-blue-badge</instrument>
+<points>1</points>
+<band>eligible-for-blue-badge</band>
+<category>General</category>
+<description>Example text.</description>
+</uk_blue_badge_grade_rule>

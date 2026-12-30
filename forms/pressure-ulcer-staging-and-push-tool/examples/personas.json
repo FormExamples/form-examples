@@ -1,0 +1,365 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Pressure Ulcer Staging (NPIAP/EPUAP) & PUSH 3.0 Tool. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "mild-cat1-2",
+      "description": "Category 1, PUSH 2 — healing wound.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-1",
+          "lengthXWidth": "1",
+          "exudateAmount": "0",
+          "tissueType": "1"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "mild-or-healing-wound",
+        "recommendedAction": "Mild or healing pressure injury (PUSH 0–4) — maintain offloading, skin protection, and document wound closure.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 1,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area <0.3 cm² (+1)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 1,
+            "band": "",
+            "category": "tissue",
+            "description": "Epithelial tissue (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-cat2-6",
+      "description": "Category 2, area 3, light exudate, granulation -> PUSH 6.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-2",
+          "lengthXWidth": "3",
+          "exudateAmount": "1",
+          "tissueType": "2"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "moderate-wound-active-care",
+        "recommendedAction": "Moderate pressure injury (PUSH 5–10) — structured moisture-balance dressing plan, 2-hourly offloading/repositioning, and weekly PUSH trend re-scoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 3,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area 0.7–1.0 cm² (+3)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 1,
+            "band": "",
+            "category": "exudate",
+            "description": "Light exudate (+1)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 2,
+            "band": "",
+            "category": "tissue",
+            "description": "Granulation tissue (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-cat3-11",
+      "description": "Category 3, area 6, moderate exudate, slough -> PUSH 11 + reportable incident.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-3",
+          "lengthXWidth": "6",
+          "exudateAmount": "2",
+          "tissueType": "3"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 11,
+        "riskBand": "severe-complex-wound",
+        "recommendedAction": "Severe / complex pressure ulcer (PUSH 11–17) — urgent Tissue Viability referral, pressure-relieving mattress, nutritional optimization, debridement review, and Category 3/4 incident/safeguarding review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 6,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area 3.1–4.0 cm² (+6)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 2,
+            "band": "",
+            "category": "exudate",
+            "description": "Moderate exudate (+2)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 3,
+            "band": "",
+            "category": "tissue",
+            "description": "Slough present (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PUSH-CAT34-001",
+            "category": "reportable-pressure-injury",
+            "priority": "high",
+            "description": "Category 3, Category 4, Unstageable, or Deep Tissue Pressure Injury (DTPI) — requires Tissue Viability escalation and formal clinical incident / safeguarding screen.",
+            "suggestedAction": "Submit patient safety incident report (PSIRF/Datix), photograph wound with consent, and refer to Tissue Viability."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-cat4-15",
+      "description": "Category 4, area 8, heavy exudate, necrotic -> PUSH 15.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-4",
+          "lengthXWidth": "8",
+          "exudateAmount": "3",
+          "tissueType": "4"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "severe-complex-wound",
+        "recommendedAction": "Severe / complex pressure ulcer (PUSH 11–17) — urgent Tissue Viability referral, pressure-relieving mattress, nutritional optimization, debridement review, and Category 3/4 incident/safeguarding review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 8,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area 8.1–12.0 cm² (+8)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 3,
+            "band": "",
+            "category": "exudate",
+            "description": "Heavy exudate (+3)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 4,
+            "band": "",
+            "category": "tissue",
+            "description": "Necrotic tissue / eschar (+4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PUSH-CAT34-001",
+            "category": "reportable-pressure-injury",
+            "priority": "high",
+            "description": "Category 3, Category 4, Unstageable, or Deep Tissue Pressure Injury (DTPI) — requires Tissue Viability escalation and formal clinical incident / safeguarding screen.",
+            "suggestedAction": "Submit patient safety incident report (PSIRF/Datix), photograph wound with consent, and refer to Tissue Viability."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-unstageable-17",
+      "description": "Unstageable, area 10, heavy exudate, necrotic eschar -> PUSH 17.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "unstageable",
+          "lengthXWidth": "10",
+          "exudateAmount": "3",
+          "tissueType": "4"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 17,
+        "riskBand": "severe-complex-wound",
+        "recommendedAction": "Severe / complex pressure ulcer (PUSH 11–17) — urgent Tissue Viability referral, pressure-relieving mattress, nutritional optimization, debridement review, and Category 3/4 incident/safeguarding review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 10,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area >24.0 cm² (+10)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 3,
+            "band": "",
+            "category": "exudate",
+            "description": "Heavy exudate (+3)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 4,
+            "band": "",
+            "category": "tissue",
+            "description": "Necrotic tissue / eschar (+4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PUSH-CAT34-001",
+            "category": "reportable-pressure-injury",
+            "priority": "high",
+            "description": "Category 3, Category 4, Unstageable, or Deep Tissue Pressure Injury (DTPI) — requires Tissue Viability escalation and formal clinical incident / safeguarding screen.",
+            "suggestedAction": "Submit patient safety incident report (PSIRF/Datix), photograph wound with consent, and refer to Tissue Viability."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank wound staging — withheld healing clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "",
+          "lengthXWidth": "",
+          "exudateAmount": "",
+          "tissueType": ""
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "NPIAP / EPUAP Pressure Injury Category",
+          "PUSH Length × Width area score (0–10)",
+          "PUSH Exudate amount (0–3)",
+          "PUSH Tissue type (0–4)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (4): NPIAP / EPUAP Pressure Injury Category, PUSH Length × Width area score (0–10), PUSH Exudate amount (0–3), PUSH Tissue type (0–4).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "83b316d1-9542-511a-b798-1fbd41a34233"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "gina-privacy-reminder"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  usFmlaWh380fGradeId: "bb1caf86-dfdd-5517-aeba-9f93f334597a"

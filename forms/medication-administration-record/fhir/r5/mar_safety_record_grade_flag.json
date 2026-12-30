@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "f3bc21d8-52b1-5ebb-8daa-9acae1a7e1b5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:medication-administration-record",
+          "code": "grading-additional-flag",
+          "display": "omitted-critical-medicine"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:medication-administration-record:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/888e4574-cb81-5007-a165-49b7eac07c47"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

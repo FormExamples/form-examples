@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "f17b80d8-f303-58b8-aab5-b9b7254db804",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "United States Vaers Vaccine Adverse Event Report"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/03f9f67e-fba9-57d6-8d3e-7c971c62f966"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

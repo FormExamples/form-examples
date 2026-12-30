@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_noids_report_grade_rule
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_notifiable_infectious_disease_report;
+
+enum UkNoidsReportGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_UKHSA_NOIDS = 1;  // ukhsa-noids
+}
+
+enum UkNoidsReportGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_NOT_STATUTORILY_NOTIFIABLE = 1;  // not-statutorily-notifiable
+  BAND_WRITTEN_NOTIFICATION_WITHIN_3_DAYS = 2;  // written-notification-within-3-days
+  BAND_URGENT_TELEPHONE_UKHSA_NOW = 3;  // urgent-telephone-ukhsa-now
+}
+
+message UkNoidsReportGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string uk_noids_report_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  UkNoidsReportGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  UkNoidsReportGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

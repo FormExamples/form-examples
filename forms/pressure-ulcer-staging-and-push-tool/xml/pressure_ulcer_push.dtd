@@ -1,0 +1,17 @@
+<!ELEMENT pressure_ulcer_push (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,npiap_stage,length_x_width,exudate_amount,tissue_type,clinical_notes)>
+<!ATTLIST pressure_ulcer_push xmlns CDATA #FIXED "https://formexamples.github.io/pressure-ulcer-staging-and-push-tool/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT npiap_stage (#PCDATA)>
+<!ELEMENT length_x_width (#PCDATA)>
+<!ELEMENT exudate_amount (#PCDATA)>
+<!ELEMENT tissue_type (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

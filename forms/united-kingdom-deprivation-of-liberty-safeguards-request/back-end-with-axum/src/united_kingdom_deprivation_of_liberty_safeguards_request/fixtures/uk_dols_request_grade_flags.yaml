@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "43ed0314-a018-508f-bd77-0bae75d3ddd8"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "seven-day-statutory-clock"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ukDolsRequestGradeId: "fd4063f8-d3d3-54d0-871c-67dd121de72d"

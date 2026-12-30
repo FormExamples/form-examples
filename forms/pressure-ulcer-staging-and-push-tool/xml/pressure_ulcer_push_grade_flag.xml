@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pressure_ulcer_push_grade_flag SYSTEM "pressure_ulcer_push_grade_flag.dtd">
+<pressure_ulcer_push_grade_flag xmlns="https://formexamples.github.io/pressure-ulcer-staging-and-push-tool/xml">
+<id>a991de3c-50b3-54c6-9b46-9fb8c882342f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pressure_ulcer_push_grade_id>04d54ee5-97d1-53b1-8f56-f71398ecbcf7</pressure_ulcer_push_grade_id>
+<flag_id>487515ff-10a2-5b77-b96a-5f43b4d6f9bb</flag_id>
+<category>reportable-pressure-injury</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</pressure_ulcer_push_grade_flag>

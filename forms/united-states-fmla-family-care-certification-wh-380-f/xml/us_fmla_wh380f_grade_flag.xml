@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_fmla_wh380f_grade_flag SYSTEM "us_fmla_wh380f_grade_flag.dtd">
+<us_fmla_wh380f_grade_flag xmlns="https://formexamples.github.io/united-states-fmla-family-care-certification-wh-380-f/xml">
+<id>edd4367c-e1a7-51ef-9e40-4959424d3fbe</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_fmla_wh380f_grade_id>696e58d8-5ccd-55e7-8010-2101f1923123</us_fmla_wh380f_grade_id>
+<flag_id>fad36dc6-d569-5b13-aff6-24dfc8b22d7c</flag_id>
+<category>gina-privacy-reminder</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</us_fmla_wh380f_grade_flag>

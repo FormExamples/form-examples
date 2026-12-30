@@ -1,0 +1,58 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_noids_report
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_notifiable_infectious_disease_report;
+
+enum UkNoidsReportStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UkNoidsReportCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY = 1;  // emergency
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_INFECTIOUS_DISEASES = 3;  // infectious-diseases
+  CARESETTING_PAEDIATRICS = 4;  // paediatrics
+}
+
+enum UkNoidsReportDiseaseUrgencyEnum {
+  DISEASEURGENCY_UNSPECIFIED = 0;
+  DISEASEURGENCY_NOT_NOTIFIABLE = 1;  // not-notifiable
+  DISEASEURGENCY_ROUTINE_3_DAY = 2;  // routine-3-day
+  DISEASEURGENCY_URGENT_PHONE = 3;  // urgent-phone
+}
+
+enum UkNoidsReportHighRiskSettingEnum {
+  HIGHRISKSETTING_UNSPECIFIED = 0;
+  HIGHRISKSETTING_YES = 1;  // yes
+  HIGHRISKSETTING_NO = 2;  // no
+}
+
+enum UkNoidsReportIsolationImplementedEnum {
+  ISOLATIONIMPLEMENTED_UNSPECIFIED = 0;
+  ISOLATIONIMPLEMENTED_YES = 1;  // yes
+  ISOLATIONIMPLEMENTED_NO = 2;  // no
+}
+
+message UkNoidsReport {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UkNoidsReportStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UkNoidsReportCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UkNoidsReportDiseaseUrgencyEnum disease_urgency = 11;  // VARCHAR(20)
+  UkNoidsReportHighRiskSettingEnum high_risk_setting = 12;  // VARCHAR(5)
+  UkNoidsReportIsolationImplementedEnum isolation_implemented = 13;  // VARCHAR(5)
+  string clinical_notes = 14;  // TEXT
+}

@@ -1,0 +1,64 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: us_vaers_report
+
+syntax = "proto3";
+
+package form_examples.united_states_vaers_vaccine_adverse_event_report;
+
+enum UsVaersReportStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UsVaersReportCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_VACCINATION_CLINIC = 1;  // vaccination-clinic
+  CARESETTING_EMERGENCY = 2;  // emergency
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+  CARESETTING_PHARMACY = 4;  // pharmacy
+}
+
+enum UsVaersReportLifeThreateningOrDeathEnum {
+  LIFETHREATENINGORDEATH_UNSPECIFIED = 0;
+  LIFETHREATENINGORDEATH_YES = 1;  // yes
+  LIFETHREATENINGORDEATH_NO = 2;  // no
+}
+
+enum UsVaersReportHospitalizationOrDisabilityEnum {
+  HOSPITALIZATIONORDISABILITY_UNSPECIFIED = 0;
+  HOSPITALIZATIONORDISABILITY_YES = 1;  // yes
+  HOSPITALIZATIONORDISABILITY_NO = 2;  // no
+}
+
+enum UsVaersReportErOrDoctorVisitEnum {
+  ERORDOCTORVISIT_UNSPECIFIED = 0;
+  ERORDOCTORVISIT_YES = 1;  // yes
+  ERORDOCTORVISIT_NO = 2;  // no
+}
+
+enum UsVaersReportVaccineLotRecordedEnum {
+  VACCINELOTRECORDED_UNSPECIFIED = 0;
+  VACCINELOTRECORDED_YES = 1;  // yes
+  VACCINELOTRECORDED_NO = 2;  // no
+}
+
+message UsVaersReport {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UsVaersReportStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UsVaersReportCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UsVaersReportLifeThreateningOrDeathEnum life_threatening_or_death = 11;  // VARCHAR(5)
+  UsVaersReportHospitalizationOrDisabilityEnum hospitalization_or_disability = 12;  // VARCHAR(5)
+  UsVaersReportErOrDoctorVisitEnum er_or_doctor_visit = 13;  // VARCHAR(5)
+  UsVaersReportVaccineLotRecordedEnum vaccine_lot_recorded = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

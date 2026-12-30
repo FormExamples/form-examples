@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pressure_ulcer_push_grade_rule SYSTEM "pressure_ulcer_push_grade_rule.dtd">
+<pressure_ulcer_push_grade_rule xmlns="https://formexamples.github.io/pressure-ulcer-staging-and-push-tool/xml">
+<id>84d28508-e88a-553d-93f2-ca6e538ccf1b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pressure_ulcer_push_grade_id>04d54ee5-97d1-53b1-8f56-f71398ecbcf7</pressure_ulcer_push_grade_id>
+<rule_id>1037536c-5fbd-50c8-9b47-5b07be366070</rule_id>
+<instrument>push-3-0</instrument>
+<points>1</points>
+<band>mild-or-healing-wound</band>
+<category>General</category>
+<description>Example text.</description>
+</pressure_ulcer_push_grade_rule>

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c218e46a-e1bf-504a-889c-a9a686272ad3"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "us-dol-wh-380-f"
+  points: 1
+  band: "certified-family-fmla-leave"
+  category: "criterion"
+  description: "Sample grading rule"
+  usFmlaWh380fGradeId: "bb1caf86-dfdd-5517-aeba-9f93f334597a"

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dols_request SYSTEM "uk_dols_request.dtd">
+<uk_dols_request xmlns="https://formexamples.github.io/united-kingdom-deprivation-of-liberty-safeguards-request/xml">
+<id>a3544289-90a6-5a59-ba97-87259e9b3a11</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>b8181e33-db22-50ca-9708-82af3d7ceae4</patient_id>
+<clinician_id>222f12d7-ad57-5735-ae5d-08b65d460104</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>acute-hospital</care_setting>
+<lacks_capacity_for_care>yes</lacks_capacity_for_care>
+<continuous_supervision>yes</continuous_supervision>
+<not_free_to_leave>yes</not_free_to_leave>
+<already_deprived_urgent>yes</already_deprived_urgent>
+<clinical_notes>Example text.</clinical_notes>
+</uk_dols_request>

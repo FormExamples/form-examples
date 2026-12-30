@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mar_safety_record_grade_rule SYSTEM "mar_safety_record_grade_rule.dtd">
+<mar_safety_record_grade_rule xmlns="https://formexamples.github.io/medication-administration-record/xml">
+<id>eeae5128-9a4f-55cd-96c4-076c5f8c5084</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mar_safety_record_grade_id>f0250fc8-f1f3-5722-abb4-fd141d02499e</mar_safety_record_grade_id>
+<rule_id>95d13f80-9dc3-5f34-9f5a-eec055e309dd</rule_id>
+<instrument>inpatient-mar</instrument>
+<points>1</points>
+<band>safe-administration-complete</band>
+<category>General</category>
+<description>Example text.</description>
+</mar_safety_record_grade_rule>

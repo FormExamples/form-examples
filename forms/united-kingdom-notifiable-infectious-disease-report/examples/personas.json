@@ -1,0 +1,200 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for UK Notifiable Infectious Disease Report (UKHSA NOIDS). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "not-notifiable-0",
+      "description": "Non-notifiable viral URTI.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NOI-6701"
+        },
+        "noids": {
+          "diseaseUrgency": "not-notifiable",
+          "highRiskSetting": "no",
+          "isolationImplemented": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated viral upper respiratory tract infection."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "not-statutorily-notifiable",
+        "recommendedAction": "Condition does not fall under UKHSA Schedule 1 statutory notification — manage clinically and escalate if an unusual outbreak or cluster emerges.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "routine-3-day-2",
+      "description": "Suspected scarlet fever isolated -> 3-day written NOIDS.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NOI-6701"
+        },
+        "noids": {
+          "diseaseUrgency": "routine-3-day",
+          "highRiskSetting": "no",
+          "isolationImplemented": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated viral upper respiratory tract infection."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "written-notification-within-3-days",
+        "recommendedAction": "Statutory written notification required within 3 days under Health Protection (Notification) Regulations 2010 — submit via Report a Notifiable Disease (NOIDS) portal.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NOIDS-DIS",
+            "instrument": "ukhsa-noids",
+            "points": 2,
+            "band": "",
+            "category": "disease",
+            "description": "Routine notifiable disease (e.g. mumps, scarlet fever, TB, malaria, whooping cough) — notify UKHSA within 3 days (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "urgent-measles-unisolated-9",
+      "description": "Suspected measles in nursery child not yet isolated -> URGENT HPT phone call + isolation alert.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NOI-6701"
+        },
+        "noids": {
+          "diseaseUrgency": "urgent-phone",
+          "highRiskSetting": "yes",
+          "isolationImplemented": "no"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated viral upper respiratory tract infection."
+        }
+      },
+      "expected": {
+        "score": 9,
+        "riskBand": "urgent-telephone-ukhsa-now",
+        "recommendedAction": "URGENT STATUTORY NOTIFICATION — telephone the local UKHSA Health Protection Team (HPT) IMMEDIATELY (within 24 hours, do NOT wait for laboratory confirmation), isolate patient, and follow up in writing within 3 days.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NOIDS-DIS",
+            "instrument": "ukhsa-noids",
+            "points": 5,
+            "band": "",
+            "category": "disease",
+            "description": "URGENT notifiable disease (e.g. measles, meningococcal disease, meningitis, polio, VHF, cholera, diphtheria, food poisoning outbreak) — telephone UKHSA HPT immediately (+5)."
+          },
+          {
+            "id": "R-NOIDS-SET",
+            "instrument": "ukhsa-noids",
+            "points": 2,
+            "band": "",
+            "category": "outbreak-risk",
+            "description": "High-risk institutional/food-handler setting — urgent exclusion & contact tracing (+2)."
+          },
+          {
+            "id": "R-NOIDS-ISO",
+            "instrument": "ukhsa-noids",
+            "points": 2,
+            "band": "",
+            "category": "ipc",
+            "description": "Infection-control isolation/PPE not yet implemented (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-NOIDS-PHONE-001",
+            "category": "urgent-hpt-telephone",
+            "priority": "high",
+            "description": "High-consequence / urgent notifiable disease — telephone UKHSA Health Protection Team immediately on clinical suspicion (do not wait for lab confirmation).",
+            "suggestedAction": "Call local UKHSA HPT now for post-exposure prophylaxis (PEP) and contact-tracing guidance."
+          },
+          {
+            "id": "F-NOIDS-IPC-001",
+            "category": "isolation-breach-risk",
+            "priority": "high",
+            "description": "Suspected notifiable infectious disease without infection-control isolation/PPE in place.",
+            "suggestedAction": "Isolate patient immediately per airborne/droplet/contact precautions and notify IPC."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank NOIDS — withheld non-notifiable clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NOI-6701"
+        },
+        "noids": {
+          "diseaseUrgency": "",
+          "highRiskSetting": "",
+          "isolationImplemented": ""
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated viral upper respiratory tract infection."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Suspected notifiable infectious disease category (Health Protection Regulations 2010)",
+          "Patient works/attends high-risk transmission setting (food handler, healthcare, nursery/school, care home, prison)",
+          "Appropriate infection-control isolation & PPE measures implemented"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (3): Suspected notifiable infectious disease category (Health Protection Regulations 2010), Patient works/attends high-risk transmission setting (food handler, healthcare, nursery/school, care home, prison), Appropriate infection-control isolation & PPE measures implemented.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "04d54ee5-97d1-53b1-8f56-f71398ecbcf7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/626fe244-d957-520b-902c-0e6223ca6aa7"
+  },
+  "encounter": {
+    "reference": "Encounter/11abeb7b-5515-5f88-b90e-e74ef4408ca6"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Pressure Ulcer Staging And Push Tool grading result",
+  "summary": "Score: 5; Risk Band: mild-or-healing-wound; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

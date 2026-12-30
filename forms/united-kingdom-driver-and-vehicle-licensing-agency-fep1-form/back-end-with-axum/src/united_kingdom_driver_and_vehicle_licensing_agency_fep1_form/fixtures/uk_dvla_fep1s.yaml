@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5c8eee03-5980-5c97-b05d-4bbb60f3874d"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "neurology"
+  licenceGroup: "group-1"
+  seizureHistory: "seizure-free-over-12m"
+  medicationWithdrawalActive: "no"
+  structuralBrainLesion: "no"
+  clinicalNotes: "Seizure-free >12m."
+  patientId: "e79b56f8-167d-56e7-b9fb-8f315d346b94"
+  clinicianId: null

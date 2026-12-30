@@ -1,0 +1,64 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_blue_badge
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_blue_badge_mobility_assessment;
+
+enum UkBlueBadgeStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UkBlueBadgeCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_LOCAL_AUTHORITY = 1;  // local-authority
+  CARESETTING_OCCUPATIONAL_THERAPY = 2;  // occupational-therapy
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+}
+
+enum UkBlueBadgeAutomaticEligibilityEnum {
+  AUTOMATICELIGIBILITY_UNSPECIFIED = 0;
+  AUTOMATICELIGIBILITY_YES = 1;  // yes
+  AUTOMATICELIGIBILITY_NO = 2;  // no
+}
+
+enum UkBlueBadgeWalkingDifficultyEnum {
+  WALKINGDIFFICULTY_UNSPECIFIED = 0;
+  WALKINGDIFFICULTY_NONE = 1;  // none
+  WALKINGDIFFICULTY_MILD_DISCOMFORT = 2;  // mild-discomfort
+  WALKINGDIFFICULTY_CONSIDERABLE_DIFFICULTY_OR_UNABLE = 3;  // considerable-difficulty-or-unable
+}
+
+enum UkBlueBadgeNonVisibleDisabilityEnum {
+  NONVISIBLEDISABILITY_UNSPECIFIED = 0;
+  NONVISIBLEDISABILITY_YES = 1;  // yes
+  NONVISIBLEDISABILITY_NO = 2;  // no
+}
+
+enum UkBlueBadgeEnduringThreeYearsEnum {
+  ENDURINGTHREEYEARS_UNSPECIFIED = 0;
+  ENDURINGTHREEYEARS_YES = 1;  // yes
+  ENDURINGTHREEYEARS_NO = 2;  // no
+}
+
+message UkBlueBadge {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UkBlueBadgeStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UkBlueBadgeCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UkBlueBadgeAutomaticEligibilityEnum automatic_eligibility = 11;  // VARCHAR(5)
+  UkBlueBadgeWalkingDifficultyEnum walking_difficulty = 12;  // VARCHAR(40)
+  UkBlueBadgeNonVisibleDisabilityEnum non_visible_disability = 13;  // VARCHAR(5)
+  UkBlueBadgeEnduringThreeYearsEnum enduring_three_years = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

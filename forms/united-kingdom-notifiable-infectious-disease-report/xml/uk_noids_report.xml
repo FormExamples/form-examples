@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_noids_report SYSTEM "uk_noids_report.dtd">
+<uk_noids_report xmlns="https://formexamples.github.io/united-kingdom-notifiable-infectious-disease-report/xml">
+<id>6bdfa998-7166-5dda-a17e-444ff9bd6edd</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>0b0da06f-9c9f-5e23-8bca-5f03595fb834</patient_id>
+<clinician_id>ea9c32a3-0a44-579b-9dc6-8a136836b85b</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency</care_setting>
+<disease_urgency>not-notifiable</disease_urgency>
+<high_risk_setting>yes</high_risk_setting>
+<isolation_implemented>yes</isolation_implemented>
+<clinical_notes>Example text.</clinical_notes>
+</uk_noids_report>

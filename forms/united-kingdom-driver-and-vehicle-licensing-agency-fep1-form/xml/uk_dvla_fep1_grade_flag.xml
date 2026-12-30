@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dvla_fep1_grade_flag SYSTEM "uk_dvla_fep1_grade_flag.dtd">
+<uk_dvla_fep1_grade_flag xmlns="https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-fep1-form/xml">
+<id>e86a927d-c9ca-5cd3-b465-bee87829fa4d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_dvla_fep1_grade_id>79b049c7-5517-5e9b-aace-4a3507a46f89</uk_dvla_fep1_grade_id>
+<flag_id>e8c92fcc-54b1-5716-be3b-7113c97730b1</flag_id>
+<category>statutory-seizure-bar</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</uk_dvla_fep1_grade_flag>

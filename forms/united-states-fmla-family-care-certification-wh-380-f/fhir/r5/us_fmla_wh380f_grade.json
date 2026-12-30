@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "696e58d8-5ccd-55e7-8010-2101f1923123",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/e16cb8a0-a0fa-5100-9f8d-807e34a4b204"
+  },
+  "encounter": {
+    "reference": "Encounter/02de391c-8348-5809-85c2-13ad491bce95"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United States Fmla Family Care Certification Wh 380 F grading result",
+  "summary": "Score: 5; Risk Band: certified-family-fmla-leave; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

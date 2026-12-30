@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE clinician SYSTEM "clinician.dtd">
+<clinician xmlns="https://formexamples.github.io/united-kingdom-blue-badge-mobility-assessment/xml">
+<id>dc77e073-f042-589a-8aca-5fea501a2fa5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<name>Example</name>
+<email>jane.doe@example.com</email>
+<phone>07700900000</phone>
+<postal_address_as_full_text>Example text.</postal_address_as_full_text>
+<country_as_iso_3166_1_alpha_2></country_as_iso_3166_1_alpha_2>
+<postcode>SW1A 1AA</postcode>
+<role>doctor</role>
+<registration_body>GMC</registration_body>
+<registration_number></registration_number>
+</clinician>

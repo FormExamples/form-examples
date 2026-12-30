@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mar_safety_record SYSTEM "mar_safety_record.dtd">
+<mar_safety_record xmlns="https://formexamples.github.io/medication-administration-record/xml">
+<id>9f1e0574-a84d-5868-9077-3b15938b02e5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>888e4574-cb81-5007-a165-49b7eac07c47</patient_id>
+<clinician_id>378fe6bf-f53c-5dc8-8b92-bff2f0e2caf1</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>inpatient-ward</care_setting>
+<five_rights_verified>yes</five_rights_verified>
+<allergy_checked>yes</allergy_checked>
+<high_alert_double_checked>not-applicable</high_alert_double_checked>
+<administration_status>given-on-time</administration_status>
+<clinical_notes>Example text.</clinical_notes>
+</mar_safety_record>

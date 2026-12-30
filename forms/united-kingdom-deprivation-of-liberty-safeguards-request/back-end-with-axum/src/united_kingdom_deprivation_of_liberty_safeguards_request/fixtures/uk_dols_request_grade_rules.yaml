@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a76f82b1-b42c-5132-9f18-ff93d225f45c"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "uk-mca-dols"
+  points: 1
+  band: "dols-not-triggered-review-restrictions"
+  category: "criterion"
+  description: "Sample grading rule"
+  ukDolsRequestGradeId: "fd4063f8-d3d3-54d0-871c-67dd121de72d"

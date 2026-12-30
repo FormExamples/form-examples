@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1554168f-ee04-54ea-b44e-7022d8c19f85"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  qualifyingFamilyRelationship: "yes"
+  seriousHealthCondition: "yes"
+  careNeededFromEmployee: "yes"
+  leaveSchedule: "continuous"
+  clinicalNotes: "4 weeks post-op care."
+  patientId: "3da5d8a1-eb80-56e0-8b65-3417a0fb537f"
+  clinicianId: null

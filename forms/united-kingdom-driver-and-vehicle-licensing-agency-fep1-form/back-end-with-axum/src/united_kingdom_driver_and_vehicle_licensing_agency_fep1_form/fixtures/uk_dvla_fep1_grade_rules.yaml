@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0c22f0a8-7fdb-55d8-b036-f8200267b4db"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "dvla-fep1"
+  points: 1
+  band: "meets-group-1-standards"
+  category: "criterion"
+  description: "Sample grading rule"
+  ukDvlaFep1GradeId: "bedd58b3-d401-511d-9996-e1a25dfbcc9d"

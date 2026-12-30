@@ -1,0 +1,65 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: ssi_surveillance
+
+syntax = "proto3";
+
+package form_examples.surgical_site_infection_surveillance;
+
+enum SsiSurveillanceStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum SsiSurveillanceCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INFECTION_CONTROL = 1;  // infection-control
+  CARESETTING_SURGICAL_WARD = 2;  // surgical-ward
+  CARESETTING_OUTPATIENT = 3;  // outpatient
+}
+
+enum SsiSurveillancePurulentDrainageEnum {
+  PURULENTDRAINAGE_UNSPECIFIED = 0;
+  PURULENTDRAINAGE_YES = 1;  // yes
+  PURULENTDRAINAGE_NO = 2;  // no
+}
+
+enum SsiSurveillancePositiveMicrobiologyEnum {
+  POSITIVEMICROBIOLOGY_UNSPECIFIED = 0;
+  POSITIVEMICROBIOLOGY_YES = 1;  // yes
+  POSITIVEMICROBIOLOGY_NO = 2;  // no
+}
+
+enum SsiSurveillanceDeepOrOrganInvolvementEnum {
+  DEEPORORGANINVOLVEMENT_UNSPECIFIED = 0;
+  DEEPORORGANINVOLVEMENT_NONE = 1;  // none
+  DEEPORORGANINVOLVEMENT_SUPERFICIAL_ONLY = 2;  // superficial-only
+  DEEPORORGANINVOLVEMENT_DEEP_INCISIONAL = 3;  // deep-incisional
+  DEEPORORGANINVOLVEMENT_ORGAN_SPACE = 4;  // organ-space
+}
+
+enum SsiSurveillanceProstheticImplantPresentEnum {
+  PROSTHETICIMPLANTPRESENT_UNSPECIFIED = 0;
+  PROSTHETICIMPLANTPRESENT_YES = 1;  // yes
+  PROSTHETICIMPLANTPRESENT_NO = 2;  // no
+}
+
+message SsiSurveillance {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  SsiSurveillanceStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  SsiSurveillanceCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  SsiSurveillancePurulentDrainageEnum purulent_drainage = 11;  // VARCHAR(5)
+  SsiSurveillancePositiveMicrobiologyEnum positive_microbiology = 12;  // VARCHAR(5)
+  SsiSurveillanceDeepOrOrganInvolvementEnum deep_or_organ_involvement = 13;  // VARCHAR(20)
+  SsiSurveillanceProstheticImplantPresentEnum prosthetic_implant_present = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

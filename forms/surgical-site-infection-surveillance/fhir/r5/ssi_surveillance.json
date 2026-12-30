@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "79ccbd1b-88f7-5d3f-b13f-466a54ccd0d1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Surgical Site Infection Surveillance"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/c1c7e527-6877-59e0-8ae5-c2c6c696f1b4"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

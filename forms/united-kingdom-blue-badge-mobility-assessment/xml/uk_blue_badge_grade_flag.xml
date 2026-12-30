@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_blue_badge_grade_flag SYSTEM "uk_blue_badge_grade_flag.dtd">
+<uk_blue_badge_grade_flag xmlns="https://formexamples.github.io/united-kingdom-blue-badge-mobility-assessment/xml">
+<id>3ced8aa4-0cb8-5533-a0be-eef7271d9d5c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_blue_badge_grade_id>cc1496ed-9dda-5e5d-9b0f-4ea055b0eff9</uk_blue_badge_grade_id>
+<flag_id>183d6616-a9d3-5f22-bbcb-ea89f11d3d46</flag_id>
+<category>hidden-disability-evidence</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</uk_blue_badge_grade_flag>

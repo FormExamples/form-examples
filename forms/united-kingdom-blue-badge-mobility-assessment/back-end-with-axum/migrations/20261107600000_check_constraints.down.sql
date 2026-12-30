@@ -1,0 +1,14 @@
+ALTER TABLE "uk_blue_badge_grade_flags" DROP CONSTRAINT IF EXISTS "uk_blue_badge_grade_flags_priority_check";
+ALTER TABLE "uk_blue_badge_grade_flags" DROP CONSTRAINT IF EXISTS "uk_blue_badge_grade_flags_category_check";
+ALTER TABLE "uk_blue_badge_grade_rules" DROP CONSTRAINT IF EXISTS "uk_blue_badge_grade_rules_band_check";
+ALTER TABLE "uk_blue_badge_grade_rules" DROP CONSTRAINT IF EXISTS "uk_blue_badge_grade_rules_instrument_check";
+ALTER TABLE "uk_blue_badge_grades" DROP CONSTRAINT IF EXISTS "uk_blue_badge_grades_risk_band_check";
+ALTER TABLE "uk_blue_badges" DROP CONSTRAINT IF EXISTS "uk_blue_badges_enduring_three_years_check";
+ALTER TABLE "uk_blue_badges" DROP CONSTRAINT IF EXISTS "uk_blue_badges_non_visible_disability_check";
+ALTER TABLE "uk_blue_badges" DROP CONSTRAINT IF EXISTS "uk_blue_badges_walking_difficulty_check";
+ALTER TABLE "uk_blue_badges" DROP CONSTRAINT IF EXISTS "uk_blue_badges_automatic_eligibility_check";
+ALTER TABLE "uk_blue_badges" DROP CONSTRAINT IF EXISTS "uk_blue_badges_care_setting_check";
+ALTER TABLE "uk_blue_badges" DROP CONSTRAINT IF EXISTS "uk_blue_badges_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

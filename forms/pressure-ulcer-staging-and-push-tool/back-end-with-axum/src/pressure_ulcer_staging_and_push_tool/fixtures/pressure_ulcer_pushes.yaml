@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ad559350-3882-5d83-8260-8b7d3c62a734"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "tissue-viability"
+  npiapStage: "category-1"
+  lengthXWidth: "1"
+  exudateAmount: "0"
+  tissueType: "1"
+  clinicalNotes: "Healing."
+  patientId: "5581bafe-dc62-5f66-8280-6056fd4263b0"
+  clinicianId: null

@@ -1,0 +1,64 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: us_fmla_wh380f
+
+syntax = "proto3";
+
+package form_examples.united_states_fmla_family_care_certification_wh_380_f;
+
+enum UsFmlaWh380fStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UsFmlaWh380fCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_SPECIALTY_CLINIC = 2;  // specialty-clinic
+  CARESETTING_HOSPITAL_DISCHARGE = 3;  // hospital-discharge
+}
+
+enum UsFmlaWh380fQualifyingFamilyRelationshipEnum {
+  QUALIFYINGFAMILYRELATIONSHIP_UNSPECIFIED = 0;
+  QUALIFYINGFAMILYRELATIONSHIP_YES = 1;  // yes
+  QUALIFYINGFAMILYRELATIONSHIP_NO = 2;  // no
+}
+
+enum UsFmlaWh380fSeriousHealthConditionEnum {
+  SERIOUSHEALTHCONDITION_UNSPECIFIED = 0;
+  SERIOUSHEALTHCONDITION_YES = 1;  // yes
+  SERIOUSHEALTHCONDITION_NO = 2;  // no
+}
+
+enum UsFmlaWh380fCareNeededFromEmployeeEnum {
+  CARENEEDEDFROMEMPLOYEE_UNSPECIFIED = 0;
+  CARENEEDEDFROMEMPLOYEE_YES = 1;  // yes
+  CARENEEDEDFROMEMPLOYEE_NO = 2;  // no
+}
+
+enum UsFmlaWh380fLeaveScheduleEnum {
+  LEAVESCHEDULE_UNSPECIFIED = 0;
+  LEAVESCHEDULE_CONTINUOUS = 1;  // continuous
+  LEAVESCHEDULE_INTERMITTENT_OR_REDUCED = 2;  // intermittent-or-reduced
+  LEAVESCHEDULE_NONE_NEEDED = 3;  // none-needed
+}
+
+message UsFmlaWh380f {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UsFmlaWh380fStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UsFmlaWh380fCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UsFmlaWh380fQualifyingFamilyRelationshipEnum qualifying_family_relationship = 11;  // VARCHAR(5)
+  UsFmlaWh380fSeriousHealthConditionEnum serious_health_condition = 12;  // VARCHAR(5)
+  UsFmlaWh380fCareNeededFromEmployeeEnum care_needed_from_employee = 13;  // VARCHAR(5)
+  UsFmlaWh380fLeaveScheduleEnum leave_schedule = 14;  // VARCHAR(25)
+  string clinical_notes = 15;  // TEXT
+}

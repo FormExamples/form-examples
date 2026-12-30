@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_vaers_report_grade_rule SYSTEM "us_vaers_report_grade_rule.dtd">
+<us_vaers_report_grade_rule xmlns="https://formexamples.github.io/united-states-vaers-vaccine-adverse-event-report/xml">
+<id>ec3251a1-d1c9-59b8-bc6b-984109f9e193</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_vaers_report_grade_id>7cff26c9-c447-537c-9d8c-244c11004ab2</us_vaers_report_grade_id>
+<rule_id>f727a77b-6f1d-596c-bc38-a19ab0f533dd</rule_id>
+<instrument>us-cdc-vaers</instrument>
+<points>1</points>
+<band>non-serious-local-reaction</band>
+<category>General</category>
+<description>Example text.</description>
+</us_vaers_report_grade_rule>

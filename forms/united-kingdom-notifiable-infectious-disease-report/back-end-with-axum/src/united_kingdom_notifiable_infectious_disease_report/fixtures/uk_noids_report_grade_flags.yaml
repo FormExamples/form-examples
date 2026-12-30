@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f8fe6761-f384-5af1-a517-af4273b81155"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "urgent-hpt-telephone"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ukNoidsReportGradeId: "780a956b-1f15-5ddf-8a40-2e716a2f5713"

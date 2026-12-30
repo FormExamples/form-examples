@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_noids_report_grade SYSTEM "uk_noids_report_grade.dtd">
+<uk_noids_report_grade xmlns="https://formexamples.github.io/united-kingdom-notifiable-infectious-disease-report/xml">
+<id>bcd3542e-4283-57d7-a090-0ef5975e93f9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_noids_report_id>6bdfa998-7166-5dda-a17e-444ff9bd6edd</uk_noids_report_id>
+<score>5</score>
+<risk_band>not-statutorily-notifiable</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</uk_noids_report_grade>

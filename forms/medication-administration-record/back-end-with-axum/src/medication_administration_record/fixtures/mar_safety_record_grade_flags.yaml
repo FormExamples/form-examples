@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "20ccfdb1-09a6-503c-b14b-ab475e81a7da"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "omitted-critical-medicine"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  marSafetyRecordGradeId: "85531979-c939-5308-ac0b-bd329c126398"

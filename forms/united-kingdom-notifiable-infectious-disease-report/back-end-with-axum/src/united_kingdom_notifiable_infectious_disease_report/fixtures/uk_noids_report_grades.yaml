@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "780a956b-1f15-5ddf-8a40-2e716a2f5713"
+  deletedAt: null
+  score: 0
+  riskBand: "not-statutorily-notifiable"
+  recommendedAction: "Routine care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ukNoidsReportId: "fed10ff6-9af4-5e51-935f-bde4b02fa852"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "a991de3c-50b3-54c6-9b46-9fb8c882342f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:pressure-ulcer-staging-and-push-tool",
+          "code": "grading-additional-flag",
+          "display": "reportable-pressure-injury"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:pressure-ulcer-staging-and-push-tool:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/626fe244-d957-520b-902c-0e6223ca6aa7"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

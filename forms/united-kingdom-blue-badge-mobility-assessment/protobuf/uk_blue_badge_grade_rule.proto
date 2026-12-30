@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_blue_badge_grade_rule
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_blue_badge_mobility_assessment;
+
+enum UkBlueBadgeGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_UK_DFT_BLUE_BADGE = 1;  // uk-dft-blue-badge
+}
+
+enum UkBlueBadgeGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_ELIGIBLE_FOR_BLUE_BADGE = 1;  // eligible-for-blue-badge
+  BAND_EXPERT_MOBILITY_ASSESSMENT_NEEDED = 2;  // expert-mobility-assessment-needed
+  BAND_DOES_NOT_MEET_CRITERIA = 3;  // does-not-meet-criteria
+}
+
+message UkBlueBadgeGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string uk_blue_badge_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  UkBlueBadgeGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  UkBlueBadgeGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

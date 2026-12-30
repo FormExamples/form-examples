@@ -1,0 +1,66 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mar_safety_record
+
+syntax = "proto3";
+
+package form_examples.medication_administration_record;
+
+enum MarSafetyRecordStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MarSafetyRecordCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INPATIENT_WARD = 1;  // inpatient-ward
+  CARESETTING_ICU = 2;  // icu
+  CARESETTING_EMERGENCY = 3;  // emergency
+  CARESETTING_CARE_HOME = 4;  // care-home
+}
+
+enum MarSafetyRecordFiveRightsVerifiedEnum {
+  FIVERIGHTSVERIFIED_UNSPECIFIED = 0;
+  FIVERIGHTSVERIFIED_YES = 1;  // yes
+  FIVERIGHTSVERIFIED_NO = 2;  // no
+}
+
+enum MarSafetyRecordAllergyCheckedEnum {
+  ALLERGYCHECKED_UNSPECIFIED = 0;
+  ALLERGYCHECKED_YES = 1;  // yes
+  ALLERGYCHECKED_NO = 2;  // no
+}
+
+enum MarSafetyRecordHighAlertDoubleCheckedEnum {
+  HIGHALERTDOUBLECHECKED_UNSPECIFIED = 0;
+  HIGHALERTDOUBLECHECKED_NOT_APPLICABLE = 1;  // not-applicable
+  HIGHALERTDOUBLECHECKED_DOUBLE_CHECKED = 2;  // double-checked
+  HIGHALERTDOUBLECHECKED_MISSING_DOUBLE_CHECK = 3;  // missing-double-check
+}
+
+enum MarSafetyRecordAdministrationStatusEnum {
+  ADMINISTRATIONSTATUS_UNSPECIFIED = 0;
+  ADMINISTRATIONSTATUS_GIVEN_ON_TIME = 1;  // given-on-time
+  ADMINISTRATIONSTATUS_WITHHELD_CLINICAL_REASON = 2;  // withheld-clinical-reason
+  ADMINISTRATIONSTATUS_OMITTED_CRITICAL_DOSE = 3;  // omitted-critical-dose
+}
+
+message MarSafetyRecord {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MarSafetyRecordStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MarSafetyRecordCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  MarSafetyRecordFiveRightsVerifiedEnum five_rights_verified = 11;  // VARCHAR(5)
+  MarSafetyRecordAllergyCheckedEnum allergy_checked = 12;  // VARCHAR(5)
+  MarSafetyRecordHighAlertDoubleCheckedEnum high_alert_double_checked = 13;  // VARCHAR(25)
+  MarSafetyRecordAdministrationStatusEnum administration_status = 14;  // VARCHAR(30)
+  string clinical_notes = 15;  // TEXT
+}

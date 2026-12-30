@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mar_safety_record_grade_flag SYSTEM "mar_safety_record_grade_flag.dtd">
+<mar_safety_record_grade_flag xmlns="https://formexamples.github.io/medication-administration-record/xml">
+<id>f3bc21d8-52b1-5ebb-8daa-9acae1a7e1b5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mar_safety_record_grade_id>f0250fc8-f1f3-5722-abb4-fd141d02499e</mar_safety_record_grade_id>
+<flag_id>bc507515-9140-5420-aa2a-eb72363ecda7</flag_id>
+<category>omitted-critical-medicine</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</mar_safety_record_grade_flag>

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e70e268e-5500-52da-a83a-f059406df364"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "statutory-seizure-bar"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ukDvlaFep1GradeId: "bedd58b3-d401-511d-9996-e1a25dfbcc9d"

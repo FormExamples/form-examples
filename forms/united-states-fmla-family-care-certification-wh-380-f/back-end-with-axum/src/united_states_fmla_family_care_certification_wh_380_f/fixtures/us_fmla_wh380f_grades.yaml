@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "bb1caf86-dfdd-5517-aeba-9f93f334597a"
+  deletedAt: null
+  score: 6
+  riskBand: "certified-family-fmla-leave"
+  recommendedAction: "Issue signed WH-380-F."
+  gradedAt: "2026-01-01T00:00:00Z"
+  usFmlaWh380fId: "1554168f-ee04-54ea-b44e-7022d8c19f85"
+  provisional: false
+  missingItems: []

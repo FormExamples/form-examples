@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_fmla_wh380f SYSTEM "us_fmla_wh380f.dtd">
+<us_fmla_wh380f xmlns="https://formexamples.github.io/united-states-fmla-family-care-certification-wh-380-f/xml">
+<id>02de391c-8348-5809-85c2-13ad491bce95</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>e16cb8a0-a0fa-5100-9f8d-807e34a4b204</patient_id>
+<clinician_id>1f882be8-f89c-50c8-a459-d485ed10579d</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<qualifying_family_relationship>yes</qualifying_family_relationship>
+<serious_health_condition>yes</serious_health_condition>
+<care_needed_from_employee>yes</care_needed_from_employee>
+<leave_schedule>continuous</leave_schedule>
+<clinical_notes>Example text.</clinical_notes>
+</us_fmla_wh380f>

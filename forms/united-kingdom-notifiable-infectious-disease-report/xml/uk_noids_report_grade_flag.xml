@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_noids_report_grade_flag SYSTEM "uk_noids_report_grade_flag.dtd">
+<uk_noids_report_grade_flag xmlns="https://formexamples.github.io/united-kingdom-notifiable-infectious-disease-report/xml">
+<id>bc96f7ba-141d-5b1b-85b4-3f7c331abe57</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_noids_report_grade_id>bcd3542e-4283-57d7-a090-0ef5975e93f9</uk_noids_report_grade_id>
+<flag_id>5055668d-92ac-5abf-bc89-ea7843f260b3</flag_id>
+<category>urgent-hpt-telephone</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</uk_noids_report_grade_flag>

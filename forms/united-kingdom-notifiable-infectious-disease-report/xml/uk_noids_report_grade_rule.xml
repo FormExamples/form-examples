@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_noids_report_grade_rule SYSTEM "uk_noids_report_grade_rule.dtd">
+<uk_noids_report_grade_rule xmlns="https://formexamples.github.io/united-kingdom-notifiable-infectious-disease-report/xml">
+<id>2a5a1494-f3f8-5b8a-aed1-9a1d961908be</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_noids_report_grade_id>bcd3542e-4283-57d7-a090-0ef5975e93f9</uk_noids_report_grade_id>
+<rule_id>881e0ddd-923b-5342-8195-fa8ff6c440a7</rule_id>
+<instrument>ukhsa-noids</instrument>
+<points>1</points>
+<band>not-statutorily-notifiable</band>
+<category>General</category>
+<description>Example text.</description>
+</uk_noids_report_grade_rule>

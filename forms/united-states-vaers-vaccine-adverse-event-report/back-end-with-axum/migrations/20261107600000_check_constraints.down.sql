@@ -1,0 +1,14 @@
+ALTER TABLE "us_vaers_report_grade_flags" DROP CONSTRAINT IF EXISTS "us_vaers_report_grade_flags_priority_check";
+ALTER TABLE "us_vaers_report_grade_flags" DROP CONSTRAINT IF EXISTS "us_vaers_report_grade_flags_category_check";
+ALTER TABLE "us_vaers_report_grade_rules" DROP CONSTRAINT IF EXISTS "us_vaers_report_grade_rules_band_check";
+ALTER TABLE "us_vaers_report_grade_rules" DROP CONSTRAINT IF EXISTS "us_vaers_report_grade_rules_instrument_check";
+ALTER TABLE "us_vaers_report_grades" DROP CONSTRAINT IF EXISTS "us_vaers_report_grades_risk_band_check";
+ALTER TABLE "us_vaers_reports" DROP CONSTRAINT IF EXISTS "us_vaers_reports_vaccine_lot_recorded_check";
+ALTER TABLE "us_vaers_reports" DROP CONSTRAINT IF EXISTS "us_vaers_reports_er_or_doctor_visit_check";
+ALTER TABLE "us_vaers_reports" DROP CONSTRAINT IF EXISTS "us_vaers_reports_hospitalization_or_disability_check";
+ALTER TABLE "us_vaers_reports" DROP CONSTRAINT IF EXISTS "us_vaers_reports_life_threatening_or_death_check";
+ALTER TABLE "us_vaers_reports" DROP CONSTRAINT IF EXISTS "us_vaers_reports_care_setting_check";
+ALTER TABLE "us_vaers_reports" DROP CONSTRAINT IF EXISTS "us_vaers_reports_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

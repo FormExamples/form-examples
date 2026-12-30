@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "419a4473-d928-5142-bc7c-f3e52c0883ff"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "cdc-nhsn-ssi"
+  points: 1
+  band: "no-ssi-identified"
+  category: "criterion"
+  description: "Sample grading rule"
+  ssiSurveillanceGradeId: "681eec18-2385-596a-8e3b-727f2b63c193"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dols_request_grade_rule SYSTEM "uk_dols_request_grade_rule.dtd">
+<uk_dols_request_grade_rule xmlns="https://formexamples.github.io/united-kingdom-deprivation-of-liberty-safeguards-request/xml">
+<id>571e3346-c1c6-5918-8309-dbe41ad8f17b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_dols_request_grade_id>8abf4b15-cebc-52ee-9660-5da4721f17fe</uk_dols_request_grade_id>
+<rule_id>0879329c-0d6a-5956-95ec-7b56226683cc</rule_id>
+<instrument>uk-mca-dols</instrument>
+<points>1</points>
+<band>dols-not-triggered-review-restrictions</band>
+<category>General</category>
+<description>Example text.</description>
+</uk_dols_request_grade_rule>

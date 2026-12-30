@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mar_safety_record_grade_rule
+
+syntax = "proto3";
+
+package form_examples.medication_administration_record;
+
+enum MarSafetyRecordGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_INPATIENT_MAR = 1;  // inpatient-mar
+}
+
+enum MarSafetyRecordGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_SAFE_ADMINISTRATION_COMPLETE = 1;  // safe-administration-complete
+  BAND_SAFETY_CHECK_GAP_HOLD = 2;  // safety-check-gap-hold
+  BAND_CRITICAL_MEDICATION_SAFETY_STOP = 3;  // critical-medication-safety-stop
+}
+
+message MarSafetyRecordGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string mar_safety_record_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  MarSafetyRecordGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  MarSafetyRecordGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

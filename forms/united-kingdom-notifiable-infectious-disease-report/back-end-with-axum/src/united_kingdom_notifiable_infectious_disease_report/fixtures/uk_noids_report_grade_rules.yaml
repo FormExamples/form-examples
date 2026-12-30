@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5e4498f6-7651-51e3-a30f-bdc7ea1e4ef7"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "ukhsa-noids"
+  points: 1
+  band: "not-statutorily-notifiable"
+  category: "criterion"
+  description: "Sample grading rule"
+  ukNoidsReportGradeId: "780a956b-1f15-5ddf-8a40-2e716a2f5713"

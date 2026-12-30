@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "859d16ca-767d-5b20-82ec-0cd8777a029a"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "push-3-0"
+  points: 1
+  band: "mild-or-healing-wound"
+  category: "criterion"
+  description: "Sample grading rule"
+  pressureUlcerPushGradeId: "37420e5d-579d-5848-8f2c-936589c012ee"

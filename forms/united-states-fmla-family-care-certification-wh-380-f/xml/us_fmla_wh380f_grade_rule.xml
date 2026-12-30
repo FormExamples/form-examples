@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_fmla_wh380f_grade_rule SYSTEM "us_fmla_wh380f_grade_rule.dtd">
+<us_fmla_wh380f_grade_rule xmlns="https://formexamples.github.io/united-states-fmla-family-care-certification-wh-380-f/xml">
+<id>b195e206-f7d7-5ad7-b200-d98ae12a06e4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_fmla_wh380f_grade_id>696e58d8-5ccd-55e7-8010-2101f1923123</us_fmla_wh380f_grade_id>
+<rule_id>6655bf7e-42dc-54f9-95f7-5d52f517aaba</rule_id>
+<instrument>us-dol-wh-380-f</instrument>
+<points>1</points>
+<band>certified-family-fmla-leave</band>
+<category>General</category>
+<description>Example text.</description>
+</us_fmla_wh380f_grade_rule>

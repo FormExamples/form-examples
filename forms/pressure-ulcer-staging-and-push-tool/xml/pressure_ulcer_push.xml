@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pressure_ulcer_push SYSTEM "pressure_ulcer_push.dtd">
+<pressure_ulcer_push xmlns="https://formexamples.github.io/pressure-ulcer-staging-and-push-tool/xml">
+<id>11abeb7b-5515-5f88-b90e-e74ef4408ca6</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>626fe244-d957-520b-902c-0e6223ca6aa7</patient_id>
+<clinician_id>70368cd4-ee4b-535b-b5f7-ccdec07aa8ff</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>tissue-viability</care_setting>
+<npiap_stage>category-1</npiap_stage>
+<length_x_width>0</length_x_width>
+<exudate_amount>0</exudate_amount>
+<tissue_type>0</tissue_type>
+<clinical_notes>Example text.</clinical_notes>
+</pressure_ulcer_push>

@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "3ced8aa4-0cb8-5533-a0be-eef7271d9d5c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:united-kingdom-blue-badge-mobility-assessment",
+          "code": "grading-additional-flag",
+          "display": "hidden-disability-evidence"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:united-kingdom-blue-badge-mobility-assessment:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/ceb2eeab-8185-561b-a999-b1a1157430e1"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "37420e5d-579d-5848-8f2c-936589c012ee"
+  deletedAt: null
+  score: 2
+  riskBand: "mild-or-healing-wound"
+  recommendedAction: "Maintain offloading."
+  gradedAt: "2026-01-01T00:00:00Z"
+  pressureUlcerPushId: "ad559350-3882-5d83-8260-8b7d3c62a734"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "8abf4b15-cebc-52ee-9660-5da4721f17fe",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/b8181e33-db22-50ca-9708-82af3d7ceae4"
+  },
+  "encounter": {
+    "reference": "Encounter/a3544289-90a6-5a59-ba97-87259e9b3a11"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United Kingdom Deprivation Of Liberty Safeguards Request grading result",
+  "summary": "Score: 5; Risk Band: dols-not-triggered-review-restrictions; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

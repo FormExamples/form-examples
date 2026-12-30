@@ -1,0 +1,14 @@
+ALTER TABLE "ssi_surveillance_grade_flags" DROP CONSTRAINT IF EXISTS "ssi_surveillance_grade_flags_priority_check";
+ALTER TABLE "ssi_surveillance_grade_flags" DROP CONSTRAINT IF EXISTS "ssi_surveillance_grade_flags_category_check";
+ALTER TABLE "ssi_surveillance_grade_rules" DROP CONSTRAINT IF EXISTS "ssi_surveillance_grade_rules_band_check";
+ALTER TABLE "ssi_surveillance_grade_rules" DROP CONSTRAINT IF EXISTS "ssi_surveillance_grade_rules_instrument_check";
+ALTER TABLE "ssi_surveillance_grades" DROP CONSTRAINT IF EXISTS "ssi_surveillance_grades_risk_band_check";
+ALTER TABLE "ssi_surveillances" DROP CONSTRAINT IF EXISTS "ssi_surveillances_prosthetic_implant_present_check";
+ALTER TABLE "ssi_surveillances" DROP CONSTRAINT IF EXISTS "ssi_surveillances_deep_or_organ_involvement_check";
+ALTER TABLE "ssi_surveillances" DROP CONSTRAINT IF EXISTS "ssi_surveillances_positive_microbiology_check";
+ALTER TABLE "ssi_surveillances" DROP CONSTRAINT IF EXISTS "ssi_surveillances_purulent_drainage_check";
+ALTER TABLE "ssi_surveillances" DROP CONSTRAINT IF EXISTS "ssi_surveillances_care_setting_check";
+ALTER TABLE "ssi_surveillances" DROP CONSTRAINT IF EXISTS "ssi_surveillances_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

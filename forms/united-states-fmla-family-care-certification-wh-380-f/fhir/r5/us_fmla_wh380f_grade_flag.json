@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "edd4367c-e1a7-51ef-9e40-4959424d3fbe",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:united-states-fmla-family-care-certification-wh-380-f",
+          "code": "grading-additional-flag",
+          "display": "gina-privacy-reminder"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:united-states-fmla-family-care-certification-wh-380-f:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/e16cb8a0-a0fa-5100-9f8d-807e34a4b204"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,65 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_dvla_fep1
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_driver_and_vehicle_licensing_agency_fep1_form;
+
+enum UkDvlaFep1StatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UkDvlaFep1CareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_NEUROLOGY = 1;  // neurology
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_EMERGENCY = 3;  // emergency
+}
+
+enum UkDvlaFep1LicenceGroupEnum {
+  LICENCEGROUP_UNSPECIFIED = 0;
+  LICENCEGROUP_GROUP_1 = 1;  // group-1
+  LICENCEGROUP_GROUP_2 = 2;  // group-2
+}
+
+enum UkDvlaFep1SeizureHistoryEnum {
+  SEIZUREHISTORY_UNSPECIFIED = 0;
+  SEIZUREHISTORY_SEIZURE_FREE_OVER_12M = 1;  // seizure-free-over-12m
+  SEIZUREHISTORY_ASLEEP_ONLY_PATTERN_OVER_1Y = 2;  // asleep-only-pattern-over-1y
+  SEIZUREHISTORY_FIRST_UNPROVOKED_UNDER_6M = 3;  // first-unprovoked-under-6m
+  SEIZUREHISTORY_ESTABLISHED_EPILEPSY_SEIZURE_UNDER_12M = 4;  // established-epilepsy-seizure-under-12m
+}
+
+enum UkDvlaFep1MedicationWithdrawalActiveEnum {
+  MEDICATIONWITHDRAWALACTIVE_UNSPECIFIED = 0;
+  MEDICATIONWITHDRAWALACTIVE_YES = 1;  // yes
+  MEDICATIONWITHDRAWALACTIVE_NO = 2;  // no
+}
+
+enum UkDvlaFep1StructuralBrainLesionEnum {
+  STRUCTURALBRAINLESION_UNSPECIFIED = 0;
+  STRUCTURALBRAINLESION_YES = 1;  // yes
+  STRUCTURALBRAINLESION_NO = 2;  // no
+}
+
+message UkDvlaFep1 {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UkDvlaFep1StatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UkDvlaFep1CareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UkDvlaFep1LicenceGroupEnum licence_group = 11;  // VARCHAR(10)
+  UkDvlaFep1SeizureHistoryEnum seizure_history = 12;  // VARCHAR(45)
+  UkDvlaFep1MedicationWithdrawalActiveEnum medication_withdrawal_active = 13;  // VARCHAR(5)
+  UkDvlaFep1StructuralBrainLesionEnum structural_brain_lesion = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

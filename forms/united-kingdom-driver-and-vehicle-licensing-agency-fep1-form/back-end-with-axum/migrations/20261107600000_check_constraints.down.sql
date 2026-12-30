@@ -1,0 +1,14 @@
+ALTER TABLE "uk_dvla_fep1_grade_flags" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1_grade_flags_priority_check";
+ALTER TABLE "uk_dvla_fep1_grade_flags" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1_grade_flags_category_check";
+ALTER TABLE "uk_dvla_fep1_grade_rules" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1_grade_rules_band_check";
+ALTER TABLE "uk_dvla_fep1_grade_rules" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1_grade_rules_instrument_check";
+ALTER TABLE "uk_dvla_fep1_grades" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1_grades_risk_band_check";
+ALTER TABLE "uk_dvla_fep1s" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1s_structural_brain_lesion_check";
+ALTER TABLE "uk_dvla_fep1s" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1s_medication_withdrawal_active_check";
+ALTER TABLE "uk_dvla_fep1s" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1s_seizure_history_check";
+ALTER TABLE "uk_dvla_fep1s" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1s_licence_group_check";
+ALTER TABLE "uk_dvla_fep1s" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1s_care_setting_check";
+ALTER TABLE "uk_dvla_fep1s" DROP CONSTRAINT IF EXISTS "uk_dvla_fep1s_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

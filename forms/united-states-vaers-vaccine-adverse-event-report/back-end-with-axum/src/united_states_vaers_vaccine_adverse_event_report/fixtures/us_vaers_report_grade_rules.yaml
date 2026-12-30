@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "00266a02-f76c-5189-bb36-7be9c3b45bf1"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "us-cdc-vaers"
+  points: 1
+  band: "non-serious-local-reaction"
+  category: "criterion"
+  description: "Sample grading rule"
+  usVaersReportGradeId: "eb363cf8-d95d-503c-b4d4-225aeb4df376"

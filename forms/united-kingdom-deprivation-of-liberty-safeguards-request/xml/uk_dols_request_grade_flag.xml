@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dols_request_grade_flag SYSTEM "uk_dols_request_grade_flag.dtd">
+<uk_dols_request_grade_flag xmlns="https://formexamples.github.io/united-kingdom-deprivation-of-liberty-safeguards-request/xml">
+<id>8ddbdbd3-51f2-5bdd-9dec-bf22454d886f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_dols_request_grade_id>8abf4b15-cebc-52ee-9660-5da4721f17fe</uk_dols_request_grade_id>
+<flag_id>cfbe367d-86b7-5ced-bd6b-9533fb6f93a6</flag_id>
+<category>seven-day-statutory-clock</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</uk_dols_request_grade_flag>

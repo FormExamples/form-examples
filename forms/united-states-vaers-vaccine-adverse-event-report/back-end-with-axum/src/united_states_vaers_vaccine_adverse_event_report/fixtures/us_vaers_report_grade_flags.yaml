@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0528901a-4b46-5fee-b6c0-72a95dd6a560"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "statutory-serious-aefi"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  usVaersReportGradeId: "eb363cf8-d95d-503c-b4d4-225aeb4df376"

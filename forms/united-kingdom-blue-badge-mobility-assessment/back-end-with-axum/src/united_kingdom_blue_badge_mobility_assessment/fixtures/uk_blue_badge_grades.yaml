@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b4722a37-4ee4-5c85-9e72-ec10476bbde8"
+  deletedAt: null
+  score: 7
+  riskBand: "eligible-for-blue-badge"
+  recommendedAction: "Issue 3-year Blue Badge."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ukBlueBadgeId: "cdba693d-207b-5c26-b449-1cf9acff0b9c"
+  provisional: false
+  missingItems: []

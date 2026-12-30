@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "37797d78-b8ce-515f-b63d-8c125dcb2f7d"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "acute-hospital"
+  lacksCapacityForCare: "no"
+  continuousSupervision: "no"
+  notFreeToLeave: "no"
+  alreadyDeprivedUrgent: "no"
+  clinicalNotes: "Not triggered."
+  patientId: "31aee4b1-5b9b-57fa-85ef-2783f7c4cd17"
+  clinicianId: null

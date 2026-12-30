@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "7cff26c9-c447-537c-9d8c-244c11004ab2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/03f9f67e-fba9-57d6-8d3e-7c971c62f966"
+  },
+  "encounter": {
+    "reference": "Encounter/f17b80d8-f303-58b8-aab5-b9b7254db804"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United States Vaers Vaccine Adverse Event Report grading result",
+  "summary": "Score: 5; Risk Band: non-serious-local-reaction; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

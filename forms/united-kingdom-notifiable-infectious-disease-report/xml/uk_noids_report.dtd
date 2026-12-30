@@ -1,0 +1,16 @@
+<!ELEMENT uk_noids_report (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,disease_urgency,high_risk_setting,isolation_implemented,clinical_notes)>
+<!ATTLIST uk_noids_report xmlns CDATA #FIXED "https://formexamples.github.io/united-kingdom-notifiable-infectious-disease-report/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT disease_urgency (#PCDATA)>
+<!ELEMENT high_risk_setting (#PCDATA)>
+<!ELEMENT isolation_implemented (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ssi_surveillance SYSTEM "ssi_surveillance.dtd">
+<ssi_surveillance xmlns="https://formexamples.github.io/surgical-site-infection-surveillance/xml">
+<id>79ccbd1b-88f7-5d3f-b13f-466a54ccd0d1</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>c1c7e527-6877-59e0-8ae5-c2c6c696f1b4</patient_id>
+<clinician_id>ce45f21c-077d-585d-94d1-449d1b7d6a21</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>infection-control</care_setting>
+<purulent_drainage>yes</purulent_drainage>
+<positive_microbiology>yes</positive_microbiology>
+<deep_or_organ_involvement>none</deep_or_organ_involvement>
+<prosthetic_implant_present>yes</prosthetic_implant_present>
+<clinical_notes>Example text.</clinical_notes>
+</ssi_surveillance>

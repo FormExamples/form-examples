@@ -1,0 +1,14 @@
+ALTER TABLE "us_fmla_wh380f_grade_flags" DROP CONSTRAINT IF EXISTS "us_fmla_wh380f_grade_flags_priority_check";
+ALTER TABLE "us_fmla_wh380f_grade_flags" DROP CONSTRAINT IF EXISTS "us_fmla_wh380f_grade_flags_category_check";
+ALTER TABLE "us_fmla_wh380f_grade_rules" DROP CONSTRAINT IF EXISTS "us_fmla_wh380f_grade_rules_band_check";
+ALTER TABLE "us_fmla_wh380f_grade_rules" DROP CONSTRAINT IF EXISTS "us_fmla_wh380f_grade_rules_instrument_check";
+ALTER TABLE "us_fmla_wh380f_grades" DROP CONSTRAINT IF EXISTS "us_fmla_wh380f_grades_risk_band_check";
+ALTER TABLE "us_fmla_wh380fs" DROP CONSTRAINT IF EXISTS "us_fmla_wh380fs_leave_schedule_check";
+ALTER TABLE "us_fmla_wh380fs" DROP CONSTRAINT IF EXISTS "us_fmla_wh380fs_care_needed_from_employee_check";
+ALTER TABLE "us_fmla_wh380fs" DROP CONSTRAINT IF EXISTS "us_fmla_wh380fs_serious_health_condition_check";
+ALTER TABLE "us_fmla_wh380fs" DROP CONSTRAINT IF EXISTS "us_fmla_wh380fs_qualifying_family_relationship_check";
+ALTER TABLE "us_fmla_wh380fs" DROP CONSTRAINT IF EXISTS "us_fmla_wh380fs_care_setting_check";
+ALTER TABLE "us_fmla_wh380fs" DROP CONSTRAINT IF EXISTS "us_fmla_wh380fs_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

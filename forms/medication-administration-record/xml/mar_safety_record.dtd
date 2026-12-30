@@ -1,0 +1,17 @@
+<!ELEMENT mar_safety_record (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,five_rights_verified,allergy_checked,high_alert_double_checked,administration_status,clinical_notes)>
+<!ATTLIST mar_safety_record xmlns CDATA #FIXED "https://formexamples.github.io/medication-administration-record/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT five_rights_verified (#PCDATA)>
+<!ELEMENT allergy_checked (#PCDATA)>
+<!ELEMENT high_alert_double_checked (#PCDATA)>
+<!ELEMENT administration_status (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

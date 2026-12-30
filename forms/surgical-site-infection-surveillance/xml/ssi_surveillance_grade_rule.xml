@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ssi_surveillance_grade_rule SYSTEM "ssi_surveillance_grade_rule.dtd">
+<ssi_surveillance_grade_rule xmlns="https://formexamples.github.io/surgical-site-infection-surveillance/xml">
+<id>da2bb033-eeed-50c5-9b8b-dde933549863</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ssi_surveillance_grade_id>100ec783-7839-5082-942c-807216304692</ssi_surveillance_grade_id>
+<rule_id>d00e186e-bd42-521a-a361-d70e60e681e1</rule_id>
+<instrument>cdc-nhsn-ssi</instrument>
+<points>1</points>
+<band>no-ssi-identified</band>
+<category>General</category>
+<description>Example text.</description>
+</ssi_surveillance_grade_rule>

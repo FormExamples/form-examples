@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "cdba693d-207b-5c26-b449-1cf9acff0b9c"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "local-authority"
+  automaticEligibility: "yes"
+  walkingDifficulty: "none"
+  nonVisibleDisability: "no"
+  enduringThreeYears: "yes"
+  clinicalNotes: "Automatic eligibility."
+  patientId: "89e0b923-b795-5dff-9d19-4bde858e0e23"
+  clinicianId: null

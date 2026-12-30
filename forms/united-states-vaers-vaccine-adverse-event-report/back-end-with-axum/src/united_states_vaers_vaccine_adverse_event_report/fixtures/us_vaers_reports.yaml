@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a94acdfa-5fd6-5d52-bec1-11ece050f9ae"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "vaccination-clinic"
+  lifeThreateningOrDeath: "no"
+  hospitalizationOrDisability: "no"
+  erOrDoctorVisit: "no"
+  vaccineLotRecorded: "yes"
+  clinicalNotes: "Mild soreness."
+  patientId: "8e0170e7-0bc9-557c-acb4-cac9e52fa4f9"
+  clinicianId: null

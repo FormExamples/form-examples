@@ -1,0 +1,27 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_blue_badge_grade
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_blue_badge_mobility_assessment;
+
+enum UkBlueBadgeGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_ELIGIBLE_FOR_BLUE_BADGE = 1;  // eligible-for-blue-badge
+  RISKBAND_EXPERT_MOBILITY_ASSESSMENT_NEEDED = 2;  // expert-mobility-assessment-needed
+  RISKBAND_DOES_NOT_MEET_CRITERIA = 3;  // does-not-meet-criteria
+}
+
+message UkBlueBadgeGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string uk_blue_badge_id = 5;  // UUID — uuid
+  int32 score = 6;  // INTEGER
+  UkBlueBadgeGradeRiskBandEnum risk_band = 7;  // VARCHAR(40)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

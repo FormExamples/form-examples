@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "3de5be73-b14d-577d-88b9-dd739ba07a07",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:surgical-site-infection-surveillance",
+          "code": "grading-additional-flag",
+          "display": "prosthetic-infection-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:surgical-site-infection-surveillance:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/c1c7e527-6877-59e0-8ae5-c2c6c696f1b4"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

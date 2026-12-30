@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "fd4063f8-d3d3-54d0-871c-67dd121de72d"
+  deletedAt: null
+  score: 0
+  riskBand: "dols-not-triggered-review-restrictions"
+  recommendedAction: "Document least-restrictive care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ukDolsRequestId: "37797d78-b8ce-515f-b63d-8c125dcb2f7d"
+  provisional: false
+  missingItems: []

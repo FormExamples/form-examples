@@ -1,0 +1,14 @@
+ALTER TABLE "pressure_ulcer_push_grade_flags" DROP CONSTRAINT IF EXISTS "pressure_ulcer_push_grade_flags_priority_check";
+ALTER TABLE "pressure_ulcer_push_grade_flags" DROP CONSTRAINT IF EXISTS "pressure_ulcer_push_grade_flags_category_check";
+ALTER TABLE "pressure_ulcer_push_grade_rules" DROP CONSTRAINT IF EXISTS "pressure_ulcer_push_grade_rules_band_check";
+ALTER TABLE "pressure_ulcer_push_grade_rules" DROP CONSTRAINT IF EXISTS "pressure_ulcer_push_grade_rules_instrument_check";
+ALTER TABLE "pressure_ulcer_push_grades" DROP CONSTRAINT IF EXISTS "pressure_ulcer_push_grades_risk_band_check";
+ALTER TABLE "pressure_ulcer_pushes" DROP CONSTRAINT IF EXISTS "pressure_ulcer_pushes_tissue_type_check";
+ALTER TABLE "pressure_ulcer_pushes" DROP CONSTRAINT IF EXISTS "pressure_ulcer_pushes_exudate_amount_check";
+ALTER TABLE "pressure_ulcer_pushes" DROP CONSTRAINT IF EXISTS "pressure_ulcer_pushes_length_x_width_check";
+ALTER TABLE "pressure_ulcer_pushes" DROP CONSTRAINT IF EXISTS "pressure_ulcer_pushes_npiap_stage_check";
+ALTER TABLE "pressure_ulcer_pushes" DROP CONSTRAINT IF EXISTS "pressure_ulcer_pushes_care_setting_check";
+ALTER TABLE "pressure_ulcer_pushes" DROP CONSTRAINT IF EXISTS "pressure_ulcer_pushes_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

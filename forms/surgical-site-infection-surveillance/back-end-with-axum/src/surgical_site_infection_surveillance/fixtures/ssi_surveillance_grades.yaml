@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "681eec18-2385-596a-8e3b-727f2b63c193"
+  deletedAt: null
+  score: 0
+  riskBand: "no-ssi-identified"
+  recommendedAction: "Routine follow-up."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ssiSurveillanceId: "6d274061-bff9-5186-a8fb-d3e4e0305b3d"
+  provisional: false
+  missingItems: []

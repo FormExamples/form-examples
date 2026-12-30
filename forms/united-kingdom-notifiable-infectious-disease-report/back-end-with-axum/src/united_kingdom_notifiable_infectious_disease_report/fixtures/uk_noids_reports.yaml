@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "fed10ff6-9af4-5e51-935f-bde4b02fa852"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency"
+  diseaseUrgency: "not-notifiable"
+  highRiskSetting: "no"
+  isolationImplemented: "yes"
+  clinicalNotes: "Not notifiable."
+  patientId: "49781ef2-bf39-55d5-858c-1bbe423c7b49"
+  clinicianId: null

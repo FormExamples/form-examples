@@ -1,0 +1,17 @@
+<!ELEMENT uk_dols_request (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,lacks_capacity_for_care,continuous_supervision,not_free_to_leave,already_deprived_urgent,clinical_notes)>
+<!ATTLIST uk_dols_request xmlns CDATA #FIXED "https://formexamples.github.io/united-kingdom-deprivation-of-liberty-safeguards-request/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT lacks_capacity_for_care (#PCDATA)>
+<!ELEMENT continuous_supervision (#PCDATA)>
+<!ELEMENT not_free_to_leave (#PCDATA)>
+<!ELEMENT already_deprived_urgent (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

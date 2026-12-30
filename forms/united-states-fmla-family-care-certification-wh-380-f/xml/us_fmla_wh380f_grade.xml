@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_fmla_wh380f_grade SYSTEM "us_fmla_wh380f_grade.dtd">
+<us_fmla_wh380f_grade xmlns="https://formexamples.github.io/united-states-fmla-family-care-certification-wh-380-f/xml">
+<id>696e58d8-5ccd-55e7-8010-2101f1923123</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_fmla_wh380f_id>02de391c-8348-5809-85c2-13ad491bce95</us_fmla_wh380f_id>
+<score>5</score>
+<risk_band>certified-family-fmla-leave</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</us_fmla_wh380f_grade>

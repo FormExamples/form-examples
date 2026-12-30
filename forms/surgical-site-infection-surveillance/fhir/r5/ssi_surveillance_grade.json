@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "100ec783-7839-5082-942c-807216304692",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/c1c7e527-6877-59e0-8ae5-c2c6c696f1b4"
+  },
+  "encounter": {
+    "reference": "Encounter/79ccbd1b-88f7-5d3f-b13f-466a54ccd0d1"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Surgical Site Infection Surveillance grading result",
+  "summary": "Score: 5; Risk Band: no-ssi-identified; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

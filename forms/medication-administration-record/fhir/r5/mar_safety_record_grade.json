@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "f0250fc8-f1f3-5722-abb4-fd141d02499e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/888e4574-cb81-5007-a165-49b7eac07c47"
+  },
+  "encounter": {
+    "reference": "Encounter/9f1e0574-a84d-5868-9077-3b15938b02e5"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Medication Administration Record grading result",
+  "summary": "Score: 5; Risk Band: safe-administration-complete; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

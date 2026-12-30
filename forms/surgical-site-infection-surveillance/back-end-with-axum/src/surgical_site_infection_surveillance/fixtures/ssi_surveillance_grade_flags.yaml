@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "77e07983-2ddc-53f2-9b31-275067e3c293"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "prosthetic-infection-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ssiSurveillanceGradeId: "681eec18-2385-596a-8e3b-727f2b63c193"

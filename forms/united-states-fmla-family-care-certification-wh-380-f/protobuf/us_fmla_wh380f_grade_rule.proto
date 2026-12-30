@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: us_fmla_wh380f_grade_rule
+
+syntax = "proto3";
+
+package form_examples.united_states_fmla_family_care_certification_wh_380_f;
+
+enum UsFmlaWh380fGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_US_DOL_WH_380_F = 1;  // us-dol-wh-380-f
+}
+
+enum UsFmlaWh380fGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_CERTIFIED_FAMILY_FMLA_LEAVE = 1;  // certified-family-fmla-leave
+  BAND_CLARIFICATION_OR_PARTIAL_CRITERIA = 2;  // clarification-or-partial-criteria
+  BAND_DOES_NOT_MEET_FMLA_CRITERIA = 3;  // does-not-meet-fmla-criteria
+}
+
+message UsFmlaWh380fGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string us_fmla_wh380f_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  UsFmlaWh380fGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  UsFmlaWh380fGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

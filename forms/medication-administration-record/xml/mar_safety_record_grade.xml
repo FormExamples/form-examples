@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mar_safety_record_grade SYSTEM "mar_safety_record_grade.dtd">
+<mar_safety_record_grade xmlns="https://formexamples.github.io/medication-administration-record/xml">
+<id>f0250fc8-f1f3-5722-abb4-fd141d02499e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mar_safety_record_id>9f1e0574-a84d-5868-9077-3b15938b02e5</mar_safety_record_id>
+<score>5</score>
+<risk_band>safe-administration-complete</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</mar_safety_record_grade>

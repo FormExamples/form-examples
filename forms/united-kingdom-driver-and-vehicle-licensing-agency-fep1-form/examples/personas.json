@@ -1,0 +1,272 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for UK DVLA FEP1 Form — Epilepsy & Seizure Fitness to Drive. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "meets-group1-0",
+      "description": "Group 1 seizure-free >12 months on stable ASM.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "neurology"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6601"
+        },
+        "fep": {
+          "licenceGroup": "group-1",
+          "seizureHistory": "seizure-free-over-12m",
+          "medicationWithdrawalActive": "no",
+          "structuralBrainLesion": "no"
+        },
+        "note": {
+          "clinicalNotes": "Seizure-free 3 years on stable lamotrigine."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "meets-group-1-standards",
+        "recommendedAction": "Meets standard Group 1 seizure-free criteria (>= 12 months waking seizure-free) — ensure DVLA has restored entitlement before driving.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "temporary-asm-withdrawal-3",
+      "description": "Group 1 asleep-only pattern undergoing ASM withdrawal -> temporary cessation.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "neurology"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6601"
+        },
+        "fep": {
+          "licenceGroup": "group-1",
+          "seizureHistory": "asleep-only-pattern-over-1y",
+          "medicationWithdrawalActive": "yes",
+          "structuralBrainLesion": "no"
+        },
+        "note": {
+          "clinicalNotes": "Seizure-free 3 years on stable lamotrigine."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "dvla-review-or-temporary-cessation",
+        "recommendedAction": "Temporary driving cessation / DVLA medical review required (ASM withdrawal 6-month rule, Group 2 5/10-year rule, or high-risk lesion) — submit FEP1 and confirm DVLA clearance before resuming.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FEP1-SZ",
+            "instrument": "dvla-fep1",
+            "points": 1,
+            "band": "",
+            "category": "seizures",
+            "description": "Established asleep-only seizure pattern (>1 year) — review DVLA Group 1 concession (+1)."
+          },
+          {
+            "id": "R-FEP1-ASM",
+            "instrument": "dvla-fep1",
+            "points": 2,
+            "band": "",
+            "category": "medication",
+            "description": "ASM withdrawal/change — DVLA advises not driving during withdrawal and for 6 months after (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "first-seizure-6m-bar-4",
+      "description": "Group 1 first unprovoked seizure 2 weeks ago -> MUST NOT DRIVE 6 months.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "neurology"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6601"
+        },
+        "fep": {
+          "licenceGroup": "group-1",
+          "seizureHistory": "first-unprovoked-under-6m",
+          "medicationWithdrawalActive": "no",
+          "structuralBrainLesion": "no"
+        },
+        "note": {
+          "clinicalNotes": "Seizure-free 3 years on stable lamotrigine."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "must-not-drive-notify-dvla",
+        "recommendedAction": "MUST NOT DRIVE — statutory DVLA seizure/epilepsy disqualification applies. Advise patient immediately not to drive, document in medical record, and instruct patient to notify DVLA via Form FEP1.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FEP1-SZ",
+            "instrument": "dvla-fep1",
+            "points": 4,
+            "band": "",
+            "category": "seizures",
+            "description": "First unprovoked seizure within 6 months — statutory 6-month driving bar (+4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FEP1-STOP-001",
+            "category": "statutory-seizure-bar",
+            "priority": "high",
+            "description": "Recent seizure triggers mandatory UK DVLA driving cessation (6 months first unprovoked; 12 months established epilepsy; 5–10 years Group 2).",
+            "suggestedAction": "Document clear verbal and written advice NOT to drive and provide DVLA FEP1 notification instructions."
+          }
+        ]
+      }
+    },
+    {
+      "name": "group2-epilepsy-bar-11",
+      "description": "Group 2 driver with established epilepsy, lesion, and ASM change -> MUST NOT DRIVE + Group 2 bar.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "neurology"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6601"
+        },
+        "fep": {
+          "licenceGroup": "group-2",
+          "seizureHistory": "established-epilepsy-seizure-under-12m",
+          "medicationWithdrawalActive": "yes",
+          "structuralBrainLesion": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Seizure-free 3 years on stable lamotrigine."
+        }
+      },
+      "expected": {
+        "score": 11,
+        "riskBand": "must-not-drive-notify-dvla",
+        "recommendedAction": "MUST NOT DRIVE — statutory DVLA seizure/epilepsy disqualification applies. Advise patient immediately not to drive, document in medical record, and instruct patient to notify DVLA via Form FEP1.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FEP1-GRP",
+            "instrument": "dvla-fep1",
+            "points": 2,
+            "band": "",
+            "category": "licence",
+            "description": "Group 2 (lorry/bus) 5–10 year statutory seizure-free standards apply (+2)."
+          },
+          {
+            "id": "R-FEP1-SZ",
+            "instrument": "dvla-fep1",
+            "points": 5,
+            "band": "",
+            "category": "seizures",
+            "description": "Established epilepsy with waking seizure within 12 months — statutory 12-month bar (+5)."
+          },
+          {
+            "id": "R-FEP1-ASM",
+            "instrument": "dvla-fep1",
+            "points": 2,
+            "band": "",
+            "category": "medication",
+            "description": "ASM withdrawal/change — DVLA advises not driving during withdrawal and for 6 months after (+2)."
+          },
+          {
+            "id": "R-FEP1-MRI",
+            "instrument": "dvla-fep1",
+            "points": 2,
+            "band": "",
+            "category": "imaging",
+            "description": "High-risk structural lesion or epileptiform EEG — extends Group 1 bar to 12 months (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FEP1-STOP-001",
+            "category": "statutory-seizure-bar",
+            "priority": "high",
+            "description": "Recent seizure triggers mandatory UK DVLA driving cessation (6 months first unprovoked; 12 months established epilepsy; 5–10 years Group 2).",
+            "suggestedAction": "Document clear verbal and written advice NOT to drive and provide DVLA FEP1 notification instructions."
+          },
+          {
+            "id": "F-FEP1-GRP2-001",
+            "category": "group-2-ten-year-bar",
+            "priority": "high",
+            "description": "Group 2 (lorry/bus) drivers require 5 years seizure-free off ASM (first seizure) or 10 years seizure-free off ASM (epilepsy).",
+            "suggestedAction": "Advise immediate cessation of Group 2 driving and submit DVLA FEP1V."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank FEP1 — withheld Group 1 clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "neurology"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6601"
+        },
+        "fep": {
+          "licenceGroup": "",
+          "seizureHistory": "",
+          "medicationWithdrawalActive": "",
+          "structuralBrainLesion": ""
+        },
+        "note": {
+          "clinicalNotes": "Seizure-free 3 years on stable lamotrigine."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Driving licence entitlement",
+          "Seizure classification & recency",
+          "Active anti-seizure medication (ASM) withdrawal or change within past 6 months",
+          "Underlying structural brain lesion / epileptogenic EEG increasing recurrence risk > 20%/yr"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (4): Driving licence entitlement, Seizure classification & recency, Active anti-seizure medication (ASM) withdrawal or change within past 6 months, Underlying structural brain lesion / epileptogenic EEG increasing recurrence risk > 20%/yr.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

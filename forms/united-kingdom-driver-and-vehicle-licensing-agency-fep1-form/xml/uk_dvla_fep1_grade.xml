@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dvla_fep1_grade SYSTEM "uk_dvla_fep1_grade.dtd">
+<uk_dvla_fep1_grade xmlns="https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-fep1-form/xml">
+<id>79b049c7-5517-5e9b-aace-4a3507a46f89</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_dvla_fep1_id>84e5c276-b822-501a-9542-068f74b3af19</uk_dvla_fep1_id>
+<score>5</score>
+<risk_band>meets-group-1-standards</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</uk_dvla_fep1_grade>

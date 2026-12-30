@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "bcd3542e-4283-57d7-a090-0ef5975e93f9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/0b0da06f-9c9f-5e23-8bca-5f03595fb834"
+  },
+  "encounter": {
+    "reference": "Encounter/6bdfa998-7166-5dda-a17e-444ff9bd6edd"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United Kingdom Notifiable Infectious Disease Report grading result",
+  "summary": "Score: 5; Risk Band: not-statutorily-notifiable; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

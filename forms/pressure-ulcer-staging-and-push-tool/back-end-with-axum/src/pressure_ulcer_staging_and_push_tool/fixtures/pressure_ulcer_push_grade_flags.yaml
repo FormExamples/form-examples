@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "eebcf162-ddba-5373-ac74-52ad45bcd445"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "reportable-pressure-injury"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  pressureUlcerPushGradeId: "37420e5d-579d-5848-8f2c-936589c012ee"

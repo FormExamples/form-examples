@@ -1,0 +1,17 @@
+<!ELEMENT ssi_surveillance (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,purulent_drainage,positive_microbiology,deep_or_organ_involvement,prosthetic_implant_present,clinical_notes)>
+<!ATTLIST ssi_surveillance xmlns CDATA #FIXED "https://formexamples.github.io/surgical-site-infection-surveillance/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT purulent_drainage (#PCDATA)>
+<!ELEMENT positive_microbiology (#PCDATA)>
+<!ELEMENT deep_or_organ_involvement (#PCDATA)>
+<!ELEMENT prosthetic_implant_present (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>
