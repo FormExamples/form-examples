@@ -116,6 +116,10 @@ For the TypeScript 7 change only, on 2026-12-29, the maintainer directed
 Claude Code to commit, merge and push it to main. This one-time instruction
 grants no standing authority.
 
+For the `loop-improvements` branch only, on 2026-12-30, the maintainer directed
+Claude Code to merge it into local main. This one-time instruction grants no
+standing authority.
+
 Two bounded, explicit exceptions exist, both granted 2026-09-02:
 
 - **Release readiness**, recorded in [`GOVERNANCE.md`](GOVERNANCE.md)
