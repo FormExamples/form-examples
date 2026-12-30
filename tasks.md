@@ -57,7 +57,7 @@ all at >=99% HTML and Svelte line coverage, with 630 new single-cleared-answer
 checks (983 total across 70 forms), Playwright edited-report browser tests, and
 updated `etc/engine-coverage-baseline.tsv` (112 forms at >=99% on both stacks).
 
-All 48 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+All 48 B10 audit candidates (from the 2026-12-25 audit, archived in git history)
 are now complete.
 
 - [x] Reproduce each omission from a normal persona. Decide which inputs
@@ -73,7 +73,7 @@ are now complete.
 ### Earlier 29 December 2026 batch (completed)
 
 Resume B10 and B14 together. The last batch is complete. Of the 48
-[audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+B10 audit candidates
 left, start with [colonoscopy results](forms/colonoscopy-test-result/spec/index.md)
 and [cytology results](forms/cytology-test-result/spec/index.md). The audit
 identified one omission in each. Current HTML and Svelte line coverage is
@@ -158,7 +158,7 @@ surveillance referrals.
 
 ## Audit follow-up, 26–27 December 2026
 
-See the [audit and failing test cases](docs/audits/2026-12-26.md). The
+From the 2026-12-26 audit (triaged below and archived in git history). The
 history review also identified regressions in the changes from 23–24 December.
 
 ### P0 · Report and draft integrity
@@ -280,7 +280,7 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. Check 12 coagulation result omissions and 13 colonoscopy request
   omissions. Cover specimen quality, the DIC alert, individual assays,
   conflicting FIT results and emergency triage on incomplete requests.
-- [x] B10. Review the other 48 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
+- [x] B10. Review the other 48 candidates from the 2026-12-25 single-answer audit.
   Start with `colonoscopy-test-result` and `cytology-test-result`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).
@@ -321,7 +321,7 @@ history review also identified regressions in the changes from 23–24 December.
 
 ## Phase 16 — Audit 2026-12-22 (Round 3)
 
-From [`docs/audits/2026-12-22.md`](docs/audits/2026-12-22.md); the A numbers are its
+From the 2026-12-22 audit (archived in git history); the A numbers are its
 findings. Plan: [`plan.md`](plan.md) Round 3. Phase 15 items that the audit found
 still open stay in Phase 15 and are only named here.
 
@@ -557,7 +557,7 @@ works. P1-06 now tests both failure paths.
   `openapi-spec-validator`) and locally across all 2,537 XML and 2,487 `.proto` files.
 - [x] Foreign keys: list `*_id` columns with no `REFERENCES` across
   `forms/*/sql/` and decide per form (its 2.60). Audited all 383 schemas in
-  [`docs/audits/foreign-keys.md`](docs/audits/foreign-keys.md): zero unreferenced
+  [`docs/foreign-keys.md`](docs/foreign-keys.md): zero unreferenced
   relational UUID foreign keys remain (1 intentional polymorphic `signer_id`
   column, 729 non-UUID code identifiers) (`b7b0ffa340`).
 - [x] Property-based tests for scoring engines, starting with the forms whose

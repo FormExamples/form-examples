@@ -70,7 +70,7 @@ for them.
 - Publish [`docs/glossary.md`](docs/glossary.md),
   [`docs/instruments.md`](docs/instruments.md) (46 published clinical
   instruments with reference-case status and reuse/licensing notes), and
-  [`docs/audits/foreign-keys.md`](docs/audits/foreign-keys.md) (fleet-wide audit
+  [`docs/foreign-keys.md`](docs/foreign-keys.md) (fleet-wide audit
   of every `*_id` column across 383 SQL schemas), linked from
   [`docs/index.md`](docs/index.md).
 - Add Open Graph (`og:*`) and Twitter Card (`twitter:*`) metadata tags to
@@ -322,7 +322,7 @@ for them.
 
 ## [3.0.1] - 2026-12-26
 
-This release includes corrections from the [second pass of the 25 December audit](docs/audits/2026-12-25.md#second-pass-after-v300). These examples have not been clinically validated. See [Questions for clinical review](docs/clinical-review.md).
+This release includes corrections from the second pass of the 25 December audit (archived in git history at `docs/audits/2026-12-25.md`). These examples have not been clinically validated. See [Questions for clinical review](docs/clinical-review.md).
 
 ### Added
 
@@ -346,8 +346,8 @@ This release includes corrections from the [second pass of the 25 December audit
 **Breaking change.** Update name fields in API clients and saved drafts before
 upgrading. See the [migration details](spec/person-names/index.md).
 
-This release includes corrections from the [22 December](docs/audits/2026-12-22.md)
-and [25 December](docs/audits/2026-12-25.md) audits. These examples have not been
+This release includes corrections from the 22 December and 25 December audits
+(archived in git history under `docs/audits/`). These examples have not been
 clinically validated. See [Questions for clinical review](docs/clinical-review.md).
 
 ### Added

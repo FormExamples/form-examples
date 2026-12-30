@@ -44,9 +44,10 @@ Svelte forms at `https://formexamples.github.io/<slug>/`.
   with a stable rule ID shared across every implementation of that form.
 - **Persona** — a realistic, named example of a filled-in form plus the exact
   grade/flags the engine must produce for it, in
-  `forms/<slug>/examples/personas.json` (not every form has one yet). Read
-  these to see how a form actually grades a realistic clinical scenario,
-  including edge cases and any documented quirks of that engine.
+  `forms/<slug>/examples/personas.json` (380 of 383 scored forms have personas;
+  the three static notices do not). Read these to see how a form actually
+  grades a realistic clinical scenario, including edge cases and any documented
+  quirks of that engine.
 - **Example fixture** — `forms/<slug>/examples/assessment.json`, a
   structurally valid but mostly blank/typed example of the form's data shape
   (paired with a FHIR R5 Bundle sample), useful for seeing the field names
@@ -65,7 +66,11 @@ Svelte forms at `https://formexamples.github.io/<slug>/`.
 - Field names are `camelCase` in TypeScript/front-end code and `snake_case`
   in SQL and Rust internals — the same field, two spellings, by layer.
 - Every table has UUIDv4 primary keys and `created_at` / `updated_at` /
-  `deleted_at` timestamps.
+  `deleted_at` timestamps; SQL grade tables also record `provisional` and
+  `missing_items` JSONB.
+- Public demo pages on `formexamples.github.io` keep questionnaire drafts in
+  memory only (no `localStorage` persistence); local checkouts persist drafts
+  in `localStorage` with an explicit discard option.
 - Data can be imported/exported as JSON, XML, CSV, or TSV.
 
 ## Form categories

@@ -1,7 +1,7 @@
 # Clinical-use notice
 
 Status: **implemented** by `bin/clinical-use-notice`. Added from the
-[2026-12-22 audit](../../docs/audits/2026-12-22.md), findings A16 to A18.
+2026-12-22 audit (archived in git history), findings A16 to A18.
 
 The forms are public, look like working clinical tools, and have not been
 clinically validated. Every page and every PDF says so.

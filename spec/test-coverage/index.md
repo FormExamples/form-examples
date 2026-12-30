@@ -1,8 +1,8 @@
 # Test coverage
 
-Status: **rules 3 and 4 implemented** for the engines, by `bin/test-engine-coverage`; the
-targets are not met. Added from the
-[2026-12-22 audit](../../docs/audits/2026-12-22.md), findings A8 and A9.
+Status: **implemented** for the engines by `bin/test-engine-coverage` (all 380 of
+380 scored forms at >=99.0% on both HTML and Svelte). Added from the 2026-12-22
+audit (archived in git history), findings A8 and A9.
 
 ## Rules
 

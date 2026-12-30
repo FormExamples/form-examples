@@ -1,7 +1,7 @@
 # Flag priority
 
 Status: **implemented**, gated by `bin/test-flag-priority`. Added from the
-[2026-12-22 audit](../../docs/audits/2026-12-22.md), finding A2.
+2026-12-22 audit (archived in git history), finding A2.
 
 A safety flag has a priority. The database, the API and every engine must accept
 the same values.

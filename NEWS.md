@@ -32,7 +32,7 @@ The Pages build checks that each linked form has a working set of files.
 
 ### 2026-12-26 — v3.0.1 fixes HTML form submission and contrast, and moves back ends to axa 0.31
 
-- Fixed HTML required-field validation across 279 forms so the eight forms identified in the [second pass of the 25 December audit](docs/audits/2026-12-25.md#second-pass-after-v300) accept valid submissions, and added the 383-form HTML browser answer test (`bin/test-e2e --html`) alongside section-redraw fixes.
+- Fixed HTML required-field validation across 279 forms so the eight forms identified in the second pass of the 25 December audit (archived in git history) accept valid submissions, and added the 383-form HTML browser answer test (`bin/test-e2e --html`) alongside section-redraw fixes.
 - Warning, error, banner, and step-pill text in the HTML forms now meets WCAG AA 4.5:1 contrast, and the Svelte record-list accessibility test waits for dialog transitions before measuring contrast.
 - Upgraded all 383 Rust back-end crates to `axa 0.31` (`axa-test 0.22`, Rust `1.101.0`, MSRV `1.99`), cleaned unused licences from `deny.toml`, removed the stray `.claude/worktrees/icvp-build` gitlink entry, and bumped the three example workplace crates on crates.io to `0.1.1`.
 

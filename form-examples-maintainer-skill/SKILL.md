@@ -81,22 +81,32 @@ truth) or the generated [`docs/tools.md`](../docs/tools.md). Categories:
 - **Structure & validation** — `bin/test`, `bin/test-form <slug>`,
   `bin/test-sql-apply`, `bin/test-examples-conformance`,
   `bin/test-vendored-uniformity`, `bin/test-e2e`, `bin/test-tools`,
-  `bin/test-personas` (personas vs their scoring engine), `bin/create-form`.
+  `bin/test-personas` (personas vs their scoring engine),
+  `bin/test-engine-parity`, `bin/test-engine-properties` (property-based
+  invariants), `bin/test-engine-coverage` (all 380 scored forms at >=99%),
+  `bin/test-client-api-paths`, `bin/test-clinical-promotion`,
+  `bin/test-pq-tls` (TLS 1.3 `X25519MLKEM768` check), `bin/create-form`.
 - **SQL** — `bin/migrate-sql-filenames.py`,
-  `bin/sql/generate-sql-comments.py`, `bin/sql/generate-sql-combined.py`.
+  `bin/sql/generate-sql-comments.py`, `bin/sql/generate-sql-combined.py`,
+  `bin/sql-grade-provisional-columns` (`provisional` + `missing_items` on all
+  367 SQL grade tables).
 - **Generators (SQL → derived representations)** — the `xml-representations`,
   `fhir-r5`, `protobuf`, `openapi`, `back-end-with-axum` generators, plus
   `generate-changelog-and-examples.py`.
 - **Axum crates** — after changing `sql/`: `bin/axum-entity-routes` (a new
   table), `bin/axum-sql-columns` (a new column), `bin/axum-check-constraints`
-  (a new CHECK), then `bin/axum-soft-delete` and
-  `bin/openapi/generate-openapi-combined.py <slug>`. Also
+  (a new CHECK), `bin/axum-patch-merge` (RFC 7396 JSON Merge Patch),
+  `bin/axum-crud-tests` (generated seeded CRUD tests), then
+  `bin/axum-soft-delete` and
+  `bin/openapi/generate-openapi-combined.py <slug>` (separate `{Resource}`,
+  `{Resource}Create`, and `{Resource}Patch` schemas). Also
   `generate-axum-deny-config.py`, `axum-forbid-unsafe`, `axum-msrv-set`,
   the axa version moves (`axum-axa-0-7` … `axum-axa-0-31`, with `axum-axa-0-26` also
   moving every crate off `ring` per `spec/post-quantum-cryptography/`), and
   `axum-tests-main` (one integration-test binary, `tests/main.rs`, per crate).
   `bin/test-crypto-inventory` fails on a cryptographic crate missing from
-  `docs/post-quantum-cryptography.md`. Six crates with a `musl` global
+  `docs/post-quantum-cryptography.md`, and `bin/test-pq-tls` checks real
+  negotiated `X25519MLKEM768` over TLS 1.3 to PostgreSQL 19. Six crates with a `musl` global
   allocator use `tikv-jemalloc-ctl` + `tikv-jemallocator` (not `mimalloc`).
   Most have a `--check` mode that is the CI drift detector for that
   convention; several are one-shot migrations already applied fleet-wide

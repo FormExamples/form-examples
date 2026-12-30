@@ -6,7 +6,7 @@ previous rounds are archived below, verbatim. Companion file:
 
 ## Round 3 (2026-12-22) — engines that agree, and tests that prove it
 
-From the [2026-12-22 audit](docs/audits/2026-12-22.md). Checklist: `tasks.md`
+From the 2026-12-22 audit (triaged into `tasks.md` and archived in git history). Checklist: `tasks.md`
 Phase 16. The fleet is uniform and its gates are green, but no gate compares a
 form's HTML and Svelte scoring engines, and some of them disagree. This round
 corrects the outputs first, then adds the gates that keep them correct.
@@ -32,15 +32,18 @@ starts after the parity gate, so that new tests do not pin a wrong result. S4 ca
 run at any time; its settings changes need the maintainer. The rest of Phase 15
 (P1-03 onwards) follows S1 and S2.
 
-### Status, 2026-12-29
+### Status, 2026-12-30
 
-S1, S2 and most of S4 are done, including the fixes for A16 to A19.
-S3 is in progress. Across 380 scored forms, line coverage averages 87.2%
-in HTML and 89.9% in Svelte. Both engines reach 99% in 112 forms.
-The blank-assessment gate also tests 983 individual omissions in 70
-forms on both stacks, including all 48 candidates in the audit's B10 table. The HTML
-browser suite now checks that editing a submitted answer clears the report.
-The corrected scores still need [clinical review](docs/clinical-review.md).
+S1, S2, S3 and most of S4 are done, including the fixes for A16 to A19,
+Phase 15 P1-03 through P1-08, SQL `provisional`/`missing_items` grade
+columns, fleet-wide Axum `PATCH` merge semantics, 2,308 generated Rust CRUD
+tests, property-based scoring-engine tests, and CI PQ-TLS negotiated-group
+verification. Across all 380 scored forms, line coverage averages 99.8% in
+HTML and 99.8% in Svelte, with all 380 of 380 scored forms reaching >=99% on
+both stacks. The blank-assessment gate also tests 983 individual omissions in
+70 forms on both stacks, including all 48 candidates in the B10 audit table.
+The HTML browser suite now checks that editing a submitted answer clears the
+report. The corrected scores still need [clinical review](docs/clinical-review.md).
 
 ### Decisions for the maintainer
 

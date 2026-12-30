@@ -16,8 +16,10 @@
 - [Repository overview](index.md): what this repo contains, contents summary, repository structure
 - [System spec](spec.md): the spec-driven-development contract — spec → code → regenerate → verify
 - [Contributing](CONTRIBUTING.md): ways to contribute, environment, workflow, verify gates
-- [Architecture and topic guides](docs/index.md): architecture, data model, generator pipeline, scoring engines, Lily Design System, back end, verification, i18n, tools reference
-- [Post-quantum cryptography](docs/post-quantum-cryptography.md): cryptographic inventory, hybrid TLS key exchange to PostgreSQL, what a deployer must configure
+- [Architecture and topic guides](docs/index.md): architecture, data model, generator pipeline, scoring engines, clinical promotion, privacy and access control, published instruments, glossary, foreign-key audit, Lily Design System, back end, verification, i18n, tools reference
+- [Clinical promotion and release sequence](docs/clinical-promotion.md): per-form promotion checklist and release-sequence gate required before real-patient use
+- [Privacy, browser storage, and access control](docs/privacy-and-access.md): in-memory public demo drafts, draft deletion, and connected back-end authentication, authorization, and audit logging
+- [Post-quantum cryptography](docs/post-quantum-cryptography.md): cryptographic inventory, hybrid TLS key exchange (`X25519MLKEM768`) to PostgreSQL 19, what a deployer must configure
 - [Tutorials](docs/tutorials/01-quickstart.md): quickstart, building a new form, authoring a scoring engine, the generator pipeline, consuming the API, customizing Lily
 - [Full arc42 architecture document](arc42/index.md)
 - [Installation](INSTALL.md): prerequisites, running a form locally three ways, what to change before deploying

@@ -1,6 +1,6 @@
 # Incomplete assessments
 
-Status: **implemented** from the [2026-12-22 audit](../../docs/audits/2026-12-22.md),
+Status: **implemented** from the 2026-12-22 audit (archived in git history),
 finding A18. An unanswered question is not a normal answer. Before this spec, about 60
 scored forms returned their lowest or "normal" result when blank.
 

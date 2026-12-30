@@ -1,8 +1,7 @@
 # Scoring engine parity
 
 Status: **implemented**, gated by `bin/test-engine-parity` and `bin/test-personas`.
-Added from the
-[2026-12-22 audit](../../docs/audits/2026-12-22.md), findings A1, A4 and A6.
+Added from the 2026-12-22 audit (archived in git history), findings A1, A4 and A6.
 
 A form's scoring engine exists in JavaScript (`front-end-with-html/js/`) and in
 TypeScript (`front-end-with-svelte/src/lib/engine/`). A few forms also have one in

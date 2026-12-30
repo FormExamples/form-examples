@@ -301,6 +301,7 @@ bin/axum-axa-0-14 --check --all    # axa 0.14 or later, and axa-test 0.5, in Car
 bin/axum-axa-0-26 --check --all    # axa 0.26 (post-quantum-cryptography), axa-test 0.17, sqlx tls-rustls-aws-lc-rs: no ring, per spec/post-quantum-cryptography/
 bin/axum-axa-0-31 --check --all    # axa 0.31 or later, and axa-test 0.22, in Cargo.toml and Cargo.lock
 bin/test-crypto-inventory          # every crypto crate in an Axum Cargo.lock is in docs/post-quantum-cryptography.md's inventory
+bin/test-pq-tls --offline          # TLS 1.3 X25519MLKEM768 key-share verification (live Postgres 19 in CI)
 bin/axum-chrono-to-jiff --check --all # no chrono in any crate; jiff + jiff-sqlx in Cargo.toml, the prelude aliases and Cargo.lock
 bin/axum-cursor-pagination --check --all # every list pages by signed cursor, with no total
 bin/axum-check-constraints --check --all # sql/ CHECK constraints migrated into every crate, plus build.rs
@@ -310,6 +311,9 @@ bin/axum-request-validation --check --all # Params derive Validate from column t
 bin/axum-fixture-checks --check --all    # fixtures and test rows satisfy those CHECKs (needs Postgres)
 bin/axum-entity-routes --check --all # every SQL table reachable over HTTP
 bin/axum-sql-columns --check --all   # every sql/ column in its crate, under its sql/ name
+bin/sql-grade-provisional-columns --check --all # provisional + missing_items on all 367 SQL grade tables
+bin/axum-patch-merge --check --all   # RFC 7396 JSON Merge Patch across all Axum controllers
+bin/axum-crud-tests --check --all    # generated seeded CRUD request tests across 376 crates
 bin/axum-soft-delete --check --all # DELETE marks and cascades; reads and updates skip deleted rows
 bin/axum-tests-main --check --all    # one integration-test binary per crate: tests/main.rs, autotests = false
 bin/axum-msrv-set --msrv 1.99 --check --all # Rust MSRV (rust-version) drift detector, per spec/rust-msrv-n-minus-2/
@@ -323,10 +327,14 @@ bin/test-security-policy              # SECURITY.md sections + unexpired securit
 bin/test-tutorials                    # docs/tutorials/ reference only existing tools/paths
 bin/test-engines                      # HTML scoring engines load and run headless
 bin/test-axum-routes                  # every Axum crate exposes its domain HTTP API
+bin/test-client-api-paths             # every connected dashboard client hits a documented OpenAPI path
+bin/test-clinical-promotion --check   # per-form clinical promotion metadata and 40-char SHA check
+bin/svelte-demo-in-memory --check --all # public-demo Svelte stores stay in memory only
 bin/test-vendored-uniformity          # vendored theme catalogues byte-identical fleet-wide
 bin/test-personas                     # personas.json vs each form's actual scoring engine
 bin/test-engine-parity                # HTML and Svelte engines give the same results
-bin/test-engine-coverage --check-baseline # no engine's persona coverage falls
+bin/test-engine-properties            # property-based invariants across all 380 scored forms
+bin/test-engine-coverage --check-baseline # no engine's persona coverage falls (380/380 at >=99%)
 bin/given-family-names --check --all  # given_name and family_name in every layer
 bin/test-blank-assessment             # a blank form gives no reassuring result
 bin/test-flag-priority                # every flag priority is one the form's SQL accepts

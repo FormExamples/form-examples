@@ -23,7 +23,7 @@ the repo.
   after published clinical instruments, reference-case status, and reuse terms.
 - [Clinical and engineering glossary](glossary.md) — shared clinical,
   regulatory, and monorepo terminology.
-- [Foreign-key audit](audits/foreign-keys.md) — fleet-wide audit of `*_id`
+- [Foreign-key audit](foreign-keys.md) — fleet-wide audit of `*_id`
   columns across all 383 SQL schemas.
 - [Lily Design System](lily.md) — the headless HTML and Svelte UI contracts and
   the sync/refactor/status tooling.
