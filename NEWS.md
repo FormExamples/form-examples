@@ -9,6 +9,28 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2026-12-30 — v3.1.0 reaches 99% coverage across all 380 scored forms and completes connected back-end and PQ-TLS verification
+
+- **100% of scored forms at >=99% engine line coverage:** All 380 of 380 scored
+  forms now reach >=99.0% line coverage on both HTML (99.8% average) and Svelte
+  (99.8% average), alongside 983 single-cleared-answer checks across 70 forms
+  (completing all 48 B10 audit candidates) and property-based scoring-engine
+  verification across 9,500 trials (`bin/test-engine-properties`).
+- **Back-end merge patch, provisional SQL columns, generated CRUD tests, and
+  PQ-TLS verification:** Every SQL grade table now stores `provisional` and
+  `missing_items` JSONB; all 383 Axum crates implement RFC 7396 JSON Merge
+  Patch with separate OpenAPI `{Resource}`, `{Resource}Create`, and
+  `{Resource}Patch` schemas; 2,308 generated CRUD tests cover 376 crates; and
+  `bin/test-pq-tls` verifies real TLS 1.3 `X25519MLKEM768` (`0x11ec`)
+  negotiation against PostgreSQL 19 in CI.
+- **Public-demo privacy, clinical promotion gate, and QRISK3 connected
+  workflow:** Public-demo Svelte forms on `formexamples.github.io` keep drafts
+  in memory only (`bin/svelte-demo-in-memory`); QRISK3 pilots bearer-token
+  auth, record-level authorization, append-only metadata-only `audit_logs`, and
+  a connected dashboard API; `bin/test-clinical-promotion` enforces the
+  nine-field clinical promotion gate; and the three publishable workplace
+  crates on crates.io are bumped to `0.1.5`.
+
 ### 2026-12-27 — v3.0.4 keeps drafts separate and protects older answers
 
 Opening another record now resets unanswered fields, and editing Apgar

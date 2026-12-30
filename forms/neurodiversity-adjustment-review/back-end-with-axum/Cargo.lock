@@ -2486,7 +2486,7 @@ dependencies = [
 
 [[package]]
 name = "neurodiversity-adjustment-review-axum-crate"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "async-trait",
  "axa",

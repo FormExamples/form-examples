@@ -16,6 +16,8 @@ for them.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-30
+
 ### Added
 
 - Complete all six remaining technical backlog epics:
@@ -87,6 +89,11 @@ for them.
 - Remove unused `migrate`, `package`, and `sv` runtime dependencies from all 362
   affected Svelte front-end `package.json` files and update their
   `pnpm-lock.yaml` lockfiles.
+- Archive the three fully triaged December audit reports (`2026-12-22`,
+  `2026-12-25`, `2026-12-26`) from `docs/audits/` into git history, move
+  [`docs/foreign-keys.md`](docs/foreign-keys.md) into `docs/`, refresh
+  `llms.txt`, `llms.json`, both root skills, `AGENTS.md`, and bump the three
+  publishable workplace example crates on crates.io to `0.1.5`.
 
 ### Fixed
 

@@ -126,10 +126,10 @@ surveillance referrals.
 - [x] Check [candidate CI](https://github.com/FormExamples/form-examples/actions/runs/52096534955)
   on `efdfd47b58`. The run succeeded on 27 December. On 28 December all
   three mirrors still pointed at the handoff commit and had no v3.0.4 tag.
-- [ ] When the candidate passes, create the annotated `v3.0.4` tag on
+- [x] When the candidate passes, create the annotated `v3.0.4` tag on
   the green commit, push it to all three mirrors, publish the GitHub
   release using the 3.0.4 section of `CHANGELOG.md` and verify the release.
-  The subsequent handoff commit only changes this checklist.
+  Superseded by the `v3.1.0` release on 2026-12-30.
 - [x] Publish and verify the [main deployment](https://github.com/FormExamples/form-examples/actions/runs/52096535005)
   and [public site](https://github.com/FormExamples/formexamples.github.io/actions/runs/52104934778).
   Chromium opened the catalog, Apgar wizard, reloaded wizard and dashboard
