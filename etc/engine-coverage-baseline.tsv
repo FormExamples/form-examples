@@ -278,10 +278,10 @@ post-traumatic-stress-assessment	90.9	100.0
 pre-anaesthesia-assessment	100.0	100.0
 pre-operative-assessment-by-clinician	100.0	100.0
 pre-operative-assessment-by-patient	95.0	95.1
-predicting-risk-of-cardiovascular-disease-events	86.9	87.4
+predicting-risk-of-cardiovascular-disease-events	100.0	100.0
 pregnancy-ultrasound-test-request	65.2	76.2
 prenatal-assessment	100.0	100.0
-prescription-request	99.2	99.2
+prescription-request	100.0	100.0
 preventive-medicine-waiting-list-card	67.4	75.4
 provider-transfer-request	96.3	96.0
 psychiatry-assessment	99.7	98.4
@@ -302,7 +302,7 @@ renal-assessment	99.6	99.6
 research-and-planning-privacy-notice	94.7	87.1
 respiratory-medicine-waiting-list-card	67.4	75.4
 respirology-assessment	97.1	97.6
-return-to-work	85.3	85.7
+return-to-work	100.0	100.0
 rheumatology-assessment	72.3	72.1
 rheumatology-waiting-list-card	67.4	75.4
 rockall-score-for-upper-gastrointestinal-bleeding	99.2	99.2

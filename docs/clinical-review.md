@@ -231,6 +231,10 @@ record the decision in that form's spec.
 - Review [expense reimbursement](../forms/expense-reimbursement/spec/index.md)
   policy requiring all Axis B mandatory claim fields (`completenessPercent === 100`)
   and positive line amounts (`> 0`) before `approve` is recommended.
+- Review [prescription request](../forms/prescription-request/spec/index.md)
+  priority rules elevating unanswered emergency status (`isEmergency`) or
+  substitution/dosage-adjustment preferences (`RX-CMP-005`..`RX-CMP-008`) to
+  `urgent` with `FLAG-INCOMPLETE-001` instead of defaulting to `routine`.
 - **First responder**: "not competent" gives "permanently unfit"; the documentation says temporarily.
 - **Semaglutide**: past pancreatitis rules treatment out here; the documentation calls it a caution. Kidney and liver function are not asked about.
 - **Blood donation**: the limits were not checked against JPAC.

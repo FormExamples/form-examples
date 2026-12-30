@@ -18,6 +18,14 @@ for them.
 
 ### Fixed
 
+- Require emergency status and substitution/dosage-adjustment preferences
+  (`RX-CMP-005`..`RX-CMP-008`, `FLAG-INCOMPLETE-001`) before assigning `routine`
+  priority in `prescription-request`, remove unreachable `try/catch` blocks in
+  `prescription-request` and `return-to-work`, add 18 single-cleared-answer
+  omission checks, Playwright edited-report tests, and `examples/engine-checks.cjs`
+  for `predicting-risk-of-cardiovascular-disease-events`, `prescription-request`,
+  and `return-to-work`, covering all three engines to 100.0% on both stacks
+  (106 forms fleet-wide).
 - Remove the unreachable `low` fallback in `plastic-surgery-assessment`, add 91
   single-cleared-answer omission checks, Playwright edited-report tests, and
   `examples/engine-checks.cjs` for `plastic-surgery-assessment`,

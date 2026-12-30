@@ -5,6 +5,66 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['predicting-risk-of-cardiovascular-disease-events', 'prescription-request', 'return-to-work']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const name =
+        slug === 'predicting-risk-of-cardiovascular-disease-events'
+          ? 'low-risk'
+          : slug === 'prescription-request'
+            ? 'Routine statin refill'
+            : 'fit-routine';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      if (slug === 'predicting-risk-of-cardiovascular-disease-events') {
+        state.patientInformation.fullName = 'Test Patient';
+        state.patientInformation.dateOfBirth = '1974-05-01';
+      }
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (slug === 'predicting-risk-of-cardiovascular-disease-events') {
+        const badge = report.locator('.risk-badge').first();
+        await expect(badge).toContainText(/low/i);
+        await page.fill('#cholesterolLipids-totalCholesterol', '');
+        await submit.click();
+        await expect(badge).toContainText(/incomplete/i);
+        await page.fill('#cholesterolLipids-totalCholesterol', '260');
+        await page.fill('#bloodPressure-systolicBp', '185');
+        await submit.click();
+        await expect(report).toContainText(/urgent evaluation needed|180/i);
+      } else if (slug === 'prescription-request') {
+        const badge = report.locator('.priority-badge').first();
+        await expect(badge).toContainText(/routine/i);
+        await page.check('input[name="substitutionOptions-allowBrandSubstitution"][value="no"]');
+        await submit.click();
+        await expect(badge).toContainText(/urgent/i);
+        await page.check('input[name="requestType-isEmergency"][value="yes"]');
+        await submit.click();
+        await expect(badge).toContainText(/emergency/i);
+      } else {
+        const badge = report.locator('.band-badge').first();
+        await expect(badge).toContainText(/routine/i);
+        await page.check('input[name="phasedReturn-applicable"][value="yes"]');
+        await submit.click();
+        await expect(badge).toContainText(/standard/i);
+        await page.check('input[name="phasedReturn-applicable"][value="no"]');
+        await page.selectOption('#fitness-outcome', 'may-be-fit');
+        await submit.click();
+        await expect(badge).toContainText(/incomplete/i);
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['plastic-surgery-assessment', 'pre-anaesthesia-assessment', 'pre-operative-assessment-by-clinician']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

@@ -1482,5 +1482,67 @@
         ]
       }
     }
+  ],
+  "predicting-risk-of-cardiovascular-disease-events": [
+    {
+      "persona": "low-risk",
+      "before": {"riskCategory": "low", "provisional": false},
+      "after": {"riskCategory": "", "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "demographics": ["age", "sex"],
+        "bloodPressure": ["systolicBp", "onAntihypertensive"],
+        "cholesterolLipids": ["totalCholesterol", "hdlCholesterol", "onStatin"],
+        "metabolicHealth": ["hasDiabetes"],
+        "renalFunction": ["egfr"],
+        "smokingHistory": ["smokingStatus"]
+      }
+    }
+  ],
+  "prescription-request": [
+    {
+      "persona": "Routine statin refill",
+      "before": {"priorityLevel": "routine"},
+      "after": {"priorityLevel": "urgent"},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "substitutionOptions": [
+          "allowBrandSubstitution",
+          "allowGenericSubstitution",
+          "allowDosageAdjustment"
+        ],
+        "requestType": ["isEmergency"]
+      }
+    },
+    {
+      "persona": "Routine statin refill",
+      "before": {"priorityLevel": "routine"},
+      "after": {"priorityLevel": "urgent"},
+      "flag": "FLAG-MED-001",
+      "required": {
+        "prescriptionDetails": ["medicationName"]
+      }
+    },
+    {
+      "persona": "Routine statin refill",
+      "before": {"priorityLevel": "routine"},
+      "after": {"priorityLevel": "urgent"},
+      "flag": "FLAG-DOSE-001",
+      "required": {
+        "prescriptionDetails": ["dosage"]
+      }
+    }
+  ],
+  "return-to-work": [
+    {
+      "persona": "fit-routine",
+      "before": {"restrictionPriority": "routine", "provisional": false},
+      "after": {"restrictionPriority": "", "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "fitness": ["outcome"],
+        "phasedReturn": ["applicable"]
+      }
+    }
   ]
 }
