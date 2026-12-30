@@ -55,16 +55,6 @@ export function classifyResult(r: PulmonaryFunctionResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.reducedGasTransfer) {
-    firedRules.push({
-      ruleId: 'R-CLASS-ABNORMAL-02',
-      axis: 'classification',
-      category: 'reduced-gas-transfer',
-      description: 'Reduced gas transfer is present; classified as abnormal (not a normal study).'
-    });
-    return { resultClassification: 'abnormal', firedRules };
-  }
-
   if (r.testQuality === 'sub-optimal' && r.impression.trim() === '') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
