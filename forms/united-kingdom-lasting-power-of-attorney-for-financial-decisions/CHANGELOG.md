@@ -13,8 +13,7 @@ file only records changes scoped to the **United Kingdom Lasting Power of Attorn
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering all statutory blocker rules, non-statutory flags, and validity bands to >=99% line coverage on both engines.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +26,7 @@ file only records changes scoped to the **United Kingdom Lasting Power of Attorn
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Add `RequiredDeedDetailsIncomplete` (`high` priority flag) in both engines so missing donor details, decision mode, when-attorneys-can-act, certificate provider confirmations, legal-rights acknowledgement, or submitted registration applicant/payment details elevate `compositeRisk` to `high` instead of reporting `low`, while preserving `critical` statutory blockers.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

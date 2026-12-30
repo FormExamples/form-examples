@@ -5,7 +5,8 @@ import {
   noPeopleToNotify,
   instructionsLong,
   reducedFeeWithoutLPA120A,
-  overFourAttorneysFlag
+  overFourAttorneysFlag,
+  requiredDeedDetailsIncomplete
 } from './flag-rules.js';
 import { createEmptyLpa, createEmptyPerson } from '#lib/factory.js';
 
@@ -114,6 +115,15 @@ describe('flag rules', () => {
         lpa.attorneys.push({ person: createEmptyPerson(), ordinal: i });
       }
       expect(overFourAttorneysFlag(lpa)).toBeNull();
+    });
+  });
+
+  describe('RequiredDeedDetailsIncomplete', () => {
+    it('fires with high priority when required deed details are missing', () => {
+      const lpa = createEmptyLpa();
+      const result = requiredDeedDetailsIncomplete(lpa);
+      expect(result?.ruleId).toBe('RequiredDeedDetailsIncomplete');
+      expect(result?.priority).toBe('high');
     });
   });
 });

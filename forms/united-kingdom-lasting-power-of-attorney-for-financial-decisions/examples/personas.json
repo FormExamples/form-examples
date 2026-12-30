@@ -857,6 +857,14 @@
         ],
         "additionalFlags": [
           {
+            "ruleId": "RequiredDeedDetailsIncomplete",
+            "priority": "high",
+            "citation": "MCA 2005 Sch. 1; LPA Regs 2007",
+            "fieldPath": "donor",
+            "message": "Required LP1F deed details are incomplete: certificate provider over-18 confirmation, legal rights acknowledgement.",
+            "remediation": "Complete all required donor, attorney-authority, certificate-provider, and acknowledgement sections before signing or submitting the LPA."
+          },
+          {
             "ruleId": "PreferencesEmpty",
             "priority": "low",
             "citation": "LP12 Guide part A9",

@@ -135,7 +135,43 @@ function overFourAttorneysFlag(lpa) {
   };
 }
 
+function requiredDeedDetailsIncomplete(lpa) {
+  const missing = [];
+  if (!String(lpa.donor.givenName || '').trim()) missing.push('donor given name');
+  if (!String(lpa.donor.familyName || '').trim()) missing.push('donor family name');
+  if (!lpa.donor.dateOfBirth) missing.push('donor date of birth');
+  if (!lpa.decisionMode) missing.push('decision mode');
+  if (!lpa.whenAttorneysCanAct) missing.push('when attorneys can act');
+  const cp = lpa.certificateProvider;
+  if (!cp) {
+    missing.push('certificate provider');
+  } else {
+    if (!String(cp.person.givenName || '').trim()) missing.push('certificate provider given name');
+    if (!String(cp.person.familyName || '').trim()) missing.push('certificate provider family name');
+    if (!cp.person.dateOfBirth) missing.push('certificate provider date of birth');
+    if (!cp.isOverEighteen) missing.push('certificate provider over-18 confirmation');
+    if (!cp.readLpa) missing.push('certificate provider read-LPA confirmation');
+    if (!cp.noRestrictionsOnActing) missing.push('certificate provider eligibility confirmation');
+  }
+  if (!lpa.legalRightsAcknowledged) missing.push('legal rights acknowledgement');
+  if (lpa.status === 'submitted' || lpa.status === 'registered') {
+    if (!lpa.registrationApplication.applicantKind) missing.push('registration applicant');
+    if (!lpa.registrationApplication.paymentMethod) missing.push('registration payment method');
+  }
+  if (missing.length === 0) return null;
+  return {
+    ruleId: 'RequiredDeedDetailsIncomplete',
+    priority: 'high',
+    citation: 'MCA 2005 Sch. 1; LPA Regs 2007',
+    fieldPath: 'donor',
+    message: `Required LP1F deed details are incomplete: ${missing.join(', ')}.`,
+    remediation:
+      'Complete all required donor, attorney-authority, certificate-provider, and acknowledgement sections before signing or submitting the LPA.'
+  };
+}
+
 const FLAG_RULES = [
+  requiredDeedDetailsIncomplete,
   reducedFeeWithoutLPA120A,
   overFourAttorneysFlag,
   singleAttorneyNoReplacement,

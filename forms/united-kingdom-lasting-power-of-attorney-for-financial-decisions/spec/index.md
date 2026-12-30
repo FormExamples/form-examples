@@ -32,6 +32,13 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+### Incomplete deeds
+
+Per [`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an LPA missing essential statutory deed details must not report `compositeRisk: 'low'`:
+
+- `RequiredDeedDetailsIncomplete` (priority `high`) fires whenever donor identification (`donor.givenName`, `donor.familyName`, `donor.dateOfBirth`), decision mode (`decisionMode`), when attorneys can act (`whenAttorneysCanAct`), certificate provider details (`certificateProvider` present with `person.givenName`, `person.familyName`, `person.dateOfBirth`, `isOverEighteen`, `readLpa`, `noRestrictionsOnActing`), or `legalRightsAcknowledged` is missing, or when a `submitted` / `registered` LPA lacks `registrationApplication.applicantKind` or `registrationApplication.paymentMethod`.
+- This elevates `compositeRisk` to `high` while preserving `critical` whenever any statutory blocker rule fires.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (20 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.
@@ -49,8 +56,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 
