@@ -154,9 +154,10 @@ def normalize_enums(text):
             out.append(text[pos:])
             break
         body = text[bstart + 1:j]
-        # Skip struct-style variants and attributed variants (e.g. sqlx
-        # `#[derive(...)]` attributes); the line pass documents those safely.
-        if "{" in body or "#[" in body:
+        # Skip struct-style variants, attributed variants (e.g. sqlx
+        # `#[derive(...)]` attributes) and commented bodies, whose commas would
+        # be taken for variant separators; the line pass documents those safely.
+        if "{" in body or "#[" in body or "//" in body or "/*" in body:
             out.append(text[pos:j + 1])
             pos = j + 1
             continue
@@ -245,8 +246,52 @@ def is_pure_attr_line(stripped):
     return is_attr(stripped) and strip_leading_attrs(stripped) == ""
 
 
+def bracket_balance(line):
+    s = clean(line)
+    return s.count("[") - s.count("]")
+
+
+def find_doc_slot(out):
+    """Where a new doc goes, and whether the item above already has one.
+
+    Looks back past attributes, including multi-line ones, and plain comments.
+    Returns `(insert_position, already_documented)`.
+    """
+    pos = i = len(out)
+    while i > 0:
+        s = out[i - 1].strip()
+        if is_doc_or_comment(s):
+            return pos, True
+        if s.startswith("//"):
+            i -= 1
+            continue
+        if s.endswith("*/"):
+            j = i - 1
+            while j > 0 and "/*" not in out[j]:
+                j -= 1
+            if is_doc_or_comment(out[j].strip()):
+                return pos, True
+            i = j
+            continue
+        # walk up to the line that opens the attribute this line closes
+        j, balance = i - 1, 0
+        while j >= 0:
+            balance += bracket_balance(out[j])
+            if balance >= 0:
+                break
+            j -= 1
+        if j < 0 or balance != 0 or not is_attr(out[j].strip()):
+            break
+        first = clean(out[j]).strip()
+        if bracket_balance(out[j]) == 0 and strip_leading_attrs(first) != "":
+            break  # an attribute and its item on one line: a previous item
+        pos = i = j
+    return pos, False
+
+
 def insert_item_docs(lines):
     out = []
+    attr_open = 0  # unclosed brackets of a multi-line attribute
     depth = 0
     stack = []  # kinds of open blocks, innermost last
 
@@ -262,8 +307,11 @@ def insert_item_docs(lines):
 
         ci = strip_leading_attrs(cs)  # cleaned line with leading attributes removed
         doc = None
+        in_attr = attr_open > 0
+        if in_attr or (is_attr(stripped) and bracket_balance(raw) > 0):
+            attr_open += bracket_balance(raw)
         if stripped and not is_doc_or_comment(stripped) and not is_pure_attr_line(stripped) \
-                and not in_fn_body():
+                and not in_attr and not in_fn_body():
             if ctx == "struct":
                 m = FIELD_RE.match(ci)
                 if m and m.group(1) not in KEYWORDS:
@@ -286,10 +334,7 @@ def insert_item_docs(lines):
                             break
 
         if doc is not None:
-            pos = len(out)
-            while pos > 0 and is_pure_attr_line(out[pos - 1].strip()):
-                pos -= 1
-            already = pos > 0 and is_doc_or_comment(out[pos - 1].strip())
+            pos, already = find_doc_slot(out)
             if not already:
                 out.insert(pos, f"{indent}/// {doc_for(*doc)}\n")
 
