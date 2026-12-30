@@ -1,4 +1,5 @@
 import type { LumbarPunctureResult, FiredRule } from './types';
+import { hasValidNonNegative } from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -86,11 +87,16 @@ const conclusionItems: { label: string; recorded: (r: LumbarPunctureResult) => b
   },
   {
     label: 'CSF white cell count',
-    recorded: (r) => r.csfWhiteCellCount !== null
+    recorded: (r) => hasValidNonNegative(r.csfWhiteCellCount, 1000000)
   },
   {
     label: 'CSF protein and glucose',
-    recorded: (r) => r.csfProteinGL !== null && r.csfGlucoseMmolL !== null
+    recorded: (r) =>
+      hasValidNonNegative(r.csfProteinGL, 100) && hasValidNonNegative(r.csfGlucoseMmolL, 50)
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
   },
   {
     label: 'impression',

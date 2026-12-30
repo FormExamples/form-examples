@@ -44,12 +44,12 @@ See [`index.md`](../index.md) for the scoring instrument, ranges, and categories
 
 A blank or partly filled report must not say that the test was normal. This
 rule is the same in every `-test-result` form, and follows [incomplete
-assessments](../../../spec/incomplete-assessment/index.md). In this form, a
-normal result rests on:
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a normal result rests on:
 
 - CSF appearance
-- CSF white cell count
-- CSF protein and glucose
+- CSF white cell count (`0` to `1,000,000` cells/µL)
+- CSF protein (`0` to `100` g/L) and glucose (`0` to `50` mmol/L)
+- findings narrative
 - impression
 
 While any of these is missing:
@@ -63,7 +63,13 @@ While any of these is missing:
 
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank.
+outcome, not a synonym for blank: a heavily blood-stained tap
+(`csfAppearance === 'blood-stained'` with `csfRedCellCount > 100,000`) is
+classified `inconclusive` (`R-CLASS-INCONCLUSIVE-01`) when no critical or
+abnormal finding is present, and withholds `abnormalitySeverity` (`''`) rather
+than reporting `none`. Non-clear abnormal appearances (`cloudy`, `turbid`,
+`xanthochromic`) are included in `hasAnyAbnormalFinding` so they cannot
+classify as `normal` even if structured checkboxes are unset.
 
 ## 4. Inputs and outputs
 
@@ -81,8 +87,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

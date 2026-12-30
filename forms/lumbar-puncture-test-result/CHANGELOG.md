@@ -13,26 +13,12 @@ file only records changes scoped to the **Lumbar Puncture Test Result** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
-
-### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
-
-### Deprecated
-- _Pending._
-
-### Removed
-- _Pending._
+- `examples/engine-checks.cjs` covering heavily blood-stained tap (`R-CLASS-INCONCLUSIVE-01`, `R-SEV-NONE-02`, `R-FU-RECOMMENDED-02`, `F-INADEQUATE-TECHNIQUE-001`), abnormal CSF appearances (`cloudy`, `turbid`, `xanthochromic`), isolated `oligoclonalBands: 'positive'` (`F-UNEXPECTED-FINDING-001`, `R-SEV-MINOR-01`, `R-FU-RECOMMENDED-03`), `pleocytosis` / `raisedProtein` reporting categories, `xanthochromia: 'positive'` (`F-URGENT-REFERRAL-001`), missing white cell count on meningitis pattern (`F-MISSING-MEASUREMENT-001`), negative CSF count/biochemistry rejection, and required conclusion omissions (`csfAppearance`, `csfWhiteCellCount`, `csfProteinGL`, `csfGlucoseMmolL`, `findingsNarrative`, `impression`).
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
-
-### Security
-- _Pending — record fixes affecting PHI handling, audit logging, or access
-  control._
+- Classify a heavily blood-stained tap (`csfAppearance === 'blood-stained'` with `csfRedCellCount > 100000`) without critical/abnormal findings as `inconclusive` (withholding `abnormalitySeverity` as `''`), instead of silently classifying it as `normal`.
+- Include non-clear abnormal appearances (`cloudy`, `turbid`, `xanthochromic`) in `hasAnyAbnormalFinding` and `gradeSeverity` so they cannot classify as `normal`.
+- Require `findingsNarrative` and valid non-negative numeric bounds for CSF white cell count, protein, and glucose before reporting `normal`; remove unreachable `R-FU-URGENT-01` and `deriveRecommendation` fallback branches on both HTML and Svelte engines.
 
 ## Versioning policy
 

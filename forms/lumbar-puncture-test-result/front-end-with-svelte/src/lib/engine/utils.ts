@@ -42,6 +42,18 @@ export function hasCriticalFinding(r: LumbarPunctureResult): boolean {
   return r.bacterialMeningitisPattern || r.subarachnoidHaemorrhageSuggested || culturePositive(r);
 }
 
+/** Whether a numeric CSF measurement is finite and within [0, max]. */
+export function hasValidNonNegative(v: number | null | undefined, max: number): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max;
+}
+
+/** Whether a heavily blood-stained tap obscures CSF interpretation. */
+export function isHeavilyBloodStainedTap(r: LumbarPunctureResult): boolean {
+  return (
+    r.csfAppearance === 'blood-stained' && r.csfRedCellCount !== null && r.csfRedCellCount > 100000
+  );
+}
+
 /** Whether any structured abnormal finding / pattern is present. */
 export function hasAnyAbnormalFinding(r: LumbarPunctureResult): boolean {
   return (
@@ -53,6 +65,9 @@ export function hasAnyAbnormalFinding(r: LumbarPunctureResult): boolean {
     r.subarachnoidHaemorrhageSuggested ||
     r.oligoclonalBands === 'positive' ||
     r.xanthochromia === 'positive' ||
+    r.csfAppearance === 'cloudy' ||
+    r.csfAppearance === 'turbid' ||
+    r.csfAppearance === 'xanthochromic' ||
     culturePositive(r)
   );
 }

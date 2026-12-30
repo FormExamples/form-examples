@@ -52,6 +52,29 @@ function hasCriticalFinding(r) {
 }
 
 /**
+ * Whether a numeric CSF measurement is finite and within [0, max].
+ * @param {number | null | undefined} v
+ * @param {number} max
+ * @returns {boolean}
+ */
+function hasValidNonNegative(v, max) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max;
+}
+
+/**
+ * Whether a heavily blood-stained tap obscures CSF interpretation.
+ * @param {LumbarPunctureResult} r
+ * @returns {boolean}
+ */
+function isHeavilyBloodStainedTap(r) {
+  return (
+    r.csfAppearance === 'blood-stained' &&
+    r.csfRedCellCount !== null &&
+    r.csfRedCellCount > 100000
+  );
+}
+
+/**
  * Whether any structured abnormal finding / pattern is present.
  * @param {LumbarPunctureResult} r
  * @returns {boolean}
@@ -66,6 +89,9 @@ function hasAnyAbnormalFinding(r) {
     r.subarachnoidHaemorrhageSuggested ||
     r.oligoclonalBands === 'positive' ||
     r.xanthochromia === 'positive' ||
+    r.csfAppearance === 'cloudy' ||
+    r.csfAppearance === 'turbid' ||
+    r.csfAppearance === 'xanthochromic' ||
     culturePositive(r)
   );
 }
@@ -78,7 +104,7 @@ function hasAnyAbnormalFinding(r) {
  */
 function deriveReportingCategory(r) {
   if (r.bacterialMeningitisPattern || culturePositive(r)) return 'bacterial-pattern';
-  if (r.subarachnoidHaemorrhageSuggested || r.xanthochromia === 'positive') return 'SAH-pattern';
+  if (r.subarachnoidHaemorrhageSuggested || r.xanthochromia === 'positive' || r.csfAppearance === 'xanthochromic') return 'SAH-pattern';
   if (r.viralPattern) return 'viral-pattern';
   if (r.oligoclonalBands === 'positive') return 'inflammatory-demyelinating';
   if (r.pleocytosis) return 'pleocytosis';
@@ -128,6 +154,17 @@ function classifyResult(r) {
       description: 'One or more abnormal structured CSF findings are present; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (isHeavilyBloodStainedTap(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'inadequate-specimen',
+      description:
+        'Heavily blood-stained tap with very high red cell count obscures CSF interpretation; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
@@ -192,7 +229,9 @@ function gradeSeverity(r, classification) {
     r.viralPattern ||
     r.lowGlucose ||
     (r.pleocytosis && r.raisedProtein) ||
-    r.xanthochromia === 'positive';
+    r.xanthochromia === 'positive' ||
+    r.csfAppearance === 'turbid' ||
+    r.csfAppearance === 'xanthochromic';
 
   if (moderate) {
     firedRules.push({
@@ -208,7 +247,8 @@ function gradeSeverity(r, classification) {
   const minor =
     r.raisedProtein ||
     r.pleocytosis ||
-    r.oligoclonalBands === 'positive';
+    r.oligoclonalBands === 'positive' ||
+    r.csfAppearance === 'cloudy';
 
   if (minor) {
     firedRules.push({
@@ -227,7 +267,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive analysis; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -371,22 +411,6 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
-  // ─── urgent ───
-  if (severity === 'major') {
-    firedRules.push({
-      ruleId: 'R-FU-URGENT-01',
-      axis: 'follow-up',
-      category: 'major-abnormality',
-      description: 'Major abnormality present; follow-up urgency graded urgent.'
-    });
-    return {
-      followUpUrgency: 'urgent',
-      targetTimeframe: 'within 24 hours',
-      recommendedAction: 'Arrange urgent clinical review and expedite onward referral.',
-      firedRules
-    };
-  }
-
   // ─── recommended ───
   if (severity === 'moderate') {
     firedRules.push({
@@ -472,11 +496,16 @@ const conclusionItems = [
   },
   {
     label: 'CSF white cell count',
-    recorded: (r) => r.csfWhiteCellCount !== null
+    recorded: (r) => hasValidNonNegative(r.csfWhiteCellCount, 1000000)
   },
   {
     label: 'CSF protein and glucose',
-    recorded: (r) => r.csfProteinGL !== null && r.csfGlucoseMmolL !== null
+    recorded: (r) =>
+      hasValidNonNegative(r.csfProteinGL, 100) && hasValidNonNegative(r.csfGlucoseMmolL, 50)
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
   },
   {
     label: 'impression',
@@ -492,4 +521,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { culturePositive, hasCriticalFinding, hasAnyAbnormalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { culturePositive, hasValidNonNegative, isHeavilyBloodStainedTap, hasCriticalFinding, hasAnyAbnormalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

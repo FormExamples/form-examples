@@ -1,5 +1,5 @@
 import type { LumbarPunctureResult, ResultClassification, FiredRule } from './types';
-import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
+import { hasCriticalFinding, hasAnyAbnormalFinding, isHeavilyBloodStainedTap } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -42,6 +42,17 @@ export function classifyResult(r: LumbarPunctureResult): {
         'One or more abnormal structured CSF findings are present; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (isHeavilyBloodStainedTap(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'inadequate-specimen',
+      description:
+        'Heavily blood-stained tap with very high red cell count obscures CSF interpretation; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.

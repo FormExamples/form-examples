@@ -245,6 +245,7 @@ describe('while the report is incomplete', () => {
     ['CSF appearance', { csfAppearance: '' }],
     ['CSF white cell count', { csfWhiteCellCount: null }],
     ['CSF protein and glucose', { csfProteinGL: null, csfGlucoseMmolL: null }],
+    ['findings narrative', { findingsNarrative: '' }],
     ['impression', { impression: '' }]
   ])('withholds a normal result without: %s', (item, change) => {
     const r = { ...createNormalResult(), ...change };

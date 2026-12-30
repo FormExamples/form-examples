@@ -13,7 +13,12 @@ import { missingForConclusion } from './completeness-rules';
  */
 function deriveReportingCategory(r: LumbarPunctureResult): string {
   if (r.bacterialMeningitisPattern || culturePositive(r)) return 'bacterial-pattern';
-  if (r.subarachnoidHaemorrhageSuggested || r.xanthochromia === 'positive') return 'SAH-pattern';
+  if (
+    r.subarachnoidHaemorrhageSuggested ||
+    r.xanthochromia === 'positive' ||
+    r.csfAppearance === 'xanthochromic'
+  )
+    return 'SAH-pattern';
   if (r.viralPattern) return 'viral-pattern';
   if (r.oligoclonalBands === 'positive') return 'inflammatory-demyelinating';
   if (r.pleocytosis) return 'pleocytosis';
@@ -61,7 +66,9 @@ export function gradeSeverity(
     r.viralPattern ||
     r.lowGlucose ||
     (r.pleocytosis && r.raisedProtein) ||
-    r.xanthochromia === 'positive';
+    r.xanthochromia === 'positive' ||
+    r.csfAppearance === 'turbid' ||
+    r.csfAppearance === 'xanthochromic';
 
   if (moderate) {
     firedRules.push({
@@ -74,7 +81,11 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'moderate', reportingCategory, firedRules };
   }
 
-  const minor = r.raisedProtein || r.pleocytosis || r.oligoclonalBands === 'positive';
+  const minor =
+    r.raisedProtein ||
+    r.pleocytosis ||
+    r.oligoclonalBands === 'positive' ||
+    r.csfAppearance === 'cloudy';
 
   if (minor) {
     firedRules.push({
@@ -94,7 +105,7 @@ export function gradeSeverity(
       category: 'inconclusive',
       description: 'Inconclusive analysis; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
