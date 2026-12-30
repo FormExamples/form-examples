@@ -801,6 +801,12 @@ jobs:
           else
             echo "no changed forms in this push/PR; nothing to sweep"
           fi
+      # The browser job runs this nightly; here it stops a changed report from
+      # reaching main unpinned. Always the whole fleet: a few minutes, and it
+      # also catches a pin left behind for a removed persona or form.
+      - name: Check visible persona reports and expected validation refusals
+        if: always() && github.event_name != 'schedule'
+        run: bin/verify-personas
 
   # Every question of every Svelte form, answered in a browser. Split like the
   # svelte job; scoped to the changed forms in the same way.
