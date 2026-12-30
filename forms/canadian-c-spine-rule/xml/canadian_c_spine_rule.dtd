@@ -1,0 +1,22 @@
+<!ELEMENT canadian_c_spine_rule (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_65_or_older,dangerous_mechanism,paraesthesias_in_extremities,simple_rear_end_mvc,sitting_position_in_ed,ambulatory_at_any_time,delayed_onset_neck_pain,absence_midline_tenderness,can_rotate_45_degrees,clinical_notes)>
+<!ATTLIST canadian_c_spine_rule xmlns CDATA #FIXED "https://formexamples.github.io/canadian-c-spine-rule/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_65_or_older (#PCDATA)>
+<!ELEMENT dangerous_mechanism (#PCDATA)>
+<!ELEMENT paraesthesias_in_extremities (#PCDATA)>
+<!ELEMENT simple_rear_end_mvc (#PCDATA)>
+<!ELEMENT sitting_position_in_ed (#PCDATA)>
+<!ELEMENT ambulatory_at_any_time (#PCDATA)>
+<!ELEMENT delayed_onset_neck_pain (#PCDATA)>
+<!ELEMENT absence_midline_tenderness (#PCDATA)>
+<!ELEMENT can_rotate_45_degrees (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

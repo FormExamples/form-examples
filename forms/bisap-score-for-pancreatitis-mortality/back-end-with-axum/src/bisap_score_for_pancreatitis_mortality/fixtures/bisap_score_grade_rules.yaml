@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "73cc749a-3ba3-5a18-a237-faca62028e04"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "bisap-score"
+  points: 1
+  band: "low-mortality-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  bisapScoreGradeId: "e16e7afd-e1dc-5ac4-bbc3-5200273f6397"

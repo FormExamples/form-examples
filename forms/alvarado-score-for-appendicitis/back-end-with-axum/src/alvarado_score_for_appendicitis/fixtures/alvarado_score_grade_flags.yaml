@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f8afa6df-47f0-5dee-ad54-b5ccb0dec49d"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "urgent-surgical-review"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  alvaradoScoreGradeId: "c59026ce-83eb-5d59-bfbd-a96af29e76c9"

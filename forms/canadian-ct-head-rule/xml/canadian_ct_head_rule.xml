@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE canadian_ct_head_rule SYSTEM "canadian_ct_head_rule.dtd">
+<canadian_ct_head_rule xmlns="https://formexamples.github.io/canadian-ct-head-rule/xml">
+<id>18ced0ab-060d-5f4d-bd62-bf674c35d919</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>b36e1c87-e3ed-5b40-9cb7-aaba8e669b69</patient_id>
+<clinician_id>555ce0d3-86a0-5eb7-b5e5-656497b09710</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency-department</care_setting>
+<gcs_under_15_at_2h>yes</gcs_under_15_at_2h>
+<open_or_depressed_skull_fracture>yes</open_or_depressed_skull_fracture>
+<basal_skull_fracture_sign>yes</basal_skull_fracture_sign>
+<vomiting_two_or_more>yes</vomiting_two_or_more>
+<age_65_or_older>yes</age_65_or_older>
+<retrograde_amnesia_30_min>yes</retrograde_amnesia_30_min>
+<dangerous_mechanism>yes</dangerous_mechanism>
+<clinical_notes>Example text.</clinical_notes>
+</canadian_ct_head_rule>

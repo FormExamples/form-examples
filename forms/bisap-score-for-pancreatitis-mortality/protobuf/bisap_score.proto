@@ -1,0 +1,71 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: bisap_score
+
+syntax = "proto3";
+
+package form_examples.bisap_score_for_pancreatitis_mortality;
+
+enum BisapScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum BisapScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY_DEPARTMENT = 1;  // emergency-department
+  CARESETTING_SURGICAL_ASSESSMENT_UNIT = 2;  // surgical-assessment-unit
+  CARESETTING_ACUTE_MEDICAL_UNIT = 3;  // acute-medical-unit
+  CARESETTING_ICU = 4;  // icu
+}
+
+enum BisapScoreBunElevatedEnum {
+  BUNELEVATED_UNSPECIFIED = 0;
+  BUNELEVATED_YES = 1;  // yes
+  BUNELEVATED_NO = 2;  // no
+}
+
+enum BisapScoreImpairedMentalStatusEnum {
+  IMPAIREDMENTALSTATUS_UNSPECIFIED = 0;
+  IMPAIREDMENTALSTATUS_YES = 1;  // yes
+  IMPAIREDMENTALSTATUS_NO = 2;  // no
+}
+
+enum BisapScoreSirsCriteriaMetEnum {
+  SIRSCRITERIAMET_UNSPECIFIED = 0;
+  SIRSCRITERIAMET_YES = 1;  // yes
+  SIRSCRITERIAMET_NO = 2;  // no
+}
+
+enum BisapScoreAgeOver60Enum {
+  AGEOVER60_UNSPECIFIED = 0;
+  AGEOVER60_YES = 1;  // yes
+  AGEOVER60_NO = 2;  // no
+}
+
+enum BisapScorePleuralEffusionEnum {
+  PLEURALEFFUSION_UNSPECIFIED = 0;
+  PLEURALEFFUSION_YES = 1;  // yes
+  PLEURALEFFUSION_NO = 2;  // no
+}
+
+message BisapScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  BisapScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  BisapScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  BisapScoreBunElevatedEnum bun_elevated = 11;  // VARCHAR(5)
+  BisapScoreImpairedMentalStatusEnum impaired_mental_status = 12;  // VARCHAR(5)
+  BisapScoreSirsCriteriaMetEnum sirs_criteria_met = 13;  // VARCHAR(5)
+  BisapScoreAgeOver60Enum age_over_60 = 14;  // VARCHAR(5)
+  BisapScorePleuralEffusionEnum pleural_effusion = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

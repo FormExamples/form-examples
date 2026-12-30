@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c15f66e1-88f5-5e1a-9b96-7a1b0780d44e"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "high-risk-factor"
+  points: 1
+  band: "no-imaging-indicated"
+  category: "criterion"
+  description: "Sample grading rule"
+  canadianCSpineRuleGradeId: "dd424c9c-bb26-5bad-b8cf-7f5d6171691c"

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f29dfa09-2626-5074-ac34-85b3db3add83"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "active-foot-disease"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  diabetesAnnualReviewGradeId: "706d9382-8a27-5eff-8ce1-3627abc45953"

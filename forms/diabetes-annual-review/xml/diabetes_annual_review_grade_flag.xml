@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diabetes_annual_review_grade_flag SYSTEM "diabetes_annual_review_grade_flag.dtd">
+<diabetes_annual_review_grade_flag xmlns="https://formexamples.github.io/diabetes-annual-review/xml">
+<id>ebe3fefe-e575-51c6-be02-e74b91b080b5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<diabetes_annual_review_grade_id>0ab06257-29c7-5131-830b-9f95b04269d3</diabetes_annual_review_grade_id>
+<flag_id>f57159eb-c758-5071-92a0-c7b0de3eaea5</flag_id>
+<category>active-foot-disease</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</diabetes_annual_review_grade_flag>

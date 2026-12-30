@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE canadian_ct_head_rule_grade_flag SYSTEM "canadian_ct_head_rule_grade_flag.dtd">
+<canadian_ct_head_rule_grade_flag xmlns="https://formexamples.github.io/canadian-ct-head-rule/xml">
+<id>d376dd03-5456-5d28-b9fd-6398ab87318e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<canadian_ct_head_rule_grade_id>66f9c4c8-088b-53b8-a591-104b5c77859e</canadian_ct_head_rule_grade_id>
+<flag_id>da5a35b7-0aa9-5367-902d-7aa24801d589</flag_id>
+<category>neurosurgical-high-risk</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</canadian_ct_head_rule_grade_flag>

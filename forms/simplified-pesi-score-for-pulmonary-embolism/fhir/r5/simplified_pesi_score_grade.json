@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "06195e20-6df4-57cc-83c1-769e9427efe9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/018b54d5-fa77-5a3d-840e-79b683ee843f"
+  },
+  "encounter": {
+    "reference": "Encounter/932b19cf-80d5-5bbf-a800-1a8a14c03834"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Simplified Pesi Score For Pulmonary Embolism grading result",
+  "summary": "Score: 5; Risk Band: low-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

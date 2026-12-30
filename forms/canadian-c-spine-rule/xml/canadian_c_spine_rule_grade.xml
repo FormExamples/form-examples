@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE canadian_c_spine_rule_grade SYSTEM "canadian_c_spine_rule_grade.dtd">
+<canadian_c_spine_rule_grade xmlns="https://formexamples.github.io/canadian-c-spine-rule/xml">
+<id>49902e39-28e8-5008-a291-4f2d4edfc835</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<canadian_c_spine_rule_id>cb242dcc-3b63-55dc-9237-5faccd7e03c5</canadian_c_spine_rule_id>
+<score>5</score>
+<risk_band>no-imaging-indicated</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</canadian_c_spine_rule_grade>

@@ -1,0 +1,320 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Asthma Annual Review. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "well-controlled",
+      "description": "Zero RCP symptoms, no exacerbations, good inhaler technique and current PAAP.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse R. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7101"
+        },
+        "control": {
+          "rcpDifficultySleeping": "no",
+          "rcpDaytimeSymptoms": "no",
+          "rcpActivityInterference": "no"
+        },
+        "risk": {
+          "sabaOveruse": "no",
+          "oralSteroidCourses": "none",
+          "edOrHospitalAdmission": "no"
+        },
+        "care": {
+          "inhalerTechniqueSatisfactory": "yes",
+          "actionPlanCurrent": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Stable on low-dose MART."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "well-controlled",
+        "recommendedAction": "Asthma well controlled; reinforce PAAP, inhaler technique, and routine annual review in 12 months.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "partially-controlled-gaps",
+      "description": "Daytime symptoms, 1 OCS course, and missing PAAP — partially controlled.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse R. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7101"
+        },
+        "control": {
+          "rcpDifficultySleeping": "no",
+          "rcpDaytimeSymptoms": "yes",
+          "rcpActivityInterference": "no"
+        },
+        "risk": {
+          "sabaOveruse": "no",
+          "oralSteroidCourses": "one",
+          "edOrHospitalAdmission": "no"
+        },
+        "care": {
+          "inhalerTechniqueSatisfactory": "no",
+          "actionPlanCurrent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Stable on low-dose MART."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "partially-controlled",
+        "recommendedAction": "Optimize ICS-containing therapy, address inhaler technique and triggers, issue updated PAAP, and review in 4–8 weeks.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ASTHMA-RCP-02",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "symptom-control",
+            "description": "Usual asthma symptoms during the day (RCP3Q +1)."
+          },
+          {
+            "id": "R-ASTHMA-OCS-01",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "exacerbation-history",
+            "description": "One oral corticosteroid course in past 12 months."
+          },
+          {
+            "id": "R-ASTHMA-INH-01",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "care-process",
+            "description": "Inhaler technique unsatisfactory — coaching or device switch needed."
+          },
+          {
+            "id": "R-ASTHMA-PAAP-01",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "care-process",
+            "description": "No up-to-date written personalized asthma action plan."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ASTHMA-PAAP-001",
+            "category": "missing-action-plan",
+            "priority": "medium",
+            "description": "Written PAAP missing or inhaler technique unsatisfactory.",
+            "suggestedAction": "Demonstrate inhaler technique with spacer/device check and issue written PAAP today."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-risk-severe",
+      "description": "All 3 RCP symptoms, SABA overuse, >=2 OCS courses, and ED admission — high-risk uncontrolled.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse R. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7101"
+        },
+        "control": {
+          "rcpDifficultySleeping": "yes",
+          "rcpDaytimeSymptoms": "yes",
+          "rcpActivityInterference": "yes"
+        },
+        "risk": {
+          "sabaOveruse": "yes",
+          "oralSteroidCourses": "two-or-more",
+          "edOrHospitalAdmission": "yes"
+        },
+        "care": {
+          "inhalerTechniqueSatisfactory": "no",
+          "actionPlanCurrent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Stable on low-dose MART."
+        }
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "high-risk-uncontrolled",
+        "recommendedAction": "Urgent GP/respiratory review, step up anti-inflammatory reliever (AIR/MART) therapy, check adherence/triggers, and consider specialist severe-asthma referral.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ASTHMA-RCP-01",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "symptom-control",
+            "description": "Difficulty sleeping because of asthma symptoms (RCP3Q +1)."
+          },
+          {
+            "id": "R-ASTHMA-RCP-02",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "symptom-control",
+            "description": "Usual asthma symptoms during the day (RCP3Q +1)."
+          },
+          {
+            "id": "R-ASTHMA-RCP-03",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "symptom-control",
+            "description": "Asthma interfered with usual activities (RCP3Q +1)."
+          },
+          {
+            "id": "R-ASTHMA-SABA-01",
+            "instrument": "asthma-annual-review",
+            "points": 2,
+            "band": "",
+            "category": "medication-risk",
+            "description": "High SABA reliever use (>=3 canisters in 12 months) — strong mortality/exacerbation marker."
+          },
+          {
+            "id": "R-ASTHMA-OCS-01",
+            "instrument": "asthma-annual-review",
+            "points": 3,
+            "band": "",
+            "category": "exacerbation-history",
+            "description": "Two or more oral corticosteroid courses in past 12 months — severe exacerbation risk."
+          },
+          {
+            "id": "R-ASTHMA-ADM-01",
+            "instrument": "asthma-annual-review",
+            "points": 3,
+            "band": "",
+            "category": "exacerbation-history",
+            "description": "Recent ED attendance or hospital admission for asthma."
+          },
+          {
+            "id": "R-ASTHMA-INH-01",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "care-process",
+            "description": "Inhaler technique unsatisfactory — coaching or device switch needed."
+          },
+          {
+            "id": "R-ASTHMA-PAAP-01",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "care-process",
+            "description": "No up-to-date written personalized asthma action plan."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ASTHMA-SABA-001",
+            "category": "saba-overuse",
+            "priority": "high",
+            "description": "Excessive SABA reliever use (>=3 canisters/year) — high risk of fatal asthma attack.",
+            "suggestedAction": "Transition to ICS-formoterol AIR/MART regimen per BTS/NICE/SIGN NG245 and check ICS adherence."
+          },
+          {
+            "id": "F-ASTHMA-EXAC-001",
+            "category": "frequent-exacerbations",
+            "priority": "high",
+            "description": "Recent severe asthma exacerbation (>=2 OCS courses or hospital/ED attendance).",
+            "suggestedAction": "Arrange urgent senior/specialist severe-asthma assessment and review triggers and comorbidities."
+          },
+          {
+            "id": "F-ASTHMA-PAAP-001",
+            "category": "missing-action-plan",
+            "priority": "medium",
+            "description": "Written PAAP missing or inhaler technique unsatisfactory.",
+            "suggestedAction": "Demonstrate inhaler technique with spacer/device check and issue written PAAP today."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Unanswered control and risk questions — withheld band.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse R. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7101"
+        },
+        "control": {
+          "rcpDifficultySleeping": "",
+          "rcpDaytimeSymptoms": "",
+          "rcpActivityInterference": ""
+        },
+        "risk": {
+          "sabaOveruse": "",
+          "oralSteroidCourses": "",
+          "edOrHospitalAdmission": ""
+        },
+        "care": {
+          "inhalerTechniqueSatisfactory": "",
+          "actionPlanCurrent": ""
+        },
+        "note": {
+          "clinicalNotes": "Stable on low-dose MART."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "RCP Q1: difficulty sleeping due to asthma",
+          "RCP Q2: daytime asthma symptoms",
+          "RCP Q3: interference with usual activities",
+          "SABA reliever overuse (>=3 canisters/year)",
+          "Oral corticosteroid courses in past 12 months",
+          "ED attendance or hospital admission for asthma in past 12 months",
+          "Inhaler technique checked and satisfactory",
+          "Written personalized asthma action plan (PAAP) current"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): RCP Q1: difficulty sleeping due to asthma, RCP Q2: daytime asthma symptoms, RCP Q3: interference with usual activities, SABA reliever overuse (>=3 canisters/year), Oral corticosteroid courses in past 12 months, ED attendance or hospital admission for asthma in past 12 months, Inhaler technique checked and satisfactory, Written personalized asthma action plan (PAAP) current.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

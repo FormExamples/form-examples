@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE canadian_c_spine_rule_grade_rule SYSTEM "canadian_c_spine_rule_grade_rule.dtd">
+<canadian_c_spine_rule_grade_rule xmlns="https://formexamples.github.io/canadian-c-spine-rule/xml">
+<id>4f762214-09d7-5fc7-9379-8889b0e02106</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<canadian_c_spine_rule_grade_id>49902e39-28e8-5008-a291-4f2d4edfc835</canadian_c_spine_rule_grade_id>
+<rule_id>700b6684-c2cf-54df-a1de-486d23f9a224</rule_id>
+<instrument>high-risk-factor</instrument>
+<points>1</points>
+<band>no-imaging-indicated</band>
+<category>General</category>
+<description>Example text.</description>
+</canadian_c_spine_rule_grade_rule>

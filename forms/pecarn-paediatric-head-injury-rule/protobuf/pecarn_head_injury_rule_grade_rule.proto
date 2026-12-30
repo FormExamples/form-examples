@@ -1,0 +1,33 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: pecarn_head_injury_rule_grade_rule
+
+syntax = "proto3";
+
+package form_examples.pecarn_paediatric_head_injury_rule;
+
+enum PecarnHeadInjuryRuleGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_PECARN_HIGH_RISK = 1;  // pecarn-high-risk
+  INSTRUMENT_PECARN_INTERMEDIATE = 2;  // pecarn-intermediate
+}
+
+enum PecarnHeadInjuryRuleGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_VERY_LOW_RISK_NO_CT = 1;  // very-low-risk-no-ct
+  BAND_INTERMEDIATE_OBS_OR_CT = 2;  // intermediate-obs-or-ct
+  BAND_HIGH_RISK_CT_RECOMMENDED = 3;  // high-risk-ct-recommended
+}
+
+message PecarnHeadInjuryRuleGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string pecarn_head_injury_rule_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  PecarnHeadInjuryRuleGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  PecarnHeadInjuryRuleGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

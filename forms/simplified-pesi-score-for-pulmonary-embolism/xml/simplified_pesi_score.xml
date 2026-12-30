@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE simplified_pesi_score SYSTEM "simplified_pesi_score.dtd">
+<simplified_pesi_score xmlns="https://formexamples.github.io/simplified-pesi-score-for-pulmonary-embolism/xml">
+<id>932b19cf-80d5-5bbf-a800-1a8a14c03834</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>018b54d5-fa77-5a3d-840e-79b683ee843f</patient_id>
+<clinician_id>b2c811d7-c8bc-5c7e-855a-79dc88d8006b</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency-department</care_setting>
+<age_over_80>yes</age_over_80>
+<history_of_cancer>yes</history_of_cancer>
+<chronic_cardiopulmonary_disease>yes</chronic_cardiopulmonary_disease>
+<heart_rate_110_or_more>yes</heart_rate_110_or_more>
+<systolic_bp_under_100>yes</systolic_bp_under_100>
+<spo2_under_90>yes</spo2_under_90>
+<clinical_notes>Example text.</clinical_notes>
+</simplified_pesi_score>

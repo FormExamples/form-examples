@@ -1,0 +1,164 @@
+{
+  "resourceType": "Observation",
+  "id": "b2c811d7-c8bc-5c7e-855a-79dc88d8006b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Observation"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+        "code": "clinician",
+        "display": "Clinician"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/018b54d5-fa77-5a3d-840e-79b683ee843f"
+  },
+  "encounter": {
+    "reference": "Encounter/932b19cf-80d5-5bbf-a800-1a8a14c03834"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "component": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "name",
+            "display": "Name"
+          }
+        ]
+      },
+      "valueString": "Example"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "email",
+            "display": "Email"
+          }
+        ]
+      },
+      "valueString": "jane.doe@example.com"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "phone",
+            "display": "Phone"
+          }
+        ]
+      },
+      "valueString": "07700900000"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "postal_address_as_full_text",
+            "display": "Postal Address As Full Text"
+          }
+        ]
+      },
+      "valueString": "Example text."
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "country_as_iso_3166_1_alpha_2",
+            "display": "Country As Iso 3166 1 Alpha 2"
+          }
+        ]
+      },
+      "valueString": "Example Country As Iso 3166 1 Alpha 2"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "postcode",
+            "display": "Postcode"
+          }
+        ]
+      },
+      "valueString": "SW1A 1AA"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "role",
+            "display": "Role"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism:role",
+            "code": "doctor",
+            "display": "Doctor"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "registration_body",
+            "display": "Registration Body"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism:registration_body",
+            "code": "GMC",
+            "display": "Gmc"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+            "code": "registration_number",
+            "display": "Registration Number"
+          }
+        ]
+      },
+      "valueString": "Example Registration Number"
+    }
+  ]
+}

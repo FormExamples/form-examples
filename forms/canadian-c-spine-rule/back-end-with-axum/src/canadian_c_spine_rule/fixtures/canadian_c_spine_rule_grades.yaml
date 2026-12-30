@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "dd424c9c-bb26-5bad-b8cf-7f5d6171691c"
+  deletedAt: null
+  score: 0
+  riskBand: "no-imaging-indicated"
+  recommendedAction: "Clear cervical spine without imaging."
+  gradedAt: "2026-01-01T00:00:00Z"
+  canadianCSpineRuleId: "84cd5a67-db2c-5041-a96a-db74c4ddf753"
+  provisional: false
+  missingItems: []

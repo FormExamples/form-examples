@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "66f9c4c8-088b-53b8-a591-104b5c77859e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/b36e1c87-e3ed-5b40-9cb7-aaba8e669b69"
+  },
+  "encounter": {
+    "reference": "Encounter/18ced0ab-060d-5f4d-bd62-bf674c35d919"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Canadian Ct Head Rule grading result",
+  "summary": "Score: 5; Risk Band: no-ct-indicated; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,20 @@
+<!ELEMENT canadian_ct_head_rule (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,gcs_under_15_at_2h,open_or_depressed_skull_fracture,basal_skull_fracture_sign,vomiting_two_or_more,age_65_or_older,retrograde_amnesia_30_min,dangerous_mechanism,clinical_notes)>
+<!ATTLIST canadian_ct_head_rule xmlns CDATA #FIXED "https://formexamples.github.io/canadian-ct-head-rule/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT gcs_under_15_at_2h (#PCDATA)>
+<!ELEMENT open_or_depressed_skull_fracture (#PCDATA)>
+<!ELEMENT basal_skull_fracture_sign (#PCDATA)>
+<!ELEMENT vomiting_two_or_more (#PCDATA)>
+<!ELEMENT age_65_or_older (#PCDATA)>
+<!ELEMENT retrograde_amnesia_30_min (#PCDATA)>
+<!ELEMENT dangerous_mechanism (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

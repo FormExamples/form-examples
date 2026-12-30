@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "86962474-17c3-51d9-bbc6-dd8dfea2bfa0"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "simplified-pesi"
+  points: 1
+  band: "low-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  simplifiedPesiScoreGradeId: "93be2df7-ef48-5326-8bc5-68ceb67a5f9f"

@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "ebe3fefe-e575-51c6-be02-e74b91b080b5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:diabetes-annual-review",
+          "code": "grading-additional-flag",
+          "display": "active-foot-disease"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:diabetes-annual-review:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/28cebcb6-a379-5099-9b6e-7ac76994dd9e"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

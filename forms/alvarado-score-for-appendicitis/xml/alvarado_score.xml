@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE alvarado_score SYSTEM "alvarado_score.dtd">
+<alvarado_score xmlns="https://formexamples.github.io/alvarado-score-for-appendicitis/xml">
+<id>49b28a3f-c0ac-571c-a0e0-c97028a50b74</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>c87fc196-f293-5711-8501-4b8dac4f66a0</patient_id>
+<clinician_id>6c823d1b-5f3e-5aea-9d31-9ac22652712f</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency-department</care_setting>
+<migration_of_pain>yes</migration_of_pain>
+<anorexia>yes</anorexia>
+<nausea_or_vomiting>yes</nausea_or_vomiting>
+<rlq_tenderness>yes</rlq_tenderness>
+<rebound_tenderness>yes</rebound_tenderness>
+<elevated_temperature>yes</elevated_temperature>
+<leukocytosis>yes</leukocytosis>
+<left_shift>yes</left_shift>
+<clinical_notes>Example text.</clinical_notes>
+</alvarado_score>

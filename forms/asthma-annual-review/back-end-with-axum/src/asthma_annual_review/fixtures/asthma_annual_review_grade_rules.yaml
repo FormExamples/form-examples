@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2f7e361b-1cae-5d9d-b091-9cd0bd4ff39b"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "asthma-annual-review"
+  points: 1
+  band: "well-controlled"
+  category: "criterion"
+  description: "Sample grading rule"
+  asthmaAnnualReviewGradeId: "0c2ec1c2-ca56-5774-86aa-90bb8671c3f4"

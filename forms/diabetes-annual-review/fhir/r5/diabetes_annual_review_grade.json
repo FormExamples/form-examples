@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "0ab06257-29c7-5131-830b-9f95b04269d3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/28cebcb6-a379-5099-9b6e-7ac76994dd9e"
+  },
+  "encounter": {
+    "reference": "Encounter/795a5c39-a0dd-5136-9bfe-13494122bd7f"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Diabetes Annual Review grading result",
+  "summary": "Score: 5; Risk Band: on-target; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,253 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Canadian CT Head Rule. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "no-ct-indicated",
+      "description": "All high-risk and medium-risk criteria absent — no CT indicated.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-9101"
+        },
+        "highRisk": {
+          "gcsUnder15At2h": "no",
+          "openOrDepressedSkullFracture": "no",
+          "basalSkullFractureSign": "no",
+          "vomitingTwoOrMore": "no",
+          "age65OrOlder": "no"
+        },
+        "mediumRisk": {
+          "retrogradeAmnesia30Min": "no",
+          "dangerousMechanism": "no"
+        },
+        "note": {
+          "clinicalNotes": "Minor head injury with brief LOC, GCS 15 throughout, not anticoagulated."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "no-ct-indicated",
+        "recommendedAction": "Canadian CT Head Rule negative — CT head not indicated by rule; provide written head-injury advice and confirm no exclusion criteria (anticoagulation/coagulopathy/seizure).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "medium-risk-amnesia-mechanism",
+      "description": "Retrograde amnesia 45 min after fall down 6 stairs — medium-risk CT indicated.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-9101"
+        },
+        "highRisk": {
+          "gcsUnder15At2h": "no",
+          "openOrDepressedSkullFracture": "no",
+          "basalSkullFractureSign": "no",
+          "vomitingTwoOrMore": "no",
+          "age65OrOlder": "no"
+        },
+        "mediumRisk": {
+          "retrogradeAmnesia30Min": "yes",
+          "dangerousMechanism": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Minor head injury with brief LOC, GCS 15 throughout, not anticoagulated."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "medium-risk-ct-indicated",
+        "recommendedAction": "Medium risk for clinically important brain injury on CT — obtain CT head within 8 hours (or sooner if deteriorating).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCHR-MED-AMNESIA",
+            "instrument": "canadian-ct-head",
+            "points": 1,
+            "band": "",
+            "category": "medium-risk",
+            "description": "Medium-risk: retrograde amnesia >= 30 minutes."
+          },
+          {
+            "id": "R-CCHR-MED-MECH",
+            "instrument": "canadian-ct-head",
+            "points": 1,
+            "band": "",
+            "category": "medium-risk",
+            "description": "Medium-risk: dangerous mechanism (pedestrian struck, ejected from vehicle, fall >3 ft / 5 stairs)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CCHR-MED-001",
+            "category": "ct-head-indicated",
+            "priority": "medium",
+            "description": "Medium-risk Canadian CT Head criterion met — CT head indicated.",
+            "suggestedAction": "Arrange non-contrast CT head and observe clinically until imaging is reviewed."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-risk-all-red-flags",
+      "description": "Elderly patient with GCS 14 at 2h, basal skull fracture, open skull fracture, and vomiting — urgent CT.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-9101"
+        },
+        "highRisk": {
+          "gcsUnder15At2h": "yes",
+          "openOrDepressedSkullFracture": "yes",
+          "basalSkullFractureSign": "yes",
+          "vomitingTwoOrMore": "yes",
+          "age65OrOlder": "yes"
+        },
+        "mediumRisk": {
+          "retrogradeAmnesia30Min": "no",
+          "dangerousMechanism": "no"
+        },
+        "note": {
+          "clinicalNotes": "Minor head injury with brief LOC, GCS 15 throughout, not anticoagulated."
+        }
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "high-risk-ct-urgent",
+        "recommendedAction": "High risk for neurosurgical intervention — obtain urgent CT head within 1 hour (NICE NG232) and discuss with neurosurgery if positive.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCHR-HIGH-GCS",
+            "instrument": "canadian-ct-head",
+            "points": 3,
+            "band": "",
+            "category": "high-risk",
+            "description": "High-risk: GCS < 15 at 2 hours post-injury."
+          },
+          {
+            "id": "R-CCHR-HIGH-SKULL",
+            "instrument": "canadian-ct-head",
+            "points": 3,
+            "band": "",
+            "category": "high-risk",
+            "description": "High-risk: suspected open or depressed skull fracture."
+          },
+          {
+            "id": "R-CCHR-HIGH-BASAL",
+            "instrument": "canadian-ct-head",
+            "points": 3,
+            "band": "",
+            "category": "high-risk",
+            "description": "High-risk: sign of basal skull fracture (haemotympanum, raccoon eyes, Battle sign, CSF leak)."
+          },
+          {
+            "id": "R-CCHR-HIGH-VOMIT",
+            "instrument": "canadian-ct-head",
+            "points": 3,
+            "band": "",
+            "category": "high-risk",
+            "description": "High-risk: >= 2 episodes of vomiting."
+          },
+          {
+            "id": "R-CCHR-HIGH-AGE",
+            "instrument": "canadian-ct-head",
+            "points": 3,
+            "band": "",
+            "category": "high-risk",
+            "description": "High-risk: age >= 65 years."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CCHR-NEUROSURG-001",
+            "category": "neurosurgical-high-risk",
+            "priority": "high",
+            "description": "High-risk Canadian CT Head criterion met — immediate CT head required.",
+            "suggestedAction": "Perform urgent non-contrast CT head within 1 hour and maintain neurological observations."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All criteria blank — withheld no-CT decision.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-9101"
+        },
+        "highRisk": {
+          "gcsUnder15At2h": "",
+          "openOrDepressedSkullFracture": "",
+          "basalSkullFractureSign": "",
+          "vomitingTwoOrMore": "",
+          "age65OrOlder": ""
+        },
+        "mediumRisk": {
+          "retrogradeAmnesia30Min": "",
+          "dangerousMechanism": ""
+        },
+        "note": {
+          "clinicalNotes": "Minor head injury with brief LOC, GCS 15 throughout, not anticoagulated."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "GCS < 15 at 2 hours post-injury",
+          "Suspected open or depressed skull fracture",
+          "Any sign of basal skull fracture",
+          ">= 2 episodes of vomiting",
+          "Age >= 65 years",
+          "Retrograde amnesia >= 30 minutes before impact",
+          "Dangerous mechanism of injury"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): GCS < 15 at 2 hours post-injury, Suspected open or depressed skull fracture, Any sign of basal skull fracture, >= 2 episodes of vomiting, Age >= 65 years, Retrograde amnesia >= 30 minutes before impact, Dangerous mechanism of injury.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

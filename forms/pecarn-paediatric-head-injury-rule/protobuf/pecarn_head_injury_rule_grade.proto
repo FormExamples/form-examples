@@ -1,0 +1,27 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: pecarn_head_injury_rule_grade
+
+syntax = "proto3";
+
+package form_examples.pecarn_paediatric_head_injury_rule;
+
+enum PecarnHeadInjuryRuleGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_VERY_LOW_RISK_NO_CT = 1;  // very-low-risk-no-ct
+  RISKBAND_INTERMEDIATE_OBS_OR_CT = 2;  // intermediate-obs-or-ct
+  RISKBAND_HIGH_RISK_CT_RECOMMENDED = 3;  // high-risk-ct-recommended
+}
+
+message PecarnHeadInjuryRuleGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string pecarn_head_injury_rule_id = 5;  // UUID — uuid
+  int32 score = 6;  // INTEGER
+  PecarnHeadInjuryRuleGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

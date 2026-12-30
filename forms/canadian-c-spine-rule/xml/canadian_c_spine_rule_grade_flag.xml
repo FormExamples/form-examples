@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE canadian_c_spine_rule_grade_flag SYSTEM "canadian_c_spine_rule_grade_flag.dtd">
+<canadian_c_spine_rule_grade_flag xmlns="https://formexamples.github.io/canadian-c-spine-rule/xml">
+<id>808ef387-43fb-593e-ae08-b2b0df1b3f6c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<canadian_c_spine_rule_grade_id>49902e39-28e8-5008-a291-4f2d4edfc835</canadian_c_spine_rule_grade_id>
+<flag_id>eef90326-d910-5b42-8224-31e465506b63</flag_id>
+<category>neurological-deficit</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</canadian_c_spine_rule_grade_flag>

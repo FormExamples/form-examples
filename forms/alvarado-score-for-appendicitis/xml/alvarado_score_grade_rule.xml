@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE alvarado_score_grade_rule SYSTEM "alvarado_score_grade_rule.dtd">
+<alvarado_score_grade_rule xmlns="https://formexamples.github.io/alvarado-score-for-appendicitis/xml">
+<id>c2a9fdf8-bc9c-5835-beaf-c08eb2229a55</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<alvarado_score_grade_id>5a35a8a9-5ad7-5a3a-a06b-7a9ee2276421</alvarado_score_grade_id>
+<rule_id>cd3e903c-7ebc-5458-9214-e3765b42589f</rule_id>
+<instrument>alvarado-score</instrument>
+<points>1</points>
+<band>low-probability</band>
+<category>General</category>
+<description>Example text.</description>
+</alvarado_score_grade_rule>

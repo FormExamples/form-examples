@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c59026ce-83eb-5d59-bfbd-a96af29e76c9"
+  deletedAt: null
+  score: 0
+  riskBand: "low-probability"
+  recommendedAction: "Observe / safety-net."
+  gradedAt: "2026-01-01T00:00:00Z"
+  alvaradoScoreId: "66d56f01-2fbd-5729-9636-f5057771fa7b"
+  provisional: false
+  missingItems: []

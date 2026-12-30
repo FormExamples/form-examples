@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "c7bbf6d5-d7fe-511d-a86a-6e316a88cbe9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/3e974284-2db0-53a8-8874-24d5c2b7d336"
+  },
+  "encounter": {
+    "reference": "Encounter/27593cbe-94d7-527c-aff9-4139bf344211"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Pecarn Paediatric Head Injury Rule grading result",
+  "summary": "Score: 5; Risk Band: very-low-risk-no-ct; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

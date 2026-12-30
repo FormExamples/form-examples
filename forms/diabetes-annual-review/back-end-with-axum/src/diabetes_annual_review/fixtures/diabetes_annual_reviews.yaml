@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ae42bf78-7514-5547-ad38-8dae40e9f776"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  hba1cBand: "at-target"
+  severeHypoglycaemia: "no"
+  bpControlled: "yes"
+  albuminuriaPresent: "no"
+  footRiskStatus: "low"
+  retinalScreeningCurrent: "yes"
+  lipidsAndStatinReviewed: "yes"
+  clinicalNotes: "On target."
+  patientId: "b21cfaec-2ae0-54f7-b990-55a206fa1437"
+  clinicianId: null

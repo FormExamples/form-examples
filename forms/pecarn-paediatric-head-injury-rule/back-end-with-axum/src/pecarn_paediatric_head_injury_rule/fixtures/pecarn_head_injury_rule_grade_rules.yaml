@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2d84b8b7-b25b-5ac2-baa8-176100044cde"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "pecarn-high-risk"
+  points: 1
+  band: "very-low-risk-no-ct"
+  category: "criterion"
+  description: "Sample grading rule"
+  pecarnHeadInjuryRuleGradeId: "dc895ba3-aebc-5968-b372-1726c4fb4c5c"

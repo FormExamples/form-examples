@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE canadian_ct_head_rule_grade_rule SYSTEM "canadian_ct_head_rule_grade_rule.dtd">
+<canadian_ct_head_rule_grade_rule xmlns="https://formexamples.github.io/canadian-ct-head-rule/xml">
+<id>8f355dc6-73d5-5594-8396-5a0005a21390</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<canadian_ct_head_rule_grade_id>66f9c4c8-088b-53b8-a591-104b5c77859e</canadian_ct_head_rule_grade_id>
+<rule_id>c3cbf4a9-06e0-5cd4-a843-43a5b3c57919</rule_id>
+<instrument>canadian-ct-head</instrument>
+<points>1</points>
+<band>no-ct-indicated</band>
+<category>General</category>
+<description>Example text.</description>
+</canadian_ct_head_rule_grade_rule>

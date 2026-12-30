@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e16e7afd-e1dc-5ac4-bbc3-5200273f6397"
+  deletedAt: null
+  score: 0
+  riskBand: "low-mortality-risk"
+  recommendedAction: "Standard pancreatitis care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  bisapScoreId: "82989999-7b13-59d7-9b69-a367547c2550"
+  provisional: false
+  missingItems: []

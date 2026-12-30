@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bisap_score_grade_flag SYSTEM "bisap_score_grade_flag.dtd">
+<bisap_score_grade_flag xmlns="https://formexamples.github.io/bisap-score-for-pancreatitis-mortality/xml">
+<id>9c14934d-8958-55d3-98d0-f425225316d7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<bisap_score_grade_id>ff9d7062-f8d1-551d-859e-edbfb1183901</bisap_score_grade_id>
+<flag_id>fbc35689-7d44-593c-b8c4-7a50ab480179</flag_id>
+<category>critical-care-escalation</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</bisap_score_grade_flag>

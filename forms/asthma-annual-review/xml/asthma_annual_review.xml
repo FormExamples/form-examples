@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE asthma_annual_review SYSTEM "asthma_annual_review.dtd">
+<asthma_annual_review xmlns="https://formexamples.github.io/asthma-annual-review/xml">
+<id>b0b31ec7-3cd9-5887-b026-113f95440fd3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>3fa2cb9d-386c-53a8-a50c-69d8c760af4c</patient_id>
+<clinician_id>82ad6171-2c3e-5066-af10-ebad73f5165f</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<rcp_difficulty_sleeping>yes</rcp_difficulty_sleeping>
+<rcp_daytime_symptoms>yes</rcp_daytime_symptoms>
+<rcp_activity_interference>yes</rcp_activity_interference>
+<saba_overuse>yes</saba_overuse>
+<oral_steroid_courses>none</oral_steroid_courses>
+<ed_or_hospital_admission>yes</ed_or_hospital_admission>
+<inhaler_technique_satisfactory>yes</inhaler_technique_satisfactory>
+<action_plan_current>yes</action_plan_current>
+<clinical_notes>Example text.</clinical_notes>
+</asthma_annual_review>

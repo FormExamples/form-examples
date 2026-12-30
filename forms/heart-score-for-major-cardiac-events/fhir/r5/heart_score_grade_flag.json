@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "9cdf5f06-63b4-531b-ad69-21a9b28a6b06",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:heart-score-for-major-cardiac-events",
+          "code": "grading-additional-flag",
+          "display": "significant-st-deviation"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:heart-score-for-major-cardiac-events:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/769c5593-c9af-5657-8d8b-e7a08d5b3e4d"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

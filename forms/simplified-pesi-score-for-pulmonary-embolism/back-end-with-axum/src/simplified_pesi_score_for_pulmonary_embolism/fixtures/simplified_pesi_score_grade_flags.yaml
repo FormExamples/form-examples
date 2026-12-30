@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f59491fd-e72a-5905-a749-561f1f02fa01"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "haemodynamic-instability"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  simplifiedPesiScoreGradeId: "93be2df7-ef48-5326-8bc5-68ceb67a5f9f"

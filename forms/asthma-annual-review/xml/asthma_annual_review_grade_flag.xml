@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE asthma_annual_review_grade_flag SYSTEM "asthma_annual_review_grade_flag.dtd">
+<asthma_annual_review_grade_flag xmlns="https://formexamples.github.io/asthma-annual-review/xml">
+<id>2ae1c9b5-8f4c-5912-bc65-57a33a041d03</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<asthma_annual_review_grade_id>b4f086bc-ef8f-591b-8b3d-95260a9cde09</asthma_annual_review_grade_id>
+<flag_id>ef7a9fab-a7ac-5f13-aa3d-3943b9995a90</flag_id>
+<category>saba-overuse</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</asthma_annual_review_grade_flag>

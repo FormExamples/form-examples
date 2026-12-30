@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diabetes_annual_review_grade_rule SYSTEM "diabetes_annual_review_grade_rule.dtd">
+<diabetes_annual_review_grade_rule xmlns="https://formexamples.github.io/diabetes-annual-review/xml">
+<id>80fa5ec4-a618-5274-903b-636b522295eb</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<diabetes_annual_review_grade_id>0ab06257-29c7-5131-830b-9f95b04269d3</diabetes_annual_review_grade_id>
+<rule_id>b4254b2b-fb2e-59ce-9b9d-3a90e620acfd</rule_id>
+<instrument>diabetes-annual-review</instrument>
+<points>1</points>
+<band>on-target</band>
+<category>General</category>
+<description>Example text.</description>
+</diabetes_annual_review_grade_rule>

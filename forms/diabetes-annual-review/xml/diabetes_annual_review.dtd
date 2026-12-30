@@ -1,0 +1,20 @@
+<!ELEMENT diabetes_annual_review (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,hba1c_band,severe_hypoglycaemia,bp_controlled,albuminuria_present,foot_risk_status,retinal_screening_current,lipids_and_statin_reviewed,clinical_notes)>
+<!ATTLIST diabetes_annual_review xmlns CDATA #FIXED "https://formexamples.github.io/diabetes-annual-review/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT hba1c_band (#PCDATA)>
+<!ELEMENT severe_hypoglycaemia (#PCDATA)>
+<!ELEMENT bp_controlled (#PCDATA)>
+<!ELEMENT albuminuria_present (#PCDATA)>
+<!ELEMENT foot_risk_status (#PCDATA)>
+<!ELEMENT retinal_screening_current (#PCDATA)>
+<!ELEMENT lipids_and_statin_reviewed (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

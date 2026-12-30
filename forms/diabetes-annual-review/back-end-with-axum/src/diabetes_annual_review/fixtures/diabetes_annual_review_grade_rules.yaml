@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "316f0ae4-1af9-53a9-92d2-3f556af9896f"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "diabetes-annual-review"
+  points: 1
+  band: "on-target"
+  category: "criterion"
+  description: "Sample grading rule"
+  diabetesAnnualReviewGradeId: "706d9382-8a27-5eff-8ce1-3627abc45953"

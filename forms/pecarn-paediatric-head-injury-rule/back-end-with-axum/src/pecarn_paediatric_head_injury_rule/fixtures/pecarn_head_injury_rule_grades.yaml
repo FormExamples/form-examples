@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "dc895ba3-aebc-5968-b372-1726c4fb4c5c"
+  deletedAt: null
+  score: 0
+  riskBand: "very-low-risk-no-ct"
+  recommendedAction: "Discharge with advice."
+  gradedAt: "2026-01-01T00:00:00Z"
+  pecarnHeadInjuryRuleId: "c071386d-1706-5dfc-9915-e1a2f117c0ec"
+  provisional: false
+  missingItems: []

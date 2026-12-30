@@ -1,0 +1,19 @@
+<!ELEMENT simplified_pesi_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_over_80,history_of_cancer,chronic_cardiopulmonary_disease,heart_rate_110_or_more,systolic_bp_under_100,spo2_under_90,clinical_notes)>
+<!ATTLIST simplified_pesi_score xmlns CDATA #FIXED "https://formexamples.github.io/simplified-pesi-score-for-pulmonary-embolism/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_over_80 (#PCDATA)>
+<!ELEMENT history_of_cancer (#PCDATA)>
+<!ELEMENT chronic_cardiopulmonary_disease (#PCDATA)>
+<!ELEMENT heart_rate_110_or_more (#PCDATA)>
+<!ELEMENT systolic_bp_under_100 (#PCDATA)>
+<!ELEMENT spo2_under_90 (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

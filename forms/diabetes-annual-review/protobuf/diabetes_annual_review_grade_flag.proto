@@ -1,0 +1,35 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: diabetes_annual_review_grade_flag
+
+syntax = "proto3";
+
+package form_examples.diabetes_annual_review;
+
+enum DiabetesAnnualReviewGradeFlagCategoryEnum {
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_ACTIVE_FOOT_DISEASE = 1;  // active-foot-disease
+  CATEGORY_SEVERE_HYPOGLYCAEMIA = 2;  // severe-hypoglycaemia
+  CATEGORY_DIABETIC_KIDNEY_DISEASE = 3;  // diabetic-kidney-disease
+  CATEGORY_INCOMPLETE_ASSESSMENT = 4;  // incomplete-assessment
+  CATEGORY_OTHER = 5;  // other
+}
+
+enum DiabetesAnnualReviewGradeFlagPriorityEnum {
+  PRIORITY_UNSPECIFIED = 0;
+  PRIORITY_LOW = 1;  // low
+  PRIORITY_MEDIUM = 2;  // medium
+  PRIORITY_HIGH = 3;  // high
+}
+
+message DiabetesAnnualReviewGradeFlag {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string diabetes_annual_review_grade_id = 5;  // UUID — uuid
+  string flag_id = 6;  // VARCHAR(60) — max 60 chars
+  DiabetesAnnualReviewGradeFlagCategoryEnum category = 7;  // VARCHAR(60)
+  DiabetesAnnualReviewGradeFlagPriorityEnum priority = 8;  // VARCHAR(15)
+  string description = 9;  // VARCHAR(500) — max 500 chars
+  string suggested_action = 10;  // VARCHAR(500) — max 500 chars
+}

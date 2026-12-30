@@ -1,0 +1,92 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: alvarado_score
+
+syntax = "proto3";
+
+package form_examples.alvarado_score_for_appendicitis;
+
+enum AlvaradoScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum AlvaradoScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY_DEPARTMENT = 1;  // emergency-department
+  CARESETTING_SURGICAL_ASSESSMENT_UNIT = 2;  // surgical-assessment-unit
+  CARESETTING_URGENT_TREATMENT_CENTRE = 3;  // urgent-treatment-centre
+  CARESETTING_PRIMARY_CARE = 4;  // primary-care
+}
+
+enum AlvaradoScoreMigrationOfPainEnum {
+  MIGRATIONOFPAIN_UNSPECIFIED = 0;
+  MIGRATIONOFPAIN_YES = 1;  // yes
+  MIGRATIONOFPAIN_NO = 2;  // no
+}
+
+enum AlvaradoScoreAnorexiaEnum {
+  ANOREXIA_UNSPECIFIED = 0;
+  ANOREXIA_YES = 1;  // yes
+  ANOREXIA_NO = 2;  // no
+}
+
+enum AlvaradoScoreNauseaOrVomitingEnum {
+  NAUSEAORVOMITING_UNSPECIFIED = 0;
+  NAUSEAORVOMITING_YES = 1;  // yes
+  NAUSEAORVOMITING_NO = 2;  // no
+}
+
+enum AlvaradoScoreRlqTendernessEnum {
+  RLQTENDERNESS_UNSPECIFIED = 0;
+  RLQTENDERNESS_YES = 1;  // yes
+  RLQTENDERNESS_NO = 2;  // no
+}
+
+enum AlvaradoScoreReboundTendernessEnum {
+  REBOUNDTENDERNESS_UNSPECIFIED = 0;
+  REBOUNDTENDERNESS_YES = 1;  // yes
+  REBOUNDTENDERNESS_NO = 2;  // no
+}
+
+enum AlvaradoScoreElevatedTemperatureEnum {
+  ELEVATEDTEMPERATURE_UNSPECIFIED = 0;
+  ELEVATEDTEMPERATURE_YES = 1;  // yes
+  ELEVATEDTEMPERATURE_NO = 2;  // no
+}
+
+enum AlvaradoScoreLeukocytosisEnum {
+  LEUKOCYTOSIS_UNSPECIFIED = 0;
+  LEUKOCYTOSIS_YES = 1;  // yes
+  LEUKOCYTOSIS_NO = 2;  // no
+}
+
+enum AlvaradoScoreLeftShiftEnum {
+  LEFTSHIFT_UNSPECIFIED = 0;
+  LEFTSHIFT_YES = 1;  // yes
+  LEFTSHIFT_NO = 2;  // no
+}
+
+message AlvaradoScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  AlvaradoScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  AlvaradoScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  AlvaradoScoreMigrationOfPainEnum migration_of_pain = 11;  // VARCHAR(5)
+  AlvaradoScoreAnorexiaEnum anorexia = 12;  // VARCHAR(5)
+  AlvaradoScoreNauseaOrVomitingEnum nausea_or_vomiting = 13;  // VARCHAR(5)
+  AlvaradoScoreRlqTendernessEnum rlq_tenderness = 14;  // VARCHAR(5)
+  AlvaradoScoreReboundTendernessEnum rebound_tenderness = 15;  // VARCHAR(5)
+  AlvaradoScoreElevatedTemperatureEnum elevated_temperature = 16;  // VARCHAR(5)
+  AlvaradoScoreLeukocytosisEnum leukocytosis = 17;  // VARCHAR(5)
+  AlvaradoScoreLeftShiftEnum left_shift = 18;  // VARCHAR(5)
+  string clinical_notes = 19;  // TEXT
+}

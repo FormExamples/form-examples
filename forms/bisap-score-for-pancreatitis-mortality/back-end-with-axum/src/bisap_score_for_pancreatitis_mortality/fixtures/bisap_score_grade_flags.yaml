@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "38c6c051-8801-5b50-8c37-8d1ccb131ddd"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "critical-care-escalation"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  bisapScoreGradeId: "e16e7afd-e1dc-5ac4-bbc3-5200273f6397"

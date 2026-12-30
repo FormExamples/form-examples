@@ -1,0 +1,194 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Simplified PESI (sPESI) Score for Pulmonary Embolism. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "Zero sPESI criteria met — low 30-day mortality risk, outpatient candidate.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T18:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "PE-9301"
+        },
+        "spesi": {
+          "ageOver80": "no",
+          "historyOfCancer": "no",
+          "chronicCardiopulmonaryDisease": "no",
+          "heartRate110OrMore": "no",
+          "systolicBpUnder100": "no",
+          "spo2Under90": "no"
+        },
+        "note": {
+          "clinicalNotes": "Confirmed subsegmental PE on CTPA, stable on room air."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk",
+        "recommendedAction": "Low 30-day mortality risk (~1.0%) — consider early outpatient anticoagulation pathway if Hestia/social criteria and RV assessment are favourable (NICE NG158 / ESC 2019).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-risk-all-6",
+      "description": "All six sPESI criteria met including hypotension and hypoxaemia — high risk with shock & hypoxia flags.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T18:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "PE-9301"
+        },
+        "spesi": {
+          "ageOver80": "yes",
+          "historyOfCancer": "yes",
+          "chronicCardiopulmonaryDisease": "yes",
+          "heartRate110OrMore": "yes",
+          "systolicBpUnder100": "yes",
+          "spo2Under90": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Confirmed subsegmental PE on CTPA, stable on room air."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "high-risk",
+        "recommendedAction": "High 30-day mortality risk (~10.9%) — inpatient admission, evaluate RV strain (CTPA/echo + troponin/BNP), and monitor closely.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SPESI-AGE",
+            "instrument": "simplified-pesi",
+            "points": 1,
+            "band": "",
+            "category": "demographics",
+            "description": "Age > 80 years (+1)."
+          },
+          {
+            "id": "R-SPESI-CANCER",
+            "instrument": "simplified-pesi",
+            "points": 1,
+            "band": "",
+            "category": "comorbidity",
+            "description": "History of active or prior malignancy (+1)."
+          },
+          {
+            "id": "R-SPESI-CARDIOPULM",
+            "instrument": "simplified-pesi",
+            "points": 1,
+            "band": "",
+            "category": "comorbidity",
+            "description": "Chronic heart failure or chronic pulmonary disease (+1)."
+          },
+          {
+            "id": "R-SPESI-HR",
+            "instrument": "simplified-pesi",
+            "points": 1,
+            "band": "",
+            "category": "haemodynamics",
+            "description": "Heart rate >= 110 bpm (+1)."
+          },
+          {
+            "id": "R-SPESI-SBP",
+            "instrument": "simplified-pesi",
+            "points": 1,
+            "band": "",
+            "category": "haemodynamics",
+            "description": "Systolic BP < 100 mmHg (+1)."
+          },
+          {
+            "id": "R-SPESI-SPO2",
+            "instrument": "simplified-pesi",
+            "points": 1,
+            "band": "",
+            "category": "oxygenation",
+            "description": "Oxygen saturation < 90% (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SPESI-SHOCK-001",
+            "category": "haemodynamic-instability",
+            "priority": "high",
+            "description": "Systolic BP < 100 mmHg in confirmed acute PE — screen immediately for massive/high-risk PE.",
+            "suggestedAction": "Assess for shock/RV failure and consider urgent systemic thrombolysis or PERT activation."
+          },
+          {
+            "id": "F-SPESI-HYPOX-001",
+            "category": "hypoxaemia",
+            "priority": "high",
+            "description": "Severe hypoxaemia (SpO2 < 90%) in acute PE.",
+            "suggestedAction": "Administer supplemental oxygen, admit for continuous monitoring, and assess RV strain."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Unanswered sPESI items — withheld low-risk classification.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T18:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "PE-9301"
+        },
+        "spesi": {
+          "ageOver80": "",
+          "historyOfCancer": "",
+          "chronicCardiopulmonaryDisease": "",
+          "heartRate110OrMore": "",
+          "systolicBpUnder100": "",
+          "spo2Under90": ""
+        },
+        "note": {
+          "clinicalNotes": "Confirmed subsegmental PE on CTPA, stable on room air."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age > 80 years",
+          "History of cancer",
+          "Chronic cardiopulmonary disease (heart failure or chronic lung disease)",
+          "Heart rate >= 110 beats/min",
+          "Systolic blood pressure < 100 mmHg",
+          "Arterial oxygen saturation < 90%"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Age > 80 years, History of cancer, Chronic cardiopulmonary disease (heart failure or chronic lung disease), Heart rate >= 110 beats/min, Systolic blood pressure < 100 mmHg, Arterial oxygen saturation < 90%.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

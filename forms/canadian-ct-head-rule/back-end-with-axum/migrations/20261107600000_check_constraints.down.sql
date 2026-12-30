@@ -1,0 +1,17 @@
+ALTER TABLE "canadian_ct_head_rule_grade_flags" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rule_grade_flags_priority_check";
+ALTER TABLE "canadian_ct_head_rule_grade_flags" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rule_grade_flags_category_check";
+ALTER TABLE "canadian_ct_head_rule_grade_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rule_grade_rules_band_check";
+ALTER TABLE "canadian_ct_head_rule_grade_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rule_grade_rules_instrument_check";
+ALTER TABLE "canadian_ct_head_rule_grades" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rule_grades_risk_band_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_dangerous_mechanism_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_retrograde_amnesia_30_min_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_age_65_or_older_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_vomiting_two_or_more_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_basal_skull_fracture_sign_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_open_or_depressed_skull_fracture_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_gcs_under_15_at_2h_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_care_setting_check";
+ALTER TABLE "canadian_ct_head_rules" DROP CONSTRAINT IF EXISTS "canadian_ct_head_rules_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

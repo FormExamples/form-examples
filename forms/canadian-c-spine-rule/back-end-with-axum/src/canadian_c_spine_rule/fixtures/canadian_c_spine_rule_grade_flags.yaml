@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "65edca38-8ab0-5f75-b8d9-0081047d8e36"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "neurological-deficit"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  canadianCSpineRuleGradeId: "dd424c9c-bb26-5bad-b8cf-7f5d6171691c"

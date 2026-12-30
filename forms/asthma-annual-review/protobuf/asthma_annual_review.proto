@@ -1,0 +1,93 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: asthma_annual_review
+
+syntax = "proto3";
+
+package form_examples.asthma_annual_review;
+
+enum AsthmaAnnualReviewStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum AsthmaAnnualReviewCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_ASTHMA_CLINIC = 2;  // asthma-clinic
+  CARESETTING_COMMUNITY = 3;  // community
+  CARESETTING_OTHER = 4;  // other
+}
+
+enum AsthmaAnnualReviewRcpDifficultySleepingEnum {
+  RCPDIFFICULTYSLEEPING_UNSPECIFIED = 0;
+  RCPDIFFICULTYSLEEPING_YES = 1;  // yes
+  RCPDIFFICULTYSLEEPING_NO = 2;  // no
+}
+
+enum AsthmaAnnualReviewRcpDaytimeSymptomsEnum {
+  RCPDAYTIMESYMPTOMS_UNSPECIFIED = 0;
+  RCPDAYTIMESYMPTOMS_YES = 1;  // yes
+  RCPDAYTIMESYMPTOMS_NO = 2;  // no
+}
+
+enum AsthmaAnnualReviewRcpActivityInterferenceEnum {
+  RCPACTIVITYINTERFERENCE_UNSPECIFIED = 0;
+  RCPACTIVITYINTERFERENCE_YES = 1;  // yes
+  RCPACTIVITYINTERFERENCE_NO = 2;  // no
+}
+
+enum AsthmaAnnualReviewSabaOveruseEnum {
+  SABAOVERUSE_UNSPECIFIED = 0;
+  SABAOVERUSE_YES = 1;  // yes
+  SABAOVERUSE_NO = 2;  // no
+}
+
+enum AsthmaAnnualReviewOralSteroidCoursesEnum {
+  ORALSTEROIDCOURSES_UNSPECIFIED = 0;
+  ORALSTEROIDCOURSES_NONE = 1;  // none
+  ORALSTEROIDCOURSES_ONE = 2;  // one
+  ORALSTEROIDCOURSES_TWO_OR_MORE = 3;  // two-or-more
+}
+
+enum AsthmaAnnualReviewEdOrHospitalAdmissionEnum {
+  EDORHOSPITALADMISSION_UNSPECIFIED = 0;
+  EDORHOSPITALADMISSION_YES = 1;  // yes
+  EDORHOSPITALADMISSION_NO = 2;  // no
+}
+
+enum AsthmaAnnualReviewInhalerTechniqueSatisfactoryEnum {
+  INHALERTECHNIQUESATISFACTORY_UNSPECIFIED = 0;
+  INHALERTECHNIQUESATISFACTORY_YES = 1;  // yes
+  INHALERTECHNIQUESATISFACTORY_NO = 2;  // no
+}
+
+enum AsthmaAnnualReviewActionPlanCurrentEnum {
+  ACTIONPLANCURRENT_UNSPECIFIED = 0;
+  ACTIONPLANCURRENT_YES = 1;  // yes
+  ACTIONPLANCURRENT_NO = 2;  // no
+}
+
+message AsthmaAnnualReview {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  AsthmaAnnualReviewStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  AsthmaAnnualReviewCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  AsthmaAnnualReviewRcpDifficultySleepingEnum rcp_difficulty_sleeping = 11;  // VARCHAR(5)
+  AsthmaAnnualReviewRcpDaytimeSymptomsEnum rcp_daytime_symptoms = 12;  // VARCHAR(5)
+  AsthmaAnnualReviewRcpActivityInterferenceEnum rcp_activity_interference = 13;  // VARCHAR(5)
+  AsthmaAnnualReviewSabaOveruseEnum saba_overuse = 14;  // VARCHAR(5)
+  AsthmaAnnualReviewOralSteroidCoursesEnum oral_steroid_courses = 15;  // VARCHAR(15)
+  AsthmaAnnualReviewEdOrHospitalAdmissionEnum ed_or_hospital_admission = 16;  // VARCHAR(5)
+  AsthmaAnnualReviewInhalerTechniqueSatisfactoryEnum inhaler_technique_satisfactory = 17;  // VARCHAR(5)
+  AsthmaAnnualReviewActionPlanCurrentEnum action_plan_current = 18;  // VARCHAR(5)
+  string clinical_notes = 19;  // TEXT
+}

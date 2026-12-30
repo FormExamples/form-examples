@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE canadian_ct_head_rule_grade SYSTEM "canadian_ct_head_rule_grade.dtd">
+<canadian_ct_head_rule_grade xmlns="https://formexamples.github.io/canadian-ct-head-rule/xml">
+<id>66f9c4c8-088b-53b8-a591-104b5c77859e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<canadian_ct_head_rule_id>18ced0ab-060d-5f4d-bd62-bf674c35d919</canadian_ct_head_rule_id>
+<score>5</score>
+<risk_band>no-ct-indicated</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</canadian_ct_head_rule_grade>

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "68169d1f-2bda-5973-8cde-a1fe1ba224e5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/09575181-87c8-5df3-bf6d-8e8dcc2c2f21"
+  },
+  "encounter": {
+    "reference": "Encounter/e850e7a1-e936-577a-9329-73094a23e5f9"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Abcd2 Score For Tia Stroke Risk grading result",
+  "summary": "Score: 5; Risk Band: low-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

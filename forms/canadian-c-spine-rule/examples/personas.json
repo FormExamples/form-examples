@@ -1,0 +1,487 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Canadian C-Spine Rule. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "clear-no-imaging",
+      "description": "Low-speed rear-end MVC, no high-risk factors, ambulatory, able to rotate 45 deg — clear without imaging.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8301"
+        },
+        "highRisk": {
+          "age65OrOlder": "no",
+          "dangerousMechanism": "no",
+          "paraesthesiasInExtremities": "no"
+        },
+        "lowRisk": {
+          "simpleRearEndMvc": "yes",
+          "sittingPositionInEd": "yes",
+          "ambulatoryAtAnyTime": "yes",
+          "delayedOnsetNeckPain": "no",
+          "absenceMidlineTenderness": "yes"
+        },
+        "rotation": {
+          "canRotate45Degrees": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Alert GCS 15, pain-free 45 deg bilateral rotation."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "no-imaging-indicated",
+        "recommendedAction": "Canadian C-Spine Rule negative — cervical spine may be clinically cleared without imaging (alert, stable GCS 15 patient).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCR-LOW-MVC",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Simple rear-end MVC."
+          },
+          {
+            "id": "R-CCR-LOW-SIT",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Sitting position in ED."
+          },
+          {
+            "id": "R-CCR-LOW-AMB",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Ambulatory at any time."
+          },
+          {
+            "id": "R-CCR-LOW-MIDLINE",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Absence of midline C-spine tenderness."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "imaging-high-risk-neuro",
+      "description": "70-year-old after fall down stairs with hand paraesthesias — immediate imaging + neurological flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8301"
+        },
+        "highRisk": {
+          "age65OrOlder": "yes",
+          "dangerousMechanism": "yes",
+          "paraesthesiasInExtremities": "yes"
+        },
+        "lowRisk": {
+          "simpleRearEndMvc": "yes",
+          "sittingPositionInEd": "yes",
+          "ambulatoryAtAnyTime": "yes",
+          "delayedOnsetNeckPain": "no",
+          "absenceMidlineTenderness": "yes"
+        },
+        "rotation": {
+          "canRotate45Degrees": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Alert GCS 15, pain-free 45 deg bilateral rotation."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "imaging-indicated",
+        "recommendedAction": "High-risk factor present — DO NOT test neck rotation; maintain immobilization and obtain cervical spine imaging.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCR-HIGH-AGE",
+            "instrument": "high-risk-factor",
+            "points": 2,
+            "band": "imaging-indicated",
+            "category": "high-risk",
+            "description": "Age >= 65 years (high-risk factor)"
+          },
+          {
+            "id": "R-CCR-HIGH-MECH",
+            "instrument": "high-risk-factor",
+            "points": 2,
+            "band": "imaging-indicated",
+            "category": "high-risk",
+            "description": "Dangerous mechanism of injury (high-risk factor)"
+          },
+          {
+            "id": "R-CCR-HIGH-PARA",
+            "instrument": "high-risk-factor",
+            "points": 2,
+            "band": "imaging-indicated",
+            "category": "high-risk",
+            "description": "Paraesthesias in extremities (high-risk factor)"
+          },
+          {
+            "id": "R-CCR-LOW-MVC",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Simple rear-end MVC."
+          },
+          {
+            "id": "R-CCR-LOW-SIT",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Sitting position in ED."
+          },
+          {
+            "id": "R-CCR-LOW-AMB",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Ambulatory at any time."
+          },
+          {
+            "id": "R-CCR-LOW-MIDLINE",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Absence of midline C-spine tenderness."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CCR-NEURO-001",
+            "category": "neurological-deficit",
+            "priority": "high",
+            "description": "Extremity paraesthesias reported — possible spinal cord or nerve-root injury.",
+            "suggestedAction": "Maintain full spinal precautions, perform complete neurological exam, and arrange urgent CT cervical spine (and MRI if cord injury suspected)."
+          },
+          {
+            "id": "F-CCR-IMAGE-001",
+            "category": "cervical-imaging-required",
+            "priority": "high",
+            "description": "Canadian C-Spine Rule indicates cervical spine imaging is required.",
+            "suggestedAction": "Maintain cervical spine immobilization and obtain CT cervical spine (or radiographs per local NICE NG41 pathway)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "imaging-no-low-risk",
+      "description": "No high-risk factors, but zero low-risk factors present — imaging indicated without ROM test.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8301"
+        },
+        "highRisk": {
+          "age65OrOlder": "no",
+          "dangerousMechanism": "no",
+          "paraesthesiasInExtremities": "no"
+        },
+        "lowRisk": {
+          "simpleRearEndMvc": "no",
+          "sittingPositionInEd": "no",
+          "ambulatoryAtAnyTime": "no",
+          "delayedOnsetNeckPain": "no",
+          "absenceMidlineTenderness": "no"
+        },
+        "rotation": {
+          "canRotate45Degrees": ""
+        },
+        "note": {
+          "clinicalNotes": "Alert GCS 15, pain-free 45 deg bilateral rotation."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "imaging-indicated",
+        "recommendedAction": "No low-risk factor present to safely assess neck rotation — obtain cervical spine imaging.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-CCR-IMAGE-001",
+            "category": "cervical-imaging-required",
+            "priority": "high",
+            "description": "Canadian C-Spine Rule indicates cervical spine imaging is required.",
+            "suggestedAction": "Maintain cervical spine immobilization and obtain CT cervical spine (or radiographs per local NICE NG41 pathway)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "imaging-failed-rotation",
+      "description": "Low-risk factor present, but unable to rotate 45 degrees — imaging indicated.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8301"
+        },
+        "highRisk": {
+          "age65OrOlder": "no",
+          "dangerousMechanism": "no",
+          "paraesthesiasInExtremities": "no"
+        },
+        "lowRisk": {
+          "simpleRearEndMvc": "yes",
+          "sittingPositionInEd": "yes",
+          "ambulatoryAtAnyTime": "yes",
+          "delayedOnsetNeckPain": "no",
+          "absenceMidlineTenderness": "yes"
+        },
+        "rotation": {
+          "canRotate45Degrees": "no"
+        },
+        "note": {
+          "clinicalNotes": "Alert GCS 15, pain-free 45 deg bilateral rotation."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "imaging-indicated",
+        "recommendedAction": "Unable to actively rotate neck 45 degrees left and right — obtain cervical spine imaging.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCR-LOW-MVC",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Simple rear-end MVC."
+          },
+          {
+            "id": "R-CCR-LOW-SIT",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Sitting position in ED."
+          },
+          {
+            "id": "R-CCR-LOW-AMB",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Ambulatory at any time."
+          },
+          {
+            "id": "R-CCR-LOW-MIDLINE",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Absence of midline C-spine tenderness."
+          },
+          {
+            "id": "R-CCR-ROM-FAIL",
+            "instrument": "range-of-motion",
+            "points": 1,
+            "band": "imaging-indicated",
+            "category": "rotation",
+            "description": "Unable to actively rotate neck 45 degrees left and right."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CCR-IMAGE-001",
+            "category": "cervical-imaging-required",
+            "priority": "high",
+            "description": "Canadian C-Spine Rule indicates cervical spine imaging is required.",
+            "suggestedAction": "Maintain cervical spine immobilization and obtain CT cervical spine (or radiographs per local NICE NG41 pathway)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-missing-rotation",
+      "description": "Low-risk factor present, rotation not yet tested — withheld clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8301"
+        },
+        "highRisk": {
+          "age65OrOlder": "no",
+          "dangerousMechanism": "no",
+          "paraesthesiasInExtremities": "no"
+        },
+        "lowRisk": {
+          "simpleRearEndMvc": "yes",
+          "sittingPositionInEd": "yes",
+          "ambulatoryAtAnyTime": "yes",
+          "delayedOnsetNeckPain": "no",
+          "absenceMidlineTenderness": "yes"
+        },
+        "rotation": {
+          "canRotate45Degrees": ""
+        },
+        "note": {
+          "clinicalNotes": "Alert GCS 15, pain-free 45 deg bilateral rotation."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "active 45-degree neck rotation left and right"
+        ],
+        "firedRules": [
+          {
+            "id": "R-CCR-LOW-MVC",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Simple rear-end MVC."
+          },
+          {
+            "id": "R-CCR-LOW-SIT",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Sitting position in ED."
+          },
+          {
+            "id": "R-CCR-LOW-AMB",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Ambulatory at any time."
+          },
+          {
+            "id": "R-CCR-LOW-MIDLINE",
+            "instrument": "low-risk-factor",
+            "points": 0,
+            "band": "no-imaging-indicated",
+            "category": "low-risk",
+            "description": "Low-risk factor allowing ROM assessment: Absence of midline C-spine tenderness."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Canadian C-Spine Rule item(s): active 45-degree neck rotation left and right.",
+            "suggestedAction": "Do not clear cervical spine until all required high-risk, low-risk, and rotation criteria are assessed."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All criteria blank — withheld clearance and incomplete flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8301"
+        },
+        "highRisk": {
+          "age65OrOlder": "",
+          "dangerousMechanism": "",
+          "paraesthesiasInExtremities": ""
+        },
+        "lowRisk": {
+          "simpleRearEndMvc": "",
+          "sittingPositionInEd": "",
+          "ambulatoryAtAnyTime": "",
+          "delayedOnsetNeckPain": "",
+          "absenceMidlineTenderness": ""
+        },
+        "rotation": {
+          "canRotate45Degrees": ""
+        },
+        "note": {
+          "clinicalNotes": "Alert GCS 15, pain-free 45 deg bilateral rotation."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age >= 65 years (high-risk factor)",
+          "Dangerous mechanism of injury (high-risk factor)",
+          "Paraesthesias in extremities (high-risk factor)",
+          "Simple rear-end MVC",
+          "Sitting position in ED",
+          "Ambulatory at any time",
+          "Delayed onset of neck pain",
+          "Absence of midline C-spine tenderness"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Canadian C-Spine Rule item(s): Age >= 65 years (high-risk factor), Dangerous mechanism of injury (high-risk factor), Paraesthesias in extremities (high-risk factor), Simple rear-end MVC, Sitting position in ED, Ambulatory at any time, Delayed onset of neck pain, Absence of midline C-spine tenderness.",
+            "suggestedAction": "Do not clear cervical spine until all required high-risk, low-risk, and rotation criteria are assessed."
+          }
+        ]
+      }
+    }
+  ]
+}

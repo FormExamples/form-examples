@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "cf0c329a-4e44-5467-95cf-0027141ffff2"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "abcd2-score"
+  points: 1
+  band: "low-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  abcd2ScoreGradeId: "00f66e20-88f7-513e-bcf4-92a475a62035"

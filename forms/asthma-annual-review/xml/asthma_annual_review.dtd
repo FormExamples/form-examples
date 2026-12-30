@@ -1,0 +1,21 @@
+<!ELEMENT asthma_annual_review (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,rcp_difficulty_sleeping,rcp_daytime_symptoms,rcp_activity_interference,saba_overuse,oral_steroid_courses,ed_or_hospital_admission,inhaler_technique_satisfactory,action_plan_current,clinical_notes)>
+<!ATTLIST asthma_annual_review xmlns CDATA #FIXED "https://formexamples.github.io/asthma-annual-review/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT rcp_difficulty_sleeping (#PCDATA)>
+<!ELEMENT rcp_daytime_symptoms (#PCDATA)>
+<!ELEMENT rcp_activity_interference (#PCDATA)>
+<!ELEMENT saba_overuse (#PCDATA)>
+<!ELEMENT oral_steroid_courses (#PCDATA)>
+<!ELEMENT ed_or_hospital_admission (#PCDATA)>
+<!ELEMENT inhaler_technique_satisfactory (#PCDATA)>
+<!ELEMENT action_plan_current (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

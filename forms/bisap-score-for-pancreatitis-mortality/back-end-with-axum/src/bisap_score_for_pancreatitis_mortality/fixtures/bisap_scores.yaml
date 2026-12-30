@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "82989999-7b13-59d7-9b69-a367547c2550"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency-department"
+  bunElevated: "no"
+  impairedMentalStatus: "no"
+  sirsCriteriaMet: "no"
+  ageOver60: "no"
+  pleuralEffusion: "no"
+  clinicalNotes: "Low risk."
+  patientId: "4b8a7cdc-49af-52b8-8b9f-3f8ef86c1b97"
+  clinicianId: null

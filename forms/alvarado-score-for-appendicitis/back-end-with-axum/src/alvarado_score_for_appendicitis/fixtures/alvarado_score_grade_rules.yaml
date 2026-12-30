@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a76cb4e5-f9a2-5d24-a893-70302cf8ed8c"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "alvarado-score"
+  points: 1
+  band: "low-probability"
+  category: "criterion"
+  description: "Sample grading rule"
+  alvaradoScoreGradeId: "c59026ce-83eb-5d59-bfbd-a96af29e76c9"

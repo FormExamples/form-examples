@@ -1,0 +1,113 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: pecarn_head_injury_rule
+
+syntax = "proto3";
+
+package form_examples.pecarn_paediatric_head_injury_rule;
+
+enum PecarnHeadInjuryRuleStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum PecarnHeadInjuryRuleCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PAEDIATRIC_ED = 1;  // paediatric-ed
+  CARESETTING_EMERGENCY_DEPARTMENT = 2;  // emergency-department
+  CARESETTING_MAJOR_TRAUMA_CENTRE = 3;  // major-trauma-centre
+  CARESETTING_URGENT_TREATMENT_CENTRE = 4;  // urgent-treatment-centre
+}
+
+enum PecarnHeadInjuryRuleAgeGroupEnum {
+  AGEGROUP_UNSPECIFIED = 0;
+  AGEGROUP_UNDER_2 = 1;  // under-2
+  AGEGROUP_V_2_AND_OLDER = 2;  // 2-and-older
+}
+
+enum PecarnHeadInjuryRuleGcsUnder15OrAmsEnum {
+  GCSUNDER15ORAMS_UNSPECIFIED = 0;
+  GCSUNDER15ORAMS_YES = 1;  // yes
+  GCSUNDER15ORAMS_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRulePalpableSkullFractureEnum {
+  PALPABLESKULLFRACTURE_UNSPECIFIED = 0;
+  PALPABLESKULLFRACTURE_YES = 1;  // yes
+  PALPABLESKULLFRACTURE_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRuleBasilarSkullFractureSignEnum {
+  BASILARSKULLFRACTURESIGN_UNSPECIFIED = 0;
+  BASILARSKULLFRACTURESIGN_YES = 1;  // yes
+  BASILARSKULLFRACTURESIGN_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRuleNonFrontalHaematomaEnum {
+  NONFRONTALHAEMATOMA_UNSPECIFIED = 0;
+  NONFRONTALHAEMATOMA_YES = 1;  // yes
+  NONFRONTALHAEMATOMA_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRuleLocFiveSecOrMoreEnum {
+  LOCFIVESECORMORE_UNSPECIFIED = 0;
+  LOCFIVESECORMORE_YES = 1;  // yes
+  LOCFIVESECORMORE_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRuleNotActingNormallyPerParentEnum {
+  NOTACTINGNORMALLYPERPARENT_UNSPECIFIED = 0;
+  NOTACTINGNORMALLYPERPARENT_YES = 1;  // yes
+  NOTACTINGNORMALLYPERPARENT_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRuleAnyLocEnum {
+  ANYLOC_UNSPECIFIED = 0;
+  ANYLOC_YES = 1;  // yes
+  ANYLOC_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRuleHistoryOfVomitingEnum {
+  HISTORYOFVOMITING_UNSPECIFIED = 0;
+  HISTORYOFVOMITING_YES = 1;  // yes
+  HISTORYOFVOMITING_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRuleSevereHeadacheEnum {
+  SEVEREHEADACHE_UNSPECIFIED = 0;
+  SEVEREHEADACHE_YES = 1;  // yes
+  SEVEREHEADACHE_NO = 2;  // no
+}
+
+enum PecarnHeadInjuryRuleSevereMechanismEnum {
+  SEVEREMECHANISM_UNSPECIFIED = 0;
+  SEVEREMECHANISM_YES = 1;  // yes
+  SEVEREMECHANISM_NO = 2;  // no
+}
+
+message PecarnHeadInjuryRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  PecarnHeadInjuryRuleStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  PecarnHeadInjuryRuleCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  PecarnHeadInjuryRuleAgeGroupEnum age_group = 11;  // VARCHAR(15)
+  PecarnHeadInjuryRuleGcsUnder15OrAmsEnum gcs_under_15_or_ams = 12;  // VARCHAR(5)
+  PecarnHeadInjuryRulePalpableSkullFractureEnum palpable_skull_fracture = 13;  // VARCHAR(5)
+  PecarnHeadInjuryRuleBasilarSkullFractureSignEnum basilar_skull_fracture_sign = 14;  // VARCHAR(5)
+  PecarnHeadInjuryRuleNonFrontalHaematomaEnum non_frontal_haematoma = 15;  // VARCHAR(5)
+  PecarnHeadInjuryRuleLocFiveSecOrMoreEnum loc_five_sec_or_more = 16;  // VARCHAR(5)
+  PecarnHeadInjuryRuleNotActingNormallyPerParentEnum not_acting_normally_per_parent = 17;  // VARCHAR(5)
+  PecarnHeadInjuryRuleAnyLocEnum any_loc = 18;  // VARCHAR(5)
+  PecarnHeadInjuryRuleHistoryOfVomitingEnum history_of_vomiting = 19;  // VARCHAR(5)
+  PecarnHeadInjuryRuleSevereHeadacheEnum severe_headache = 20;  // VARCHAR(5)
+  PecarnHeadInjuryRuleSevereMechanismEnum severe_mechanism = 21;  // VARCHAR(5)
+  string clinical_notes = 22;  // TEXT
+}

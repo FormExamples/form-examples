@@ -1,0 +1,78 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: simplified_pesi_score
+
+syntax = "proto3";
+
+package form_examples.simplified_pesi_score_for_pulmonary_embolism;
+
+enum SimplifiedPesiScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum SimplifiedPesiScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY_DEPARTMENT = 1;  // emergency-department
+  CARESETTING_ACUTE_MEDICAL_UNIT = 2;  // acute-medical-unit
+  CARESETTING_AMBULATORY = 3;  // ambulatory
+  CARESETTING_RESPIRATORY_WARD = 4;  // respiratory-ward
+}
+
+enum SimplifiedPesiScoreAgeOver80Enum {
+  AGEOVER80_UNSPECIFIED = 0;
+  AGEOVER80_YES = 1;  // yes
+  AGEOVER80_NO = 2;  // no
+}
+
+enum SimplifiedPesiScoreHistoryOfCancerEnum {
+  HISTORYOFCANCER_UNSPECIFIED = 0;
+  HISTORYOFCANCER_YES = 1;  // yes
+  HISTORYOFCANCER_NO = 2;  // no
+}
+
+enum SimplifiedPesiScoreChronicCardiopulmonaryDiseaseEnum {
+  CHRONICCARDIOPULMONARYDISEASE_UNSPECIFIED = 0;
+  CHRONICCARDIOPULMONARYDISEASE_YES = 1;  // yes
+  CHRONICCARDIOPULMONARYDISEASE_NO = 2;  // no
+}
+
+enum SimplifiedPesiScoreHeartRate110OrMoreEnum {
+  HEARTRATE110ORMORE_UNSPECIFIED = 0;
+  HEARTRATE110ORMORE_YES = 1;  // yes
+  HEARTRATE110ORMORE_NO = 2;  // no
+}
+
+enum SimplifiedPesiScoreSystolicBpUnder100Enum {
+  SYSTOLICBPUNDER100_UNSPECIFIED = 0;
+  SYSTOLICBPUNDER100_YES = 1;  // yes
+  SYSTOLICBPUNDER100_NO = 2;  // no
+}
+
+enum SimplifiedPesiScoreSpo2Under90Enum {
+  SPO2UNDER90_UNSPECIFIED = 0;
+  SPO2UNDER90_YES = 1;  // yes
+  SPO2UNDER90_NO = 2;  // no
+}
+
+message SimplifiedPesiScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  SimplifiedPesiScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  SimplifiedPesiScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  SimplifiedPesiScoreAgeOver80Enum age_over_80 = 11;  // VARCHAR(5)
+  SimplifiedPesiScoreHistoryOfCancerEnum history_of_cancer = 12;  // VARCHAR(5)
+  SimplifiedPesiScoreChronicCardiopulmonaryDiseaseEnum chronic_cardiopulmonary_disease = 13;  // VARCHAR(5)
+  SimplifiedPesiScoreHeartRate110OrMoreEnum heart_rate_110_or_more = 14;  // VARCHAR(5)
+  SimplifiedPesiScoreSystolicBpUnder100Enum systolic_bp_under_100 = 15;  // VARCHAR(5)
+  SimplifiedPesiScoreSpo2Under90Enum spo2_under_90 = 16;  // VARCHAR(5)
+  string clinical_notes = 17;  // TEXT
+}

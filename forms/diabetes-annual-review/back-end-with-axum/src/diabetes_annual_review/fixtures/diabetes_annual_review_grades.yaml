@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "706d9382-8a27-5eff-8ce1-3627abc45953"
+  deletedAt: null
+  score: 0
+  riskBand: "on-target"
+  recommendedAction: "Continue routine annual review."
+  gradedAt: "2026-01-01T00:00:00Z"
+  diabetesAnnualReviewId: "ae42bf78-7514-5547-ad38-8dae40e9f776"
+  provisional: false
+  missingItems: []

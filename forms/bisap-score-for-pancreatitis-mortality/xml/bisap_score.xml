@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bisap_score SYSTEM "bisap_score.dtd">
+<bisap_score xmlns="https://formexamples.github.io/bisap-score-for-pancreatitis-mortality/xml">
+<id>f9dde2ad-fc3b-542b-9f47-6e33f6903142</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>3dd0f146-0706-5d4b-affc-3c238c93c66a</patient_id>
+<clinician_id>1f253857-7824-5f8e-89eb-c686e243b1b4</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency-department</care_setting>
+<bun_elevated>yes</bun_elevated>
+<impaired_mental_status>yes</impaired_mental_status>
+<sirs_criteria_met>yes</sirs_criteria_met>
+<age_over_60>yes</age_over_60>
+<pleural_effusion>yes</pleural_effusion>
+<clinical_notes>Example text.</clinical_notes>
+</bisap_score>

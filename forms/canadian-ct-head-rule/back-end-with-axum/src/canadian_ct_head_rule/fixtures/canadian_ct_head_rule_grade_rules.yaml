@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b182dc54-30d1-56d8-a882-66d5d636672a"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "canadian-ct-head"
+  points: 1
+  band: "no-ct-indicated"
+  category: "criterion"
+  description: "Sample grading rule"
+  canadianCtHeadRuleGradeId: "7b271a41-6584-53c6-9349-3038f9401286"

@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5301aaab-8dd8-560b-a2ac-2e55202476b5"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency-department"
+  history: "slightly-suspicious"
+  ecg: "normal"
+  ageBand: "under-45"
+  riskFactors: "none"
+  troponin: "normal"
+  clinicalNotes: "Low risk."
+  patientId: "f2551c86-4549-521c-aecb-e3f52f1781b2"
+  clinicianId: null

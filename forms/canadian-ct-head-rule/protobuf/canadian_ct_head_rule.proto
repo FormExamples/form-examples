@@ -1,0 +1,85 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: canadian_ct_head_rule
+
+syntax = "proto3";
+
+package form_examples.canadian_ct_head_rule;
+
+enum CanadianCtHeadRuleStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CanadianCtHeadRuleCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY_DEPARTMENT = 1;  // emergency-department
+  CARESETTING_MAJOR_TRAUMA_CENTRE = 2;  // major-trauma-centre
+  CARESETTING_URGENT_TREATMENT_CENTRE = 3;  // urgent-treatment-centre
+  CARESETTING_ACUTE_MEDICAL_UNIT = 4;  // acute-medical-unit
+}
+
+enum CanadianCtHeadRuleGcsUnder15At2hEnum {
+  GCSUNDER15AT2H_UNSPECIFIED = 0;
+  GCSUNDER15AT2H_YES = 1;  // yes
+  GCSUNDER15AT2H_NO = 2;  // no
+}
+
+enum CanadianCtHeadRuleOpenOrDepressedSkullFractureEnum {
+  OPENORDEPRESSEDSKULLFRACTURE_UNSPECIFIED = 0;
+  OPENORDEPRESSEDSKULLFRACTURE_YES = 1;  // yes
+  OPENORDEPRESSEDSKULLFRACTURE_NO = 2;  // no
+}
+
+enum CanadianCtHeadRuleBasalSkullFractureSignEnum {
+  BASALSKULLFRACTURESIGN_UNSPECIFIED = 0;
+  BASALSKULLFRACTURESIGN_YES = 1;  // yes
+  BASALSKULLFRACTURESIGN_NO = 2;  // no
+}
+
+enum CanadianCtHeadRuleVomitingTwoOrMoreEnum {
+  VOMITINGTWOORMORE_UNSPECIFIED = 0;
+  VOMITINGTWOORMORE_YES = 1;  // yes
+  VOMITINGTWOORMORE_NO = 2;  // no
+}
+
+enum CanadianCtHeadRuleAge65OrOlderEnum {
+  AGE65OROLDER_UNSPECIFIED = 0;
+  AGE65OROLDER_YES = 1;  // yes
+  AGE65OROLDER_NO = 2;  // no
+}
+
+enum CanadianCtHeadRuleRetrogradeAmnesia30MinEnum {
+  RETROGRADEAMNESIA30MIN_UNSPECIFIED = 0;
+  RETROGRADEAMNESIA30MIN_YES = 1;  // yes
+  RETROGRADEAMNESIA30MIN_NO = 2;  // no
+}
+
+enum CanadianCtHeadRuleDangerousMechanismEnum {
+  DANGEROUSMECHANISM_UNSPECIFIED = 0;
+  DANGEROUSMECHANISM_YES = 1;  // yes
+  DANGEROUSMECHANISM_NO = 2;  // no
+}
+
+message CanadianCtHeadRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CanadianCtHeadRuleStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CanadianCtHeadRuleCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  CanadianCtHeadRuleGcsUnder15At2hEnum gcs_under_15_at_2h = 11;  // VARCHAR(5)
+  CanadianCtHeadRuleOpenOrDepressedSkullFractureEnum open_or_depressed_skull_fracture = 12;  // VARCHAR(5)
+  CanadianCtHeadRuleBasalSkullFractureSignEnum basal_skull_fracture_sign = 13;  // VARCHAR(5)
+  CanadianCtHeadRuleVomitingTwoOrMoreEnum vomiting_two_or_more = 14;  // VARCHAR(5)
+  CanadianCtHeadRuleAge65OrOlderEnum age_65_or_older = 15;  // VARCHAR(5)
+  CanadianCtHeadRuleRetrogradeAmnesia30MinEnum retrograde_amnesia_30_min = 16;  // VARCHAR(5)
+  CanadianCtHeadRuleDangerousMechanismEnum dangerous_mechanism = 17;  // VARCHAR(5)
+  string clinical_notes = 18;  // TEXT
+}

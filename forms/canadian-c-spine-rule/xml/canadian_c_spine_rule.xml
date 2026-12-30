@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE canadian_c_spine_rule SYSTEM "canadian_c_spine_rule.dtd">
+<canadian_c_spine_rule xmlns="https://formexamples.github.io/canadian-c-spine-rule/xml">
+<id>cb242dcc-3b63-55dc-9237-5faccd7e03c5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>5efa7df9-91b1-5a88-ade1-8bd3769c4b4e</patient_id>
+<clinician_id>ebfdc187-4f11-500f-be48-28df71dd321d</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency-department</care_setting>
+<age_65_or_older>yes</age_65_or_older>
+<dangerous_mechanism>yes</dangerous_mechanism>
+<paraesthesias_in_extremities>yes</paraesthesias_in_extremities>
+<simple_rear_end_mvc>yes</simple_rear_end_mvc>
+<sitting_position_in_ed>yes</sitting_position_in_ed>
+<ambulatory_at_any_time>yes</ambulatory_at_any_time>
+<delayed_onset_neck_pain>yes</delayed_onset_neck_pain>
+<absence_midline_tenderness>yes</absence_midline_tenderness>
+<can_rotate_45_degrees>yes</can_rotate_45_degrees>
+<clinical_notes>Example text.</clinical_notes>
+</canadian_c_spine_rule>

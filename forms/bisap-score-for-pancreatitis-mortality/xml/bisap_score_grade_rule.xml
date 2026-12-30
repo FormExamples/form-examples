@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bisap_score_grade_rule SYSTEM "bisap_score_grade_rule.dtd">
+<bisap_score_grade_rule xmlns="https://formexamples.github.io/bisap-score-for-pancreatitis-mortality/xml">
+<id>977c5f90-086f-5974-a6e9-4401edfbd216</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<bisap_score_grade_id>ff9d7062-f8d1-551d-859e-edbfb1183901</bisap_score_grade_id>
+<rule_id>a4d255f9-c50e-53d8-bf8c-18f8366ad2d6</rule_id>
+<instrument>bisap-score</instrument>
+<points>1</points>
+<band>low-mortality-risk</band>
+<category>General</category>
+<description>Example text.</description>
+</bisap_score_grade_rule>

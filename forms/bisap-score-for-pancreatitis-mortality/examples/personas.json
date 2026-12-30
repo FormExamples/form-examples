@@ -1,0 +1,234 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for BISAP Score for Acute Pancreatitis Mortality. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "Zero BISAP criteria — low predicted mortality.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "PAN-9501"
+        },
+        "bisap": {
+          "bunElevated": "no",
+          "impairedMentalStatus": "no",
+          "sirsCriteriaMet": "no",
+          "ageOver60": "no",
+          "pleuralEffusion": "no"
+        },
+        "note": {
+          "clinicalNotes": "Mild gallstone pancreatitis, alert and well perfused."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-mortality-risk",
+        "recommendedAction": "Lower predicted in-hospital mortality (<1%) — admit for standard pancreatitis care (analgesia, fluids, aetiology work-up) and re-score if deteriorating.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-risk-2",
+      "description": "SIRS and age > 60 — BISAP 2, moderate risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "PAN-9501"
+        },
+        "bisap": {
+          "bunElevated": "no",
+          "impairedMentalStatus": "no",
+          "sirsCriteriaMet": "yes",
+          "ageOver60": "yes",
+          "pleuralEffusion": "no"
+        },
+        "note": {
+          "clinicalNotes": "Mild gallstone pancreatitis, alert and well perfused."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Increased risk of organ failure and mortality (~2%) — admit for close physiological monitoring, goal-directed IV fluids, and early reassessment.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BISAP-S",
+            "instrument": "bisap-score",
+            "points": 1,
+            "band": "",
+            "category": "systemic-inflammation",
+            "description": "SIRS >= 2 criteria present (+1)."
+          },
+          {
+            "id": "R-BISAP-A",
+            "instrument": "bisap-score",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age > 60 years (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-risk-5",
+      "description": "All five BISAP criteria present including impaired mental status and pleural effusion — BISAP 5, ICU escalation.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "PAN-9501"
+        },
+        "bisap": {
+          "bunElevated": "yes",
+          "impairedMentalStatus": "yes",
+          "sirsCriteriaMet": "yes",
+          "ageOver60": "yes",
+          "pleuralEffusion": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Mild gallstone pancreatitis, alert and well perfused."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "high-mortality-risk",
+        "recommendedAction": "High in-hospital mortality risk (5–22%+) and severe pancreatitis — escalate urgently to HDU/ICU, aggressive monitored fluid resuscitation, and senior HPB/surgical care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BISAP-B",
+            "instrument": "bisap-score",
+            "points": 1,
+            "band": "",
+            "category": "renal",
+            "description": "BUN > 25 mg/dL / Urea > 8.9 mmol/L (+1)."
+          },
+          {
+            "id": "R-BISAP-I",
+            "instrument": "bisap-score",
+            "points": 1,
+            "band": "",
+            "category": "neurology",
+            "description": "Impaired mental status / GCS < 15 (+1)."
+          },
+          {
+            "id": "R-BISAP-S",
+            "instrument": "bisap-score",
+            "points": 1,
+            "band": "",
+            "category": "systemic-inflammation",
+            "description": "SIRS >= 2 criteria present (+1)."
+          },
+          {
+            "id": "R-BISAP-A",
+            "instrument": "bisap-score",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age > 60 years (+1)."
+          },
+          {
+            "id": "R-BISAP-P",
+            "instrument": "bisap-score",
+            "points": 1,
+            "band": "",
+            "category": "imaging",
+            "description": "Pleural effusion detected on chest radiograph or CT (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BISAP-ICU-001",
+            "category": "critical-care-escalation",
+            "priority": "high",
+            "description": "BISAP >= 3 predicts markedly elevated in-hospital mortality and persistent organ failure.",
+            "suggestedAction": "Request urgent critical-care (HDU/ICU) review and initiate strict fluid balance and organ-support monitoring."
+          },
+          {
+            "id": "F-BISAP-AMS-001",
+            "category": "impaired-mental-status",
+            "priority": "high",
+            "description": "Impaired mental status in acute pancreatitis — evaluate for hypoperfusion, hypoxia, or metabolic encephalopathy.",
+            "suggestedAction": "Check arterial blood gas, glucose, electrolytes, and airway safety immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All BISAP criteria blank — withheld low-risk classification.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "PAN-9501"
+        },
+        "bisap": {
+          "bunElevated": "",
+          "impairedMentalStatus": "",
+          "sirsCriteriaMet": "",
+          "ageOver60": "",
+          "pleuralEffusion": ""
+        },
+        "note": {
+          "clinicalNotes": "Mild gallstone pancreatitis, alert and well perfused."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "B — BUN > 25 mg/dL (Urea > 8.9 mmol/L)",
+          "I — Impaired mental status (GCS < 15 / disorientation / lethargy)",
+          "S — SIRS >= 2 criteria present",
+          "A — Age > 60 years",
+          "P — Pleural effusion on imaging"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): B — BUN > 25 mg/dL (Urea > 8.9 mmol/L), I — Impaired mental status (GCS < 15 / disorientation / lethargy), S — SIRS >= 2 criteria present, A — Age > 60 years, P — Pleural effusion on imaging.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

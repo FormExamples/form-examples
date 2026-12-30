@@ -1,0 +1,24 @@
+<!ELEMENT pecarn_head_injury_rule (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_group,gcs_under_15_or_ams,palpable_skull_fracture,basilar_skull_fracture_sign,non_frontal_haematoma,loc_five_sec_or_more,not_acting_normally_per_parent,any_loc,history_of_vomiting,severe_headache,severe_mechanism,clinical_notes)>
+<!ATTLIST pecarn_head_injury_rule xmlns CDATA #FIXED "https://formexamples.github.io/pecarn-paediatric-head-injury-rule/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_group (#PCDATA)>
+<!ELEMENT gcs_under_15_or_ams (#PCDATA)>
+<!ELEMENT palpable_skull_fracture (#PCDATA)>
+<!ELEMENT basilar_skull_fracture_sign (#PCDATA)>
+<!ELEMENT non_frontal_haematoma (#PCDATA)>
+<!ELEMENT loc_five_sec_or_more (#PCDATA)>
+<!ELEMENT not_acting_normally_per_parent (#PCDATA)>
+<!ELEMENT any_loc (#PCDATA)>
+<!ELEMENT history_of_vomiting (#PCDATA)>
+<!ELEMENT severe_headache (#PCDATA)>
+<!ELEMENT severe_mechanism (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

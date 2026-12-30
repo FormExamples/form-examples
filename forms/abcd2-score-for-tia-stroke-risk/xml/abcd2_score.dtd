@@ -1,0 +1,18 @@
+<!ELEMENT abcd2_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_60_or_older,bp_elevated,clinical_features,symptom_duration,diabetes_present,clinical_notes)>
+<!ATTLIST abcd2_score xmlns CDATA #FIXED "https://formexamples.github.io/abcd2-score-for-tia-stroke-risk/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_60_or_older (#PCDATA)>
+<!ELEMENT bp_elevated (#PCDATA)>
+<!ELEMENT clinical_features (#PCDATA)>
+<!ELEMENT symptom_duration (#PCDATA)>
+<!ELEMENT diabetes_present (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

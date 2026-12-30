@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE simplified_pesi_score_grade SYSTEM "simplified_pesi_score_grade.dtd">
+<simplified_pesi_score_grade xmlns="https://formexamples.github.io/simplified-pesi-score-for-pulmonary-embolism/xml">
+<id>06195e20-6df4-57cc-83c1-769e9427efe9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<simplified_pesi_score_id>932b19cf-80d5-5bbf-a800-1a8a14c03834</simplified_pesi_score_id>
+<score>5</score>
+<risk_band>low-risk</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</simplified_pesi_score_grade>

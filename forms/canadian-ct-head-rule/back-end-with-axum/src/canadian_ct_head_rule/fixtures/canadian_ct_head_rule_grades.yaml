@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "7b271a41-6584-53c6-9349-3038f9401286"
+  deletedAt: null
+  score: 0
+  riskBand: "no-ct-indicated"
+  recommendedAction: "Discharge with head-injury advice."
+  gradedAt: "2026-01-01T00:00:00Z"
+  canadianCtHeadRuleId: "ff7ee49b-0dfe-518a-95f1-e774d71da3dc"
+  provisional: false
+  missingItems: []

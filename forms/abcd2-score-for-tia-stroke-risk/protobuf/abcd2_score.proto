@@ -1,0 +1,73 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: abcd2_score
+
+syntax = "proto3";
+
+package form_examples.abcd2_score_for_tia_stroke_risk;
+
+enum Abcd2ScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum Abcd2ScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY_DEPARTMENT = 1;  // emergency-department
+  CARESETTING_TIA_CLINIC = 2;  // tia-clinic
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+  CARESETTING_ACUTE_MEDICAL_UNIT = 4;  // acute-medical-unit
+}
+
+enum Abcd2ScoreAge60OrOlderEnum {
+  AGE60OROLDER_UNSPECIFIED = 0;
+  AGE60OROLDER_YES = 1;  // yes
+  AGE60OROLDER_NO = 2;  // no
+}
+
+enum Abcd2ScoreBpElevatedEnum {
+  BPELEVATED_UNSPECIFIED = 0;
+  BPELEVATED_YES = 1;  // yes
+  BPELEVATED_NO = 2;  // no
+}
+
+enum Abcd2ScoreClinicalFeaturesEnum {
+  CLINICALFEATURES_UNSPECIFIED = 0;
+  CLINICALFEATURES_OTHER_SYMPTOMS = 1;  // other-symptoms
+  CLINICALFEATURES_SPEECH_WITHOUT_WEAKNESS = 2;  // speech-without-weakness
+  CLINICALFEATURES_UNILATERAL_WEAKNESS = 3;  // unilateral-weakness
+}
+
+enum Abcd2ScoreSymptomDurationEnum {
+  SYMPTOMDURATION_UNSPECIFIED = 0;
+  SYMPTOMDURATION_UNDER_10_MIN = 1;  // under-10-min
+  SYMPTOMDURATION_V_10_TO_59_MIN = 2;  // 10-to-59-min
+  SYMPTOMDURATION_V_60_MIN_OR_MORE = 3;  // 60-min-or-more
+}
+
+enum Abcd2ScoreDiabetesPresentEnum {
+  DIABETESPRESENT_UNSPECIFIED = 0;
+  DIABETESPRESENT_YES = 1;  // yes
+  DIABETESPRESENT_NO = 2;  // no
+}
+
+message Abcd2Score {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  Abcd2ScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  Abcd2ScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  Abcd2ScoreAge60OrOlderEnum age_60_or_older = 11;  // VARCHAR(5)
+  Abcd2ScoreBpElevatedEnum bp_elevated = 12;  // VARCHAR(5)
+  Abcd2ScoreClinicalFeaturesEnum clinical_features = 13;  // VARCHAR(30)
+  Abcd2ScoreSymptomDurationEnum symptom_duration = 14;  // VARCHAR(20)
+  Abcd2ScoreDiabetesPresentEnum diabetes_present = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

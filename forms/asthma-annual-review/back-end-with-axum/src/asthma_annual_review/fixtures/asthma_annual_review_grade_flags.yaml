@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "81ed6d88-28c6-59fe-924d-f464f6a1f65d"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "saba-overuse"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  asthmaAnnualReviewGradeId: "0c2ec1c2-ca56-5774-86aa-90bb8671c3f4"

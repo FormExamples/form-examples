@@ -1,0 +1,567 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for PECARN Paediatric Head Injury Rule. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "under-2-very-low-risk",
+      "description": "Child <2y with zero high- or intermediate-risk predictors — CT not recommended.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201",
+          "ageGroup": "under-2"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "no",
+          "palpableSkullFracture": "no",
+          "basilarSkullFractureSign": ""
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "no",
+          "locFiveSecOrMore": "no",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "no",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "very-low-risk-no-ct",
+        "recommendedAction": "Very low risk (<0.02-0.05% ciTBI) — head CT NOT recommended; discharge with written head-injury return precautions.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "under-2-intermediate",
+      "description": "Child <2y with parietal haematoma and severe mechanism — observe vs CT.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201",
+          "ageGroup": "under-2"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "no",
+          "palpableSkullFracture": "no",
+          "basilarSkullFractureSign": ""
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "yes",
+          "locFiveSecOrMore": "yes",
+          "severeMechanism": "yes",
+          "notActingNormallyPerParent": "yes",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "intermediate-obs-or-ct",
+        "recommendedAction": "Intermediate risk (~0.9% ciTBI) — ED observation vs CT based on clinical trajectory, multiple findings, and shared decision-making.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PECARN-U2-HAEM",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Occipital, parietal, or temporal scalp haematoma (<2y)"
+          },
+          {
+            "id": "R-PECARN-U2-LOC",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Loss of consciousness >= 5 seconds (<2y)"
+          },
+          {
+            "id": "R-PECARN-U2-MECH",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Severe mechanism of injury (<2y)"
+          },
+          {
+            "id": "R-PECARN-U2-BEHAV",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Not acting normally per parent (<2y)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-INT-001",
+            "category": "paediatric-obs-vs-ct",
+            "priority": "medium",
+            "description": "PECARN intermediate-risk predictor(s) present (4 factor(s), ~0.9% ciTBI risk).",
+            "suggestedAction": "Observe closely in ED (4-6 hours) vs CT based on multiple factors, worsening symptoms, age < 3 months, and parental preference."
+          }
+        ]
+      }
+    },
+    {
+      "name": "under-2-high-risk",
+      "description": "Child <2y with somnolence and palpable skull fracture — CT recommended.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201",
+          "ageGroup": "under-2"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "yes",
+          "palpableSkullFracture": "yes",
+          "basilarSkullFractureSign": ""
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "no",
+          "locFiveSecOrMore": "no",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "no",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "high-risk-ct-recommended",
+        "recommendedAction": "Head CT recommended (~4.3-4.4% risk of clinically important TBI).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PECARN-HIGH-AMS",
+            "instrument": "pecarn-high-risk",
+            "points": 3,
+            "band": "high-risk-ct-recommended",
+            "category": "high-risk",
+            "description": "GCS < 15 or other signs of altered mental status (~4.3-4.4% ciTBI risk)."
+          },
+          {
+            "id": "R-PECARN-U2-SKULL",
+            "instrument": "pecarn-high-risk",
+            "points": 3,
+            "band": "high-risk-ct-recommended",
+            "category": "high-risk",
+            "description": "Palpable skull fracture in child < 2 years."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-HIGH-001",
+            "category": "paediatric-ct-recommended",
+            "priority": "high",
+            "description": "PECARN high-risk predictor present (~4.3-4.4% risk of clinically important TBI).",
+            "suggestedAction": "Obtain urgent head CT and escalate to senior paediatric emergency / neurosurgery team."
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-plus-very-low-risk",
+      "description": "Child >=2y with zero predictors — CT not recommended.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9202",
+          "ageGroup": "2-and-older"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "no",
+          "palpableSkullFracture": "",
+          "basilarSkullFractureSign": "no"
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "",
+          "locFiveSecOrMore": "",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "",
+          "anyLoc": "no",
+          "historyOfVomiting": "no",
+          "severeHeadache": "no"
+        },
+        "note": {
+          "clinicalNotes": "7-year-old bumped forehead at playground, no LOC or vomiting."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "very-low-risk-no-ct",
+        "recommendedAction": "Very low risk (<0.02-0.05% ciTBI) — head CT NOT recommended; discharge with written head-injury return precautions.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "two-plus-intermediate",
+      "description": "Child >=2y with vomiting and severe headache — observe vs CT.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9202",
+          "ageGroup": "2-and-older"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "no",
+          "palpableSkullFracture": "",
+          "basilarSkullFractureSign": "no"
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "",
+          "locFiveSecOrMore": "",
+          "severeMechanism": "yes",
+          "notActingNormallyPerParent": "",
+          "anyLoc": "yes",
+          "historyOfVomiting": "yes",
+          "severeHeadache": "yes"
+        },
+        "note": {
+          "clinicalNotes": "7-year-old bumped forehead at playground, no LOC or vomiting."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "intermediate-obs-or-ct",
+        "recommendedAction": "Intermediate risk (~0.9% ciTBI) — ED observation vs CT based on clinical trajectory, multiple findings, and shared decision-making.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PECARN-G2-LOC",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "History of any loss of consciousness (>=2y)"
+          },
+          {
+            "id": "R-PECARN-G2-VOMIT",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "History of vomiting (>=2y)"
+          },
+          {
+            "id": "R-PECARN-G2-MECH",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Severe mechanism of injury (>=2y)"
+          },
+          {
+            "id": "R-PECARN-G2-HEADACHE",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Severe headache (>=2y)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-INT-001",
+            "category": "paediatric-obs-vs-ct",
+            "priority": "medium",
+            "description": "PECARN intermediate-risk predictor(s) present (4 factor(s), ~0.9% ciTBI risk).",
+            "suggestedAction": "Observe closely in ED (4-6 hours) vs CT based on multiple factors, worsening symptoms, age < 3 months, and parental preference."
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-plus-high-risk",
+      "description": "Child >=2y with GCS 14 and basilar skull fracture signs — CT recommended.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9202",
+          "ageGroup": "2-and-older"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "yes",
+          "palpableSkullFracture": "",
+          "basilarSkullFractureSign": "yes"
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "",
+          "locFiveSecOrMore": "",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "",
+          "anyLoc": "no",
+          "historyOfVomiting": "no",
+          "severeHeadache": "no"
+        },
+        "note": {
+          "clinicalNotes": "7-year-old bumped forehead at playground, no LOC or vomiting."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "high-risk-ct-recommended",
+        "recommendedAction": "Head CT recommended (~4.3-4.4% risk of clinically important TBI).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PECARN-HIGH-AMS",
+            "instrument": "pecarn-high-risk",
+            "points": 3,
+            "band": "high-risk-ct-recommended",
+            "category": "high-risk",
+            "description": "GCS < 15 or other signs of altered mental status (~4.3-4.4% ciTBI risk)."
+          },
+          {
+            "id": "R-PECARN-G2-BASAL",
+            "instrument": "pecarn-high-risk",
+            "points": 3,
+            "band": "high-risk-ct-recommended",
+            "category": "high-risk",
+            "description": "Signs of basilar skull fracture in child >= 2 years."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-HIGH-001",
+            "category": "paediatric-ct-recommended",
+            "priority": "high",
+            "description": "PECARN high-risk predictor present (~4.3-4.4% risk of clinically important TBI).",
+            "suggestedAction": "Obtain urgent head CT and escalate to senior paediatric emergency / neurosurgery team."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-missing-u2",
+      "description": "Child <2y missing palpable skull fracture and intermediate checks — withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201",
+          "ageGroup": "under-2"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "",
+          "palpableSkullFracture": "",
+          "basilarSkullFractureSign": ""
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "",
+          "locFiveSecOrMore": "",
+          "severeMechanism": "",
+          "notActingNormallyPerParent": "",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "GCS < 15 or altered mental status",
+          "palpable skull fracture (<2y)",
+          "Occipital, parietal, or temporal scalp haematoma (<2y)",
+          "Loss of consciousness >= 5 seconds (<2y)",
+          "Severe mechanism of injury (<2y)",
+          "Not acting normally per parent (<2y)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing PECARN item(s): GCS < 15 or altered mental status, palpable skull fracture (<2y), Occipital, parietal, or temporal scalp haematoma (<2y), Loss of consciousness >= 5 seconds (<2y), Severe mechanism of injury (<2y), Not acting normally per parent (<2y).",
+            "suggestedAction": "Complete all age-appropriate PECARN predictors before classifying as very low risk."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-missing-g2",
+      "description": "Child >=2y missing basilar skull fracture and intermediate checks — withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9202",
+          "ageGroup": "2-and-older"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "",
+          "palpableSkullFracture": "",
+          "basilarSkullFractureSign": ""
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "",
+          "locFiveSecOrMore": "",
+          "severeMechanism": "",
+          "notActingNormallyPerParent": "",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "7-year-old bumped forehead at playground, no LOC or vomiting."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "GCS < 15 or altered mental status",
+          "signs of basilar skull fracture (>=2y)",
+          "History of any loss of consciousness (>=2y)",
+          "History of vomiting (>=2y)",
+          "Severe mechanism of injury (>=2y)",
+          "Severe headache (>=2y)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing PECARN item(s): GCS < 15 or altered mental status, signs of basilar skull fracture (>=2y), History of any loss of consciousness (>=2y), History of vomiting (>=2y), Severe mechanism of injury (>=2y), Severe headache (>=2y).",
+            "suggestedAction": "Complete all age-appropriate PECARN predictors before classifying as very low risk."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-no-age-group",
+      "description": "Age group blank — withheld very-low-risk classification.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9209",
+          "ageGroup": ""
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "",
+          "palpableSkullFracture": "",
+          "basilarSkullFractureSign": ""
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "no",
+          "locFiveSecOrMore": "no",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "no",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "paediatric age group (<2 vs >=2 years)",
+          "GCS < 15 or altered mental status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing PECARN item(s): paediatric age group (<2 vs >=2 years), GCS < 15 or altered mental status.",
+            "suggestedAction": "Complete all age-appropriate PECARN predictors before classifying as very low risk."
+          }
+        ]
+      }
+    }
+  ]
+}

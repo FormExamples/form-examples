@@ -1,0 +1,258 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for ABCD2 Score for TIA Stroke Risk. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "Under 60, normotensive, brief sensory episode, no diabetes — ABCD2 0.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "TIA-8201"
+        },
+        "abcd2": {
+          "age60OrOlder": "no",
+          "bpElevated": "no",
+          "clinicalFeatures": "other-symptoms",
+          "symptomDuration": "under-10-min",
+          "diabetesPresent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Transient sensory symptoms, now fully resolved."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk",
+        "recommendedAction": "Lower 2-day stroke risk (~1.0%) — note NICE NG128 advises specialist assessment within 24 hours for ALL suspected TIAs regardless of ABCD2 score.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-risk-4",
+      "description": "Age >=60, BP >=140/90, speech disturbance for 25 min — ABCD2 4.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "TIA-8201"
+        },
+        "abcd2": {
+          "age60OrOlder": "yes",
+          "bpElevated": "yes",
+          "clinicalFeatures": "speech-without-weakness",
+          "symptomDuration": "10-to-59-min",
+          "diabetesPresent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Transient sensory symptoms, now fully resolved."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Moderate 2-day stroke risk (~4.1%) — specialist stroke clinic review within 24 hours and secondary prevention.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ABCD2-A",
+            "instrument": "abcd2-score",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age >= 60 years (+1)."
+          },
+          {
+            "id": "R-ABCD2-B",
+            "instrument": "abcd2-score",
+            "points": 1,
+            "band": "",
+            "category": "blood-pressure",
+            "description": "Initial systolic BP >= 140 or diastolic BP >= 90 mmHg (+1)."
+          },
+          {
+            "id": "R-ABCD2-C",
+            "instrument": "abcd2-score",
+            "points": 1,
+            "band": "",
+            "category": "clinical-features",
+            "description": "Speech disturbance without weakness (+1)."
+          },
+          {
+            "id": "R-ABCD2-D1",
+            "instrument": "abcd2-score",
+            "points": 1,
+            "band": "",
+            "category": "duration",
+            "description": "Symptom duration 10–59 minutes (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ABCD2-NICE-001",
+            "category": "tia-urgent-referral",
+            "priority": "high",
+            "description": "ABCD2 >= 4 indicates elevated early recurrent stroke risk.",
+            "suggestedAction": "Start aspirin 300 mg daily immediately (unless contraindicated), advise not to drive, and arrange specialist stroke review within 24 hours."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-risk-7",
+      "description": "Age >=60, BP >=140/90, unilateral weakness lasting 90 min, diabetic — ABCD2 7.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "TIA-8201"
+        },
+        "abcd2": {
+          "age60OrOlder": "yes",
+          "bpElevated": "yes",
+          "clinicalFeatures": "unilateral-weakness",
+          "symptomDuration": "60-min-or-more",
+          "diabetesPresent": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Transient sensory symptoms, now fully resolved."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "high-risk",
+        "recommendedAction": "High 2-day stroke risk (~8.1%) — urgent specialist stroke assessment within 24 hours, immediate antiplatelet (aspirin 300 mg unless contraindicated), and urgent vascular imaging.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ABCD2-A",
+            "instrument": "abcd2-score",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age >= 60 years (+1)."
+          },
+          {
+            "id": "R-ABCD2-B",
+            "instrument": "abcd2-score",
+            "points": 1,
+            "band": "",
+            "category": "blood-pressure",
+            "description": "Initial systolic BP >= 140 or diastolic BP >= 90 mmHg (+1)."
+          },
+          {
+            "id": "R-ABCD2-C",
+            "instrument": "abcd2-score",
+            "points": 2,
+            "band": "",
+            "category": "clinical-features",
+            "description": "Unilateral motor weakness (+2)."
+          },
+          {
+            "id": "R-ABCD2-D1",
+            "instrument": "abcd2-score",
+            "points": 2,
+            "band": "",
+            "category": "duration",
+            "description": "Symptom duration >= 60 minutes (+2)."
+          },
+          {
+            "id": "R-ABCD2-D2",
+            "instrument": "abcd2-score",
+            "points": 1,
+            "band": "",
+            "category": "comorbidity",
+            "description": "Diabetes mellitus (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ABCD2-NICE-001",
+            "category": "tia-urgent-referral",
+            "priority": "high",
+            "description": "ABCD2 >= 4 indicates elevated early recurrent stroke risk.",
+            "suggestedAction": "Start aspirin 300 mg daily immediately (unless contraindicated), advise not to drive, and arrange specialist stroke review within 24 hours."
+          },
+          {
+            "id": "F-ABCD2-WEAK-001",
+            "category": "focal-motor-deficit",
+            "priority": "medium",
+            "description": "Unilateral motor weakness recorded — confirm symptoms have completely resolved (otherwise manage as acute stroke).",
+            "suggestedAction": "If any deficit persists, activate acute stroke / thrombolysis pathway immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Unanswered ABCD2 items — withheld low-risk classification.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "TIA-8201"
+        },
+        "abcd2": {
+          "age60OrOlder": "",
+          "bpElevated": "",
+          "clinicalFeatures": "",
+          "symptomDuration": "",
+          "diabetesPresent": ""
+        },
+        "note": {
+          "clinicalNotes": "Transient sensory symptoms, now fully resolved."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age >= 60 years",
+          "Blood pressure >= 140/90 mmHg",
+          "Clinical features of TIA",
+          "Duration of symptoms",
+          "History of diabetes mellitus"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Age >= 60 years, Blood pressure >= 140/90 mmHg, Clinical features of TIA, Duration of symptoms, History of diabetes mellitus.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

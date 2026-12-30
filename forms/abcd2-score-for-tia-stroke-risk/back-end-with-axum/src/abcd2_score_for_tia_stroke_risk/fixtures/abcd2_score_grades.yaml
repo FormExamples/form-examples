@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "00f66e20-88f7-513e-bcf4-92a475a62035"
+  deletedAt: null
+  score: 0
+  riskBand: "low-risk"
+  recommendedAction: "Arrange urgent specialist stroke assessment."
+  gradedAt: "2026-01-01T00:00:00Z"
+  abcd2ScoreId: "5f6a4b0e-e454-50e0-b8ac-86e5272052eb"
+  provisional: false
+  missingItems: []

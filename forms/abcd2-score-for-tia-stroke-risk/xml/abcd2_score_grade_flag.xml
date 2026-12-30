@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE abcd2_score_grade_flag SYSTEM "abcd2_score_grade_flag.dtd">
+<abcd2_score_grade_flag xmlns="https://formexamples.github.io/abcd2-score-for-tia-stroke-risk/xml">
+<id>01d374f1-33b0-5897-ba0d-21e7a1913cb7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<abcd2_score_grade_id>68169d1f-2bda-5973-8cde-a1fe1ba224e5</abcd2_score_grade_id>
+<flag_id>95474a11-be79-5a0a-9119-d7f64ab40eb3</flag_id>
+<category>tia-urgent-referral</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</abcd2_score_grade_flag>

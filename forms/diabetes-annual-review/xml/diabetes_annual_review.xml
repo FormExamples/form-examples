@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diabetes_annual_review SYSTEM "diabetes_annual_review.dtd">
+<diabetes_annual_review xmlns="https://formexamples.github.io/diabetes-annual-review/xml">
+<id>795a5c39-a0dd-5136-9bfe-13494122bd7f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>28cebcb6-a379-5099-9b6e-7ac76994dd9e</patient_id>
+<clinician_id>4f85df2b-ffa9-5f18-9dac-0827430cdaf8</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<hba1c_band>at-target</hba1c_band>
+<severe_hypoglycaemia>yes</severe_hypoglycaemia>
+<bp_controlled>yes</bp_controlled>
+<albuminuria_present>yes</albuminuria_present>
+<foot_risk_status>low</foot_risk_status>
+<retinal_screening_current>yes</retinal_screening_current>
+<lipids_and_statin_reviewed>yes</lipids_and_statin_reviewed>
+<clinical_notes>Example text.</clinical_notes>
+</diabetes_annual_review>

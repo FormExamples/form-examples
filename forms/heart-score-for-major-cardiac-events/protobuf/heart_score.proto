@@ -1,0 +1,76 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: heart_score
+
+syntax = "proto3";
+
+package form_examples.heart_score_for_major_cardiac_events;
+
+enum HeartScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum HeartScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY_DEPARTMENT = 1;  // emergency-department
+  CARESETTING_ACUTE_MEDICAL_UNIT = 2;  // acute-medical-unit
+  CARESETTING_CHEST_PAIN_UNIT = 3;  // chest-pain-unit
+  CARESETTING_OTHER = 4;  // other
+}
+
+enum HeartScoreHistoryEnum {
+  HISTORY_UNSPECIFIED = 0;
+  HISTORY_SLIGHTLY_SUSPICIOUS = 1;  // slightly-suspicious
+  HISTORY_MODERATELY_SUSPICIOUS = 2;  // moderately-suspicious
+  HISTORY_HIGHLY_SUSPICIOUS = 3;  // highly-suspicious
+}
+
+enum HeartScoreEcgEnum {
+  ECG_UNSPECIFIED = 0;
+  ECG_NORMAL = 1;  // normal
+  ECG_NONSPECIFIC_REPOLARISATION = 2;  // nonspecific-repolarisation
+  ECG_SIGNIFICANT_ST_DEVIATION = 3;  // significant-st-deviation
+}
+
+enum HeartScoreAgeBandEnum {
+  AGEBAND_UNSPECIFIED = 0;
+  AGEBAND_UNDER_45 = 1;  // under-45
+  AGEBAND_V_45_TO_64 = 2;  // 45-to-64
+  AGEBAND_V_65_OR_OLDER = 3;  // 65-or-older
+}
+
+enum HeartScoreRiskFactorsEnum {
+  RISKFACTORS_UNSPECIFIED = 0;
+  RISKFACTORS_NONE = 1;  // none
+  RISKFACTORS_ONE_TO_TWO = 2;  // one-to-two
+  RISKFACTORS_THREE_OR_ATHEROSCLEROSIS = 3;  // three-or-atherosclerosis
+}
+
+enum HeartScoreTroponinEnum {
+  TROPONIN_UNSPECIFIED = 0;
+  TROPONIN_NORMAL = 1;  // normal
+  TROPONIN_ONE_TO_THREE_X_ULN = 2;  // one-to-three-x-uln
+  TROPONIN_OVER_THREE_X_ULN = 3;  // over-three-x-uln
+}
+
+message HeartScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  HeartScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  HeartScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  HeartScoreHistoryEnum history = 11;  // VARCHAR(25)
+  HeartScoreEcgEnum ecg = 12;  // VARCHAR(30)
+  HeartScoreAgeBandEnum age_band = 13;  // VARCHAR(15)
+  HeartScoreRiskFactorsEnum risk_factors = 14;  // VARCHAR(30)
+  HeartScoreTroponinEnum troponin = 15;  // VARCHAR(25)
+  string clinical_notes = 16;  // TEXT
+}

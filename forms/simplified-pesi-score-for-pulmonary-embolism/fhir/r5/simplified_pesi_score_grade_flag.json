@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "7df2f0ea-4662-5a0d-bf87-84c2641624b2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism",
+          "code": "grading-additional-flag",
+          "display": "haemodynamic-instability"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:simplified-pesi-score-for-pulmonary-embolism:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/018b54d5-fa77-5a3d-840e-79b683ee843f"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

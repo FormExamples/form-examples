@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "466533cd-90c7-5f32-83d6-f876bb08bc25"
+  deletedAt: null
+  score: 0
+  riskBand: "low-risk"
+  recommendedAction: "Early discharge candidate."
+  gradedAt: "2026-01-01T00:00:00Z"
+  heartScoreId: "5301aaab-8dd8-560b-a2ac-2e55202476b5"
+  provisional: false
+  missingItems: []

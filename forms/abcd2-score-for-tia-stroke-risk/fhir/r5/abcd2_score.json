@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "e850e7a1-e936-577a-9329-73094a23e5f9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Abcd2 Score For Tia Stroke Risk"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/09575181-87c8-5df3-bf6d-8e8dcc2c2f21"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

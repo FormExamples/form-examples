@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "ff9d7062-f8d1-551d-859e-edbfb1183901",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/3dd0f146-0706-5d4b-affc-3c238c93c66a"
+  },
+  "encounter": {
+    "reference": "Encounter/f9dde2ad-fc3b-542b-9f47-6e33f6903142"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Bisap Score For Pancreatitis Mortality grading result",
+  "summary": "Score: 5; Risk Band: low-mortality-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

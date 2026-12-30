@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0c2ec1c2-ca56-5774-86aa-90bb8671c3f4"
+  deletedAt: null
+  score: 0
+  riskBand: "well-controlled"
+  recommendedAction: "Continue routine annual review."
+  gradedAt: "2026-01-01T00:00:00Z"
+  asthmaAnnualReviewId: "9fb14de4-b022-5782-9acf-595ba04d2cbf"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE heart_score_grade_rule SYSTEM "heart_score_grade_rule.dtd">
+<heart_score_grade_rule xmlns="https://formexamples.github.io/heart-score-for-major-cardiac-events/xml">
+<id>ef3c4e9f-e897-5001-bf45-5c70bcb2ffa6</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<heart_score_grade_id>db5bf973-9260-5a57-a935-599a1eebca6c</heart_score_grade_id>
+<rule_id>df4e9518-20e0-5b89-9fb2-76be4b775f23</rule_id>
+<instrument>heart-score</instrument>
+<points>1</points>
+<band>low-risk</band>
+<category>General</category>
+<description>Example text.</description>
+</heart_score_grade_rule>

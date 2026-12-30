@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "01d374f1-33b0-5897-ba0d-21e7a1913cb7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:abcd2-score-for-tia-stroke-risk",
+          "code": "grading-additional-flag",
+          "display": "tia-urgent-referral"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:abcd2-score-for-tia-stroke-risk:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/09575181-87c8-5df3-bf6d-8e8dcc2c2f21"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

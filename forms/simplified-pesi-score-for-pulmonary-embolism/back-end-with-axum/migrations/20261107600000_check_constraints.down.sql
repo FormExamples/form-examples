@@ -1,0 +1,16 @@
+ALTER TABLE "simplified_pesi_score_grade_flags" DROP CONSTRAINT IF EXISTS "simplified_pesi_score_grade_flags_priority_check";
+ALTER TABLE "simplified_pesi_score_grade_flags" DROP CONSTRAINT IF EXISTS "simplified_pesi_score_grade_flags_category_check";
+ALTER TABLE "simplified_pesi_score_grade_rules" DROP CONSTRAINT IF EXISTS "simplified_pesi_score_grade_rules_band_check";
+ALTER TABLE "simplified_pesi_score_grade_rules" DROP CONSTRAINT IF EXISTS "simplified_pesi_score_grade_rules_instrument_check";
+ALTER TABLE "simplified_pesi_score_grades" DROP CONSTRAINT IF EXISTS "simplified_pesi_score_grades_risk_band_check";
+ALTER TABLE "simplified_pesi_scores" DROP CONSTRAINT IF EXISTS "simplified_pesi_scores_spo2_under_90_check";
+ALTER TABLE "simplified_pesi_scores" DROP CONSTRAINT IF EXISTS "simplified_pesi_scores_systolic_bp_under_100_check";
+ALTER TABLE "simplified_pesi_scores" DROP CONSTRAINT IF EXISTS "simplified_pesi_scores_heart_rate_110_or_more_check";
+ALTER TABLE "simplified_pesi_scores" DROP CONSTRAINT IF EXISTS "simplified_pesi_scores_chronic_cardiopulmonary_disease_check";
+ALTER TABLE "simplified_pesi_scores" DROP CONSTRAINT IF EXISTS "simplified_pesi_scores_history_of_cancer_check";
+ALTER TABLE "simplified_pesi_scores" DROP CONSTRAINT IF EXISTS "simplified_pesi_scores_age_over_80_check";
+ALTER TABLE "simplified_pesi_scores" DROP CONSTRAINT IF EXISTS "simplified_pesi_scores_care_setting_check";
+ALTER TABLE "simplified_pesi_scores" DROP CONSTRAINT IF EXISTS "simplified_pesi_scores_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

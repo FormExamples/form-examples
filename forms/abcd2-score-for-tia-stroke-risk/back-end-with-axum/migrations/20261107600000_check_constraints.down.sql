@@ -1,0 +1,15 @@
+ALTER TABLE "abcd2_score_grade_flags" DROP CONSTRAINT IF EXISTS "abcd2_score_grade_flags_priority_check";
+ALTER TABLE "abcd2_score_grade_flags" DROP CONSTRAINT IF EXISTS "abcd2_score_grade_flags_category_check";
+ALTER TABLE "abcd2_score_grade_rules" DROP CONSTRAINT IF EXISTS "abcd2_score_grade_rules_band_check";
+ALTER TABLE "abcd2_score_grade_rules" DROP CONSTRAINT IF EXISTS "abcd2_score_grade_rules_instrument_check";
+ALTER TABLE "abcd2_score_grades" DROP CONSTRAINT IF EXISTS "abcd2_score_grades_risk_band_check";
+ALTER TABLE "abcd2_scores" DROP CONSTRAINT IF EXISTS "abcd2_scores_diabetes_present_check";
+ALTER TABLE "abcd2_scores" DROP CONSTRAINT IF EXISTS "abcd2_scores_symptom_duration_check";
+ALTER TABLE "abcd2_scores" DROP CONSTRAINT IF EXISTS "abcd2_scores_clinical_features_check";
+ALTER TABLE "abcd2_scores" DROP CONSTRAINT IF EXISTS "abcd2_scores_bp_elevated_check";
+ALTER TABLE "abcd2_scores" DROP CONSTRAINT IF EXISTS "abcd2_scores_age_60_or_older_check";
+ALTER TABLE "abcd2_scores" DROP CONSTRAINT IF EXISTS "abcd2_scores_care_setting_check";
+ALTER TABLE "abcd2_scores" DROP CONSTRAINT IF EXISTS "abcd2_scores_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

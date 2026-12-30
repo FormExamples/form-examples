@@ -1,0 +1,17 @@
+ALTER TABLE "diabetes_annual_review_grade_flags" DROP CONSTRAINT IF EXISTS "diabetes_annual_review_grade_flags_priority_check";
+ALTER TABLE "diabetes_annual_review_grade_flags" DROP CONSTRAINT IF EXISTS "diabetes_annual_review_grade_flags_category_check";
+ALTER TABLE "diabetes_annual_review_grade_rules" DROP CONSTRAINT IF EXISTS "diabetes_annual_review_grade_rules_band_check";
+ALTER TABLE "diabetes_annual_review_grade_rules" DROP CONSTRAINT IF EXISTS "diabetes_annual_review_grade_rules_instrument_check";
+ALTER TABLE "diabetes_annual_review_grades" DROP CONSTRAINT IF EXISTS "diabetes_annual_review_grades_risk_band_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_lipids_and_statin_reviewed_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_retinal_screening_current_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_foot_risk_status_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_albuminuria_present_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_bp_controlled_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_severe_hypoglycaemia_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_hba1c_band_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_care_setting_check";
+ALTER TABLE "diabetes_annual_reviews" DROP CONSTRAINT IF EXISTS "diabetes_annual_reviews_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

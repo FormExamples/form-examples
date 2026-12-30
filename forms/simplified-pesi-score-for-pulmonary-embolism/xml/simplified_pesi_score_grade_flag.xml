@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE simplified_pesi_score_grade_flag SYSTEM "simplified_pesi_score_grade_flag.dtd">
+<simplified_pesi_score_grade_flag xmlns="https://formexamples.github.io/simplified-pesi-score-for-pulmonary-embolism/xml">
+<id>7df2f0ea-4662-5a0d-bf87-84c2641624b2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<simplified_pesi_score_grade_id>06195e20-6df4-57cc-83c1-769e9427efe9</simplified_pesi_score_grade_id>
+<flag_id>8199d0f3-fe42-5754-8d58-639bb3fbcda6</flag_id>
+<category>haemodynamic-instability</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</simplified_pesi_score_grade_flag>

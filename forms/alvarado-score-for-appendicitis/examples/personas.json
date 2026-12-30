@@ -1,0 +1,305 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Alvarado Score for Acute Appendicitis (MANTRELS). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-probability-0",
+      "description": "All eight MANTRELS criteria absent — Alvarado 0, low probability.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr H. Bell",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T19:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "SUR-9401"
+        },
+        "symptoms": {
+          "migrationOfPain": "no",
+          "anorexia": "no",
+          "nauseaOrVomiting": "no"
+        },
+        "signs": {
+          "rlqTenderness": "no",
+          "reboundTenderness": "no",
+          "elevatedTemperature": "no"
+        },
+        "labs": {
+          "leukocytosis": "no",
+          "leftShift": "no"
+        },
+        "note": {
+          "clinicalNotes": "Soft, non-tender abdomen."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-probability",
+        "recommendedAction": "Low probability of acute appendicitis (score 0–4) — consider alternative diagnoses and give clear safety-netting return advice.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "equivocal-5",
+      "description": "Migration, anorexia, nausea, and RLQ tenderness with normal WBC — Alvarado 5, equivocal.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr H. Bell",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T19:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "SUR-9401"
+        },
+        "symptoms": {
+          "migrationOfPain": "yes",
+          "anorexia": "yes",
+          "nauseaOrVomiting": "yes"
+        },
+        "signs": {
+          "rlqTenderness": "yes",
+          "reboundTenderness": "no",
+          "elevatedTemperature": "no"
+        },
+        "labs": {
+          "leukocytosis": "no",
+          "leftShift": "no"
+        },
+        "note": {
+          "clinicalNotes": "Soft, non-tender abdomen."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "equivocal",
+        "recommendedAction": "Equivocal / compatible with appendicitis (score 5–6) — surgical observation and targeted ultrasound or CT abdomen/pelvis.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ALV-M",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "symptom",
+            "description": "Migration of pain to RIF (+1)."
+          },
+          {
+            "id": "R-ALV-A",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "symptom",
+            "description": "Anorexia (+1)."
+          },
+          {
+            "id": "R-ALV-N",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "symptom",
+            "description": "Nausea or vomiting (+1)."
+          },
+          {
+            "id": "R-ALV-T",
+            "instrument": "alvarado-score",
+            "points": 2,
+            "band": "",
+            "category": "sign",
+            "description": "RLQ / RIF tenderness (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-probability-10",
+      "description": "Classic acute appendicitis with rebound, fever, leukocytosis, and left shift — Alvarado 10.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr H. Bell",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T19:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "SUR-9401"
+        },
+        "symptoms": {
+          "migrationOfPain": "yes",
+          "anorexia": "yes",
+          "nauseaOrVomiting": "yes"
+        },
+        "signs": {
+          "rlqTenderness": "yes",
+          "reboundTenderness": "yes",
+          "elevatedTemperature": "yes"
+        },
+        "labs": {
+          "leukocytosis": "yes",
+          "leftShift": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Soft, non-tender abdomen."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "high-probability",
+        "recommendedAction": "High probability of acute appendicitis (score 7–10) — urgent general surgery review for appendicectomy / preoperative imaging per local policy.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ALV-M",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "symptom",
+            "description": "Migration of pain to RIF (+1)."
+          },
+          {
+            "id": "R-ALV-A",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "symptom",
+            "description": "Anorexia (+1)."
+          },
+          {
+            "id": "R-ALV-N",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "symptom",
+            "description": "Nausea or vomiting (+1)."
+          },
+          {
+            "id": "R-ALV-T",
+            "instrument": "alvarado-score",
+            "points": 2,
+            "band": "",
+            "category": "sign",
+            "description": "RLQ / RIF tenderness (+2)."
+          },
+          {
+            "id": "R-ALV-R",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "sign",
+            "description": "Rebound tenderness (+1)."
+          },
+          {
+            "id": "R-ALV-E",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "sign",
+            "description": "Temperature >= 37.3 C (+1)."
+          },
+          {
+            "id": "R-ALV-L",
+            "instrument": "alvarado-score",
+            "points": 2,
+            "band": "",
+            "category": "laboratory",
+            "description": "Leukocytosis WBC > 10.0 (+2)."
+          },
+          {
+            "id": "R-ALV-S",
+            "instrument": "alvarado-score",
+            "points": 1,
+            "band": "",
+            "category": "laboratory",
+            "description": "Neutrophilia / left shift > 75% (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ALV-SURG-001",
+            "category": "urgent-surgical-review",
+            "priority": "high",
+            "description": "Alvarado score >= 7 — high likelihood of acute appendicitis.",
+            "suggestedAction": "Refer urgently to general surgery, keep nil-by-mouth, provide IV analgesia/fluids, and evaluate for perforation/sepsis."
+          },
+          {
+            "id": "F-ALV-PERIT-001",
+            "category": "peritoneal-irritation",
+            "priority": "medium",
+            "description": "Rebound tenderness with fever — screen for perforated appendicitis or localized peritonitis.",
+            "suggestedAction": "Check lactate, inflammatory markers, and expedite senior surgical assessment."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All MANTRELS criteria blank — withheld low-probability classification.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr H. Bell",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T19:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "SUR-9401"
+        },
+        "symptoms": {
+          "migrationOfPain": "",
+          "anorexia": "",
+          "nauseaOrVomiting": ""
+        },
+        "signs": {
+          "rlqTenderness": "",
+          "reboundTenderness": "",
+          "elevatedTemperature": ""
+        },
+        "labs": {
+          "leukocytosis": "",
+          "leftShift": ""
+        },
+        "note": {
+          "clinicalNotes": "Soft, non-tender abdomen."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Migration of pain to right iliac fossa",
+          "Anorexia (loss of appetite)",
+          "Nausea or vomiting",
+          "Right lower quadrant tenderness",
+          "Rebound tenderness (Blumberg sign)",
+          "Elevated temperature (>= 37.3 C)",
+          "Leukocytosis (WBC > 10.0 x10^9/L)",
+          "Shift of WBC count to the left (neutrophils > 75%)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Migration of pain to right iliac fossa, Anorexia (loss of appetite), Nausea or vomiting, Right lower quadrant tenderness, Rebound tenderness (Blumberg sign), Elevated temperature (>= 37.3 C), Leukocytosis (WBC > 10.0 x10^9/L), Shift of WBC count to the left (neutrophils > 75%).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

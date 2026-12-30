@@ -1,0 +1,291 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Diabetes Annual Review. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "on-target",
+      "description": "HbA1c on target, normotensive, low foot risk, all screenings current.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Mensah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7201"
+        },
+        "glycaemia": {
+          "hba1cBand": "at-target",
+          "severeHypoglycaemia": "no"
+        },
+        "cardiorenal": {
+          "bpControlled": "yes",
+          "albuminuriaPresent": "no"
+        },
+        "screening": {
+          "footRiskStatus": "low",
+          "retinalScreeningCurrent": "yes",
+          "lipidsAndStatinReviewed": "yes"
+        },
+        "note": {
+          "clinicalNotes": "All 8 care processes completed."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "on-target",
+        "recommendedAction": "All 8 NHS diabetes care processes and treatment targets on track; schedule routine annual review in 12 months.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "needs-intensification",
+      "description": "HbA1c 59-75, BP uncontrolled, and moderate foot risk — needs intensification (score 4).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Mensah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7201"
+        },
+        "glycaemia": {
+          "hba1cBand": "59-75",
+          "severeHypoglycaemia": "no"
+        },
+        "cardiorenal": {
+          "bpControlled": "no",
+          "albuminuriaPresent": "no"
+        },
+        "screening": {
+          "footRiskStatus": "high-moderate",
+          "retinalScreeningCurrent": "yes",
+          "lipidsAndStatinReviewed": "yes"
+        },
+        "note": {
+          "clinicalNotes": "All 8 care processes completed."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "needs-intensification",
+        "recommendedAction": "Intensify glycaemic, BP, lipid, or cardiorenal therapy (consider SGLT2i/GLP-1 RA per NICE NG28) and recall in 3 months.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DM-HBA1C-01",
+            "instrument": "diabetes-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "glycaemic-control",
+            "description": "HbA1c 59–75 mmol/mol (7.5–9.0%) — above individualized target."
+          },
+          {
+            "id": "R-DM-BP-01",
+            "instrument": "diabetes-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "cardiovascular",
+            "description": "Blood pressure above target (>140/90 mmHg)."
+          },
+          {
+            "id": "R-DM-FOOT-01",
+            "instrument": "diabetes-annual-review",
+            "points": 2,
+            "band": "",
+            "category": "microvascular",
+            "description": "Moderate or high diabetic foot risk — podiatry referral."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-risk-ulcer-hypo",
+      "description": "HbA1c >75, severe hypoglycaemia, active foot ulcer, albuminuria — urgent MDT review.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Mensah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7201"
+        },
+        "glycaemia": {
+          "hba1cBand": "over-75",
+          "severeHypoglycaemia": "yes"
+        },
+        "cardiorenal": {
+          "bpControlled": "no",
+          "albuminuriaPresent": "yes"
+        },
+        "screening": {
+          "footRiskStatus": "active-ulcer",
+          "retinalScreeningCurrent": "no",
+          "lipidsAndStatinReviewed": "no"
+        },
+        "note": {
+          "clinicalNotes": "All 8 care processes completed."
+        }
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "high-risk-urgent-review",
+        "recommendedAction": "Urgent multidisciplinary diabetes optimization (specialist foot/renal/glycaemic review) and safety counselling.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DM-HBA1C-01",
+            "instrument": "diabetes-annual-review",
+            "points": 3,
+            "band": "",
+            "category": "glycaemic-control",
+            "description": "HbA1c > 75 mmol/mol (>9.0%) — severely elevated glycaemia."
+          },
+          {
+            "id": "R-DM-HYPO-01",
+            "instrument": "diabetes-annual-review",
+            "points": 3,
+            "band": "",
+            "category": "acute-safety",
+            "description": "Severe hypoglycaemia episode or impaired hypoglycaemia awareness in past 12 months."
+          },
+          {
+            "id": "R-DM-BP-01",
+            "instrument": "diabetes-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "cardiovascular",
+            "description": "Blood pressure above target (>140/90 mmHg)."
+          },
+          {
+            "id": "R-DM-RENAL-01",
+            "instrument": "diabetes-annual-review",
+            "points": 2,
+            "band": "",
+            "category": "renal",
+            "description": "Elevated urine ACR (>=3 mg/mmol) or declining eGFR — diabetic kidney disease risk."
+          },
+          {
+            "id": "R-DM-FOOT-01",
+            "instrument": "diabetes-annual-review",
+            "points": 4,
+            "band": "",
+            "category": "microvascular",
+            "description": "Active diabetic foot ulcer or Charcot arthropathy — urgent MDT foot clinic."
+          },
+          {
+            "id": "R-DM-EYE-01",
+            "instrument": "diabetes-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "care-process",
+            "description": "Diabetic retinal screening overdue or declined."
+          },
+          {
+            "id": "R-DM-LIPID-01",
+            "instrument": "diabetes-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "care-process",
+            "description": "Lipids and cardiovascular risk reduction not yet reviewed."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DM-FOOT-001",
+            "category": "active-foot-disease",
+            "priority": "high",
+            "description": "Active diabetic foot ulcer or suspected Charcot foot.",
+            "suggestedAction": "Refer to multidisciplinary diabetic foot service within 1 working day (NICE NG19)."
+          },
+          {
+            "id": "F-DM-HYPO-001",
+            "category": "severe-hypoglycaemia",
+            "priority": "high",
+            "description": "Severe hypoglycaemia or impaired awareness — driving (DVLA) and treatment-deintensification risk.",
+            "suggestedAction": "Review insulin/sulfonylurea regimen, provide glucagon/CGM education, and advise on DVLA driving rules."
+          },
+          {
+            "id": "F-DM-RENAL-001",
+            "category": "diabetic-kidney-disease",
+            "priority": "medium",
+            "description": "Albuminuria or declining renal function detected.",
+            "suggestedAction": "Optimize ACEi/ARB and SGLT2 inhibitor therapy and repeat eGFR/uACR per NICE NG203."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Unanswered fields — withheld on-target classification.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Mensah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7201"
+        },
+        "glycaemia": {
+          "hba1cBand": "",
+          "severeHypoglycaemia": ""
+        },
+        "cardiorenal": {
+          "bpControlled": "",
+          "albuminuriaPresent": ""
+        },
+        "screening": {
+          "footRiskStatus": "",
+          "retinalScreeningCurrent": "",
+          "lipidsAndStatinReviewed": ""
+        },
+        "note": {
+          "clinicalNotes": "All 8 care processes completed."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "HbA1c glycaemic band",
+          "Severe hypoglycaemia or impaired awareness",
+          "Blood pressure at target (<=140/90 mmHg)",
+          "Urine ACR albuminuria (>=3 mg/mmol) or eGFR decline",
+          "Annual foot examination risk status",
+          "Diabetic eye screening up to date",
+          "Lipid profile and statin/SGLT2i optimization reviewed"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): HbA1c glycaemic band, Severe hypoglycaemia or impaired awareness, Blood pressure at target (<=140/90 mmHg), Urine ACR albuminuria (>=3 mg/mmol) or eGFR decline, Annual foot examination risk status, Diabetic eye screening up to date, Lipid profile and statin/SGLT2i optimization reviewed.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

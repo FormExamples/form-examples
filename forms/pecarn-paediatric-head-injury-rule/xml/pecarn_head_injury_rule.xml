@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pecarn_head_injury_rule SYSTEM "pecarn_head_injury_rule.dtd">
+<pecarn_head_injury_rule xmlns="https://formexamples.github.io/pecarn-paediatric-head-injury-rule/xml">
+<id>27593cbe-94d7-527c-aff9-4139bf344211</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>3e974284-2db0-53a8-8874-24d5c2b7d336</patient_id>
+<clinician_id>9da5d093-8879-53a9-87cc-e944e0ad302d</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>paediatric-ed</care_setting>
+<age_group>under-2</age_group>
+<gcs_under_15_or_ams>yes</gcs_under_15_or_ams>
+<palpable_skull_fracture>yes</palpable_skull_fracture>
+<basilar_skull_fracture_sign>yes</basilar_skull_fracture_sign>
+<non_frontal_haematoma>yes</non_frontal_haematoma>
+<loc_five_sec_or_more>yes</loc_five_sec_or_more>
+<not_acting_normally_per_parent>yes</not_acting_normally_per_parent>
+<any_loc>yes</any_loc>
+<history_of_vomiting>yes</history_of_vomiting>
+<severe_headache>yes</severe_headache>
+<severe_mechanism>yes</severe_mechanism>
+<clinical_notes>Example text.</clinical_notes>
+</pecarn_head_injury_rule>

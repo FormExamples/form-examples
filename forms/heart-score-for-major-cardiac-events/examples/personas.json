@@ -1,0 +1,311 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for HEART Score for Major Cardiac Events. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "Young patient with atypical pain, normal ECG and normal troponin — HEART 0, low risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "slightly-suspicious",
+          "ecg": "normal",
+          "ageBand": "under-45",
+          "riskFactors": "none",
+          "troponin": "normal"
+        },
+        "note": {
+          "clinicalNotes": "Atypical pleuritic chest discomfort."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk",
+        "recommendedAction": "Low 6-week MACE risk (0.9–1.7%) — candidate for early discharge with outpatient follow-up if serial troponin and clinical picture are reassuring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-risk-5",
+      "description": "55-year-old with moderately suspicious pain, nonspecific ECG, 2 risk factors, mild troponin rise — HEART 5.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "moderately-suspicious",
+          "ecg": "nonspecific-repolarisation",
+          "ageBand": "45-to-64",
+          "riskFactors": "one-to-two",
+          "troponin": "one-to-three-x-uln"
+        },
+        "note": {
+          "clinicalNotes": "Atypical pleuritic chest discomfort."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Moderate 6-week MACE risk (12–17%) — admit/observe for serial troponins, telemetry, and non-invasive or invasive ischaemia evaluation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HEART-H",
+            "instrument": "heart-score",
+            "points": 1,
+            "band": "",
+            "category": "history",
+            "description": "Moderately suspicious history (+1)."
+          },
+          {
+            "id": "R-HEART-E",
+            "instrument": "heart-score",
+            "points": 1,
+            "band": "",
+            "category": "ecg",
+            "description": "Non-specific repolarization disturbance / LBBB / PM (+1)."
+          },
+          {
+            "id": "R-HEART-A",
+            "instrument": "heart-score",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age 45–64 years (+1)."
+          },
+          {
+            "id": "R-HEART-R",
+            "instrument": "heart-score",
+            "points": 1,
+            "band": "",
+            "category": "risk-factors",
+            "description": "1–2 atherosclerotic risk factors (+1)."
+          },
+          {
+            "id": "R-HEART-T",
+            "instrument": "heart-score",
+            "points": 1,
+            "band": "",
+            "category": "troponin",
+            "description": "Troponin 1–3x normal limit (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HEART-TROP-001",
+            "category": "elevated-troponin",
+            "priority": "high",
+            "description": "Elevated cardiac troponin detected.",
+            "suggestedAction": "Repeat high-sensitivity troponin per local delta protocol and treat as suspected NSTEMI/myocardial injury."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-risk-10",
+      "description": "72-year-old with typical angina, ST depression, known CAD, and troponin >3x ULN — HEART 10, high risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "highly-suspicious",
+          "ecg": "significant-st-deviation",
+          "ageBand": "65-or-older",
+          "riskFactors": "three-or-atherosclerosis",
+          "troponin": "over-three-x-uln"
+        },
+        "note": {
+          "clinicalNotes": "Atypical pleuritic chest discomfort."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "high-risk",
+        "recommendedAction": "High 6-week MACE risk (50–65%) — admit for early invasive cardiology strategy and acute coronary syndrome management.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HEART-H",
+            "instrument": "heart-score",
+            "points": 2,
+            "band": "",
+            "category": "history",
+            "description": "Highly suspicious ischaemic history (+2)."
+          },
+          {
+            "id": "R-HEART-E",
+            "instrument": "heart-score",
+            "points": 2,
+            "band": "",
+            "category": "ecg",
+            "description": "Significant ST-segment deviation (+2)."
+          },
+          {
+            "id": "R-HEART-A",
+            "instrument": "heart-score",
+            "points": 2,
+            "band": "",
+            "category": "age",
+            "description": "Age >=65 years (+2)."
+          },
+          {
+            "id": "R-HEART-R",
+            "instrument": "heart-score",
+            "points": 2,
+            "band": "",
+            "category": "risk-factors",
+            "description": ">=3 risk factors or known atherosclerotic disease (+2)."
+          },
+          {
+            "id": "R-HEART-T",
+            "instrument": "heart-score",
+            "points": 2,
+            "band": "",
+            "category": "troponin",
+            "description": "Troponin >3x normal limit (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HEART-ST-001",
+            "category": "significant-st-deviation",
+            "priority": "high",
+            "description": "Significant ST-segment deviation on ECG — rule out STEMI/NSTEMI immediately.",
+            "suggestedAction": "Obtain immediate senior cardiology review and activate ACS / primary PCI pathway if STEMI criteria met."
+          },
+          {
+            "id": "F-HEART-TROP-001",
+            "category": "elevated-troponin",
+            "priority": "high",
+            "description": "Elevated cardiac troponin detected.",
+            "suggestedAction": "Repeat high-sensitivity troponin per local delta protocol and treat as suspected NSTEMI/myocardial injury."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-missing-troponin",
+      "description": "Troponin pending on otherwise low-risk history — low-risk band withheld until troponin returns.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "slightly-suspicious",
+          "ecg": "normal",
+          "ageBand": "under-45",
+          "riskFactors": "none",
+          "troponin": ""
+        },
+        "note": {
+          "clinicalNotes": "Atypical pleuritic chest discomfort."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Initial troponin"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Initial troponin.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All five HEART domains unanswered — withheld band and incomplete flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "",
+          "ecg": "",
+          "ageBand": "",
+          "riskFactors": "",
+          "troponin": ""
+        },
+        "note": {
+          "clinicalNotes": "Atypical pleuritic chest discomfort."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "History (suspicion for ACS)",
+          "ECG findings",
+          "Age",
+          "Cardiovascular risk factors",
+          "Initial troponin"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): History (suspicion for ACS), ECG findings, Age, Cardiovascular risk factors, Initial troponin.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

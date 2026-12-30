@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE abcd2_score_grade_rule SYSTEM "abcd2_score_grade_rule.dtd">
+<abcd2_score_grade_rule xmlns="https://formexamples.github.io/abcd2-score-for-tia-stroke-risk/xml">
+<id>5e5864a2-36cb-5456-ba86-2577363737b6</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<abcd2_score_grade_id>68169d1f-2bda-5973-8cde-a1fe1ba224e5</abcd2_score_grade_id>
+<rule_id>25636b74-3403-53c7-9ed9-d8c2a770728a</rule_id>
+<instrument>abcd2-score</instrument>
+<points>1</points>
+<band>low-risk</band>
+<category>General</category>
+<description>Example text.</description>
+</abcd2_score_grade_rule>

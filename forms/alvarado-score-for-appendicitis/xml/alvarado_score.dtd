@@ -1,0 +1,21 @@
+<!ELEMENT alvarado_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,migration_of_pain,anorexia,nausea_or_vomiting,rlq_tenderness,rebound_tenderness,elevated_temperature,leukocytosis,left_shift,clinical_notes)>
+<!ATTLIST alvarado_score xmlns CDATA #FIXED "https://formexamples.github.io/alvarado-score-for-appendicitis/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT migration_of_pain (#PCDATA)>
+<!ELEMENT anorexia (#PCDATA)>
+<!ELEMENT nausea_or_vomiting (#PCDATA)>
+<!ELEMENT rlq_tenderness (#PCDATA)>
+<!ELEMENT rebound_tenderness (#PCDATA)>
+<!ELEMENT elevated_temperature (#PCDATA)>
+<!ELEMENT leukocytosis (#PCDATA)>
+<!ELEMENT left_shift (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

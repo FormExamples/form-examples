@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ff7ee49b-0dfe-518a-95f1-e774d71da3dc"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency-department"
+  gcsUnder15At2h: "no"
+  openOrDepressedSkullFracture: "no"
+  basalSkullFractureSign: "no"
+  vomitingTwoOrMore: "no"
+  age65OrOlder: "no"
+  retrogradeAmnesia30Min: "no"
+  dangerousMechanism: "no"
+  clinicalNotes: "No CT required."
+  patientId: "76c6adba-102b-58b6-8c3e-049b4d3256e4"
+  clinicianId: null

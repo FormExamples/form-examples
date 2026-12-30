@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b243006a-3ef7-53bf-be51-ce429d6fde8e"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "heart-score"
+  points: 1
+  band: "low-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  heartScoreGradeId: "466533cd-90c7-5f32-83d6-f876bb08bc25"

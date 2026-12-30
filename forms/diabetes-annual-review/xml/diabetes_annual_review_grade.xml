@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diabetes_annual_review_grade SYSTEM "diabetes_annual_review_grade.dtd">
+<diabetes_annual_review_grade xmlns="https://formexamples.github.io/diabetes-annual-review/xml">
+<id>0ab06257-29c7-5131-830b-9f95b04269d3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<diabetes_annual_review_id>795a5c39-a0dd-5136-9bfe-13494122bd7f</diabetes_annual_review_id>
+<score>5</score>
+<risk_band>on-target</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</diabetes_annual_review_grade>

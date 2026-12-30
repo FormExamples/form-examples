@@ -1,0 +1,99 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: canadian_c_spine_rule
+
+syntax = "proto3";
+
+package form_examples.canadian_c_spine_rule;
+
+enum CanadianCSpineRuleStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CanadianCSpineRuleCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY_DEPARTMENT = 1;  // emergency-department
+  CARESETTING_MAJOR_TRAUMA_CENTRE = 2;  // major-trauma-centre
+  CARESETTING_URGENT_TREATMENT_CENTRE = 3;  // urgent-treatment-centre
+  CARESETTING_PREHOSPITAL = 4;  // prehospital
+}
+
+enum CanadianCSpineRuleAge65OrOlderEnum {
+  AGE65OROLDER_UNSPECIFIED = 0;
+  AGE65OROLDER_YES = 1;  // yes
+  AGE65OROLDER_NO = 2;  // no
+}
+
+enum CanadianCSpineRuleDangerousMechanismEnum {
+  DANGEROUSMECHANISM_UNSPECIFIED = 0;
+  DANGEROUSMECHANISM_YES = 1;  // yes
+  DANGEROUSMECHANISM_NO = 2;  // no
+}
+
+enum CanadianCSpineRuleParaesthesiasInExtremitiesEnum {
+  PARAESTHESIASINEXTREMITIES_UNSPECIFIED = 0;
+  PARAESTHESIASINEXTREMITIES_YES = 1;  // yes
+  PARAESTHESIASINEXTREMITIES_NO = 2;  // no
+}
+
+enum CanadianCSpineRuleSimpleRearEndMvcEnum {
+  SIMPLEREARENDMVC_UNSPECIFIED = 0;
+  SIMPLEREARENDMVC_YES = 1;  // yes
+  SIMPLEREARENDMVC_NO = 2;  // no
+}
+
+enum CanadianCSpineRuleSittingPositionInEdEnum {
+  SITTINGPOSITIONINED_UNSPECIFIED = 0;
+  SITTINGPOSITIONINED_YES = 1;  // yes
+  SITTINGPOSITIONINED_NO = 2;  // no
+}
+
+enum CanadianCSpineRuleAmbulatoryAtAnyTimeEnum {
+  AMBULATORYATANYTIME_UNSPECIFIED = 0;
+  AMBULATORYATANYTIME_YES = 1;  // yes
+  AMBULATORYATANYTIME_NO = 2;  // no
+}
+
+enum CanadianCSpineRuleDelayedOnsetNeckPainEnum {
+  DELAYEDONSETNECKPAIN_UNSPECIFIED = 0;
+  DELAYEDONSETNECKPAIN_YES = 1;  // yes
+  DELAYEDONSETNECKPAIN_NO = 2;  // no
+}
+
+enum CanadianCSpineRuleAbsenceMidlineTendernessEnum {
+  ABSENCEMIDLINETENDERNESS_UNSPECIFIED = 0;
+  ABSENCEMIDLINETENDERNESS_YES = 1;  // yes
+  ABSENCEMIDLINETENDERNESS_NO = 2;  // no
+}
+
+enum CanadianCSpineRuleCanRotate45DegreesEnum {
+  CANROTATE45DEGREES_UNSPECIFIED = 0;
+  CANROTATE45DEGREES_YES = 1;  // yes
+  CANROTATE45DEGREES_NO = 2;  // no
+}
+
+message CanadianCSpineRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CanadianCSpineRuleStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CanadianCSpineRuleCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  CanadianCSpineRuleAge65OrOlderEnum age_65_or_older = 11;  // VARCHAR(5)
+  CanadianCSpineRuleDangerousMechanismEnum dangerous_mechanism = 12;  // VARCHAR(5)
+  CanadianCSpineRuleParaesthesiasInExtremitiesEnum paraesthesias_in_extremities = 13;  // VARCHAR(5)
+  CanadianCSpineRuleSimpleRearEndMvcEnum simple_rear_end_mvc = 14;  // VARCHAR(5)
+  CanadianCSpineRuleSittingPositionInEdEnum sitting_position_in_ed = 15;  // VARCHAR(5)
+  CanadianCSpineRuleAmbulatoryAtAnyTimeEnum ambulatory_at_any_time = 16;  // VARCHAR(5)
+  CanadianCSpineRuleDelayedOnsetNeckPainEnum delayed_onset_neck_pain = 17;  // VARCHAR(5)
+  CanadianCSpineRuleAbsenceMidlineTendernessEnum absence_midline_tenderness = 18;  // VARCHAR(5)
+  CanadianCSpineRuleCanRotate45DegreesEnum can_rotate_45_degrees = 19;  // VARCHAR(5)
+  string clinical_notes = 20;  // TEXT
+}

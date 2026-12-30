@@ -1,0 +1,13 @@
+<!ELEMENT pecarn_head_injury_rule_grade_rule (id,created_at,updated_at,deleted_at?,pecarn_head_injury_rule_grade_id,rule_id,instrument,points,band,category,description)>
+<!ATTLIST pecarn_head_injury_rule_grade_rule xmlns CDATA #FIXED "https://formexamples.github.io/pecarn-paediatric-head-injury-rule/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT pecarn_head_injury_rule_grade_id (#PCDATA)>
+<!ELEMENT rule_id (#PCDATA)>
+<!ELEMENT instrument (#PCDATA)>
+<!ELEMENT points (#PCDATA)>
+<!ELEMENT band (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT description (#PCDATA)>

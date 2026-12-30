@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a9d8980d-85fa-5927-8865-0219f1f0e4ef"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "significant-st-deviation"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  heartScoreGradeId: "466533cd-90c7-5f32-83d6-f876bb08bc25"

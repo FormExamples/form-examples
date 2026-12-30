@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE heart_score_grade_flag SYSTEM "heart_score_grade_flag.dtd">
+<heart_score_grade_flag xmlns="https://formexamples.github.io/heart-score-for-major-cardiac-events/xml">
+<id>9cdf5f06-63b4-531b-ad69-21a9b28a6b06</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<heart_score_grade_id>db5bf973-9260-5a57-a935-599a1eebca6c</heart_score_grade_id>
+<flag_id>58a543ef-7bc1-59ea-8857-085f87de1a17</flag_id>
+<category>significant-st-deviation</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</heart_score_grade_flag>

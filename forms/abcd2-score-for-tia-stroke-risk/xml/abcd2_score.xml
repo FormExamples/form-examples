@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE abcd2_score SYSTEM "abcd2_score.dtd">
+<abcd2_score xmlns="https://formexamples.github.io/abcd2-score-for-tia-stroke-risk/xml">
+<id>e850e7a1-e936-577a-9329-73094a23e5f9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>09575181-87c8-5df3-bf6d-8e8dcc2c2f21</patient_id>
+<clinician_id>61b57984-4c00-522e-84fa-775826a50386</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency-department</care_setting>
+<age_60_or_older>yes</age_60_or_older>
+<bp_elevated>yes</bp_elevated>
+<clinical_features>other-symptoms</clinical_features>
+<symptom_duration>under-10-min</symptom_duration>
+<diabetes_present>yes</diabetes_present>
+<clinical_notes>Example text.</clinical_notes>
+</abcd2_score>

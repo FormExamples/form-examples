@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pecarn_head_injury_rule_grade SYSTEM "pecarn_head_injury_rule_grade.dtd">
+<pecarn_head_injury_rule_grade xmlns="https://formexamples.github.io/pecarn-paediatric-head-injury-rule/xml">
+<id>c7bbf6d5-d7fe-511d-a86a-6e316a88cbe9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pecarn_head_injury_rule_id>27593cbe-94d7-527c-aff9-4139bf344211</pecarn_head_injury_rule_id>
+<score>5</score>
+<risk_band>very-low-risk-no-ct</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</pecarn_head_injury_rule_grade>

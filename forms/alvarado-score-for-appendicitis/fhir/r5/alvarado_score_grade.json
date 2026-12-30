@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "5a35a8a9-5ad7-5a3a-a06b-7a9ee2276421",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/c87fc196-f293-5711-8501-4b8dac4f66a0"
+  },
+  "encounter": {
+    "reference": "Encounter/49b28a3f-c0ac-571c-a0e0-c97028a50b74"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Alvarado Score For Appendicitis grading result",
+  "summary": "Score: 5; Risk Band: low-probability; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

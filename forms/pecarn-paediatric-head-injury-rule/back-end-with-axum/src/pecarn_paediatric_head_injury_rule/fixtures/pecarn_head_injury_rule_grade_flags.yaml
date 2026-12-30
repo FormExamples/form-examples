@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ba407ac5-df1f-5ed5-b884-cda08c0d12af"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "paediatric-ct-recommended"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  pecarnHeadInjuryRuleGradeId: "dc895ba3-aebc-5968-b372-1726c4fb4c5c"

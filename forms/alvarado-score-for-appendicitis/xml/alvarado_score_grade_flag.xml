@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE alvarado_score_grade_flag SYSTEM "alvarado_score_grade_flag.dtd">
+<alvarado_score_grade_flag xmlns="https://formexamples.github.io/alvarado-score-for-appendicitis/xml">
+<id>7e7b2761-a1e3-56ee-b56c-5212a0f6f71e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<alvarado_score_grade_id>5a35a8a9-5ad7-5a3a-a06b-7a9ee2276421</alvarado_score_grade_id>
+<flag_id>499fc050-90c0-5b64-b807-9a9f2ac61b7d</flag_id>
+<category>urgent-surgical-review</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</alvarado_score_grade_flag>

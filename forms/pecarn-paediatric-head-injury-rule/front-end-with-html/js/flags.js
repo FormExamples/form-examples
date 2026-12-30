@@ -1,0 +1,30 @@
+export function detectFlaggedIssues(_data, ev, riskBand) {
+  const flags = [];
+  if (riskBand === 'high-risk-ct-recommended') {
+    flags.push({
+      id: 'F-PECARN-HIGH-001',
+      category: 'paediatric-ct-recommended',
+      priority: 'high',
+      description: 'PECARN high-risk predictor present (~4.3-4.4% risk of clinically important TBI).',
+      suggestedAction: 'Obtain urgent head CT and escalate to senior paediatric emergency / neurosurgery team.'
+    });
+  } else if (riskBand === 'intermediate-obs-or-ct') {
+    flags.push({
+      id: 'F-PECARN-INT-001',
+      category: 'paediatric-obs-vs-ct',
+      priority: 'medium',
+      description: `PECARN intermediate-risk predictor(s) present (${ev.intCount} factor(s), ~0.9% ciTBI risk).`,
+      suggestedAction: 'Observe closely in ED (4-6 hours) vs CT based on multiple factors, worsening symptoms, age < 3 months, and parental preference.'
+    });
+  }
+  if (ev.missingItems.length > 0) {
+    flags.push({
+      id: 'F-INCOMPLETE-001',
+      category: 'incomplete-assessment',
+      priority: 'low',
+      description: `Missing PECARN item(s): ${ev.missingItems.join(', ')}.`,
+      suggestedAction: 'Complete all age-appropriate PECARN predictors before classifying as very low risk.'
+    });
+  }
+  return flags;
+}

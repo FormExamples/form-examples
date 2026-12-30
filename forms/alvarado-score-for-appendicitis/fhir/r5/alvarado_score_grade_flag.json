@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "7e7b2761-a1e3-56ee-b56c-5212a0f6f71e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:alvarado-score-for-appendicitis",
+          "code": "grading-additional-flag",
+          "display": "urgent-surgical-review"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:alvarado-score-for-appendicitis:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/c87fc196-f293-5711-8501-4b8dac4f66a0"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

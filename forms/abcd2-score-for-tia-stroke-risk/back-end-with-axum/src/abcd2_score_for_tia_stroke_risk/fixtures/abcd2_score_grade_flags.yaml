@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0a046a62-8ab5-5d14-ba93-1e61ba22fe76"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "tia-urgent-referral"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  abcd2ScoreGradeId: "00f66e20-88f7-513e-bcf4-92a475a62035"

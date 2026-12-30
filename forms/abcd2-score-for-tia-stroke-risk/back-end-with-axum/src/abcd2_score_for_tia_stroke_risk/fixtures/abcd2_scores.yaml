@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5f6a4b0e-e454-50e0-b8ac-86e5272052eb"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency-department"
+  age60OrOlder: "no"
+  bpElevated: "no"
+  clinicalFeatures: "other-symptoms"
+  symptomDuration: "under-10-min"
+  diabetesPresent: "no"
+  clinicalNotes: "Resolved."
+  patientId: "8d894193-3e8b-575b-ab3e-dc217b9a98a8"
+  clinicianId: null
