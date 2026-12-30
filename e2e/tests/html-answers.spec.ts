@@ -5,6 +5,66 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['systematic-coronary-risk-evaluation-2-diabetes', 'tumor-marker-test-result', 'ultrasound-test-request']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const name =
+        slug === 'systematic-coronary-risk-evaluation-2-diabetes'
+          ? 'low-well-controlled-no-rules-fire'
+          : slug === 'tumor-marker-test-result'
+            ? 'normal-psa-screening-complete'
+            : 'routine-suspected-gallstones-liver-biliary-fasting-flagged-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (slug === 'systematic-coronary-risk-evaluation-2-diabetes') {
+        const badge = report.locator('.risk-badge').first();
+        await expect(badge).toContainText(/low/i);
+        await page.fill('#lipidProfile-totalCholesterol', '');
+        await submit.click();
+        await expect(badge).toContainText(/incomplete/i);
+        await page.fill('#lipidProfile-totalCholesterol', '4.6');
+        await page.check('input[name="cardiovascularHistory-previousMi"][value="yes"]');
+        await submit.click();
+        await expect(badge).toContainText(/very high/i);
+      } else if (slug === 'tumor-marker-test-result') {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.fill('#psa', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await page.fill('#psa', '0.9');
+        await page.selectOption('#specimenCondition', 'insufficient');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.selectOption('#specimenCondition', 'satisfactory');
+        await page.fill('#alphaFetoproteinAfp', '4000');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+      } else {
+        await expect(report.locator('.rec-accept')).toBeVisible();
+        await page.fill('#patient-nhsNumber', '');
+        await submit.click();
+        await expect(report.locator('.rec-query-referrer')).toBeVisible();
+        await page.fill('#patient-nhsNumber', '943 476 5922');
+        await page.fill('#patient-bodyMassIndex', '38');
+        await submit.click();
+        await expect(report.locator('.rec-redirect')).toBeVisible();
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['predicting-risk-of-cardiovascular-disease-events', 'prescription-request', 'return-to-work']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

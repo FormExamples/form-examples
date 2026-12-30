@@ -1544,5 +1544,59 @@
         "phasedReturn": ["applicable"]
       }
     }
+  ],
+  "systematic-coronary-risk-evaluation-2-diabetes": [
+    {
+      "persona": "low-well-controlled-no-rules-fire",
+      "before": {"riskCategory": "low", "provisional": false},
+      "after": {"riskCategory": "", "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "patientDemographics": ["dateOfBirth", "sex"],
+        "diabetesHistory": ["diabetesType", "hba1cValue", "hba1cUnit"],
+        "bloodPressure": ["systolicBp"],
+        "lipidProfile": ["totalCholesterol", "hdlCholesterol"],
+        "renalFunction": ["egfr"],
+        "lifestyleFactors": ["smokingStatus"],
+        "riskAssessmentSummary": ["riskRegion"]
+      }
+    }
+  ],
+  "tumor-marker-test-result": [
+    {
+      "persona": "normal-psa-screening-complete",
+      "before": {
+        "resultClassification": "normal",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "normal",
+        "followUpUrgency": "routine",
+        "recommendation": "no-action"
+      },
+      "after": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "followUpUrgency": "",
+        "recommendation": ""
+      },
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {
+        "$": ["specimenCondition", "psa", "overallResultStatus", "impression"]
+      }
+    }
+  ],
+  "ultrasound-test-request": [
+    {
+      "persona": "routine-suspected-gallstones-liver-biliary-fasting-flagged-complete",
+      "before": {"recommendation": "accept"},
+      "after": {"recommendation": "query-referrer"},
+      "flag": "F-INCOMPLETE-REQUEST-001",
+      "required": {
+        "clinician": ["clinicianName", "referralDate"],
+        "patient": ["givenName", "familyName", "dateOfBirth", "nhsNumber"],
+        "request": ["bodyRegion", "primaryIndication", "clinicalQuestion"],
+        "triage": ["urgency"]
+      }
+    }
   ]
 }

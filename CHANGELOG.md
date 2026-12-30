@@ -18,6 +18,16 @@ for them.
 
 ### Fixed
 
+- Require `completenessPercent === 100` before `accept` (preserving `redirect`
+  on `limited` suitability), raise `F-INCOMPLETE-REQUEST-001`, and withhold
+  unspecified `triageTier` (`R-TRIAGE-UNSPECIFIED`) in `ultrasound-test-request`;
+  withhold `abnormalitySeverity` on `inconclusive` reports and remove the
+  unreachable `deriveRecommendation` fallback in `tumor-marker-test-result`;
+  add 25 single-cleared-answer omission checks, Playwright edited-report tests,
+  and `examples/engine-checks.cjs` for
+  `systematic-coronary-risk-evaluation-2-diabetes`, `tumor-marker-test-result`,
+  and `ultrasound-test-request`, covering all three engines to >=99% on both
+  stacks (109 forms fleet-wide).
 - Require emergency status and substitution/dosage-adjustment preferences
   (`RX-CMP-005`..`RX-CMP-008`, `FLAG-INCOMPLETE-001`) before assigning `routine`
   priority in `prescription-request`, remove unreachable `try/catch` blocks in

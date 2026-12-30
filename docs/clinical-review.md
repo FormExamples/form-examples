@@ -235,6 +235,14 @@ record the decision in that form's spec.
   priority rules elevating unanswered emergency status (`isEmergency`) or
   substitution/dosage-adjustment preferences (`RX-CMP-005`..`RX-CMP-008`) to
   `urgent` with `FLAG-INCOMPLETE-001` instead of defaulting to `routine`.
+- Review [tumor marker test result](../forms/tumor-marker-test-result/spec/index.md)
+  severity withholding (`abnormalitySeverity: ''`) on `inconclusive` reports
+  when the specimen is insufficient.
+- Review [ultrasound test request](../forms/ultrasound-test-request/spec/index.md)
+  policy requiring `completenessPercent === 100` before `accept` (preserving
+  `redirect` on `limited` suitability), raising `F-INCOMPLETE-REQUEST-001`,
+  and withholding `triageTier` (`R-TRIAGE-UNSPECIFIED`) when `urgency` is blank
+  and no red flag fires.
 - **First responder**: "not competent" gives "permanently unfit"; the documentation says temporarily.
 - **Semaglutide**: past pancreatitis rules treatment out here; the documentation calls it a caution. Kidney and liver function are not asked about.
 - **Blood donation**: the limits were not checked against JPAC.
