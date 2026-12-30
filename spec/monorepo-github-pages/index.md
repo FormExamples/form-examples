@@ -31,10 +31,25 @@ persona files as the regression tests.
 
 ## Forms on the site
 
-Both deployment workflows must assemble the apps before upload. The generated
-catalogue determines the full set of expected slugs. Reject missing sources,
-invalid concurrency, empty selections, missing app pages, shells or assets.
-Keep only a bounded tail of child-process diagnostics per worker.
+There is **one authoritative publisher**: the exported sibling repository's
+workflow (`formexamples.github.io/.github/workflows/deploy.yml`), triggered by
+`bin/make-github-pages`. The monorepo root does not run a second GitHub Pages
+deploy workflow.
+
+Every deployment must be pinned to an **immutable 40-character monorepo commit
+SHA** (passed as `source_rev` on `workflow_dispatch`, or recorded in
+`formexamples.github.io/SOURCE_REVISION`). The workflow must never check out a
+floating branch name such as `main`.
+
+Before upload, `formexamples.github.io/scripts/build-forms.mjs` must:
+
+- verify that the assembled form apps in `build/` match the full set of
+  advertised slugs in `src/lib/data/forms.generated.ts` (rejecting missing
+  sources, invalid concurrency, empty selections, missing app pages, shells or
+  assets, and any mismatch between advertised slugs and assembled apps);
+- record the pinned source revision and assembled form inventory in
+  `build/build-info.json`;
+- keep only a bounded tail of child-process diagnostics per worker.
 
 Every form's own Svelte front-end is served on the site under its slug, with
 all its routes, for example

@@ -5,25 +5,16 @@
 # This monorepo's GitHub Pages subproject (formexamples.github.io/) is
 # maintained here, in-tree, like any other subproject. It is PUBLISHED by
 # exporting its tree via `git subtree push` into the sibling, top-level,
-# read-only repo github.com/FormExamples/formexamples.github.io — the
-# GitHub-convention <org>.github.io repo, which GitHub auto-serves at the
-# domain root (unlike a project repo's Pages, which nests under
-# /<repo-name>/). The spec's own directive: never work directly in the
-# sibling; always re-publish it from here via this tool.
+# read-only repo github.com/FormExamples/formexamples.github.io — the single
+# authoritative publisher for formexamples.com.
 #
-# formexamples.github.io/.github/workflows/deploy.yml is inert in the
-# monorepo (GitHub only reads .github/workflows/ at a repo's root) but
-# becomes the sibling repo's real, root-level deploy workflow once
-# exported — so the sibling repo builds and deploys itself on every push
-# this tool makes to it, no separate setup needed there.
-#
-# The deploy workflow also builds every form's Svelte front-end into the site,
-# served at /<slug>/ (formexamples.github.io/scripts/build-forms.mjs), from
-# this monorepo's public main: push main before running this tool.
+# Every deployment pins an immutable 40-character monorepo commit SHA
+# (`source_rev`), passed explicitly to `deploy.yml` so the site workflow never
+# checks out a floating branch. Push `main` before running this tool.
 #
 # Usage:
-#   bin/make-github-pages              # export + push (same as `make github-pages`)
-#   bin/make-github-pages --dry-run    # split only, don't push
+#   bin/make-github-pages [--rev <40-hex-sha>]  # export + push + pinned deploy
+#   bin/make-github-pages --dry-run             # split only, don't push
 
 set -euf
 
@@ -32,33 +23,62 @@ prefix="formexamples.github.io"
 remote_name="github-pages"
 remote_url="git@github.com:FormExamples/formexamples.github.io.git"
 branch="pages-export"
+dry_run=0
+rev=""
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --dry-run) dry_run=1 ;;
+        --rev)
+            shift
+            rev="${1:-}"
+            ;;
+        -h|--help)
+            sed -n '2,/^$/{s/^# \{0,1\}//;p;}' "$0"
+            exit 0
+            ;;
+        *)
+            echo "error: unknown option: $1 (see --help)" >&2
+            exit 2
+            ;;
+    esac
+    shift
+done
 
 cd "$top"
+
+if [ -z "$rev" ]; then
+    rev="$(git rev-parse HEAD)"
+fi
+case "$rev" in
+    *[!0-9a-f]*|"")
+        echo "error: source revision must be a 40-character lowercase hex SHA (got: '$rev')" >&2
+        exit 2
+        ;;
+esac
+if [ "${#rev}" -ne 40 ]; then
+    echo "error: source revision must be 40 hex characters (got ${#rev}: '$rev')" >&2
+    exit 2
+fi
 
 if ! git remote get-url "$remote_name" >/dev/null 2>&1; then
     git remote add "$remote_name" "$remote_url"
 fi
 
-if [ "${1:-}" = "--dry-run" ]; then
+if [ "$dry_run" -eq 1 ]; then
     git subtree split --prefix="$prefix" -b "$branch"
-    echo "split only (--dry-run): branch '$branch' created, not pushed"
+    echo "split only (--dry-run): branch '$branch' created for source_rev=$rev, not pushed"
     exit 0
 fi
 
-before="$(git ls-remote "$remote_name" main | cut -f1)"
 git subtree push --prefix="$prefix" "$remote_name" main
-after="$(git ls-remote "$remote_name" main | cut -f1)"
 echo "pushed $prefix/ -> $remote_url main"
 
-# The site also builds every form's own Svelte front-end, fetched from this
-# monorepo's main at deploy time (formexamples.github.io/scripts/build-forms.mjs).
-# A change to a form alone leaves the subtree unchanged, so no push triggers
-# the deploy: run the workflow directly instead.
-if [ "$before" = "$after" ]; then
-    if command -v gh >/dev/null 2>&1; then
-        gh workflow run deploy.yml --repo FormExamples/formexamples.github.io --ref main
-        echo "subtree unchanged: started the deploy workflow, to rebuild the forms"
-    else
-        echo "subtree unchanged; to rebuild the forms, run the deploy workflow of FormExamples/formexamples.github.io" >&2
-    fi
+# Always dispatch the sibling deploy workflow with the exact immutable monorepo
+# commit SHA so every build is reproducible and stamped into build-info.json.
+if command -v gh >/dev/null 2>&1; then
+    gh workflow run deploy.yml --repo FormExamples/formexamples.github.io --ref main -f "source_rev=$rev"
+    echo "dispatched FormExamples/formexamples.github.io deploy.yml for source_rev=$rev"
+else
+    echo "run: gh workflow run deploy.yml --repo FormExamples/formexamples.github.io --ref main -f source_rev=$rev" >&2
 fi

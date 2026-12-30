@@ -18,4 +18,4 @@ pnpm run preview
 
 ## Deploy
 
-Push to `main` — `.github/workflows/deploy-formexamples.yml` builds and deploys to GitHub Pages automatically.
+Run `make github-pages` (`bin/make-github-pages`) from the monorepo root after pushing `main`. That exports this directory via `git subtree push` to `FormExamples/formexamples.github.io` and triggers `.github/workflows/deploy.yml` pinned to the exact immutable monorepo commit SHA (`source_rev`).

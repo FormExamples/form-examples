@@ -26,7 +26,7 @@
 // Usage:
 //   node scripts/build-forms.mjs [--jobs N] [<slug>...]   # default: every form, N = cores / 2
 
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -37,6 +37,35 @@ import { forms } from '../src/lib/data/forms.generated.ts';
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD = join(SITE, 'build');
 const MARKER = 'VITE_FORM_EXAMPLES_SITE';
+const SHA_RE = /^[0-9a-f]{40}$/;
+
+function resolveSourceRevision() {
+  const fromEnv = (process.env.SOURCE_REVISION || '').trim();
+  if (fromEnv) {
+    if (!SHA_RE.test(fromEnv)) {
+      throw new Error(`SOURCE_REVISION must be a 40-character lowercase hex commit SHA (got: ${fromEnv})`);
+    }
+    return fromEnv;
+  }
+  const revFile = join(SITE, 'SOURCE_REVISION');
+  if (existsSync(revFile)) {
+    const fromFile = readFileSync(revFile, 'utf-8').trim();
+    if (!SHA_RE.test(fromFile)) {
+      throw new Error(`SOURCE_REVISION file must contain a 40-character lowercase hex commit SHA (got: ${fromFile})`);
+    }
+    return fromFile;
+  }
+  if (process.env.REQUIRE_SOURCE_REVISION === '1') {
+    throw new Error('REQUIRE_SOURCE_REVISION=1 requires an immutable 40-character SOURCE_REVISION');
+  }
+  try {
+    const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: SITE, encoding: 'utf-8' }).trim();
+    if (SHA_RE.test(head)) return head;
+  } catch {
+    // Not inside a git checkout.
+  }
+  return 'unknown';
+}
 
 function formsDir() {
   if (process.env.FORMS_DIR) return resolve(process.env.FORMS_DIR);
@@ -134,8 +163,13 @@ async function main() {
     else only.push(argv[i]);
   }
   if (!Number.isSafeInteger(jobs) || jobs <= 0) throw new Error('--jobs requires a positive integer');
+  const sourceRevision = resolveSourceRevision();
   if (!existsSync(join(BUILD, 'index.html'))) throw new Error('build/ has no site; run `pnpm run build` first');
 
+  const advertised = forms
+    .filter((form) => form.app)
+    .map((form) => form.slug)
+    .sort();
   const queue = apps(formsDir(), only);
   const expected = queue.map(({ slug }) => slug);
   const results = [];
@@ -170,6 +204,28 @@ async function main() {
       throw new Error('incomplete form artifact: ' + slug);
     }
   }
+  if (only.length === 0) {
+    const missing = advertised.filter((slug) => !served.includes(slug));
+    const unexpected = served.filter((slug) => !advertised.includes(slug));
+    if (missing.length || unexpected.length) {
+      throw new Error(
+        `advertised/assembled mismatch (missing: ${missing.join(', ') || 'none'}; unexpected: ${unexpected.join(', ') || 'none'})`,
+      );
+    }
+  }
+  writeFileSync(
+    join(BUILD, 'build-info.json'),
+    JSON.stringify(
+      {
+        sourceRevision,
+        builtAt: new Date().toISOString(),
+        formCount: served.length,
+        slugs: served,
+      },
+      null,
+      2,
+    ) + '\n',
+  );
   process.exit(failed.length ? 1 : 0);
 }
 

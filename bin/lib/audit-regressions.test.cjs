@@ -378,3 +378,18 @@ test('clinical promotion gate requires all nine sections, concrete values and a 
   fs.writeFileSync(file, valid.replace('## Incident owner\nClinical Safety Officer <safety@example.org>.', ''));
   assert.equal(run().status, 1);
 });
+
+test('reproducible site publication uses one publisher pinned to an immutable commit SHA', () => {
+  assert.equal(fs.existsSync(path.join(root, '.github/workflows/deploy-formexamples.yml')), false);
+  const wf = fs.readFileSync(path.join(root, 'formexamples.github.io/.github/workflows/deploy.yml'), 'utf8');
+  assert.match(wf, /ref:\s*\$\{\{\s*steps\.source_rev\.outputs\.sha\s*\}\}/);
+  assert.match(wf, /REQUIRE_SOURCE_REVISION:\s*'1'/);
+  assert.match(wf, /build\/build-info\.json/);
+  const badRev = spawnSync(process.execPath, ['formexamples.github.io/scripts/build-forms.mjs', 'apgar-score'], {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, SOURCE_REVISION: 'main', REQUIRE_SOURCE_REVISION: '1' },
+  });
+  assert.notEqual(badRev.status, 0);
+  assert.match(badRev.stderr, /40-character lowercase hex/);
+});

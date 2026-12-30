@@ -1,16 +1,20 @@
 name: Deploy formexamples.com
 
+# Authoritative publisher for formexamples.github.io (spec/monorepo-github-pages/).
 # This file is inert inside the form-examples monorepo (GitHub only reads
-# .github/workflows/ at a repo's root). It exists here so that once
-# bin/publish-github-pages-subtree exports this subproject's tree to the
-# sibling FormExamples/formexamples.github.io repo (see
-# spec/monorepo-github-pages/), this becomes THAT repo's real, root-level
-# deploy workflow.
+# .github/workflows/ at a repo's root). Once `bin/make-github-pages` exports
+# this subproject via `git subtree push` to FormExamples/formexamples.github.io,
+# this becomes that repo's root-level deploy workflow.
 
 on:
+  workflow_dispatch:
+    inputs:
+      source_rev:
+        description: Immutable 40-character FormExamples/form-examples commit SHA
+        required: true
+        type: string
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +30,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Resolve immutable monorepo source revision
+        id: source_rev
+        env:
+          INPUT_REV: ${{ github.event.inputs.source_rev }}
+        run: |
+          rev="$INPUT_REV"
+          if [ -z "$rev" ] && [ -f SOURCE_REVISION ]; then
+            rev="$(tr -d '[:space:]' < SOURCE_REVISION)"
+          fi
+          case "$rev" in
+            *[!0-9a-f]*|"")
+              echo "::error::source_rev must be a 40-character lowercase hex commit SHA (got: '${rev}')" >&2
+              exit 1
+              ;;
+          esac
+          if [ "${#rev}" -ne 40 ]; then
+            echo "::error::source_rev must be 40 hex characters (got ${#rev}: '${rev}')" >&2
+            exit 1
+          fi
+          printf 'sha=%s\n' "$rev" >> "$GITHUB_OUTPUT"
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:
@@ -44,11 +69,11 @@ jobs:
       - run: pnpm run build
 
       # Every form's own Svelte front-end, served at /<slug>/ (scripts/build-forms.mjs).
-      # The sources come from the public monorepo, without their vendored theme
-      # CSS: every form loads this site's /themes/.
+      # Pinned to the exact immutable monorepo commit SHA resolved above.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: FormExamples/form-examples
+          ref: ${{ steps.source_rev.outputs.sha }}
           path: form-examples
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -58,6 +83,24 @@ jobs:
       - run: node scripts/build-forms.mjs --jobs 4
         env:
           FORMS_DIR: form-examples/forms
+          SOURCE_REVISION: ${{ steps.source_rev.outputs.sha }}
+          REQUIRE_SOURCE_REVISION: '1'
+
+      - name: Verify assembled forms and build provenance before upload
+        env:
+          EXPECTED_REV: ${{ steps.source_rev.outputs.sha }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const info = JSON.parse(fs.readFileSync("build/build-info.json", "utf8"));
+            if (info.sourceRevision !== process.env.EXPECTED_REV) {
+              throw new Error(`revision mismatch: ${info.sourceRevision} !== ${process.env.EXPECTED_REV}`);
+            }
+            if (!Array.isArray(info.slugs) || info.slugs.length === 0 || info.slugs.length !== info.formCount) {
+              throw new Error("invalid build-info.json slug inventory");
+            }
+            console.log(`verified build-info.json: ${info.formCount} forms at ${info.sourceRevision}`);
+          '
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
