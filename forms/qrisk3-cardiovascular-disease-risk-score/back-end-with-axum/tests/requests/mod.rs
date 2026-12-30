@@ -5,6 +5,7 @@ mod problem;
 mod readiness;
 
 pub mod clinician;
+pub mod dashboard;
 pub mod patient;
 pub mod qrisk3_cardiovascular_disease_risk_score;
 pub mod qrisk3_cardiovascular_disease_risk_score_grade;

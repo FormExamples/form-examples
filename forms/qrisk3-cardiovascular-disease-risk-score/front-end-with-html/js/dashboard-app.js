@@ -1,6 +1,9 @@
+import { fetchDashboardAssessments } from './api.js';
 import { sampleAssessments } from './data.js';
 
-// Sample dashboard. The local fixtures supply the table columns.
+// Connected clinician dashboard: loads live rows from the QRISK3 API first,
+// shows zero rows on an empty database, shows an error with Retry on failure,
+// and loads synthetic sample rows only when the user opts into demo mode.
 
 // ----------------------------------------------------------------------
 // State
@@ -8,6 +11,8 @@ import { sampleAssessments } from './data.js';
 
 /** @type {import('./dashboard-types.js').AssessmentRow[]} */
 let assessments = [];
+/** @type {'loading' | 'live' | 'error' | 'demo'} */
+let dataMode = 'loading';
 
 const filters = {
   search: '',
@@ -170,7 +175,16 @@ function renderTableBody() {
   body.innerHTML = '';
 
   if (rows.length === 0) {
-    if (empty) empty.hidden = false;
+    if (empty) {
+      if (dataMode === 'error') {
+        empty.textContent = 'Live data unavailable. Retry the connection or switch to demo mode.';
+      } else if (assessments.length === 0) {
+        empty.textContent = 'No assessments recorded in the database.';
+      } else {
+        empty.textContent = 'No assessments match the current filters.';
+      }
+      empty.hidden = false;
+    }
   } else {
     if (empty) empty.hidden = true;
   }
@@ -274,14 +288,52 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-function loadAssessments() {
-  assessments = sampleAssessments;
+function setModeBanners(errorMessage = '') {
+  const errBanner = document.getElementById('dashboard-error-banner');
+  const errMsg = document.getElementById('dashboard-error-message');
+  const demoBanner = document.getElementById('dashboard-demo-banner');
+  if (errBanner) errBanner.hidden = dataMode !== 'error';
+  if (errMsg && errorMessage) errMsg.textContent = errorMessage;
+  if (demoBanner) demoBanner.hidden = dataMode !== 'demo';
+}
+
+async function loadLiveAssessments() {
+  dataMode = 'loading';
+  setModeBanners();
+  try {
+    const { items } = await fetchDashboardAssessments();
+    assessments = items;
+    dataMode = 'live';
+    setModeBanners();
+  } catch (err) {
+    assessments = [];
+    dataMode = 'error';
+    const detail = err instanceof Error ? err.message : 'Network error';
+    setModeBanners(`Could not load live assessments (${detail}).`);
+  }
   renderAll();
+}
+
+function enableDemoMode() {
+  assessments = sampleAssessments;
+  dataMode = 'demo';
+  setModeBanners();
+  renderAll();
+}
+
+function bindModeControls() {
+  const retryBtn = document.getElementById('dashboard-retry-btn');
+  const demoBtn = document.getElementById('dashboard-demo-btn');
+  const liveBtn = document.getElementById('dashboard-live-btn');
+  if (retryBtn) retryBtn.addEventListener('click', () => { loadLiveAssessments(); });
+  if (demoBtn) demoBtn.addEventListener('click', enableDemoMode);
+  if (liveBtn) liveBtn.addEventListener('click', () => { loadLiveAssessments(); });
 }
 
 function init() {
   bindFilterInputs();
-  loadAssessments();
+  bindModeControls();
+  loadLiveAssessments();
 }
 
 if (document.readyState === 'loading') {

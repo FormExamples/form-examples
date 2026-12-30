@@ -274,6 +274,73 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
+  /api/qrisk3-cardiovascular-disease-risk-score/dashboard/assessments:
+    get:
+      summary: List QRISK3 dashboard assessment summaries
+      description: Joins active QRISK3 input records with patient names and active grade flag counts,
+        newest assessment first. Excludes soft-deleted rows.
+      operationId: getQrisk3DashboardAssessments
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        description: Rows on a page (default 100, largest 1000). A larger limit is refused, not clamped
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 1000
+          default: 100
+      - name: cursor
+        in: query
+        required: false
+        description: The next page, as the previous page's Link header gave it. Opaque and signed for
+          this list and these filters
+        schema:
+          type: string
+      responses:
+        '200':
+          description: One page of dashboard assessment summaries and the total count of visible assessments
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the
+                last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Qrisk3DashboardAssessmentsResponse'
+        '401':
+          description: Missing or invalid bearer token when authentication is enabled
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Authenticated caller is not authorized to view these records
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      tags:
+      - qrisk3-cardiovascular-disease-risk-score
   /api/qrisk3-cardiovascular-disease-risk-score/openapi.yaml:
     get:
       summary: This document
@@ -3304,3 +3371,56 @@ components:
         clinicalNote:
           type: string
           description: Free-text clinical note recorded with the assessment.
+    Qrisk3DashboardAssessmentRow:
+      type: object
+      description: Joined QRISK3 clinician dashboard row (never includes calculated risk percentages or
+        statin advice)
+      properties:
+        id:
+          type: string
+          format: uuid
+        patientIdentifier:
+          type: string
+        patientName:
+          type: string
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - pharmacy
+          - nhs-health-check
+          - other
+          - ''
+        inputStatus:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - not-eligible
+        flagCount:
+          type: integer
+          minimum: 0
+        assessedAt:
+          type: string
+      required:
+      - id
+      - patientIdentifier
+      - patientName
+      - careSetting
+      - inputStatus
+      - flagCount
+      - assessedAt
+    Qrisk3DashboardAssessmentsResponse:
+      type: object
+      description: Paginated dashboard assessments response
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Qrisk3DashboardAssessmentRow'
+        total:
+          type: integer
+          minimum: 0
+      required:
+      - items
+      - total

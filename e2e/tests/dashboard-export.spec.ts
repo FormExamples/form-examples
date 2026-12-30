@@ -23,7 +23,12 @@ for (const slug of formSlugs()) {
         return route.abort();
       });
       await page.goto(`${server.url}/dashboard.html`, { waitUntil: 'networkidle' });
-      if (readFileSync(dash, 'utf8').includes('data-dashboard-source="sample"')) {
+      const demoBtn = page.locator('[data-dashboard-demo-btn]');
+      if (await demoBtn.count()) {
+        // Explicit demo mode: live API failed, no silent fallback until user clicks demo mode.
+        await expect(demoBtn).toBeVisible();
+        await demoBtn.click();
+      } else if (readFileSync(dash, 'utf8').includes('data-dashboard-source="sample"')) {
         await expect(page.locator('[data-dashboard-source="sample"]')).toBeVisible();
         expect(requests).toEqual([]);
       }
@@ -80,4 +85,62 @@ if (formSlugs().includes('cardiology-response')) {
       }
     });
   }
+}
+
+if (formSlugs().includes('qrisk3-cardiovascular-disease-risk-score')) {
+  test('qrisk3 dashboard renders live rows, empty DB, error with retry, and explicit demo mode', async ({ page }) => {
+    const server = await serveDir(htmlDir('qrisk3-cardiovascular-disease-risk-score'));
+    try {
+      const url = '**/api/qrisk3-cardiovascular-disease-risk-score/dashboard/assessments';
+      let mode: 'fail' | 'empty' | 'populated' = 'fail';
+      await page.route(url, (route) => {
+        if (mode === 'fail') return route.abort();
+        if (mode === 'empty') return route.fulfill({ json: { items: [], total: 0 } });
+        return route.fulfill({
+          json: {
+            total: 1,
+            items: [{
+              id: '11111111-1111-4111-8111-111111111111',
+              patientIdentifier: 'PT-LIVE-001',
+              patientName: 'Patel, Priya',
+              careSetting: 'general-practice',
+              inputStatus: 'complete',
+              flagCount: 1,
+              assessedAt: '2026-09-01',
+            }],
+          },
+        });
+      });
+
+      // 1. Failed API shows error + Retry and does NOT silently load sample rows.
+      await page.goto(server.url + '/dashboard.html', { waitUntil: 'networkidle' });
+      await expect(page.locator('#dashboard-error-banner')).toBeVisible();
+      await expect(page.locator('tbody tr')).toHaveCount(0);
+
+      // 2. Retry against empty DB shows zero rows and hides error banner.
+      mode = 'empty';
+      await page.locator('#dashboard-retry-btn').click();
+      await expect(page.locator('#dashboard-error-banner')).toBeHidden();
+      await expect(page.locator('tbody tr')).toHaveCount(0);
+      await expect(page.locator('#patients-empty-message')).toContainText('No assessments recorded in the database.');
+
+      // 3. Reload against populated API shows live row.
+      mode = 'populated';
+      await page.reload({ waitUntil: 'networkidle' });
+      await expect(page.locator('#dashboard-error-banner')).toBeHidden();
+      await expect(page.locator('tbody tr')).toHaveCount(1);
+      await expect(page.locator('tbody')).toContainText('Patel, Priya');
+      await expect(page.locator('tbody')).toContainText('PT-LIVE-001');
+
+      // 4. Explicit demo mode loads sample rows after failure.
+      mode = 'fail';
+      await page.reload({ waitUntil: 'networkidle' });
+      await expect(page.locator('#dashboard-error-banner')).toBeVisible();
+      await page.locator('#dashboard-demo-btn').click();
+      await expect(page.locator('#dashboard-demo-banner')).toBeVisible();
+      expect(await page.locator('tbody tr').count()).toBeGreaterThan(1);
+    } finally {
+      await server.stop();
+    }
+  });
 }

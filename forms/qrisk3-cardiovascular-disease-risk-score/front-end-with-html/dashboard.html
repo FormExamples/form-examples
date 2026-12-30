@@ -117,7 +117,18 @@
   </aside>
 
   <main>
-      <p role="status" data-dashboard-source="sample">Sample data for demonstration.</p>
+      <div id="dashboard-error-banner" role="alert" class="dashboard-banner" hidden>
+        <p id="dashboard-error-message">Could not load live assessments from the dashboard service.</p>
+        <div class="dashboard-banner-actions">
+          <button type="button" id="dashboard-retry-btn" class="button">Retry</button>
+          <button type="button" id="dashboard-demo-btn" data-dashboard-demo-btn class="button" data-variant="secondary">Load sample data (demo mode)</button>
+        </div>
+      </div>
+
+      <div id="dashboard-demo-banner" role="status" data-dashboard-source="sample" class="dashboard-banner" hidden>
+        <span>Demo mode: showing synthetic sample data.</span>
+        <button type="button" id="dashboard-live-btn" class="button" data-variant="secondary">Return to live API</button>
+      </div>
 
     <!-- Filter bar -->
     <section

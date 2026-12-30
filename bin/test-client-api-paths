@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""bin/test-client-api-paths — check that every front-end `/api/...` path is documented in OpenAPI.
+
+Scans every form's HTML (`front-end-with-html/js/*.js`) and Svelte
+(`front-end-with-svelte/src/**/*.{ts,js,svelte}`) client code for string or
+template-literal API paths starting with `/api/` (ignoring comments), and
+asserts each normalized path exists in `forms/<slug>/openapi/combined/openapi.yaml`.
+
+Usage:
+  bin/test-client-api-paths [--verbose] [<slug>...]
+  bin/test-client-api-paths --help
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FORMS_DIR = REPO_ROOT / "forms"
+LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+BLOCK_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
+LINE_COMMENT_RE = re.compile(r"(^|[^\S\r\n:])//[^\n]*", re.MULTILINE)
+LITERAL_API_RE = re.compile(r"""(['"`])(/api/[A-Za-z0-9_/${}.:-]+)\1""")
+
+
+def strip_comments(text: str) -> str:
+    text = BLOCK_COMMENT_RE.sub("", text)
+    return LINE_COMMENT_RE.sub(r"\1", text)
+
+
+def normalize_path(raw: str) -> str:
+    path = raw.split("?", 1)[0].rstrip("/")
+    path = re.sub(r"\$\{[^}]+\}", "{}", path)
+    path = re.sub(r"\{\w+\}", "{}", path)
+    return path
+
+
+def client_files(form_dir: Path) -> list[Path]:
+    files: list[Path] = []
+    html_js = form_dir / "front-end-with-html" / "js"
+    if html_js.is_dir():
+        files.extend(sorted(html_js.glob("*.js")))
+    svelte_src = form_dir / "front-end-with-svelte" / "src"
+    if svelte_src.is_dir():
+        for ext in ("*.ts", "*.js", "*.svelte"):
+            files.extend(sorted(svelte_src.rglob(ext)))
+    return files
+
+
+def extract_api_paths(path: Path) -> list[str]:
+    text = strip_comments(path.read_text(encoding="utf-8", errors="replace"))
+    found: list[str] = []
+    for _, raw in LITERAL_API_RE.findall(text):
+        norm = normalize_path(raw)
+        # Skip bare prefix strings like `/api/<slug>` or `/api/<slug>/` used only to build URLs.
+        parts = [p for p in norm.split("/") if p]
+        if len(parts) < 3:
+            continue
+        found.append(norm)
+    return found
+
+
+def documented_paths(form_dir: Path) -> set[str]:
+    spec_path = form_dir / "openapi" / "combined" / "openapi.yaml"
+    if not spec_path.is_file():
+        return set()
+    doc = yaml.load(spec_path.read_text(encoding="utf-8"), Loader=LOADER) or {}
+    return {normalize_path(p) for p in (doc.get("paths") or {}).keys()}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+
+    slugs = args.slugs or sorted(
+        p.name for p in FORMS_DIR.iterdir() if p.is_dir() and (p / "index.md").is_file()
+    )
+    checked_forms = 0
+    checked_refs = 0
+    errors: list[str] = []
+
+    for slug in slugs:
+        form_dir = FORMS_DIR / slug
+        if not form_dir.is_dir():
+            print(f"error: unknown form slug: {slug}", file=sys.stderr)
+            return 2
+        checked_forms += 1
+        refs: list[tuple[Path, str]] = []
+        for file_path in client_files(form_dir):
+            for api_path in extract_api_paths(file_path):
+                refs.append((file_path, api_path))
+        if not refs:
+            continue
+        docs = documented_paths(form_dir)
+        for file_path, api_path in refs:
+            checked_refs += 1
+            rel = file_path.relative_to(REPO_ROOT)
+            if api_path not in docs:
+                errors.append(f"{slug}: {rel} references undocumented API path {api_path}")
+            elif args.verbose:
+                print(f"ok   {slug}: {rel} -> {api_path}")
+
+    for err in errors:
+        print(f"FAIL {err}", file=sys.stderr)
+    print(f"test-client-api-paths: {checked_forms} form(s), {checked_refs} client API reference(s), {len(errors)} error(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

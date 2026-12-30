@@ -20,10 +20,38 @@ Full design description: [`index.md`](../index.md).
 ## 2. Scope
 
 In scope: the schema, scoring engine, two consolidated front-ends
-(`front-end-with-html`, `front-end-with-svelte`), the Rust Axum JSON-API crate,
-and the generated representations (XML, FHIR R5, protobuf, OpenAPI). Out of
-scope: hosted deployment, authentication, multi-tenancy, secondary-prevention
-scoring, and patients outside the 25–84 age range.
+(`front-end-with-html`, `front-end-with-svelte`), the Rust Axum JSON-API crate
+(including the connected dashboard pilot endpoint
+`GET /api/qrisk3-cardiovascular-disease-risk-score/dashboard/assessments`, JSON
+Merge Patch updates on `PATCH`, optional bearer-token authentication and
+record-level authorization, and append-only metadata-only audit logging), and
+the generated representations (XML, FHIR R5, protobuf, OpenAPI). Out of scope:
+hosted deployment, multi-tenancy, secondary-prevention scoring, and patients
+outside the 25–84 age range.
+
+## 2a. Connected API pilot contract
+
+- **Dashboard endpoint.** `GET /api/qrisk3-cardiovascular-disease-risk-score/dashboard/assessments`
+  (documented in `openapi/hand/routes.yaml`) joins active QRISK3 assessments with
+  their patient records and active grade flags, computes `inputStatus`
+  (`not-eligible`, `incomplete`, or `complete`) from the stored inputs, excludes
+  soft-deleted rows, supports cursor pagination (`limit`, `cursor`), and returns
+  `{ items, total }`.
+- **Dashboard front-end behaviour.** `front-end-with-html/dashboard.html` loads
+  from `GET /api/qrisk3-cardiovascular-disease-risk-score/dashboard/assessments`.
+  An empty database renders zero rows with an empty-database notice. A failed
+  request renders an error banner with a **Retry** button and an explicit
+  **Load sample data (demo mode)** toggle; it never silently substitutes sample
+  rows.
+- **PATCH merge semantics.** Every `PATCH /api/qrisk3-cardiovascular-disease-risk-score/<resource>/{id}`
+  route merges onto the stored row: omitted fields keep their stored values,
+  explicit `null` clears nullable columns, and explicit `null` on a non-nullable
+  column returns `422 Unprocessable Entity`.
+- **Access control and audit trail.** When `API_AUTH_TOKENS` is configured (or
+  in production-like environments), every domain route requires
+  `Authorization: Bearer <token>`, enforces role and patient-scoped record-level
+  authorization (`clinician`/`admin` vs `patient:<uuid>`), writes metadata-only
+  entries to `audit_logs`, and never logs clinical payloads.
 
 ## 3. Data model
 

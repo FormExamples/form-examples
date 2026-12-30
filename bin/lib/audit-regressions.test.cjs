@@ -393,3 +393,20 @@ test('reproducible site publication uses one publisher pinned to an immutable co
   assert.notEqual(badRev.status, 0);
   assert.match(badRev.stderr, /40-character lowercase hex/);
 });
+
+test('client API path gate rejects undocumented front-end routes and accepts documented ones', (t) => {
+  const dir = fixture(t, ['bin/test-client-api-paths']);
+  const js = path.join(dir, 'forms/probe/front-end-with-html/js/api.js');
+  const spec = path.join(dir, 'forms/probe/openapi/combined/openapi.yaml');
+  fs.mkdirSync(path.dirname(js), { recursive: true });
+  fs.mkdirSync(path.dirname(spec), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'forms/probe/index.md'), '# Probe\n');
+  fs.writeFileSync(spec, 'openapi: 3.1.0\npaths:\n  /api/probe/dashboard/assessments: {}\n');
+  const run = () => spawnSync('python3', ['bin/test-client-api-paths', 'probe'], { cwd: dir, encoding: 'utf8' });
+  fs.writeFileSync(js, "export const URL = '/api/probe/dashboard/assessments';\n");
+  assert.equal(run().status, 0);
+  fs.writeFileSync(js, "export const URL = '/api/probe/missing/endpoint';\n");
+  const bad = run();
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /undocumented API path \/api\/probe\/missing\/endpoint/);
+});
