@@ -33,4 +33,6 @@ message NewbornBloodSpotScreeningGrade {
   bool within_window = 9;  // BOOLEAN
   bool avoidable_repeat = 10;  // BOOLEAN
   string graded_at = 11;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 12;  // BOOLEAN
+  string missing_items = 13;  // JSONB — json
 }

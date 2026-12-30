@@ -259,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Kinesiology Assessment grading result",
-        "summary": "Total Fms Score: 5; Risk Category: low-risk; Asymmetry Count: 2; Pain Count: 2"
+        "summary": "Total Fms Score: 5; Risk Category: low-risk; Asymmetry Count: 2; Pain Count: 2; Provisional: True; Missing Items: Example Missing Items"
       }
     },
     {

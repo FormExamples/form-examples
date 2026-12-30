@@ -296,7 +296,9 @@ CREATE TABLE sleep_quality_assessment.grade (
         CHECK (psqi_component7_daytime_dysfunction IS NULL OR (psqi_component7_daytime_dysfunction >= 0 AND psqi_component7_daytime_dysfunction <= 3)),
     sleep_quality_category VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (sleep_quality_category IN ('good', 'poor', 'very_poor', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -337,6 +339,11 @@ COMMENT ON COLUMN sleep_quality_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN sleep_quality_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN sleep_quality_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN sleep_quality_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_sleep_quality_assessment_grade.sql

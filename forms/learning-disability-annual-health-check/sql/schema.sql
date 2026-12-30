@@ -457,7 +457,9 @@ CREATE TABLE learning_disability_annual_health_check.learning_disability_annual_
     health_action_plan_complete VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (health_action_plan_complete IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_learning_disability_annual_health_check_grade_updated_at
@@ -485,6 +487,11 @@ COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_an
     'Whether the Health Action Plan is complete (produced and shared): yes or no.';
 COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_annual_health_check_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_annual_health_check_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_annual_health_check_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_learning_disability_annual_health_check_grade.sql

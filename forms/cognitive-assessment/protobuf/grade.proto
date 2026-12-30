@@ -21,4 +21,6 @@ message Grade {
   int32 mmse_total_score = 6;  // INTEGER
   GradeCognitiveCategoryEnum cognitive_category = 7;  // VARCHAR(30)
   string graded_at = 8;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 9;  // BOOLEAN
+  string missing_items = 10;  // JSONB — json
 }

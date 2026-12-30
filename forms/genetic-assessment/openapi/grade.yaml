@@ -346,6 +346,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -356,6 +362,8 @@ components:
         - neurogenetics_score
         - reproductive_genetics_score
         - graded_at
+        - provisional
+        - missing_items
       description: Computed genetic risk stratification result. 0-2 = Low, 3-5 = Moderate, 6+ = High. One-to-one child of assessment.
     GradeCreate:
       type: object
@@ -397,6 +405,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - assessment_id
         - risk_level
@@ -405,6 +419,8 @@ components:
         - neurogenetics_score
         - reproductive_genetics_score
         - graded_at
+        - provisional
+        - missing_items
     GradePatch:
       type: object
       description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -445,3 +461,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

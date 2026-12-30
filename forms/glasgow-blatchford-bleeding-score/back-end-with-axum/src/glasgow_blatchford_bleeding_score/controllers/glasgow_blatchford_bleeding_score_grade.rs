@@ -24,6 +24,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub recommended_management: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -34,8 +38,9 @@ impl Params {
             (glasgow_blatchford_bleeding_score_id, blood_urea_points, \
             haemoglobin_points, systolic_blood_pressure_points, pulse_point, \
             melaena_point, syncope_point, hepatic_disease_point, cardiac_failure_point, \
-            total_score, risk_band, recommended_management, graded_at) VALUES ($1, $2, \
-            $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING *",
+            total_score, risk_band, recommended_management, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            $13, COALESCE($14, FALSE), COALESCE($15, '[]')) RETURNING *",
         )
         .bind(self.glasgow_blatchford_bleeding_score_id)
         .bind(self.blood_urea_points)
@@ -50,6 +55,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.recommended_management)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -62,8 +69,9 @@ impl Params {
             haemoglobin_points = $4, systolic_blood_pressure_points = $5, pulse_point = \
             $6, melaena_point = $7, syncope_point = $8, hepatic_disease_point = $9, \
             cardiac_failure_point = $10, total_score = $11, risk_band = $12, \
-            recommended_management = $13, graded_at = $14, updated_at = now() WHERE id = \
-            $1 AND deleted_at IS NULL RETURNING *",
+            recommended_management = $13, graded_at = $14, provisional = COALESCE($15, \
+            provisional), missing_items = COALESCE($16, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.glasgow_blatchford_bleeding_score_id)
@@ -79,6 +87,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.recommended_management)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

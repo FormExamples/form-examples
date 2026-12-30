@@ -27,6 +27,8 @@ pub struct Model {
     pub anticoagulation_recommendation: String,
     pub graded_at: DateTimeWithTimeZone,
     pub cha2ds2_vasc_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

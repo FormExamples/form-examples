@@ -28,4 +28,6 @@ message GlasgowComaScaleGrade {
   int32 pupil_reactivity_score = 13;  // INT
   int32 gcs_p = 14;  // INT
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

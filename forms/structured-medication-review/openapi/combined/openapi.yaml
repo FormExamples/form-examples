@@ -2709,6 +2709,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2721,6 +2728,8 @@ components:
       - medicineCount
       - regularMedicineCount
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed scoring result for a structured medication review: review status, anticholinergic
         burden score and band, polypharmacy band, composite burden band, and medicine counts.'
     StructuredMedicationReviewGradeCreate:
@@ -2780,6 +2789,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - structuredMedicationReviewId
       - reviewStatus
@@ -2790,6 +2806,8 @@ components:
       - medicineCount
       - regularMedicineCount
       - gradedAt
+      - provisional
+      - missingItems
     StructuredMedicationReviewGradeFlag:
       type: object
       properties:
@@ -3004,6 +3022,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     StructuredMedicationReviewGradeRule:
       type: object
       properties:

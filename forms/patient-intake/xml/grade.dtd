@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,risk_level,risk_factor_count,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,risk_level,risk_factor_count,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/patient-intake/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -8,3 +8,5 @@
 <!ELEMENT risk_level (#PCDATA)>
 <!ELEMENT risk_factor_count (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

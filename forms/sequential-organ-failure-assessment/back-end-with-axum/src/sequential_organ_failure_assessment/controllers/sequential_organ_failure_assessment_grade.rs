@@ -21,6 +21,10 @@ pub struct Params {
     pub mortality_band: String,
     pub sepsis3: Option<bool>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -28,10 +32,11 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO sequential_organ_failure_assessment_grades \
-            (sequential_organ_failure_assessment_id, respiration_score, coagulation_score, \
-            liver_score, cardiovascular_score, cns_score, renal_score, total_score, \
-            delta_sofa, mortality_band, sepsis3, graded_at) VALUES ($1, $2, $3, $4, $5, $6, \
-            $7, $8, $9, $10, $11, $12) RETURNING *",
+            (sequential_organ_failure_assessment_id, respiration_score, \
+            coagulation_score, liver_score, cardiovascular_score, cns_score, \
+            renal_score, total_score, delta_sofa, mortality_band, sepsis3, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, $12, COALESCE($13, FALSE), COALESCE($14, '[]')) RETURNING *",
         )
         .bind(self.sequential_organ_failure_assessment_id)
         .bind(self.respiration_score)
@@ -45,6 +50,8 @@ impl Params {
         .bind(&self.mortality_band)
         .bind(self.sepsis3)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -56,8 +63,9 @@ impl Params {
             sequential_organ_failure_assessment_id = $2, respiration_score = $3, \
             coagulation_score = $4, liver_score = $5, cardiovascular_score = $6, \
             cns_score = $7, renal_score = $8, total_score = $9, delta_sofa = $10, \
-            mortality_band = $11, sepsis3 = $12, graded_at = $13, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            mortality_band = $11, sepsis3 = $12, graded_at = $13, provisional = \
+            COALESCE($14, provisional), missing_items = COALESCE($15, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.sequential_organ_failure_assessment_id)
@@ -72,6 +80,8 @@ impl Params {
         .bind(&self.mortality_band)
         .bind(self.sepsis3)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

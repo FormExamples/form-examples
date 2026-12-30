@@ -19,6 +19,10 @@ pub struct Params {
     pub blood_pressure_at_target: Option<bool>,
     pub completeness_score: Option<i32>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -28,8 +32,10 @@ impl Params {
             "INSERT INTO chronic_kidney_disease_review_grades \
             (chronic_kidney_disease_review_id, gfr_category, albuminuria_category, \
             kdigo_risk_zone, review_status, blood_pressure_target_systolic, \
-            blood_pressure_target_diastolic, blood_pressure_at_target, completeness_score, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING *",
+            blood_pressure_target_diastolic, blood_pressure_at_target, \
+            completeness_score, graded_at, provisional, missing_items) VALUES ($1, $2, \
+            $3, $4, $5, $6, $7, $8, $9, $10, COALESCE($11, FALSE), COALESCE($12, '[]')) \
+            RETURNING *",
         )
         .bind(self.chronic_kidney_disease_review_id)
         .bind(&self.gfr_category)
@@ -41,6 +47,8 @@ impl Params {
         .bind(self.blood_pressure_at_target)
         .bind(self.completeness_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -53,7 +61,9 @@ impl Params {
             albuminuria_category = $4, kdigo_risk_zone = $5, review_status = $6, \
             blood_pressure_target_systolic = $7, blood_pressure_target_diastolic = $8, \
             blood_pressure_at_target = $9, completeness_score = $10, graded_at = $11, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($12, provisional), missing_items = COALESCE($13, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.chronic_kidney_disease_review_id)
@@ -66,6 +76,8 @@ impl Params {
         .bind(self.blood_pressure_at_target)
         .bind(self.completeness_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

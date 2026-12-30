@@ -401,7 +401,9 @@ CREATE TABLE ophthalmology_assessment.grade (
     best_corrected_va_right VARCHAR(20) NOT NULL DEFAULT '',
     best_corrected_va_left VARCHAR(20) NOT NULL DEFAULT '',
     better_eye_va VARCHAR(20) NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -432,6 +434,11 @@ COMMENT ON COLUMN ophthalmology_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN ophthalmology_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN ophthalmology_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN ophthalmology_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 07_create_table_ophthalmology_assessment_grade.sql

@@ -61,4 +61,6 @@ message NewbornAndInfantPhysicalExaminationGrade {
   NewbornAndInfantPhysicalExaminationGradeCompletenessEnum completeness = 11;  // VARCHAR(15)
   int32 completeness_percent = 12;  // INTEGER
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 14;  // BOOLEAN
+  string missing_items = 15;  // JSONB — json
 }

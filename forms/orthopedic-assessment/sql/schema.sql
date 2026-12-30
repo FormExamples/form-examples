@@ -763,7 +763,9 @@ CREATE TABLE orthopedic_assessment.grade (
         CHECK (dash_score >= 0 AND dash_score <= 100),
     disability_category VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (disability_category IN ('none', 'mild', 'moderate', 'severe', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -790,6 +792,11 @@ COMMENT ON COLUMN orthopedic_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN orthopedic_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN orthopedic_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN orthopedic_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 13_create_table_orthopedic_assessment_grade.sql

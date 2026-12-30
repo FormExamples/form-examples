@@ -29,6 +29,10 @@ pub struct Model {
     pub formality_risk: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    pub provisional: bool,
+    /// Missing items.
+    pub missing_items: serde_json::Value,
 }
 /// United kingdom last will and testament grades.
 pub type UnitedKingdomLastWillAndTestamentGrades = Model;

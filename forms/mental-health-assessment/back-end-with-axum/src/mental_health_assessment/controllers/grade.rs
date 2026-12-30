@@ -26,6 +26,12 @@ pub struct Params {
     pub risk_level: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -33,8 +39,9 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, phq9_total_score, phq9_severity, \
-            gad7_total_score, gad7_severity, risk_level, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6, $7) RETURNING *",
+            gad7_total_score, gad7_severity, risk_level, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, COALESCE($8, FALSE), \
+            COALESCE($9, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.phq9_total_score)
@@ -43,6 +50,8 @@ impl Params {
         .bind(&self.gad7_severity)
         .bind(&self.risk_level)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -52,7 +61,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, phq9_total_score = $3, phq9_severity = \
             $4, gad7_total_score = $5, gad7_severity = $6, risk_level = $7, graded_at = \
-            $8, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            $8, provisional = COALESCE($9, provisional), missing_items = COALESCE($10, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -62,6 +73,8 @@ impl Params {
         .bind(&self.gad7_severity)
         .bind(&self.risk_level)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

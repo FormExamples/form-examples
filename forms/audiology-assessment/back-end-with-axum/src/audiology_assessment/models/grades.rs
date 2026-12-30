@@ -22,6 +22,8 @@ pub struct Model {
     pub overall_hearing_grade: String,
     pub graded_at: DateTimeWithTimeZone,
     pub assessment_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

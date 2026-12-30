@@ -383,7 +383,9 @@ CREATE TABLE cervical_screening.cervical_screening_grade (
     status VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (status IN ('complete', 'incomplete', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_cervical_screening_grade_updated_at
@@ -411,6 +413,11 @@ COMMENT ON COLUMN cervical_screening.cervical_screening_grade.status IS
     'Completeness status: complete when eligibility, consent, adequacy, and the required result fields for the reached branch are all present; otherwise incomplete.';
 COMMENT ON COLUMN cervical_screening.cervical_screening_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN cervical_screening.cervical_screening_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN cervical_screening.cervical_screening_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_cervical_screening_grade.sql

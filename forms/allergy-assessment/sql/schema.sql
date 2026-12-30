@@ -1011,7 +1011,9 @@ CREATE TABLE allergy_assessment.grade (
         CHECK (severity_level IN ('mild', 'moderate', 'severe', '')),
     allergy_burden_score INTEGER NOT NULL DEFAULT 0
         CHECK (allergy_burden_score >= 0),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -1038,6 +1040,11 @@ COMMENT ON COLUMN allergy_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN allergy_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN allergy_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN allergy_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 15_create_table_allergy_assessment_grade.sql

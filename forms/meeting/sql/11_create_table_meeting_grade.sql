@@ -40,7 +40,9 @@ CREATE TABLE meeting.meeting_grade (
 
     signed_by VARCHAR(255) NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_meeting_grade_updated_at
@@ -95,3 +97,8 @@ COMMENT ON COLUMN meeting.meeting_grade.graded_at IS
 
 CREATE INDEX meeting_grade_index_meeting_id
     ON meeting.meeting_grade(meeting_id);
+
+COMMENT ON COLUMN meeting.meeting_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN meeting.meeting_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

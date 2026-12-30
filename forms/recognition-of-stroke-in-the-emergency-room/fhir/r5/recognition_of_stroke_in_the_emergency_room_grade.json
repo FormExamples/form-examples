@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Recognition Of Stroke In The Emergency Room grading result",
-  "summary": "Rosier Score: 5; Stroke Likely: stroke-unlikely; Glucose Excluded: yes"
+  "summary": "Rosier Score: 5; Stroke Likely: stroke-unlikely; Glucose Excluded: yes; Provisional: True; Missing Items: Example Missing Items"
 }

@@ -25,7 +25,9 @@ CREATE TABLE hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluati
     clinician_notes TEXT NOT NULL DEFAULT '',
     signed_by_name VARCHAR(255) NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_hip_replacement_surgery_evaluation_grade_updated_at
@@ -63,3 +65,8 @@ COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_eva
     'Timestamp of the clinician electronic signature.';
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

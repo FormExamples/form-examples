@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,prescription_request_id,priority_level,rule_count,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,prescription_request_id,priority_level,rule_count,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/prescription-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -8,3 +8,5 @@
 <!ELEMENT priority_level (#PCDATA)>
 <!ELEMENT rule_count (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

@@ -30,7 +30,9 @@ CREATE TABLE neurodiversity_adjustment_request.neurodiversity_adjustment_request
         CHECK (recommendation IN ('progress-to-meeting', 'seek-occupational-health', 'request-more-detail', 'signpost-access-to-work', '')),
     manager_notes TEXT NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_neurodiversity_adjustment_request_grade_updated_at
@@ -68,3 +70,8 @@ COMMENT ON COLUMN neurodiversity_adjustment_request.neurodiversity_adjustment_re
     'Timestamp of the manager / HR electronic signature.';
 COMMENT ON COLUMN neurodiversity_adjustment_request.neurodiversity_adjustment_request_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN neurodiversity_adjustment_request.neurodiversity_adjustment_request_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN neurodiversity_adjustment_request.neurodiversity_adjustment_request_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

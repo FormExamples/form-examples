@@ -6732,6 +6732,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -6750,6 +6757,8 @@ components:
       - dietitianNotes
       - signedByName
       - gradedAt
+      - provisional
+      - missingItems
       description: Computed and signed-off grading result for one dietetic assessment. Stores both the
         engine-computed values and the dietitian-final values with an override reason.
     DieticAssessmentGradeCreate:
@@ -6926,6 +6935,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - dieticAssessmentId
       - computedMustRisk
@@ -6942,6 +6958,8 @@ components:
       - dietitianNotes
       - signedByName
       - gradedAt
+      - provisional
+      - missingItems
     DieticAssessmentGradeFlag:
       type: object
       properties:
@@ -7321,6 +7339,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     DieticAssessmentGradeRule:
       type: object
       properties:

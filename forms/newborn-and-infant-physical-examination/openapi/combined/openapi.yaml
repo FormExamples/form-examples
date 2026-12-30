@@ -2709,6 +2709,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2720,6 +2727,8 @@ components:
       - overallOutcome
       - completeness
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed screening-classification result for a NIPE examination: per-component results
         (eyes, heart, hips, testes), overall outcome (satisfactory/refer/incomplete), completeness status,
         and completeness percentage. A screening classification records whether onward referral is indicated;
@@ -2795,6 +2804,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - newbornAndInfantPhysicalExaminationId
       - eyesResult
@@ -2804,6 +2820,8 @@ components:
       - overallOutcome
       - completeness
       - gradedAt
+      - provisional
+      - missingItems
     NewbornAndInfantPhysicalExaminationGradeFlag:
       type: object
       properties:
@@ -3030,6 +3048,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     NewbornAndInfantPhysicalExaminationGradeRule:
       type: object
       properties:

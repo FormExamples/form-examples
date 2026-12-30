@@ -555,7 +555,9 @@ CREATE TABLE nursing_care_plan.nursing_care_plan_grade (
         CHECK (status IN ('complete', 'partial', 'incomplete', '')),
     completeness_percent INTEGER NOT NULL DEFAULT 0
         CHECK (completeness_percent BETWEEN 0 AND 100),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_nursing_care_plan_grade_updated_at
@@ -581,6 +583,11 @@ COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade.completeness_percent
     'Proportion (0-100) of the three required elements (goal, intervention, evaluation) present across all problems.';
 COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 08_create_table_nursing_care_plan_grade.sql

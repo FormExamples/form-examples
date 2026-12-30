@@ -323,7 +323,9 @@ CREATE TABLE estimated_glomerular_filtration_rate_calculator.estimated_glomerula
     g_stage VARCHAR(3)
         CHECK (g_stage IN ('G1', 'G2', 'G3a', 'G3b', 'G4', 'G5', '')),
     g_stage_label VARCHAR(60) NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_estimated_glomerular_filtration_rate_calculator_grade_updated_at
@@ -353,6 +355,11 @@ COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glom
     'Human-readable G-stage label (e.g. "Mildly decreased").';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_estimated_glomerular_filtration_rate_calculator_grade.sql

@@ -346,12 +346,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
         - cage_alcohol_questionnaire_id
         - interpretation
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed CAGE grading result: per-criterion points, summed total (0-4), and derived binary interpretation (negative/positive) against the >= 2 cut-off."
     CageAlcoholQuestionnaireGradeCreate:
       type: object
@@ -393,10 +401,18 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - cage_alcohol_questionnaire_id
         - interpretation
         - graded_at
+        - provisional
+        - missing_items
     CageAlcoholQuestionnaireGradePatch:
       type: object
       description: Partial merge-patch fields for a CageAlcoholQuestionnaireGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -437,3 +453,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

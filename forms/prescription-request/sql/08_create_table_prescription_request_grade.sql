@@ -9,7 +9,9 @@ CREATE TABLE prescription_request.grade (
         CHECK (priority_level IN ('routine', 'urgent', 'emergency')),
     rule_count INTEGER NOT NULL DEFAULT 0
         CHECK (rule_count >= 0),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -22,6 +24,12 @@ COMMENT ON TABLE prescription_request.grade IS
 COMMENT ON COLUMN prescription_request.grade.priority_level IS 'Overall priority: routine, urgent, or emergency.';
 COMMENT ON COLUMN prescription_request.grade.rule_count IS 'Total number of classification rules that fired.';
 COMMENT ON COLUMN prescription_request.grade.graded_at IS 'Timestamp when the priority classification was computed.';
+
+COMMENT ON COLUMN prescription_request.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN prescription_request.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
+
 --rollback DROP TABLE grade;
 
 COMMENT ON COLUMN prescription_request.grade.prescription_request_id IS

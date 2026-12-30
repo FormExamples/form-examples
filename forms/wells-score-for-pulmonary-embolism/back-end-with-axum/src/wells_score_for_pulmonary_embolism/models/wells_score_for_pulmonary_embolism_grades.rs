@@ -20,6 +20,8 @@ pub struct Model {
     pub recommended_pathway: String,
     pub graded_at: DateTimeWithTimeZone,
     pub wells_score_for_pulmonary_embolism_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

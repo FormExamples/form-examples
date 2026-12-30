@@ -54,7 +54,9 @@ CREATE TABLE united_kingdom_statement_of_fitness_for_work.united_kingdom_stateme
         'refer_employment_advisor',
         'review_for_validity',
         ''
-    ))
+    )),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_kingdom_statement_of_fitness_for_work_grade_updated_at
@@ -100,3 +102,8 @@ COMMENT ON COLUMN united_kingdom_statement_of_fitness_for_work.united_kingdom_st
     'Required justification when the clinician overrode the engine recommendation.';
 COMMENT ON COLUMN united_kingdom_statement_of_fitness_for_work.united_kingdom_statement_of_fitness_for_work_grade.clinician_final_recommendation IS
     'Clinician-signed-off recommendation (may equal or differ from the engine recommendation).';
+
+COMMENT ON COLUMN united_kingdom_statement_of_fitness_for_work.united_kingdom_statement_of_fitness_for_work_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_kingdom_statement_of_fitness_for_work.united_kingdom_statement_of_fitness_for_work_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

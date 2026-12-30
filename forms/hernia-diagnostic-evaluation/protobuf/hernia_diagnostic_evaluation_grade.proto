@@ -84,4 +84,6 @@ message HerniaDiagnosticEvaluationGrade {
   string signed_by_name = 16;  // VARCHAR(255) — max 255 chars
   string signed_at = 17;  // TIMESTAMPTZ — iso 8601
   string graded_at = 18;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 19;  // BOOLEAN
+  string missing_items = 20;  // JSONB — json
 }

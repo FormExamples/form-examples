@@ -42,4 +42,6 @@ message MeetingGrade {
   string signed_by = 19;  // VARCHAR(255) — max 255 chars
   string signed_at = 20;  // TIMESTAMPTZ — iso 8601
   string graded_at = 21;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 22;  // BOOLEAN
+  string missing_items = 23;  // JSONB — json
 }

@@ -21,6 +21,10 @@ pub struct Params {
     pub plan_documented: String,
     pub escalation_documented: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -30,8 +34,9 @@ impl Params {
             "INSERT INTO ward_round_note_grades (ward_round_note_id, status, \
             completeness_percent, header_documented, problems_documented, \
             examination_documented, investigations_documented, vte_documented, \
-            medication_documented, plan_documented, escalation_documented, graded_at) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING *",
+            medication_documented, plan_documented, escalation_documented, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, $12, COALESCE($13, FALSE), COALESCE($14, '[]')) RETURNING *",
         )
         .bind(self.ward_round_note_id)
         .bind(&self.status)
@@ -45,6 +50,8 @@ impl Params {
         .bind(&self.plan_documented)
         .bind(&self.escalation_documented)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -56,8 +63,9 @@ impl Params {
             completeness_percent = $4, header_documented = $5, problems_documented = $6, \
             examination_documented = $7, investigations_documented = $8, vte_documented \
             = $9, medication_documented = $10, plan_documented = $11, \
-            escalation_documented = $12, graded_at = $13, updated_at = now() WHERE id = \
-            $1 AND deleted_at IS NULL RETURNING *",
+            escalation_documented = $12, graded_at = $13, provisional = COALESCE($14, \
+            provisional), missing_items = COALESCE($15, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.ward_round_note_id)
@@ -72,6 +80,8 @@ impl Params {
         .bind(&self.plan_documented)
         .bind(&self.escalation_documented)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

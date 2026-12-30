@@ -19,6 +19,10 @@ pub struct Params {
     pub full_score: Option<i32>,
     pub risk_band: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -28,8 +32,9 @@ impl Params {
             "INSERT INTO rockall_score_for_upper_gastrointestinal_bleeding_grades \
             (rockall_score_for_upper_gastrointestinal_bleeding_id, age_points, \
             shock_points, comorbidity_points, clinical_score, diagnosis_points, \
-            stigmata_points, full_score, risk_band, graded_at) VALUES ($1, $2, $3, $4, \
-            $5, $6, $7, $8, $9, $10) RETURNING *",
+            stigmata_points, full_score, risk_band, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            COALESCE($11, FALSE), COALESCE($12, '[]')) RETURNING *",
         )
         .bind(self.rockall_score_for_upper_gastrointestinal_bleeding_id)
         .bind(self.age_points)
@@ -41,6 +46,8 @@ impl Params {
         .bind(self.full_score)
         .bind(&self.risk_band)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -52,8 +59,9 @@ impl Params {
             rockall_score_for_upper_gastrointestinal_bleeding_id = $2, age_points = $3, \
             shock_points = $4, comorbidity_points = $5, clinical_score = $6, \
             diagnosis_points = $7, stigmata_points = $8, full_score = $9, risk_band = \
-            $10, graded_at = $11, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            $10, graded_at = $11, provisional = COALESCE($12, provisional), \
+            missing_items = COALESCE($13, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.rockall_score_for_upper_gastrointestinal_bleeding_id)
@@ -66,6 +74,8 @@ impl Params {
         .bind(self.full_score)
         .bind(&self.risk_band)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

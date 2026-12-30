@@ -343,6 +343,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -350,6 +356,8 @@ components:
         - eligibility_class
         - indicative_outcome
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed completeness and eligibility result for a Council Tax discount application. The engine classifies the application as likely-eligible, incomplete or likely-ineligible, counts the adults and states the indicative outcome. It is not a decision: eligibility is decided by the billing authority."
     UnitedKingdomCouncilTaxDiscountApplicationGradeCreate:
       type: object
@@ -388,11 +396,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - united_kingdom_council_tax_discount_application_id
         - eligibility_class
         - indicative_outcome
         - graded_at
+        - provisional
+        - missing_items
     UnitedKingdomCouncilTaxDiscountApplicationGradePatch:
       type: object
       description: Partial merge-patch fields for a UnitedKingdomCouncilTaxDiscountApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -430,3 +446,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

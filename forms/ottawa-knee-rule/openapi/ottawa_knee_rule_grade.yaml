@@ -335,6 +335,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -343,6 +349,8 @@ components:
         - decision
         - recommended_action
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed Ottawa Knee Rule grading result: the binary imaging decision (xray_indicated) and decision label. One-to-one with the parent assessment."
     OttawaKneeRuleGradeCreate:
       type: object
@@ -373,12 +381,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - ottawa_knee_rule_id
         - xray_indicated
         - decision
         - recommended_action
         - graded_at
+        - provisional
+        - missing_items
     OttawaKneeRuleGradePatch:
       type: object
       description: Partial merge-patch fields for a OttawaKneeRuleGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -408,3 +424,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

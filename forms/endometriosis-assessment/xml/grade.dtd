@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,asrm_stage,asrm_points,ehp30_total_score,overall_severity,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,asrm_stage,asrm_points,ehp30_total_score,overall_severity,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/endometriosis-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT ehp30_total_score (#PCDATA)>
 <!ELEMENT overall_severity (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

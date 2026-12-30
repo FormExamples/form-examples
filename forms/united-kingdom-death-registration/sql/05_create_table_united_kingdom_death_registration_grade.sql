@@ -14,7 +14,9 @@ CREATE TABLE united_kingdom_death_registration.united_kingdom_death_registration
     deadline_status VARCHAR(20) NOT NULL DEFAULT '' CHECK (deadline_status IN ('not-started', 'paused-coroner', 'on-track', 'due-soon', 'overdue', 'registered', 'registered-late', '')),
     days_since_confirmation INTEGER,
     informant_qualified VARCHAR(5) NOT NULL DEFAULT '' CHECK (informant_qualified IN ('yes', 'no', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_kingdom_death_registration_grade_updated_at
@@ -44,3 +46,8 @@ COMMENT ON COLUMN united_kingdom_death_registration.united_kingdom_death_registr
     'Whether the informant is a qualified informant under section 16 of the 1953 Act.';
 COMMENT ON COLUMN united_kingdom_death_registration.united_kingdom_death_registration_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_kingdom_death_registration.united_kingdom_death_registration_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_kingdom_death_registration.united_kingdom_death_registration_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

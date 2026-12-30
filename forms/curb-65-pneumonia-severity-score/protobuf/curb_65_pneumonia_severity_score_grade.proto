@@ -34,4 +34,6 @@ message Curb65PneumoniaSeverityScoreGrade {
   Curb65PneumoniaSeverityScoreGradeRiskBandEnum risk_band = 13;  // VARCHAR(15)
   string recommended_setting = 14;  // TEXT
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

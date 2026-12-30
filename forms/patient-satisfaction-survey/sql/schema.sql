@@ -296,7 +296,9 @@ CREATE TABLE patient_satisfaction_survey.grade (
         CHECK (domain_discharge_score IS NULL OR (domain_discharge_score >= 0 AND domain_discharge_score <= 100)),
     domain_overall_score NUMERIC(5,1)
         CHECK (domain_overall_score IS NULL OR (domain_overall_score >= 0 AND domain_overall_score <= 100)),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -337,6 +339,11 @@ COMMENT ON COLUMN patient_satisfaction_survey.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN patient_satisfaction_survey.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN patient_satisfaction_survey.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN patient_satisfaction_survey.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_patient_satisfaction_survey_grade.sql

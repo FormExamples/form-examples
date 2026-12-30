@@ -336,6 +336,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -343,6 +349,8 @@ components:
         - stroke_likely
         - glucose_excluded
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed ROSIER grading result: signed total (-2..+5), derived band against the strict > 0 threshold, and whether the hypoglycaemia mimic was excluded before scoring."
     RecognitionOfStrokeInTheEmergencyRoomGradeCreate:
       type: object
@@ -374,11 +382,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - recognition_of_stroke_in_the_emergency_room_id
         - stroke_likely
         - glucose_excluded
         - graded_at
+        - provisional
+        - missing_items
     RecognitionOfStrokeInTheEmergencyRoomGradePatch:
       type: object
       description: Partial merge-patch fields for a RecognitionOfStrokeInTheEmergencyRoomGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -409,3 +425,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

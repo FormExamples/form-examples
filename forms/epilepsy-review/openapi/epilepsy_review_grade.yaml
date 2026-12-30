@@ -338,6 +338,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -345,6 +351,8 @@ components:
         - seizure_control
         - review_status
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed seizure-control classification and completeness grading result for an epilepsy annual review: seizure control, review-completeness status, and the count of documented required domains. 1:1 with the parent review."
     EpilepsyReviewGradeCreate:
       type: object
@@ -378,11 +386,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - epilepsy_review_id
         - seizure_control
         - review_status
         - graded_at
+        - provisional
+        - missing_items
     EpilepsyReviewGradePatch:
       type: object
       description: Partial merge-patch fields for a EpilepsyReviewGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -415,3 +431,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

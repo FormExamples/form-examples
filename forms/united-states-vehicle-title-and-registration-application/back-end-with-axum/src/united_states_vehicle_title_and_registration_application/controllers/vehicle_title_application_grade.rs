@@ -28,6 +28,12 @@ pub struct Params {
     pub state_rule_known: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -36,8 +42,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO vehicle_title_application_grades (vehicle_title_application_id, \
             application_class, vin_status, odometer_disclosure_required, \
-            brand_or_lien_issue, outstanding_item_count, state_rule_known, graded_at) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
+            brand_or_lien_issue, outstanding_item_count, state_rule_known, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, \
+            COALESCE($9, FALSE), COALESCE($10, '[]')) RETURNING *",
         )
         .bind(self.vehicle_title_application_id)
         .bind(&self.application_class)
@@ -47,6 +54,8 @@ impl Params {
         .bind(self.outstanding_item_count)
         .bind(&self.state_rule_known)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -57,8 +66,9 @@ impl Params {
             "UPDATE vehicle_title_application_grades SET vehicle_title_application_id = \
             $2, application_class = $3, vin_status = $4, odometer_disclosure_required = \
             $5, brand_or_lien_issue = $6, outstanding_item_count = $7, state_rule_known \
-            = $8, graded_at = $9, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            = $8, graded_at = $9, provisional = COALESCE($10, provisional), \
+            missing_items = COALESCE($11, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.vehicle_title_application_id)
@@ -69,6 +79,8 @@ impl Params {
         .bind(self.outstanding_item_count)
         .bind(&self.state_rule_known)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

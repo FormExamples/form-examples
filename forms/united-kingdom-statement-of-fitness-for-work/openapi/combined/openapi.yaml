@@ -3105,6 +3105,13 @@ components:
           - review_for_validity
           - ''
           description: Clinician-signed-off recommendation (may equal or differ from the engine recommendation).
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -3121,6 +3128,8 @@ components:
       - clinicianOverride
       - clinicianOverrideReason
       - clinicianFinalRecommendation
+      - provisional
+      - missingItems
       description: 'Computed grading result for a fit note: fitness category, adaptation intensity, period
         compliance, and overall recommendation.'
     UnitedKingdomStatementOfFitnessForWorkGradeCreate:
@@ -3225,6 +3234,13 @@ components:
           - review_for_validity
           - ''
           description: Clinician-signed-off recommendation (may equal or differ from the engine recommendation).
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - unitedKingdomStatementOfFitnessForWorkId
       - fitnessCategory
@@ -3239,6 +3255,8 @@ components:
       - clinicianOverride
       - clinicianOverrideReason
       - clinicianFinalRecommendation
+      - provisional
+      - missingItems
     UnitedKingdomStatementOfFitnessForWorkGradeFlag:
       type: object
       properties:
@@ -3528,6 +3546,13 @@ components:
           - review_for_validity
           - ''
           description: Clinician-signed-off recommendation (may equal or differ from the engine recommendation).
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     UnitedKingdomStatementOfFitnessForWorkGradeRule:
       type: object
       properties:

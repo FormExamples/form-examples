@@ -2043,6 +2043,13 @@ components:
           type: string
           format: date-time
           description: Timestamp the engine last computed this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2063,6 +2070,8 @@ components:
       - topAction3
       - coachNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: Computed grading and signed-off action plan. One-to-one with agile_checklist.
     AgileChecklistGradeCreate:
       type: object
@@ -2193,6 +2202,13 @@ components:
           type: string
           format: date-time
           description: Timestamp the engine last computed this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - agileChecklistId
       - answeredCount
@@ -2211,6 +2227,8 @@ components:
       - topAction3
       - coachNotes
       - gradedAt
+      - provisional
+      - missingItems
     AgileChecklistGradeFlag:
       type: object
       properties:
@@ -2549,6 +2567,13 @@ components:
           type: string
           format: date-time
           description: Timestamp the engine last computed this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     AgileChecklistGradeRule:
       type: object
       properties:

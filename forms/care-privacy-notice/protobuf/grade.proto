@@ -21,4 +21,6 @@ message Grade {
   int32 sections_complete = 7;  // INTEGER
   int32 sections_total = 8;  // INTEGER
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

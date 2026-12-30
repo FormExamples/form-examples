@@ -58,4 +58,6 @@ message Grade {
   GradeFunctionalImpairmentEnum functional_impairment = 10;  // VARCHAR(10)
   GradeRiskClassificationEnum risk_classification = 11;  // VARCHAR(10)
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

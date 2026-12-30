@@ -26,7 +26,9 @@ CREATE TABLE pre_operative_assessment_by_patient.grade (
         CHECK (recommendation IN ('proceed', 'optimise-first', 'mdt-review', 'cancel', '')),
     clinician_notes TEXT NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -73,3 +75,8 @@ COMMENT ON COLUMN pre_operative_assessment_by_patient.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN pre_operative_assessment_by_patient.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN pre_operative_assessment_by_patient.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN pre_operative_assessment_by_patient.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

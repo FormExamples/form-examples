@@ -18,6 +18,10 @@ pub struct Params {
     pub latest_ceremony_date: Option<Date>,
     pub immigration_referral_indicated: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -27,7 +31,8 @@ impl Params {
             "INSERT INTO united_kingdom_marriage_certificate_application_grades \
             (united_kingdom_marriage_certificate_application_id, validity_class, \
             earliest_ceremony_date, latest_ceremony_date, \
-            immigration_referral_indicated, graded_at) VALUES ($1, $2, $3, $4, $5, $6) \
+            immigration_referral_indicated, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), COALESCE($8, '[]')) \
             RETURNING *",
         )
         .bind(self.united_kingdom_marriage_certificate_application_id)
@@ -36,6 +41,8 @@ impl Params {
         .bind(self.latest_ceremony_date)
         .bind(&self.immigration_referral_indicated)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -46,8 +53,9 @@ impl Params {
             "UPDATE united_kingdom_marriage_certificate_application_grades SET \
             united_kingdom_marriage_certificate_application_id = $2, validity_class = \
             $3, earliest_ceremony_date = $4, latest_ceremony_date = $5, \
-            immigration_referral_indicated = $6, graded_at = $7, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            immigration_referral_indicated = $6, graded_at = $7, provisional = \
+            COALESCE($8, provisional), missing_items = COALESCE($9, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.united_kingdom_marriage_certificate_application_id)
@@ -56,6 +64,8 @@ impl Params {
         .bind(self.latest_ceremony_date)
         .bind(&self.immigration_referral_indicated)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

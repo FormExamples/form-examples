@@ -25,4 +25,6 @@ message Grade {
   int32 pelvic_symptom_score = 9;  // INTEGER
   int32 urogenital_symptom_score = 10;  // INTEGER
   string graded_at = 11;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 12;  // BOOLEAN
+  string missing_items = 13;  // JSONB — json
 }

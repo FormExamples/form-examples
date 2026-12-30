@@ -20,6 +20,8 @@ pub struct Model {
     pub management: String,
     pub graded_at: DateTimeWithTimeZone,
     pub timi_risk_score_for_acute_coronary_syndrome_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

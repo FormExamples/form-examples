@@ -340,6 +340,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -348,6 +354,8 @@ components:
         - odometer_disclosure_exempt
         - state_rule_known
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed completeness and risk classification for a vehicle bill of sale: complete, incomplete, or risk-flagged; whether the federal odometer disclosure is exempt; and whether the state rule was in the engine table."
     UnitedStatesVehicleBillOfSaleGradeCreate:
       type: object
@@ -383,12 +391,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - united_states_vehicle_bill_of_sale_id
         - completeness_class
         - odometer_disclosure_exempt
         - state_rule_known
         - graded_at
+        - provisional
+        - missing_items
     UnitedStatesVehicleBillOfSaleGradePatch:
       type: object
       description: Partial merge-patch fields for a UnitedStatesVehicleBillOfSaleGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -423,3 +439,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

@@ -42,4 +42,6 @@ message EmergencyDepartmentTriageNoteGrade {
   EmergencyDepartmentTriageNoteGradePriorityNameEnum priority_name = 10;  // VARCHAR(20)
   int32 target_minutes = 11;  // INT
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

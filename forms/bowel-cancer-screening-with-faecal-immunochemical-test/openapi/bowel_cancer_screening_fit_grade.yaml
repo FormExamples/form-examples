@@ -344,6 +344,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -353,6 +359,8 @@ components:
         - symptomatic_pathway
         - status
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed result classification for a bowel-cancer-screening FIT record: result class, recommended management action, symptomatic-pathway indicator, and completeness status."
     BowelCancerScreeningFitGradeCreate:
       type: object
@@ -392,6 +400,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - bowel_cancer_screening_fit_id
         - result_class
@@ -399,6 +413,8 @@ components:
         - symptomatic_pathway
         - status
         - graded_at
+        - provisional
+        - missing_items
     BowelCancerScreeningFitGradePatch:
       type: object
       description: Partial merge-patch fields for a BowelCancerScreeningFitGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -437,3 +453,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

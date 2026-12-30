@@ -284,7 +284,9 @@ CREATE TABLE rheumatology_assessment.grade (
         CHECK (das28_method IN ('das28_esr', 'das28_crp', '')),
     disease_activity_level VARCHAR(20)
         CHECK (disease_activity_level IN ('remission', 'low', 'moderate', 'high', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -313,6 +315,11 @@ COMMENT ON COLUMN rheumatology_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN rheumatology_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN rheumatology_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN rheumatology_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_rheumatology_assessment_grade.sql

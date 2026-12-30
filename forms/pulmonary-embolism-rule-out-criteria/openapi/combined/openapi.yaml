@@ -2426,6 +2426,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2435,6 +2442,8 @@ components:
       - applicable
       - recommendedPathway
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed PERC classification result: binary classification, all-criteria-satisfied
         flag, applicability, and recommended pathway. One-to-one with the parent assessment.'
     PulmonaryEmbolismRuleOutCriteriaGradeCreate:
@@ -2476,6 +2485,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - pulmonaryEmbolismRuleOutCriteriaId
       - classification
@@ -2483,6 +2499,8 @@ components:
       - applicable
       - recommendedPathway
       - gradedAt
+      - provisional
+      - missingItems
     PulmonaryEmbolismRuleOutCriteriaGradeFlag:
       type: object
       properties:
@@ -2676,6 +2694,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     PulmonaryEmbolismRuleOutCriteriaGradeRule:
       type: object
       properties:

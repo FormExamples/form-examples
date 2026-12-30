@@ -66,4 +66,6 @@ message AgileChecklistGrade {
   string coach_notes = 24;  // TEXT
   string signed_at = 25;  // TIMESTAMPTZ — iso 8601
   string graded_at = 26;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 27;  // BOOLEAN
+  string missing_items = 28;  // JSONB — json
 }

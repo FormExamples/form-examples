@@ -4913,6 +4913,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -4933,6 +4940,8 @@ components:
       - escalationDocumented
       - communicationDocumented
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed grading result for an inpatient clinical note: documentation-completeness
         status and percentage over the note-type-specific required-component set, max-band clinical acuity
         band, NEWS2 aggregate, and per-component presence flags.'
@@ -5087,6 +5096,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - inpatientClinicalNoteId
       - status
@@ -5105,6 +5121,8 @@ components:
       - escalationDocumented
       - communicationDocumented
       - gradedAt
+      - provisional
+      - missingItems
     InpatientClinicalNoteGradeFlag:
       type: object
       properties:
@@ -5428,6 +5446,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     InpatientClinicalNoteGradeResponse:
       type: object
       required:

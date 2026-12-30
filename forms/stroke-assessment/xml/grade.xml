@@ -8,4 +8,6 @@
 <nihss_total_score>5</nihss_total_score>
 <stroke_severity>no_stroke_symptoms</stroke_severity>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

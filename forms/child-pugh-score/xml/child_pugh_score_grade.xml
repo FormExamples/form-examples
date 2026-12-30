@@ -16,4 +16,6 @@
 <two_year_survival></two_year_survival>
 <surgical_risk>low</surgical_risk>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </child_pugh_score_grade>

@@ -18,6 +18,10 @@ pub struct Params {
     pub graded_at: DateTimeWithTimeZone,
     #[serde(default)]
     pub missing_count: Option<i32>,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -26,8 +30,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO united_states_health_care_power_of_attorney_grades \
             (united_states_health_care_power_of_attorney_id, readiness_class, \
-            rule_set_name, execution_risk, graded_at, missing_count) VALUES ($1, $2, $3, \
-            $4, $5, COALESCE($6, 0)) RETURNING *",
+            rule_set_name, execution_risk, graded_at, missing_count, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, COALESCE($6, 0), COALESCE($7, \
+            FALSE), COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.united_states_health_care_power_of_attorney_id)
         .bind(&self.readiness_class)
@@ -35,6 +40,8 @@ impl Params {
         .bind(&self.execution_risk)
         .bind(self.graded_at)
         .bind(self.missing_count)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -45,8 +52,9 @@ impl Params {
             "UPDATE united_states_health_care_power_of_attorney_grades SET \
             united_states_health_care_power_of_attorney_id = $2, readiness_class = $3, \
             rule_set_name = $4, execution_risk = $5, graded_at = $6, missing_count = \
-            COALESCE($7, missing_count), updated_at = now() WHERE id = $1 AND deleted_at \
-            IS NULL RETURNING *",
+            COALESCE($7, missing_count), provisional = COALESCE($8, provisional), \
+            missing_items = COALESCE($9, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.united_states_health_care_power_of_attorney_id)
@@ -55,6 +63,8 @@ impl Params {
         .bind(&self.execution_risk)
         .bind(self.graded_at)
         .bind(self.missing_count)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

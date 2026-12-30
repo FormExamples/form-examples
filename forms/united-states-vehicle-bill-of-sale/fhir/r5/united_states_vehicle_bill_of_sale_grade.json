@@ -104,6 +104,30 @@
         ]
       },
       "valueDateTime": "2026-04-09T10:00:00+00:00"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:united-states-vehicle-bill-of-sale",
+            "code": "provisional",
+            "display": "Provisional"
+          }
+        ]
+      },
+      "valueBoolean": true
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:united-states-vehicle-bill-of-sale",
+            "code": "missing_items",
+            "display": "Missing Items"
+          }
+        ]
+      },
+      "valueString": "Example Missing Items"
     }
   ]
 }

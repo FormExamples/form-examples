@@ -46,4 +46,6 @@ message Grade {
   GradeMedicalRiskEnum medical_risk = 9;  // VARCHAR(10)
   GradeMentalHealthRiskEnum mental_health_risk = 10;  // VARCHAR(10)
   string graded_at = 11;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 12;  // BOOLEAN
+  string missing_items = 13;  // JSONB — json
 }

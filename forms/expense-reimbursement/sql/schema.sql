@@ -427,7 +427,9 @@ CREATE TABLE expense_reimbursement.expense_reimbursement_grade (
         CHECK (recommendation IN ('approve', 'request-more-information', 'escalate', 'reject', '')),
     manager_notes TEXT NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_expense_reimbursement_grade_updated_at
@@ -462,6 +464,11 @@ COMMENT ON COLUMN expense_reimbursement.expense_reimbursement_grade.signed_at IS
     'Signed at.';
 COMMENT ON COLUMN expense_reimbursement.expense_reimbursement_grade.graded_at IS
     'Graded at.';
+
+COMMENT ON COLUMN expense_reimbursement.expense_reimbursement_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN expense_reimbursement.expense_reimbursement_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 06_create_table_expense_reimbursement_grade.sql

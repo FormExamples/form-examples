@@ -28,4 +28,6 @@ message Grade {
   GradeSeverityLevelEnum severity_level = 13;  // VARCHAR(10)
   int32 trigger_count = 14;  // INTEGER
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

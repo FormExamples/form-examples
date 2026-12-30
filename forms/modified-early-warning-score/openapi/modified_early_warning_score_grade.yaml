@@ -360,6 +360,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -368,6 +374,8 @@ components:
         - risk_band
         - monitoring_frequency
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed MEWS grading result: five per-parameter sub-scores, aggregate total (0-14), single-parameter trigger indicator, derived clinical-risk band, and recommended monitoring frequency. One row per observation record (1:1)."
     ModifiedEarlyWarningScoreGradeCreate:
       type: object
@@ -423,12 +431,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - modified_early_warning_score_id
         - single_parameter_trigger
         - risk_band
         - monitoring_frequency
         - graded_at
+        - provisional
+        - missing_items
     ModifiedEarlyWarningScoreGradePatch:
       type: object
       description: Partial merge-patch fields for a ModifiedEarlyWarningScoreGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -483,3 +499,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

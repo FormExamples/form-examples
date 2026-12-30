@@ -52,4 +52,6 @@ message VehicleTitleApplicationGrade {
   int32 outstanding_item_count = 10;  // INTEGER
   VehicleTitleApplicationGradeStateRuleKnownEnum state_rule_known = 11;  // VARCHAR(5)
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

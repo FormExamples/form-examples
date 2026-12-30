@@ -53,6 +53,12 @@ pub struct Params {
     pub graded_at: DateTimeWithTimeZone,
     /// Inpatient clinical note ID.
     pub inpatient_clinical_note_id: Uuid,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -66,8 +72,9 @@ impl Params {
             examination_documented, investigations_documented, problems_documented, \
             medications_documented, risk_assessments_documented, impression_documented, \
             plan_documented, escalation_documented, communication_documented, graded_at, \
-            inpatient_clinical_note_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
-            $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21) RETURNING *",
+            inpatient_clinical_note_id, provisional, missing_items) VALUES ($1, $2, $3, \
+            $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, \
+            $20, $21, COALESCE($22, FALSE), COALESCE($23, '[]')) RETURNING *",
         )
         .bind(&self.status)
         .bind(self.completeness_percent)
@@ -90,6 +97,8 @@ impl Params {
         .bind(&self.communication_documented)
         .bind(self.graded_at)
         .bind(self.inpatient_clinical_note_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -106,8 +115,9 @@ impl Params {
             medications_documented = $15, risk_assessments_documented = $16, \
             impression_documented = $17, plan_documented = $18, escalation_documented = \
             $19, communication_documented = $20, graded_at = $21, \
-            inpatient_clinical_note_id = $22, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            inpatient_clinical_note_id = $22, provisional = COALESCE($23, provisional), \
+            missing_items = COALESCE($24, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(&self.status)
@@ -131,6 +141,8 @@ impl Params {
         .bind(&self.communication_documented)
         .bind(self.graded_at)
         .bind(self.inpatient_clinical_note_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

@@ -15,4 +15,6 @@
 <home_target_systolic>1</home_target_systolic>
 <home_target_diastolic>1</home_target_diastolic>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </hypertension_review_grade>

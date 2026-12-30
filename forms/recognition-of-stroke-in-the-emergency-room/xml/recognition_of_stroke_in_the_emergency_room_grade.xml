@@ -9,4 +9,6 @@
 <stroke_likely>stroke-unlikely</stroke_likely>
 <glucose_excluded>yes</glucose_excluded>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </recognition_of_stroke_in_the_emergency_room_grade>

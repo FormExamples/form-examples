@@ -34,7 +34,9 @@ CREATE TABLE agile_consulting_scorecard_for_hiring_help.agile_consulting_scoreca
 
     signed_by VARCHAR(255) NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_agile_consulting_scorecard_for_hiring_help_grade_upd
@@ -78,3 +80,8 @@ COMMENT ON COLUMN agile_consulting_scorecard_for_hiring_help.agile_consulting_sc
     'Timestamp of the electronic signature.';
 COMMENT ON COLUMN agile_consulting_scorecard_for_hiring_help.agile_consulting_scorecard_for_hiring_help_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN agile_consulting_scorecard_for_hiring_help.agile_consulting_scorecard_for_hiring_help_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN agile_consulting_scorecard_for_hiring_help.agile_consulting_scorecard_for_hiring_help_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

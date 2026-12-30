@@ -18,16 +18,22 @@ pub struct Params {
     pub medicine_count: i32,
     pub regular_medicine_count: i32,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO structured_medication_review_grades (structured_medication_review_id, \
-            review_status, anticholinergic_burden_score, anticholinergic_band, \
-            polypharmacy_band, burden_band, medicine_count, regular_medicine_count, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *",
+            "INSERT INTO structured_medication_review_grades \
+            (structured_medication_review_id, review_status, \
+            anticholinergic_burden_score, anticholinergic_band, polypharmacy_band, \
+            burden_band, medicine_count, regular_medicine_count, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, COALESCE($10, \
+            FALSE), COALESCE($11, '[]')) RETURNING *",
         )
         .bind(self.structured_medication_review_id)
         .bind(&self.review_status)
@@ -38,6 +44,8 @@ impl Params {
         .bind(self.medicine_count)
         .bind(self.regular_medicine_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -49,8 +57,9 @@ impl Params {
             structured_medication_review_id = $2, review_status = $3, \
             anticholinergic_burden_score = $4, anticholinergic_band = $5, \
             polypharmacy_band = $6, burden_band = $7, medicine_count = $8, \
-            regular_medicine_count = $9, graded_at = $10, updated_at = now() WHERE id = \
-            $1 AND deleted_at IS NULL RETURNING *",
+            regular_medicine_count = $9, graded_at = $10, provisional = COALESCE($11, \
+            provisional), missing_items = COALESCE($12, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.structured_medication_review_id)
@@ -62,6 +71,8 @@ impl Params {
         .bind(self.medicine_count)
         .bind(self.regular_medicine_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

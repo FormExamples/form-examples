@@ -2516,6 +2516,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2523,6 +2530,8 @@ components:
       - validityClass
       - formalityRisk
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed completeness and validity-classification result for a United Kingdom Last
         Will and Testament: validity class (valid/incomplete/formality-risk), total of beneficiary shares,
         count of named witnesses, and whether a formality risk is indicated.'
@@ -2568,11 +2577,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - unitedKingdomLastWillAndTestamentId
       - validityClass
       - formalityRisk
       - gradedAt
+      - provisional
+      - missingItems
     UnitedKingdomLastWillAndTestamentGradeFlag:
       type: object
       properties:
@@ -2814,6 +2832,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     UnitedKingdomLastWillAndTestamentGradeRule:
       type: object
       properties:

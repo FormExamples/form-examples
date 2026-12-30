@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,dmft_score,decayed_count,missing_count,filled_count,severity_level,periodontal_risk,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,dmft_score,decayed_count,missing_count,filled_count,severity_level,periodontal_risk,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/dental-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -12,3 +12,5 @@
 <!ELEMENT severity_level (#PCDATA)>
 <!ELEMENT periodontal_risk (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

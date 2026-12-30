@@ -30,4 +30,6 @@ message UnitedKingdomMarriageCertificateApplicationGrade {
   string latest_ceremony_date = 8;  // DATE — iso 8601 date
   UnitedKingdomMarriageCertificateApplicationGradeImmigrationReferralIndicatedEnum immigration_referral_indicated = 9;  // VARCHAR(3)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

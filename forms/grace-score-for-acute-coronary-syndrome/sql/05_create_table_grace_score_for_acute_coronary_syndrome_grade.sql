@@ -20,7 +20,9 @@ CREATE TABLE grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coron
         CHECK (overall_band IN ('low', 'intermediate', 'high', '')),
     invasive_strategy TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grace_score_for_acute_coronary_syndrome_grade_updated_at
@@ -52,3 +54,8 @@ COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_
     'Derived invasive-strategy recommendation keyed on the overall risk category (e.g. early angiography within 24 h for high risk).';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

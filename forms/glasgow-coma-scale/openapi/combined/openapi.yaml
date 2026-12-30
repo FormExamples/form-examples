@@ -2261,6 +2261,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2269,6 +2276,8 @@ components:
       - totalDisplay
       - severityBand
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Glasgow Coma Scale grading result: resolved component scores (null when NT),
         summed total (3-15, null when any component is NT), breakdown and total-display strings, severity
         band, Pupil Reactivity Score, and the secondary GCS-Pupils score.'
@@ -2342,12 +2351,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - glasgowComaScaleId
       - breakdown
       - totalDisplay
       - severityBand
       - gradedAt
+      - provisional
+      - missingItems
     GlasgowComaScaleGradeFlag:
       type: object
       properties:
@@ -2572,6 +2590,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     GlasgowComaScaleGradeRule:
       type: object
       properties:

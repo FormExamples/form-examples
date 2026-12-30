@@ -18,7 +18,9 @@ CREATE TABLE timi_risk_score_for_acute_coronary_syndrome.timi_risk_score_for_acu
     fourteen_day_event_risk_percent NUMERIC(4,1),
     management TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_timi_risk_score_for_acute_coronary_syndrome_grade_updated_at
@@ -48,3 +50,8 @@ COMMENT ON COLUMN timi_risk_score_for_acute_coronary_syndrome.timi_risk_score_fo
     'Free-text management recommendation associated with the risk band (e.g. early invasive strategy).';
 COMMENT ON COLUMN timi_risk_score_for_acute_coronary_syndrome.timi_risk_score_for_acute_coronary_syndrome_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN timi_risk_score_for_acute_coronary_syndrome.timi_risk_score_for_acute_coronary_syndrome_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN timi_risk_score_for_acute_coronary_syndrome.timi_risk_score_for_acute_coronary_syndrome_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

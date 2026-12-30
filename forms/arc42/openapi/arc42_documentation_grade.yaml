@@ -431,6 +431,12 @@ components:
             - complete
             - ""
           description: "§12 Glossary completeness: empty, partial, or complete."
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -450,6 +456,8 @@ components:
         - completeness_section_10
         - completeness_section_11
         - completeness_section_12
+        - provisional
+        - missing_items
       description: "Grading result for an arc42 documentation snapshot: computed and final maturity band plus per-section completeness."
     Arc42DocumentationGradeCreate:
       type: object
@@ -576,6 +584,12 @@ components:
             - complete
             - ""
           description: "§12 Glossary completeness: empty, partial, or complete."
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - arc42_documentation_id
         - computed_maturity
@@ -593,6 +607,8 @@ components:
         - completeness_section_10
         - completeness_section_11
         - completeness_section_12
+        - provisional
+        - missing_items
     Arc42DocumentationGradePatch:
       type: object
       description: Partial merge-patch fields for a Arc42DocumentationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -718,3 +734,9 @@ components:
             - complete
             - ""
           description: "§12 Glossary completeness: empty, partial, or complete."
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

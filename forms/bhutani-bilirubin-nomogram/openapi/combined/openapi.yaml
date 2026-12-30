@@ -1976,6 +1976,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -1983,6 +1990,8 @@ components:
       - abovePhototherapyThreshold
       - aboveExchangeThreshold
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Bhutani bilirubin nomogram classification result (1:1): percentile risk zone,
         mirrored percentile band, interpolated gestation-specific phototherapy and exchange thresholds,
         and the yes/no above-threshold signals.'
@@ -2054,11 +2063,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - bhutaniBilirubinNomogramId
       - abovePhototherapyThreshold
       - aboveExchangeThreshold
       - gradedAt
+      - provisional
+      - missingItems
     BhutaniBilirubinNomogramGradeFlag:
       type: object
       properties:
@@ -2287,6 +2305,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     BhutaniBilirubinNomogramGradeRule:
       type: object
       properties:

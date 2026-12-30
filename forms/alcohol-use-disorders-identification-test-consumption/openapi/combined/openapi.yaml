@@ -1815,6 +1815,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -1822,6 +1829,8 @@ components:
       - riskBand
       - positiveScreen
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed AUDIT-C grading result (1:1 with audit_c): summed total (0-12), derived risk
         band, and positive-screen indicator (total >= 5).'
     AuditCGradeCreate:
@@ -1862,11 +1871,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - auditCId
       - riskBand
       - positiveScreen
       - gradedAt
+      - provisional
+      - missingItems
     AuditCGradeFlag:
       type: object
       properties:
@@ -2056,6 +2074,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     AuditCGradeRule:
       type: object
       properties:

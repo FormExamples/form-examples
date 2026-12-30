@@ -18,4 +18,6 @@
 <risk_band>low</risk_band>
 <modifiable_factors></modifiable_factors>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </has_bled_score_for_major_bleeding_risk_grade>

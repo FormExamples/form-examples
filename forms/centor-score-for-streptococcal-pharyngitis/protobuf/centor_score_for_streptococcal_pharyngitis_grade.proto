@@ -24,4 +24,6 @@ message CentorScoreForStreptococcalPharyngitisGrade {
   CentorScoreForStreptococcalPharyngitisGradeRiskBandEnum risk_band = 9;  // VARCHAR(10)
   string management = 10;  // TEXT
   string graded_at = 11;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 12;  // BOOLEAN
+  string missing_items = 13;  // JSONB — json
 }

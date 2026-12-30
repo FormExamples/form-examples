@@ -23,4 +23,6 @@ message Grade {
   int32 asymmetry_count = 8;  // INTEGER
   int32 pain_count = 9;  // INTEGER
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

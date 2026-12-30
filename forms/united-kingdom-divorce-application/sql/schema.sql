@@ -385,7 +385,9 @@ CREATE TABLE united_kingdom_divorce_application.united_kingdom_divorce_applicati
     application_class VARCHAR(16) NOT NULL DEFAULT '' CHECK (application_class IN ('ready-to-apply', 'incomplete', 'not-eligible-yet', '')),
     earliest_eligible_date DATE,
     jurisdiction_met VARCHAR(5) NOT NULL DEFAULT '' CHECK (jurisdiction_met IN ('yes', 'no', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_kingdom_divorce_application_grade_updated_at
@@ -413,6 +415,11 @@ COMMENT ON COLUMN united_kingdom_divorce_application.united_kingdom_divorce_appl
     'Whether at least one England and Wales jurisdiction ground is met (yes/no).';
 COMMENT ON COLUMN united_kingdom_divorce_application.united_kingdom_divorce_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_kingdom_divorce_application.united_kingdom_divorce_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_kingdom_divorce_application.united_kingdom_divorce_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_united_kingdom_divorce_application_grade.sql

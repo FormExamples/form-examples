@@ -46,4 +46,6 @@ message HipReplacementSurgeryEvaluationGrade {
   string signed_by_name = 12;  // VARCHAR(255) — max 255 chars
   string signed_at = 13;  // TIMESTAMPTZ — iso 8601
   string graded_at = 14;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 15;  // BOOLEAN
+  string missing_items = 16;  // JSONB — json
 }

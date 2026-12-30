@@ -25,6 +25,10 @@ pub struct Params {
     pub clinician_notes: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -35,8 +39,9 @@ impl Params {
             appropriateness_score, appropriateness_band, triage_tier, target_timeframe, \
             two_week_wait_eligible, two_week_wait_rationale, completeness_percent, \
             risk_band, anticoagulant_action, recommendation, clinician_notes, signed_at, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, \
-            $14) RETURNING *",
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, \
+            $8, $9, $10, $11, $12, $13, $14, COALESCE($15, FALSE), COALESCE($16, '[]')) \
+            RETURNING *",
         )
         .bind(self.colonoscopy_test_request_id)
         .bind(self.appropriateness_score)
@@ -52,6 +57,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -64,7 +71,9 @@ impl Params {
             target_timeframe = $6, two_week_wait_eligible = $7, two_week_wait_rationale \
             = $8, completeness_percent = $9, risk_band = $10, anticoagulant_action = \
             $11, recommendation = $12, clinician_notes = $13, signed_at = $14, graded_at \
-            = $15, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            = $15, provisional = COALESCE($16, provisional), missing_items = \
+            COALESCE($17, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.colonoscopy_test_request_id)
@@ -81,6 +90,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

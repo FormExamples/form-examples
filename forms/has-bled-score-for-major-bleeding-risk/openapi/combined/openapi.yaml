@@ -2161,6 +2161,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2168,6 +2175,8 @@ components:
       - riskBand
       - modifiableFactors
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed HAS-BLED grading result: per-criterion 0-1 sub-scores, summed total (0-9),
         derived risk band, and a summary of modifiable bleeding-risk factors.'
     HasBledScoreForMajorBleedingRiskGradeCreate:
@@ -2256,11 +2265,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - hasBledScoreForMajorBleedingRiskId
       - riskBand
       - modifiableFactors
       - gradedAt
+      - provisional
+      - missingItems
     HasBledScoreForMajorBleedingRiskGradeFlag:
       type: object
       properties:
@@ -2505,6 +2523,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     HasBledScoreForMajorBleedingRiskGradeRule:
       type: object
       properties:

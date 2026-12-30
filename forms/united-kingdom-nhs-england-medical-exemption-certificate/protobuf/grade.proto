@@ -36,4 +36,6 @@ message Grade {
   string valid_until = 12;  // DATE — iso 8601 date
   int32 validity_years = 13;  // INTEGER
   string graded_at = 14;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 15;  // BOOLEAN
+  string missing_items = 16;  // JSONB — json
 }

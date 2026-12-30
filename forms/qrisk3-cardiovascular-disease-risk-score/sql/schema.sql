@@ -392,7 +392,9 @@ CREATE TABLE qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_dise
     heart_age NUMERIC(4,1),
     linear_predictor NUMERIC(12,6),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_qrisk3_cardiovascular_disease_risk_score_grade_updated_at
@@ -422,6 +424,11 @@ COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular
     'Linear predictor from the sex-specific Cox proportional-hazards model.';
 COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_disease_risk_score_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_disease_risk_score_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_disease_risk_score_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_qrisk3_cardiovascular_disease_risk_score_grade.sql

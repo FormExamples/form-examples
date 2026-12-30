@@ -17,6 +17,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub recommended_pathway: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -24,9 +28,10 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO pulmonary_embolism_rule_out_criteria_grades \
-            (pulmonary_embolism_rule_out_criteria_id, classification, all_criteria_satisfied, \
-            applicable, recommended_pathway, graded_at) VALUES ($1, $2, $3, $4, $5, $6) \
-            RETURNING *",
+            (pulmonary_embolism_rule_out_criteria_id, classification, \
+            all_criteria_satisfied, applicable, recommended_pathway, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, \
+            FALSE), COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.pulmonary_embolism_rule_out_criteria_id)
         .bind(&self.classification)
@@ -34,6 +39,8 @@ impl Params {
         .bind(&self.applicable)
         .bind(&self.recommended_pathway)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -44,8 +51,9 @@ impl Params {
             "UPDATE pulmonary_embolism_rule_out_criteria_grades SET \
             pulmonary_embolism_rule_out_criteria_id = $2, classification = $3, \
             all_criteria_satisfied = $4, applicable = $5, recommended_pathway = $6, \
-            graded_at = $7, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $7, provisional = COALESCE($8, provisional), missing_items = \
+            COALESCE($9, missing_items), updated_at = now() WHERE id = $1 AND deleted_at \
+            IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.pulmonary_embolism_rule_out_criteria_id)
@@ -54,6 +62,8 @@ impl Params {
         .bind(&self.applicable)
         .bind(&self.recommended_pathway)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

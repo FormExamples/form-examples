@@ -2625,6 +2625,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2632,6 +2639,8 @@ components:
       - dischargeReady
       - padssStreetFit
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed PACU grading result: per-parameter Aldrete sub-scores, the summed Aldrete
         total (0-10), the derived discharge-readiness band, and the optional PADSS total and street-fitness
         result.'
@@ -2708,11 +2717,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - postAnaesthesiaCareUnitRecordId
       - dischargeReady
       - padssStreetFit
       - gradedAt
+      - provisional
+      - missingItems
     PostAnaesthesiaCareUnitRecordGradeFlag:
       type: object
       properties:
@@ -2943,6 +2961,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     PostAnaesthesiaCareUnitRecordGradeRule:
       type: object
       properties:

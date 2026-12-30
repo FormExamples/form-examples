@@ -37,4 +37,6 @@ message ColumbiaSuicideSeverityRatingScaleGrade {
   string positive_features = 10;  // TEXT
   string management_recommendation = 11;  // TEXT
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

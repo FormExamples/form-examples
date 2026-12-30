@@ -30,6 +30,10 @@ pub struct Params {
     #[validate(range(min = -999999.99, max = 999999.99))]
     pub urine_output_target_max_ml_h: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -40,8 +44,9 @@ impl Params {
             (parkland_formula_for_burns_id, total_24h_volume_ml, first_8h_volume_ml, \
             next_16h_volume_ml, hours_since_injury, remaining_first_8h_hours, \
             first_8h_rate_ml_h, next_16h_rate_ml_h, urine_output_target_min_ml_h, \
-            urine_output_target_max_ml_h, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, \
-            $8, $9, $10, $11) RETURNING *",
+            urine_output_target_max_ml_h, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, COALESCE($12, FALSE), \
+            COALESCE($13, '[]')) RETURNING *",
         )
         .bind(self.parkland_formula_for_burns_id)
         .bind(self.total_24h_volume_ml)
@@ -54,6 +59,8 @@ impl Params {
         .bind(self.urine_output_target_min_ml_h)
         .bind(self.urine_output_target_max_ml_h)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -66,8 +73,9 @@ impl Params {
             $5, hours_since_injury = $6, remaining_first_8h_hours = $7, \
             first_8h_rate_ml_h = $8, next_16h_rate_ml_h = $9, \
             urine_output_target_min_ml_h = $10, urine_output_target_max_ml_h = $11, \
-            graded_at = $12, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $12, provisional = COALESCE($13, provisional), missing_items = \
+            COALESCE($14, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.parkland_formula_for_burns_id)
@@ -81,6 +89,8 @@ impl Params {
         .bind(self.urine_output_target_min_ml_h)
         .bind(self.urine_output_target_max_ml_h)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

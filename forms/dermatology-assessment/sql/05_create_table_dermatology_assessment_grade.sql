@@ -9,7 +9,9 @@ CREATE TABLE dermatology_assessment.grade (
         CHECK (dlqi_score >= 0 AND dlqi_score <= 30),
     impact_level VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (impact_level IN ('no_effect', 'small', 'moderate', 'very_large', 'extremely_large', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -36,3 +38,8 @@ COMMENT ON COLUMN dermatology_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN dermatology_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN dermatology_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN dermatology_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

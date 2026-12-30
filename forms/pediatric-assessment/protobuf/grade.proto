@@ -38,4 +38,6 @@ message Grade {
   GradeGrowthClassificationEnum growth_classification = 8;  // VARCHAR(20)
   GradeEnvironmentalRiskLevelEnum environmental_risk_level = 9;  // VARCHAR(10)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

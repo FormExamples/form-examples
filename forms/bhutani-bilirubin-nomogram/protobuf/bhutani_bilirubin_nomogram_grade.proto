@@ -46,4 +46,6 @@ message BhutaniBilirubinNomogramGrade {
   BhutaniBilirubinNomogramGradeAbovePhototherapyThresholdEnum above_phototherapy_threshold = 10;  // VARCHAR(5)
   BhutaniBilirubinNomogramGradeAboveExchangeThresholdEnum above_exchange_threshold = 11;  // VARCHAR(5)
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

@@ -357,6 +357,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -365,6 +371,8 @@ components:
         - priority_colour
         - priority_name
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed triage classification result (1:1 with the triage note): supporting NEWS2 aggregate, the selected MTS priority level, and the fixed colour, name, and target time derived from that level."
     EmergencyDepartmentTriageNoteGradeCreate:
       type: object
@@ -417,12 +425,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - emergency_department_triage_note_id
         - news2_any_parameter_three
         - priority_colour
         - priority_name
         - graded_at
+        - provisional
+        - missing_items
     EmergencyDepartmentTriageNoteGradePatch:
       type: object
       description: Partial merge-patch fields for a EmergencyDepartmentTriageNoteGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -474,3 +490,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

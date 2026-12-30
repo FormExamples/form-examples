@@ -13,4 +13,6 @@
 <nutrition_domain_score>5</nutrition_domain_score>
 <polypharmacy_domain_score>5</polypharmacy_domain_score>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

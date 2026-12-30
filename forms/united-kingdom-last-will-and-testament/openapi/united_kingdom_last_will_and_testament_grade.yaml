@@ -341,6 +341,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -348,6 +354,8 @@ components:
         - validity_class
         - formality_risk
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed completeness and validity-classification result for a United Kingdom Last Will and Testament: validity class (valid/incomplete/formality-risk), total of beneficiary shares, count of named witnesses, and whether a formality risk is indicated."
     UnitedKingdomLastWillAndTestamentGradeCreate:
       type: object
@@ -384,11 +392,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - united_kingdom_last_will_and_testament_id
         - validity_class
         - formality_risk
         - graded_at
+        - provisional
+        - missing_items
     UnitedKingdomLastWillAndTestamentGradePatch:
       type: object
       description: Partial merge-patch fields for a UnitedKingdomLastWillAndTestamentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -424,3 +440,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

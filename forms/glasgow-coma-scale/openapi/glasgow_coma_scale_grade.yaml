@@ -358,6 +358,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -366,6 +372,8 @@ components:
         - total_display
         - severity_band
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed Glasgow Coma Scale grading result: resolved component scores (null when NT), summed total (3-15, null when any component is NT), breakdown and total-display strings, severity band, Pupil Reactivity Score, and the secondary GCS-Pupils score."
     GlasgowComaScaleGradeCreate:
       type: object
@@ -419,12 +427,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - glasgow_coma_scale_id
         - breakdown
         - total_display
         - severity_band
         - graded_at
+        - provisional
+        - missing_items
     GlasgowComaScaleGradePatch:
       type: object
       description: Partial merge-patch fields for a GlasgowComaScaleGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -477,3 +493,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

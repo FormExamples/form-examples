@@ -9,4 +9,6 @@
 <underlying_cause></underlying_cause>
 <coroner_referral_indicated>yes</coroner_referral_indicated>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </medical_certificate_of_cause_of_death_grade>

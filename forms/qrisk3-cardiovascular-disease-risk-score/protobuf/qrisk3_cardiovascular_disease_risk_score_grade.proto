@@ -23,4 +23,6 @@ message Qrisk3CardiovascularDiseaseRiskScoreGrade {
   double heart_age = 8;  // NUMERIC(4,1) — numeric(4,1)
   double linear_predictor = 9;  // NUMERIC(12,6) — numeric(12,6)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

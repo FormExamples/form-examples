@@ -12,7 +12,9 @@ CREATE TABLE united_states_birth_certificate_application.united_states_birth_cer
     application_class VARCHAR(25) NOT NULL DEFAULT '' CHECK (application_class IN ('ready-to-submit', 'incomplete', 'ineligible-requester', '')),
     state_rule_applied VARCHAR(20) NOT NULL DEFAULT '' CHECK (state_rule_applied IN ('state','default','')),
     expected_fee_usd NUMERIC(8,2),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 
@@ -41,3 +43,8 @@ COMMENT ON COLUMN united_states_birth_certificate_application.united_states_birt
     'Expected total fee in US dollars under the applied rule; null when the state fee is unknown.';
 COMMENT ON COLUMN united_states_birth_certificate_application.united_states_birth_certificate_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_birth_certificate_application.united_states_birth_certificate_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_birth_certificate_application.united_states_birth_certificate_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

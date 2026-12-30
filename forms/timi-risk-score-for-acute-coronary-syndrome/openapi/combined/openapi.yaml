@@ -2396,6 +2396,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2403,6 +2410,8 @@ components:
       - riskBand
       - management
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed TIMI grading result: summed total score (0-7), derived risk band (low/intermediate/high),
         looked-up 14-day composite-event risk percentage, and a management recommendation.'
     TimiRiskScoreForAcuteCoronarySyndromeGradeCreate:
@@ -2443,11 +2452,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - timiRiskScoreForAcuteCoronarySyndromeId
       - riskBand
       - management
       - gradedAt
+      - provisional
+      - missingItems
     TimiRiskScoreForAcuteCoronarySyndromeGradeFlag:
       type: object
       properties:
@@ -2643,6 +2661,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     TimiRiskScoreForAcuteCoronarySyndromeGradeRule:
       type: object
       properties:

@@ -32,4 +32,6 @@ message Grade {
   string lowest_domain_name = 8;  // VARCHAR(100) — max 100 chars
   GradeOverallRiskLevelEnum overall_risk_level = 9;  // VARCHAR(10)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

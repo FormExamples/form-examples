@@ -38,4 +38,6 @@ message GraceScoreForAcuteCoronarySyndromeGrade {
   GraceScoreForAcuteCoronarySyndromeGradeOverallBandEnum overall_band = 9;  // VARCHAR(15)
   string invasive_strategy = 10;  // TEXT
   string graded_at = 11;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 12;  // BOOLEAN
+  string missing_items = 13;  // JSONB — json
 }

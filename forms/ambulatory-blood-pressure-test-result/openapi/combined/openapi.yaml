@@ -2069,6 +2069,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2082,6 +2089,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed four-axis interpretation grade: result classification, abnormality severity
         / structured-reporting category, report completeness, and follow-up urgency. A severe-hypertension
         result (ABPM average >= 150/95, equivalent to clinic >= 180/120) auto-escalates the follow-up
@@ -2165,6 +2174,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - ambulatoryBloodPressureTestResultId
       - resultClassification
@@ -2176,6 +2192,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
     AmbulatoryBloodPressureTestResultGradeFlag:
       type: object
       properties:
@@ -2415,6 +2433,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     AmbulatoryBloodPressureTestResultGradeRule:
       type: object
       properties:

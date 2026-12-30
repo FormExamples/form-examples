@@ -15,15 +15,21 @@ pub struct Params {
     pub symptomatic_pathway: bool,
     pub status: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO bowel_cancer_screening_fit_grades (bowel_cancer_screening_fit_id, \
-            result_class, management_action, symptomatic_pathway, status, graded_at) VALUES \
-            ($1, $2, $3, $4, $5, $6) RETURNING *",
+            "INSERT INTO bowel_cancer_screening_fit_grades \
+            (bowel_cancer_screening_fit_id, result_class, management_action, \
+            symptomatic_pathway, status, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), COALESCE($8, '[]')) RETURNING \
+            *",
         )
         .bind(self.bowel_cancer_screening_fit_id)
         .bind(&self.result_class)
@@ -31,6 +37,8 @@ impl Params {
         .bind(self.symptomatic_pathway)
         .bind(&self.status)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -40,8 +48,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE bowel_cancer_screening_fit_grades SET bowel_cancer_screening_fit_id = \
             $2, result_class = $3, management_action = $4, symptomatic_pathway = $5, \
-            status = $6, graded_at = $7, updated_at = now() WHERE id = $1 AND deleted_at \
-            IS NULL RETURNING *",
+            status = $6, graded_at = $7, provisional = COALESCE($8, provisional), \
+            missing_items = COALESCE($9, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.bowel_cancer_screening_fit_id)
@@ -50,6 +59,8 @@ impl Params {
         .bind(self.symptomatic_pathway)
         .bind(&self.status)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

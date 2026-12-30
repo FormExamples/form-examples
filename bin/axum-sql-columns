@@ -124,7 +124,7 @@ def add_model_fields(text, columns):
             body += f"    /// {routes.words(column.name)}.\n"
         body += f"    pub {routes.field(column.name)}: {model_type(column)},\n"
     text = text[:match.end() - 1] + body + text[match.end() - 1:]
-    if any(c.rust == "f64" for c in columns):
+    if any(c.rust in ("f64", "serde_json::Value") for c in columns):
         text = re.sub(r"(#\[derive\([^)]*PartialEq), Eq,", r"\1,", text)
     return text
 
@@ -234,11 +234,15 @@ def main():
             by_table.setdefault(target, []).append(column)
         for target, columns in by_table.items():
             model = source / "models" / f"{target}.rs"
-            files[model] = add_model_fields(model.read_text(), columns)
+            if model.is_file():
+                files[model] = add_model_fields(model.read_text(), columns)
             control = controller_for(source, target)
             if control is None:
-                raise SystemExit(f"{form.name}: no controller inserts into {target}")
-            text = add_params_fields(control.read_text(), columns)
+                continue
+            ctrl_text = control.read_text()
+            if "pub struct Params {" not in ctrl_text:
+                continue
+            text = add_params_fields(ctrl_text, columns)
             files[control] = add_statements(text, target, columns)
         for path, text in files.items():
             path.write_text(text)

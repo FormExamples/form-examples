@@ -21,6 +21,10 @@ pub struct Params {
     pub two_year_survival: String,
     pub surgical_risk: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -30,8 +34,9 @@ impl Params {
             "INSERT INTO child_pugh_score_grades (child_pugh_score_id, bilirubin_points, \
             albumin_points, coagulation_points, ascites_points, encephalopathy_points, \
             total_score, child_pugh_class, one_year_survival, two_year_survival, \
-            surgical_risk, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
-            $11, $12) RETURNING *",
+            surgical_risk, graded_at, provisional, missing_items) VALUES ($1, $2, $3, \
+            $4, $5, $6, $7, $8, $9, $10, $11, $12, COALESCE($13, FALSE), COALESCE($14, \
+            '[]')) RETURNING *",
         )
         .bind(self.child_pugh_score_id)
         .bind(self.bilirubin_points)
@@ -45,6 +50,8 @@ impl Params {
         .bind(&self.two_year_survival)
         .bind(&self.surgical_risk)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -56,8 +63,9 @@ impl Params {
             bilirubin_points = $3, albumin_points = $4, coagulation_points = $5, \
             ascites_points = $6, encephalopathy_points = $7, total_score = $8, \
             child_pugh_class = $9, one_year_survival = $10, two_year_survival = $11, \
-            surgical_risk = $12, graded_at = $13, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            surgical_risk = $12, graded_at = $13, provisional = COALESCE($14, \
+            provisional), missing_items = COALESCE($15, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.child_pugh_score_id)
@@ -72,6 +80,8 @@ impl Params {
         .bind(&self.two_year_survival)
         .bind(&self.surgical_risk)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

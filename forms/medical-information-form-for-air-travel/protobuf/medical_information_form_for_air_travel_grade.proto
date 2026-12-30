@@ -35,4 +35,6 @@ message MedicalInformationFormForAirTravelGrade {
   string valid_until = 11;  // DATE — iso 8601 date
   string signed_at = 12;  // TIMESTAMPTZ — iso 8601
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 14;  // BOOLEAN
+  string missing_items = 15;  // JSONB — json
 }

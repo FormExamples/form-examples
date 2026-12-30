@@ -2015,6 +2015,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2024,6 +2031,8 @@ components:
       - managementAction
       - status
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed result classification for a breast-screening record: eligibility status,
         outcome band (result class), the recommended screening outcome / next action, and completeness
         status.'
@@ -2083,6 +2092,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - breastScreeningId
       - eligibilityStatus
@@ -2090,6 +2106,8 @@ components:
       - managementAction
       - status
       - gradedAt
+      - provisional
+      - missingItems
     BreastScreeningGradeFlag:
       type: object
       properties:
@@ -2315,6 +2333,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     BreastScreeningGradeRule:
       type: object
       properties:

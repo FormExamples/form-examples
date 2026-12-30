@@ -45,4 +45,6 @@ message Grade {
   GradeExacerbationRiskEnum exacerbation_risk = 10;  // VARCHAR(10)
   int32 composite_score = 11;  // INTEGER
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

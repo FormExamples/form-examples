@@ -25,7 +25,9 @@ CREATE TABLE cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2_vasc
     annual_stroke_risk_percent NUMERIC(4,1),
     anticoagulation_recommendation TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_cha2ds2_vasc_grade_updated_at
@@ -69,3 +71,8 @@ COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2
     'Anticoagulation recommendation mirroring the risk band: none (low), consider (intermediate), or recommended (high).';
 COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2_vasc_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2_vasc_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2_vasc_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

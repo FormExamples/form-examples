@@ -1,4 +1,4 @@
-<!ELEMENT pulmonary_embolism_rule_out_criteria_grade (id,created_at,updated_at,deleted_at?,pulmonary_embolism_rule_out_criteria_id,classification,all_criteria_satisfied,applicable,recommended_pathway,graded_at)>
+<!ELEMENT pulmonary_embolism_rule_out_criteria_grade (id,created_at,updated_at,deleted_at?,pulmonary_embolism_rule_out_criteria_id,classification,all_criteria_satisfied,applicable,recommended_pathway,graded_at,provisional,missing_items)>
 <!ATTLIST pulmonary_embolism_rule_out_criteria_grade xmlns CDATA #FIXED "https://formexamples.github.io/pulmonary-embolism-rule-out-criteria/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT applicable (#PCDATA)>
 <!ELEMENT recommended_pathway (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

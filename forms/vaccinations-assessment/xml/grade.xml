@@ -8,4 +8,6 @@
 <vaccination_level>upToDate</vaccination_level>
 <vaccination_score>5</vaccination_score>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

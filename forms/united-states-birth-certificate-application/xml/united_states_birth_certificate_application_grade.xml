@@ -9,4 +9,6 @@
 <state_rule_applied>state</state_rule_applied>
 <expected_fee_usd>0.0</expected_fee_usd>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </united_states_birth_certificate_application_grade>

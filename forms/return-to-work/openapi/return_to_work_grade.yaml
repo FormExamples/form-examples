@@ -343,6 +343,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -352,6 +358,8 @@ components:
         - rule_count
         - flag_count
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed Return to Work grading result: the engine-derived fitness statement plus the composite restriction-priority grade. One-to-one child of return_to_work."
     ReturnToWorkGradeCreate:
       type: object
@@ -390,6 +398,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - return_to_work_id
         - fitness_statement
@@ -397,6 +411,8 @@ components:
         - rule_count
         - flag_count
         - graded_at
+        - provisional
+        - missing_items
     ReturnToWorkGradePatch:
       type: object
       description: Partial merge-patch fields for a ReturnToWorkGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -434,3 +450,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

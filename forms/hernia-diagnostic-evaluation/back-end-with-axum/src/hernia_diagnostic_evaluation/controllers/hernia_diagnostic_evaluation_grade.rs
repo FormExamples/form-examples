@@ -25,6 +25,10 @@ pub struct Params {
     pub signed_by_name: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -35,8 +39,9 @@ impl Params {
             (hernia_diagnostic_evaluation_id, hernia_type, hernia_subtype, \
             ehs_classification, ehs_size_grade, reducibility_status, computed_urgency, \
             final_urgency, override_reason, recommendation, clinician_notes, \
-            signed_by_name, signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, \
-            $8, $9, $10, $11, $12, $13, $14) RETURNING *",
+            signed_by_name, signed_at, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, COALESCE($15, \
+            FALSE), COALESCE($16, '[]')) RETURNING *",
         )
         .bind(self.hernia_diagnostic_evaluation_id)
         .bind(&self.hernia_type)
@@ -52,6 +57,8 @@ impl Params {
         .bind(&self.signed_by_name)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -64,8 +71,9 @@ impl Params {
             ehs_classification = $5, ehs_size_grade = $6, reducibility_status = $7, \
             computed_urgency = $8, final_urgency = $9, override_reason = $10, \
             recommendation = $11, clinician_notes = $12, signed_by_name = $13, signed_at \
-            = $14, graded_at = $15, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            = $14, graded_at = $15, provisional = COALESCE($16, provisional), \
+            missing_items = COALESCE($17, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.hernia_diagnostic_evaluation_id)
@@ -82,6 +90,8 @@ impl Params {
         .bind(&self.signed_by_name)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

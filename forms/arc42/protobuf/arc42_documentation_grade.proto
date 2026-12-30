@@ -126,4 +126,6 @@ message Arc42DocumentationGrade {
   Arc42DocumentationGradeCompletenessSection10Enum completeness_section_10 = 18;  // TEXT
   Arc42DocumentationGradeCompletenessSection11Enum completeness_section_11 = 19;  // TEXT
   Arc42DocumentationGradeCompletenessSection12Enum completeness_section_12 = 20;  // TEXT
+  bool provisional = 21;  // BOOLEAN
+  string missing_items = 22;  // JSONB — json
 }

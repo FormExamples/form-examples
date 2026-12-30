@@ -14,4 +14,6 @@
 <urine_output_ml_kg_h>0.0</urine_output_ml_kg_h>
 <fluid_status>balanced</fluid_status>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </fluid_balance_chart_grade>

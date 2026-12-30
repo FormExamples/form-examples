@@ -349,6 +349,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -358,6 +364,8 @@ components:
         - overall_band
         - invasive_strategy
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed GRACE grading result: weighted point total, in-hospital and 6-month mortality risk bands, overall risk category (max-band rule), and the derived invasive-strategy recommendation."
     GraceScoreForAcuteCoronarySyndromeGradeCreate:
       type: object
@@ -402,6 +410,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - grace_score_for_acute_coronary_syndrome_id
         - in_hospital_risk_band
@@ -409,6 +423,8 @@ components:
         - overall_band
         - invasive_strategy
         - graded_at
+        - provisional
+        - missing_items
     GraceScoreForAcuteCoronarySyndromeGradePatch:
       type: object
       description: Partial merge-patch fields for a GraceScoreForAcuteCoronarySyndromeGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -452,3 +468,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

@@ -15,6 +15,10 @@ pub struct Params {
     pub corrected_calcium_mmol_l: Option<f64>,
     pub classification: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -23,12 +27,15 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO corrected_calcium_calculator_grades \
             (corrected_calcium_calculator_id, corrected_calcium_mmol_l, classification, \
-            graded_at) VALUES ($1, $2, $3, $4) RETURNING *",
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, COALESCE($5, \
+            FALSE), COALESCE($6, '[]')) RETURNING *",
         )
         .bind(self.corrected_calcium_calculator_id)
         .bind(self.corrected_calcium_mmol_l)
         .bind(&self.classification)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -38,14 +45,17 @@ impl Params {
         sqlx::query_as(
             "UPDATE corrected_calcium_calculator_grades SET \
             corrected_calcium_calculator_id = $2, corrected_calcium_mmol_l = $3, \
-            classification = $4, graded_at = $5, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            classification = $4, graded_at = $5, provisional = COALESCE($6, \
+            provisional), missing_items = COALESCE($7, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.corrected_calcium_calculator_id)
         .bind(self.corrected_calcium_mmol_l)
         .bind(&self.classification)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

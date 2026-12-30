@@ -371,6 +371,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -382,6 +388,8 @@ components:
         - recommendation
         - manager_notes
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed four-axis grade for a neurodiversity reasonable-adjustments response: outcome classification, legal / discrimination risk (reasonableness), response completeness, and follow-up / review urgency. Declining adjustments for a worker likely covered by the Equality Act 2010 without an adequate reasonableness justification or alternatives drives the legal-risk axis to high-risk and raises the discrimination-risk flag regardless of the other axes."
     NeurodiversityAdjustmentResponseGradeCreate:
       type: object
@@ -448,6 +456,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - neurodiversity_adjustment_response_id
         - outcome_classification
@@ -457,6 +471,8 @@ components:
         - recommendation
         - manager_notes
         - graded_at
+        - provisional
+        - missing_items
     NeurodiversityAdjustmentResponseGradePatch:
       type: object
       description: Partial merge-patch fields for a NeurodiversityAdjustmentResponseGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -522,3 +538,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

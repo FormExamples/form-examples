@@ -22,6 +22,12 @@ pub struct Params {
     pub missing_item_count: i32,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -30,7 +36,8 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO united_kingdom_vehicle_registration_application_grades \
             (united_kingdom_vehicle_registration_application_id, validity_class, \
-            fee_due_as_pence, missing_item_count, graded_at) VALUES ($1, $2, $3, $4, $5) \
+            fee_due_as_pence, missing_item_count, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, '[]')) \
             RETURNING *",
         )
         .bind(self.united_kingdom_vehicle_registration_application_id)
@@ -38,6 +45,8 @@ impl Params {
         .bind(self.fee_due_as_pence)
         .bind(self.missing_item_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -48,7 +57,9 @@ impl Params {
             "UPDATE united_kingdom_vehicle_registration_application_grades SET \
             united_kingdom_vehicle_registration_application_id = $2, validity_class = \
             $3, fee_due_as_pence = $4, missing_item_count = $5, graded_at = $6, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($7, provisional), missing_items = COALESCE($8, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.united_kingdom_vehicle_registration_application_id)
@@ -56,6 +67,8 @@ impl Params {
         .bind(self.fee_due_as_pence)
         .bind(self.missing_item_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

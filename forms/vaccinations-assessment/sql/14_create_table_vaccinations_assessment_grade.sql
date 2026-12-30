@@ -9,7 +9,9 @@ CREATE TABLE vaccinations_assessment.grade (
         CHECK (vaccination_level IN ('upToDate', 'partiallyComplete', 'overdue', 'contraindicated', 'draft', '')),
     vaccination_score SMALLINT NOT NULL DEFAULT 0
         CHECK (vaccination_score >= 0 AND vaccination_score <= 100),
-    graded_at TIMESTAMPTZ
+    graded_at TIMESTAMPTZ,
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -36,3 +38,8 @@ COMMENT ON COLUMN vaccinations_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN vaccinations_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN vaccinations_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN vaccinations_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

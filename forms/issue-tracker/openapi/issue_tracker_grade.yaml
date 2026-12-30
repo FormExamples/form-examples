@@ -396,6 +396,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -408,6 +414,8 @@ components:
         - triage_notes
         - signed_by
         - graded_at
+        - provisional
+        - missing_items
       description: Computed and signed-off grading result for an issue. One-to-one with issue_tracker. Stores both engine-computed and triager-final composite priority, the seven dimension scores, and a triage recommendation.
     IssueTrackerGradeCreate:
       type: object
@@ -499,6 +507,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - issue_tracker_id
         - score_by_failure_condition
@@ -509,6 +523,8 @@ components:
         - triage_notes
         - signed_by
         - graded_at
+        - provisional
+        - missing_items
     IssueTrackerGradePatch:
       type: object
       description: Partial merge-patch fields for a IssueTrackerGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -599,3 +615,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

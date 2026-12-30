@@ -17,7 +17,9 @@ CREATE TABLE ottawa_knee_rule.ottawa_knee_rule_grade (
     decision VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (decision IN ('xray-indicated', 'xray-not-indicated', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_ottawa_knee_rule_grade_updated_at
@@ -45,3 +47,8 @@ COMMENT ON COLUMN ottawa_knee_rule.ottawa_knee_rule_grade.recommended_action IS
     'Recommended action: obtain a knee radiograph per local protocol when indicated, otherwise imaging is not required by the rule.';
 COMMENT ON COLUMN ottawa_knee_rule.ottawa_knee_rule_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN ottawa_knee_rule.ottawa_knee_rule_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN ottawa_knee_rule.ottawa_knee_rule_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::support::prelude::*;
 
 /// Model.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, sqlx::FromRow)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Model {
     /// Created at.
@@ -27,6 +27,10 @@ pub struct Model {
     pub license_expiry_date: Option<Date>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    pub provisional: bool,
+    /// Missing items.
+    pub missing_items: serde_json::Value,
 }
 /// United states marriage license application grades.
 pub type UnitedStatesMarriageLicenseApplicationGrades = Model;

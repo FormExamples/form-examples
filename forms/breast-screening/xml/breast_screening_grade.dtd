@@ -1,4 +1,4 @@
-<!ELEMENT breast_screening_grade (id,created_at,updated_at,deleted_at?,breast_screening_id,eligibility_status,result_class,management_action,status,graded_at)>
+<!ELEMENT breast_screening_grade (id,created_at,updated_at,deleted_at?,breast_screening_id,eligibility_status,result_class,management_action,status,graded_at,provisional,missing_items)>
 <!ATTLIST breast_screening_grade xmlns CDATA #FIXED "https://formexamples.github.io/breast-screening/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT management_action (#PCDATA)>
 <!ELEMENT status (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

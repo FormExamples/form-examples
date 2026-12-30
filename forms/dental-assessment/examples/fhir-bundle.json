@@ -259,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Dental Assessment grading result",
-        "summary": "Dmft Score: 5; Decayed Count: 2; Missing Count: 2; Filled Count: 2; Severity Level: caries-free; Periodontal Risk: low"
+        "summary": "Dmft Score: 5; Decayed Count: 2; Missing Count: 2; Filled Count: 2; Severity Level: caries-free; Periodontal Risk: low; Provisional: True; Missing Items: Example Missing Items"
       }
     },
     {

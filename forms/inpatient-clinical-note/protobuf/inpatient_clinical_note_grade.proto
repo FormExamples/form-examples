@@ -126,4 +126,6 @@ message InpatientClinicalNoteGrade {
   InpatientClinicalNoteGradeEscalationDocumentedEnum escalation_documented = 23;  // VARCHAR(5)
   InpatientClinicalNoteGradeCommunicationDocumentedEnum communication_documented = 24;  // VARCHAR(5)
   string graded_at = 25;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 26;  // BOOLEAN
+  string missing_items = 27;  // JSONB — json
 }

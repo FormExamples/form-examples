@@ -18,6 +18,8 @@ pub struct Model {
     pub classification: String,
     pub graded_at: DateTimeWithTimeZone,
     pub corrected_calcium_calculator_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

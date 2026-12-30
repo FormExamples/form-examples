@@ -50,4 +50,6 @@ message BreastScreeningGrade {
   BreastScreeningGradeManagementActionEnum management_action = 8;  // VARCHAR(30)
   BreastScreeningGradeStatusEnum status = 9;  // VARCHAR(15)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

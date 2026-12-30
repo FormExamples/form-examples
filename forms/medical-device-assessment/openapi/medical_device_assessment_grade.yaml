@@ -379,6 +379,12 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -392,6 +398,8 @@ components:
         - regulatory_readiness
         - assessor_notes
         - graded_at
+        - provisional
+        - missing_items
       description: Medical device assessment grade.
     MedicalDeviceAssessmentGradeCreate:
       type: object
@@ -466,6 +474,12 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - medical_device_assessment_id
         - computed_device_class
@@ -477,6 +491,8 @@ components:
         - regulatory_readiness
         - assessor_notes
         - graded_at
+        - provisional
+        - missing_items
     MedicalDeviceAssessmentGradePatch:
       type: object
       description: Partial merge-patch fields for a MedicalDeviceAssessmentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -550,3 +566,9 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

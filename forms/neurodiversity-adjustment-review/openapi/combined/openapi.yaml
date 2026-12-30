@@ -884,6 +884,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -895,6 +902,8 @@ components:
       - recommendation
       - managerNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed four-axis grade for a neurodiversity reasonable-adjustments review: overall
         effectiveness, wellbeing risk, review completeness, and next-step urgency. Any adjustment reported
         as not-working, a dissatisfied worker, declining wellbeing, or an escalation drives the wellbeing-risk

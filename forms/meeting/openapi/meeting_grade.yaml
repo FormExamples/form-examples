@@ -386,6 +386,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -404,6 +410,8 @@ components:
         - notes
         - signed_by
         - graded_at
+        - provisional
+        - missing_items
       description: Computed and signed-off validation result for a meeting. One-to-one with meeting. Stores the derived counts and completion status from validateMeeting() plus the organiser sign-off.
     MeetingGradeCreate:
       type: object
@@ -485,6 +493,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - meeting_id
         - agenda_item_count
@@ -501,6 +515,8 @@ components:
         - notes
         - signed_by
         - graded_at
+        - provisional
+        - missing_items
     MeetingGradePatch:
       type: object
       description: Partial merge-patch fields for a MeetingGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -581,3 +597,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

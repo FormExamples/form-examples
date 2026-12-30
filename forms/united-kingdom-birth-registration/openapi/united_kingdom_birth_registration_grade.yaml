@@ -342,6 +342,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -349,6 +355,8 @@ components:
         - readiness_class
         - late_registration
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed completeness and validity classification for a United Kingdom Birth Registration application: readiness class (ready-to-submit/incomplete/needs-additional-evidence/out-of-scope), days from birth to registration, late-registration indicator, and count of missing items."
     UnitedKingdomBirthRegistrationGradeCreate:
       type: object
@@ -386,11 +394,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - united_kingdom_birth_registration_id
         - readiness_class
         - late_registration
         - graded_at
+        - provisional
+        - missing_items
     UnitedKingdomBirthRegistrationGradePatch:
       type: object
       description: Partial merge-patch fields for a UnitedKingdomBirthRegistrationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -427,3 +443,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

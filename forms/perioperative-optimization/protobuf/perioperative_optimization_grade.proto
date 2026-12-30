@@ -74,4 +74,6 @@ message PerioperativeOptimizationGrade {
   string signed_by_name = 26;  // VARCHAR(255) — max 255 chars
   string signed_at = 27;  // TIMESTAMPTZ — iso 8601
   string graded_at = 28;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 29;  // BOOLEAN
+  string missing_items = 30;  // JSONB — json
 }

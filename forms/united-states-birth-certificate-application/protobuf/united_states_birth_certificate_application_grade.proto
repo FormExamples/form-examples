@@ -28,4 +28,6 @@ message UnitedStatesBirthCertificateApplicationGrade {
   UnitedStatesBirthCertificateApplicationGradeStateRuleAppliedEnum state_rule_applied = 7;  // VARCHAR(20)
   double expected_fee_usd = 8;  // NUMERIC(8,2) — numeric(8,2)
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

@@ -25,6 +25,8 @@ pub struct Model {
     pub domain_overall_score: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
     pub assessment_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

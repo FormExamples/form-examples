@@ -15,6 +15,10 @@ pub struct Params {
     pub unintentional_count: i32,
     pub high_risk_unintentional_count: i32,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -23,7 +27,8 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO medication_reconciliation_grades (medication_reconciliation_id, \
             status, source_count, unintentional_count, high_risk_unintentional_count, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *",
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, \
+            COALESCE($7, FALSE), COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.medication_reconciliation_id)
         .bind(&self.status)
@@ -31,6 +36,8 @@ impl Params {
         .bind(self.unintentional_count)
         .bind(self.high_risk_unintentional_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -40,8 +47,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE medication_reconciliation_grades SET medication_reconciliation_id = \
             $2, status = $3, source_count = $4, unintentional_count = $5, \
-            high_risk_unintentional_count = $6, graded_at = $7, updated_at = now() WHERE \
-            id = $1 AND deleted_at IS NULL RETURNING *",
+            high_risk_unintentional_count = $6, graded_at = $7, provisional = \
+            COALESCE($8, provisional), missing_items = COALESCE($9, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.medication_reconciliation_id)
@@ -50,6 +58,8 @@ impl Params {
         .bind(self.unintentional_count)
         .bind(self.high_risk_unintentional_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

@@ -24,6 +24,8 @@ pub struct Model {
     pub fluid_status: String,
     pub graded_at: DateTimeWithTimeZone,
     pub fluid_balance_chart_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

@@ -27,6 +27,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub prophylaxis_recommendation: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -40,8 +44,9 @@ impl Params {
             heart_or_respiratory_failure_points, acute_mi_or_ischaemic_stroke_points, \
             acute_infection_or_rheumatological_points, obesity_points, \
             ongoing_hormonal_treatment_points, total_score, risk_band, \
-            prophylaxis_recommendation, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, \
-            $9, $10, $11, $12, $13, $14, $15, $16) RETURNING *",
+            prophylaxis_recommendation, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, \
+            COALESCE($17, FALSE), COALESCE($18, '[]')) RETURNING *",
         )
         .bind(self.padua_venous_thromboembolism_risk_assessment_id)
         .bind(self.active_cancer_points)
@@ -59,6 +64,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.prophylaxis_recommendation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -74,8 +81,9 @@ impl Params {
             acute_mi_or_ischaemic_stroke_points = $10, \
             acute_infection_or_rheumatological_points = $11, obesity_points = $12, \
             ongoing_hormonal_treatment_points = $13, total_score = $14, risk_band = $15, \
-            prophylaxis_recommendation = $16, graded_at = $17, updated_at = now() WHERE \
-            id = $1 AND deleted_at IS NULL RETURNING *",
+            prophylaxis_recommendation = $16, graded_at = $17, provisional = \
+            COALESCE($18, provisional), missing_items = COALESCE($19, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.padua_venous_thromboembolism_risk_assessment_id)
@@ -94,6 +102,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.prophylaxis_recommendation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

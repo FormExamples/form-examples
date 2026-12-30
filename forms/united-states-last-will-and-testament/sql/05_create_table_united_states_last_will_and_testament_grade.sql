@@ -20,7 +20,9 @@ CREATE TABLE united_states_last_will_and_testament.united_states_last_will_and_t
     self_proved VARCHAR(3) NOT NULL DEFAULT '' CHECK (self_proved IN ('yes', 'no', '')),
     federal_estate_tax_exposure VARCHAR(3) NOT NULL DEFAULT '' CHECK (federal_estate_tax_exposure IN ('yes', 'no', '')),
     state_rule_source VARCHAR(20) NOT NULL DEFAULT '' CHECK (state_rule_source IN ('state-table', 'uniform-default', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 
@@ -57,3 +59,8 @@ COMMENT ON COLUMN united_states_last_will_and_testament.united_states_last_will_
     'Where the state rule came from: state-table or uniform-default.';
 COMMENT ON COLUMN united_states_last_will_and_testament.united_states_last_will_and_testament_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_last_will_and_testament.united_states_last_will_and_testament_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_last_will_and_testament.united_states_last_will_and_testament_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

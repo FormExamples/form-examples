@@ -30,4 +30,6 @@ message Cha2ds2VascGrade {
   double annual_stroke_risk_percent = 15;  // NUMERIC(4,1) — numeric(4,1)
   string anticoagulation_recommendation = 16;  // TEXT
   string graded_at = 17;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 18;  // BOOLEAN
+  string missing_items = 19;  // JSONB — json
 }

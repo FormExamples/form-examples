@@ -34,4 +34,6 @@ message UnitedKingdomCouncilTaxDiscountApplicationGrade {
   int32 counted_adults = 7;  // INTEGER
   UnitedKingdomCouncilTaxDiscountApplicationGradeIndicativeOutcomeEnum indicative_outcome = 8;  // VARCHAR(30)
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

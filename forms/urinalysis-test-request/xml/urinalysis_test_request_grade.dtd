@@ -1,4 +1,4 @@
-<!ELEMENT urinalysis_test_request_grade (id,created_at,updated_at,deleted_at?,urinalysis_test_request_id,appropriateness_score,appropriateness_band,preanalytical_band,fasting_or_specimen,completeness_percent,triage_tier,target_timeframe,recommendation,clinician_notes,signed_at,graded_at)>
+<!ELEMENT urinalysis_test_request_grade (id,created_at,updated_at,deleted_at?,urinalysis_test_request_id,appropriateness_score,appropriateness_band,preanalytical_band,fasting_or_specimen,completeness_percent,triage_tier,target_timeframe,recommendation,clinician_notes,signed_at,graded_at,provisional,missing_items)>
 <!ATTLIST urinalysis_test_request_grade xmlns CDATA #FIXED "https://formexamples.github.io/urinalysis-test-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -16,3 +16,5 @@
 <!ELEMENT clinician_notes (#PCDATA)>
 <!ELEMENT signed_at (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

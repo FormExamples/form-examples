@@ -45,4 +45,6 @@ message PaediatricEarlyWarningScoreGrade {
   PaediatricEarlyWarningScoreGradeConcernTriggerEnum concern_trigger = 17;  // VARCHAR(5)
   string monitoring_frequency = 18;  // TEXT
   string graded_at = 19;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 20;  // BOOLEAN
+  string missing_items = 21;  // JSONB — json
 }

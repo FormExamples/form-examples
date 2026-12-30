@@ -22,4 +22,6 @@ message Grade {
   GradeRiskCategoryEnum risk_category = 6;  // VARCHAR(20)
   double ten_year_risk_percent = 7;  // NUMERIC(4,1) — numeric(4,1)
   string graded_at = 8;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 9;  // BOOLEAN
+  string missing_items = 10;  // JSONB — json
 }

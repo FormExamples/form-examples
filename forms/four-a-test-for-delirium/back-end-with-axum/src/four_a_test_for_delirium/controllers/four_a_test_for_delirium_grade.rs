@@ -17,6 +17,10 @@ pub struct Params {
     pub total_score: Option<i32>,
     pub interpretation: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -24,8 +28,9 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO four_a_test_for_delirium_grades (four_a_test_for_delirium_id, \
-            item1_score, item2_score, item3_score, item4_score, total_score, interpretation, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
+            item1_score, item2_score, item3_score, item4_score, total_score, \
+            interpretation, graded_at, provisional, missing_items) VALUES ($1, $2, $3, \
+            $4, $5, $6, $7, $8, COALESCE($9, FALSE), COALESCE($10, '[]')) RETURNING *",
         )
         .bind(self.four_a_test_for_delirium_id)
         .bind(self.item1_score)
@@ -35,6 +40,8 @@ impl Params {
         .bind(self.total_score)
         .bind(&self.interpretation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -44,8 +51,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE four_a_test_for_delirium_grades SET four_a_test_for_delirium_id = $2, \
             item1_score = $3, item2_score = $4, item3_score = $5, item4_score = $6, \
-            total_score = $7, interpretation = $8, graded_at = $9, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            total_score = $7, interpretation = $8, graded_at = $9, provisional = \
+            COALESCE($10, provisional), missing_items = COALESCE($11, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.four_a_test_for_delirium_id)
@@ -56,6 +64,8 @@ impl Params {
         .bind(self.total_score)
         .bind(&self.interpretation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

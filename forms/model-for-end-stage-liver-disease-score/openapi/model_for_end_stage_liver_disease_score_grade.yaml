@@ -351,6 +351,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -358,6 +364,8 @@ components:
         - dialysis_rule_applied
         - mortality_band
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed MELD grading result: derived intermediate values, the integer MELD score (6-40 when computable), the mapped 3-month mortality band, and the estimated mortality percentage."
     ModelForEndStageLiverDiseaseScoreGradeCreate:
       type: object
@@ -404,11 +412,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - model_for_end_stage_liver_disease_score_id
         - dialysis_rule_applied
         - mortality_band
         - graded_at
+        - provisional
+        - missing_items
     ModelForEndStageLiverDiseaseScoreGradePatch:
       type: object
       description: Partial merge-patch fields for a ModelForEndStageLiverDiseaseScoreGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -454,3 +470,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

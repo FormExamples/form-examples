@@ -16,7 +16,9 @@ CREATE TABLE medical_renal_living_donor_request.medical_renal_living_donor_reque
     recommendation VARCHAR(20) NOT NULL DEFAULT '' CHECK (recommendation IN ('accept', 'query-referrer', 'reject', '')),
     clinician_notes VARCHAR(1000) NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_mrldr_grade_updated_at
@@ -58,3 +60,8 @@ COMMENT ON COLUMN medical_renal_living_donor_request.medical_renal_living_donor_
     'Timestamp of the vetting person''s electronic signature.';
 COMMENT ON COLUMN medical_renal_living_donor_request.medical_renal_living_donor_request_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN medical_renal_living_donor_request.medical_renal_living_donor_request_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN medical_renal_living_donor_request.medical_renal_living_donor_request_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

@@ -292,7 +292,9 @@ CREATE TABLE first_responder_assessment.grade (
         CHECK (overall_competency IN ('not-competent', 'developing', 'competent', 'expert', '')),
     overall_fitness VARCHAR(30) NOT NULL DEFAULT ''
         CHECK (overall_fitness IN ('fit-for-duty', 'fit-with-restrictions', 'temporarily-unfit', 'permanently-unfit', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -329,6 +331,11 @@ COMMENT ON COLUMN first_responder_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN first_responder_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN first_responder_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN first_responder_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_first_responder_assessment_grade.sql

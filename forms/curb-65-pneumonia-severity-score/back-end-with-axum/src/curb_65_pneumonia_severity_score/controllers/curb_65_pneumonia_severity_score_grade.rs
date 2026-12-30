@@ -22,6 +22,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub recommended_setting: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -31,8 +35,9 @@ impl Params {
             "INSERT INTO curb_65_pneumonia_severity_score_grades \
             (curb_65_pneumonia_severity_score_id, confusion_score, urea_score, \
             respiratory_rate_score, blood_pressure_score, age_score, total_score, \
-            score_variant, risk_band, recommended_setting, graded_at) VALUES ($1, $2, $3, $4, \
-            $5, $6, $7, $8, $9, $10, $11) RETURNING *",
+            score_variant, risk_band, recommended_setting, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
+            COALESCE($12, FALSE), COALESCE($13, '[]')) RETURNING *",
         )
         .bind(self.curb_65_pneumonia_severity_score_id)
         .bind(self.confusion_score)
@@ -45,6 +50,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.recommended_setting)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -56,8 +63,9 @@ impl Params {
             curb_65_pneumonia_severity_score_id = $2, confusion_score = $3, urea_score = \
             $4, respiratory_rate_score = $5, blood_pressure_score = $6, age_score = $7, \
             total_score = $8, score_variant = $9, risk_band = $10, recommended_setting = \
-            $11, graded_at = $12, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            $11, graded_at = $12, provisional = COALESCE($13, provisional), \
+            missing_items = COALESCE($14, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.curb_65_pneumonia_severity_score_id)
@@ -71,6 +79,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.recommended_setting)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

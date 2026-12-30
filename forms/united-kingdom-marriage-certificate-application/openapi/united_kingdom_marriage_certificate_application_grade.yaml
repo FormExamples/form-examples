@@ -342,6 +342,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -349,6 +355,8 @@ components:
         - validity_class
         - immigration_referral_indicated
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed completeness and validity-classification result for a United Kingdom marriage certificate application: class (ready-to-submit/incomplete/needs-evidence/ineligible), earliest and latest permitted ceremony dates, and whether an immigration referral is indicated."
     UnitedKingdomMarriageCertificateApplicationGradeCreate:
       type: object
@@ -386,11 +394,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - united_kingdom_marriage_certificate_application_id
         - validity_class
         - immigration_referral_indicated
         - graded_at
+        - provisional
+        - missing_items
     UnitedKingdomMarriageCertificateApplicationGradePatch:
       type: object
       description: Partial merge-patch fields for a UnitedKingdomMarriageCertificateApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -427,3 +443,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

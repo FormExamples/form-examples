@@ -15,4 +15,6 @@
 <assessor_notes>Example text.</assessor_notes>
 <signed_at>2026-04-09T10:00:00Z</signed_at>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </medical_device_assessment_grade>

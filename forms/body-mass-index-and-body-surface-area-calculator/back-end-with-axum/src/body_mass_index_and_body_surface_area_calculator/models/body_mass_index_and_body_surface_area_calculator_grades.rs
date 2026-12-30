@@ -20,6 +20,8 @@ pub struct Model {
     pub bsa_du_bois: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
     pub body_mass_index_and_body_surface_area_calculator_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

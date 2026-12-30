@@ -705,7 +705,9 @@ CREATE TABLE return_to_work.return_to_work_grade (
         CHECK (restriction_priority IN ('routine', 'standard', 'restricted', 'high-risk', '')),
     rule_count INTEGER NOT NULL DEFAULT 0 CHECK (rule_count >= 0),
     flag_count INTEGER NOT NULL DEFAULT 0 CHECK (flag_count >= 0),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_return_to_work_grade_updated_at
@@ -735,6 +737,11 @@ COMMENT ON COLUMN return_to_work.return_to_work_grade.flag_count IS
     'Total number of additional safety flags raised.';
 COMMENT ON COLUMN return_to_work.return_to_work_grade.graded_at IS
     'Timestamp when the grading was computed.';
+
+COMMENT ON COLUMN return_to_work.return_to_work_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN return_to_work.return_to_work_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 07_create_table_return_to_work_grade.sql

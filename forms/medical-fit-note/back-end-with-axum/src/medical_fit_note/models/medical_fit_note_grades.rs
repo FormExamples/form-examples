@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::support::prelude::*;
 
 /// Model.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, sqlx::FromRow)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Model {
     /// Created at.
@@ -29,6 +29,10 @@ pub struct Model {
     pub graded_at: DateTimeWithTimeZone,
     /// Medical fit note ID.
     pub medical_fit_note_id: Uuid,
+    /// Provisional.
+    pub provisional: bool,
+    /// Missing items.
+    pub missing_items: serde_json::Value,
 }
 /// Medical fit note grades.
 pub type MedicalFitNoteGrades = Model;

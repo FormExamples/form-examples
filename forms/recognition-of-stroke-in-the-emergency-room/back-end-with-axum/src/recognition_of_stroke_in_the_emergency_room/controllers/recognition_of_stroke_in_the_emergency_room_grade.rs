@@ -14,6 +14,10 @@ pub struct Params {
     pub stroke_likely: String,
     pub glucose_excluded: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -21,14 +25,18 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO recognition_of_stroke_in_the_emergency_room_grades \
-            (recognition_of_stroke_in_the_emergency_room_id, rosier_score, stroke_likely, \
-            glucose_excluded, graded_at) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+            (recognition_of_stroke_in_the_emergency_room_id, rosier_score, \
+            stroke_likely, glucose_excluded, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, '[]')) \
+            RETURNING *",
         )
         .bind(self.recognition_of_stroke_in_the_emergency_room_id)
         .bind(self.rosier_score)
         .bind(&self.stroke_likely)
         .bind(&self.glucose_excluded)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -38,8 +46,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE recognition_of_stroke_in_the_emergency_room_grades SET \
             recognition_of_stroke_in_the_emergency_room_id = $2, rosier_score = $3, \
-            stroke_likely = $4, glucose_excluded = $5, graded_at = $6, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            stroke_likely = $4, glucose_excluded = $5, graded_at = $6, provisional = \
+            COALESCE($7, provisional), missing_items = COALESCE($8, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.recognition_of_stroke_in_the_emergency_room_id)
@@ -47,6 +56,8 @@ impl Params {
         .bind(&self.stroke_likely)
         .bind(&self.glucose_excluded)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

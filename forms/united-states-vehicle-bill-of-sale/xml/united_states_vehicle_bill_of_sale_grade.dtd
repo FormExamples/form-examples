@@ -1,4 +1,4 @@
-<!ELEMENT united_states_vehicle_bill_of_sale_grade (id,created_at,updated_at,deleted_at?,united_states_vehicle_bill_of_sale_id,completeness_class,odometer_disclosure_exempt,state_rule_known,graded_at)>
+<!ELEMENT united_states_vehicle_bill_of_sale_grade (id,created_at,updated_at,deleted_at?,united_states_vehicle_bill_of_sale_id,completeness_class,odometer_disclosure_exempt,state_rule_known,graded_at,provisional,missing_items)>
 <!ATTLIST united_states_vehicle_bill_of_sale_grade xmlns CDATA #FIXED "https://formexamples.github.io/united-states-vehicle-bill-of-sale/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -9,3 +9,5 @@
 <!ELEMENT odometer_disclosure_exempt (#PCDATA)>
 <!ELEMENT state_rule_known (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

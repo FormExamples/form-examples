@@ -10,4 +10,6 @@
 <fourteen_day_event_risk_percent>50.0</fourteen_day_event_risk_percent>
 <management></management>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </timi_risk_score_for_acute_coronary_syndrome_grade>

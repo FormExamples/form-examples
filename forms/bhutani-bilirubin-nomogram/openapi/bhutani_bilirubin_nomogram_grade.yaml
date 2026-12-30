@@ -360,6 +360,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -367,6 +373,8 @@ components:
         - above_phototherapy_threshold
         - above_exchange_threshold
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed Bhutani bilirubin nomogram classification result (1:1): percentile risk zone, mirrored percentile band, interpolated gestation-specific phototherapy and exchange thresholds, and the yes/no above-threshold signals."
     BhutaniBilirubinNomogramGradeCreate:
       type: object
@@ -422,11 +430,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - bhutani_bilirubin_nomogram_id
         - above_phototherapy_threshold
         - above_exchange_threshold
         - graded_at
+        - provisional
+        - missing_items
     BhutaniBilirubinNomogramGradePatch:
       type: object
       description: Partial merge-patch fields for a BhutaniBilirubinNomogramGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -481,3 +497,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

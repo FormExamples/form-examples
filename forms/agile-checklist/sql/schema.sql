@@ -422,7 +422,9 @@ CREATE TABLE agile_checklist.agile_checklist_grade (
     top_action_3 VARCHAR(500) NOT NULL DEFAULT '',
     coach_notes TEXT NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_agile_checklist_grade_updated_at
@@ -484,6 +486,11 @@ COMMENT ON COLUMN agile_checklist.agile_checklist_grade.signed_at IS
     'Timestamp of electronic sign-off.';
 COMMENT ON COLUMN agile_checklist.agile_checklist_grade.graded_at IS
     'Timestamp the engine last computed this result.';
+
+COMMENT ON COLUMN agile_checklist.agile_checklist_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN agile_checklist.agile_checklist_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 04_create_table_agile_checklist_grade.sql

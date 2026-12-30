@@ -369,7 +369,9 @@ CREATE TABLE united_states_divorce_petition.united_states_divorce_petition_grade
     state_rule_known VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (state_rule_known IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_states_divorce_petition_grade_updated_at
@@ -399,6 +401,11 @@ COMMENT ON COLUMN united_states_divorce_petition.united_states_divorce_petition_
     'Whether the filing state is in the engine rule table (yes/no); unknown states use the default rule.';
 COMMENT ON COLUMN united_states_divorce_petition.united_states_divorce_petition_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_divorce_petition.united_states_divorce_petition_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_divorce_petition.united_states_divorce_petition_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_united_states_divorce_petition_grade.sql

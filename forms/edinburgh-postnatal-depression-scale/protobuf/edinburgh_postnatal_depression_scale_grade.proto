@@ -29,4 +29,6 @@ message EdinburghPostnatalDepressionScaleGrade {
   int32 item_10_score = 8;  // INT
   EdinburghPostnatalDepressionScaleGradeSelfHarmFlagEnum self_harm_flag = 9;  // VARCHAR(3)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

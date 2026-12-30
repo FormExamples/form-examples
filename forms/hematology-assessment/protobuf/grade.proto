@@ -35,4 +35,6 @@ message Grade {
   GradeAbnormalityLevelOverrideEnum abnormality_level_override = 8;  // TEXT
   string override_reason = 9;  // TEXT
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

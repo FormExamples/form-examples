@@ -579,7 +579,9 @@ CREATE TABLE hernia_diagnostic_evaluation.hernia_diagnostic_evaluation_grade (
     clinician_notes TEXT NOT NULL DEFAULT '',
     signed_by_name VARCHAR(255) NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_hernia_diagnostic_evaluation_grade_updated_at
@@ -625,6 +627,11 @@ COMMENT ON COLUMN hernia_diagnostic_evaluation.hernia_diagnostic_evaluation_grad
     'Timestamp of the clinician electronic signature.';
 COMMENT ON COLUMN hernia_diagnostic_evaluation.hernia_diagnostic_evaluation_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN hernia_diagnostic_evaluation.hernia_diagnostic_evaluation_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN hernia_diagnostic_evaluation.hernia_diagnostic_evaluation_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_hernia_diagnostic_evaluation_grade.sql

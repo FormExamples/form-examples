@@ -21,4 +21,6 @@ message ParklandFormulaForBurnsGrade {
   double urine_output_target_min_ml_h = 13;  // NUMERIC(8,2) — numeric(8,2)
   double urine_output_target_max_ml_h = 14;  // NUMERIC(8,2) — numeric(8,2)
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

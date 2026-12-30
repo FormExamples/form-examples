@@ -373,6 +373,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -385,6 +391,8 @@ components:
         - recommendation
         - clinician_notes
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed four-axis grading result: appropriateness (NICE CG146 / NOGG / FRAX, 1-9), radiation safety, request completeness, and triage priority."
     DexaBoneDensityTestRequestGradeCreate:
       type: object
@@ -453,6 +461,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - dexa_bone_density_test_request_id
         - appropriateness_band
@@ -463,6 +477,8 @@ components:
         - recommendation
         - clinician_notes
         - graded_at
+        - provisional
+        - missing_items
     DexaBoneDensityTestRequestGradePatch:
       type: object
       description: Partial merge-patch fields for a DexaBoneDensityTestRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -530,3 +546,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

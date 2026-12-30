@@ -23,4 +23,6 @@ message Grade {
   GradeControlLevelEnum control_level = 6;  // TEXT
   int32 control_score = 7;  // INTEGER
   string graded_at = 8;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 9;  // BOOLEAN
+  string missing_items = 10;  // JSONB — json
 }

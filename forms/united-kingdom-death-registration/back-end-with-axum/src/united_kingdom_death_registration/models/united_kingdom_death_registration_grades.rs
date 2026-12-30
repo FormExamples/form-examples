@@ -6,7 +6,7 @@ use crate::support::prelude::*;
 
 /// One row.
 #[allow(missing_docs)]
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, sqlx::FromRow)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Model {
     pub created_at: DateTimeWithTimeZone,
@@ -20,6 +20,8 @@ pub struct Model {
     pub deadline_status: String,
     pub days_since_confirmation: Option<i32>,
     pub informant_qualified: String,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

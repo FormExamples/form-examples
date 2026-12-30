@@ -418,7 +418,9 @@ CREATE TABLE medical_certificate_of_cause_of_death.medical_certificate_of_cause_
     coroner_referral_indicated VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (coroner_referral_indicated IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_medical_certificate_of_cause_of_death_grade_updated_at
@@ -446,6 +448,11 @@ COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_c
     'Whether a coroner-referral criterion is indicated (yes/no).';
 COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_cause_of_death_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_cause_of_death_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_cause_of_death_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_medical_certificate_of_cause_of_death_grade.sql

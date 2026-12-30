@@ -25,6 +25,10 @@ pub struct Params {
     pub coach_notes: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -34,8 +38,9 @@ impl Params {
             "INSERT INTO agile_principles_assessment_grades \
             (agile_principles_assessment_id, answered_count, mean_score, \
             weighted_mean_score, weights_customised, maturity, top_action_1, \
-            top_action_2, top_action_3, coach_notes, signed_at, graded_at) VALUES ($1, \
-            $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING *",
+            top_action_2, top_action_3, coach_notes, signed_at, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            COALESCE($13, FALSE), COALESCE($14, '[]')) RETURNING *",
         )
         .bind(self.agile_principles_assessment_id)
         .bind(self.answered_count)
@@ -49,6 +54,8 @@ impl Params {
         .bind(&self.coach_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -60,7 +67,9 @@ impl Params {
             = $2, answered_count = $3, mean_score = $4, weighted_mean_score = $5, \
             weights_customised = $6, maturity = $7, top_action_1 = $8, top_action_2 = \
             $9, top_action_3 = $10, coach_notes = $11, signed_at = $12, graded_at = $13, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($14, provisional), missing_items = COALESCE($15, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.agile_principles_assessment_id)
@@ -75,6 +84,8 @@ impl Params {
         .bind(&self.coach_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

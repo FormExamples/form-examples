@@ -429,7 +429,9 @@ CREATE TABLE united_states_vehicle_title_and_registration_application.vehicle_ti
     brand_or_lien_issue VARCHAR(5) NOT NULL DEFAULT '' CHECK (brand_or_lien_issue IN ('yes', 'no', '')),
     outstanding_item_count INTEGER NOT NULL DEFAULT 0 CHECK (outstanding_item_count >= 0),
     state_rule_known VARCHAR(5) NOT NULL DEFAULT '' CHECK (state_rule_known IN ('yes', 'no', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE INDEX vehicle_title_application_grade_class_idx
@@ -466,6 +468,11 @@ COMMENT ON COLUMN united_states_vehicle_title_and_registration_application.vehic
     'Whether the state is in the encoded rule table (no means the uniform default applied).';
 COMMENT ON COLUMN united_states_vehicle_title_and_registration_application.vehicle_title_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_vehicle_title_and_registration_application.vehicle_title_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_vehicle_title_and_registration_application.vehicle_title_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_vehicle_title_application_grade.sql

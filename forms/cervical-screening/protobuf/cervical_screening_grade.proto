@@ -45,4 +45,6 @@ message CervicalScreeningGrade {
   CervicalScreeningGradeManagementActionEnum management_action = 7;  // VARCHAR(30)
   CervicalScreeningGradeStatusEnum status = 8;  // VARCHAR(15)
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

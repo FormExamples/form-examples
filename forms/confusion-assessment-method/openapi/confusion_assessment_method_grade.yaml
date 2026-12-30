@@ -353,6 +353,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -361,6 +367,8 @@ components:
         - positive_features
         - motoric_subtype
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed CAM classification result (1:1): boolean delirium status, derived classification (present / absent / unable-to-assess), the positive-feature set, and the motoric subtype. Status result with no numeric total."
     ConfusionAssessmentMethodGradeCreate:
       type: object
@@ -409,12 +417,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - confusion_assessment_method_id
         - classification
         - positive_features
         - motoric_subtype
         - graded_at
+        - provisional
+        - missing_items
     ConfusionAssessmentMethodGradePatch:
       type: object
       description: Partial merge-patch fields for a ConfusionAssessmentMethodGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -462,3 +478,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

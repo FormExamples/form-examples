@@ -32,4 +32,6 @@ message Grade {
   double tug_time_seconds = 10;  // NUMERIC(5,1) — numeric(5,1)
   GradeTugRiskCategoryEnum tug_risk_category = 11;  // VARCHAR(20)
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

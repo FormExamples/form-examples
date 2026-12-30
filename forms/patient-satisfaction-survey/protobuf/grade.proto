@@ -30,4 +30,6 @@ message Grade {
   double domain_discharge_score = 13;  // NUMERIC(5,1) — numeric(5,1)
   double domain_overall_score = 14;  // NUMERIC(5,1) — numeric(5,1)
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

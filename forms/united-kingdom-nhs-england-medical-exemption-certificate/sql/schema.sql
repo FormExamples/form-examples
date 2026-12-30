@@ -554,7 +554,9 @@ CREATE TABLE united_kingdom_nhs_england_medical_exemption_certificate.grade (
     valid_until DATE,
     validity_years INTEGER NOT NULL DEFAULT 5 CHECK (validity_years BETWEEN 0 AND 10),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -592,6 +594,11 @@ COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.grade
     'Number of years the certificate is valid for (NHSBSA default: 5).';
 COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.grade.graded_at IS
     'Timestamp the grade was last (re-)computed.';
+
+COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 07_create_table_grade.sql

@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,risk_level,total_risk_score,cancer_genetics_score,cardiovascular_genetics_score,neurogenetics_score,reproductive_genetics_score,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,risk_level,total_risk_score,cancer_genetics_score,cardiovascular_genetics_score,neurogenetics_score,reproductive_genetics_score,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/genetic-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -12,3 +12,5 @@
 <!ELEMENT neurogenetics_score (#PCDATA)>
 <!ELEMENT reproductive_genetics_score (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

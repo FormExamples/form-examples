@@ -29,7 +29,9 @@ CREATE TABLE mental_health_act_assessment.mental_health_act_assessment_grade (
     urgency VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (urgency IN ('routine', 'urgent', 'emergency', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_mental_health_act_assessment_grade_updated_at
@@ -57,3 +59,8 @@ COMMENT ON COLUMN mental_health_act_assessment.mental_health_act_assessment_grad
     'Urgency classification: routine, urgent, or emergency.';
 COMMENT ON COLUMN mental_health_act_assessment.mental_health_act_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN mental_health_act_assessment.mental_health_act_assessment_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN mental_health_act_assessment.mental_health_act_assessment_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

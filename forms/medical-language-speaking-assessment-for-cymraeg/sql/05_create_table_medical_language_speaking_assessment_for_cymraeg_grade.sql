@@ -8,7 +8,9 @@ CREATE TABLE medical_language_speaking_assessment_for_cymraeg.grade (
     result_category VARCHAR(100) NOT NULL DEFAULT '',
     result_score NUMERIC,
     result_notes TEXT NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -31,3 +33,8 @@ COMMENT ON COLUMN medical_language_speaking_assessment_for_cymraeg.grade.updated
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN medical_language_speaking_assessment_for_cymraeg.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN medical_language_speaking_assessment_for_cymraeg.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN medical_language_speaking_assessment_for_cymraeg.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

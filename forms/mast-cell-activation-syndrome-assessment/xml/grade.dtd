@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,total_symptom_score,dermatological_score,gastrointestinal_score,cardiovascular_score,respiratory_score,neurological_score,organ_system_count,severity_level,trigger_count,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,total_symptom_score,dermatological_score,gastrointestinal_score,cardiovascular_score,respiratory_score,neurological_score,organ_system_count,severity_level,trigger_count,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/mast-cell-activation-syndrome-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -15,3 +15,5 @@
 <!ELEMENT severity_level (#PCDATA)>
 <!ELEMENT trigger_count (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

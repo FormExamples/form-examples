@@ -42,6 +42,12 @@ pub struct Params {
     pub signed_at: Option<DateTimeWithTimeZone>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -51,8 +57,9 @@ impl Params {
             "INSERT INTO grades (pre_operative_assessment_by_patient_id, \
             computed_asa_grade, final_asa_grade, asa_emergency_suffix, override_reason, \
             mallampati_class, rcri_score, stopbang_score, frailty_scale, composite_risk, \
-            recommendation, clinician_notes, signed_at, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING *",
+            recommendation, clinician_notes, signed_at, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            $13, $14, COALESCE($15, FALSE), COALESCE($16, '[]')) RETURNING *",
         )
         .bind(self.pre_operative_assessment_by_patient_id)
         .bind(&self.computed_asa_grade)
@@ -68,6 +75,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -79,8 +88,9 @@ impl Params {
             computed_asa_grade = $3, final_asa_grade = $4, asa_emergency_suffix = $5, \
             override_reason = $6, mallampati_class = $7, rcri_score = $8, stopbang_score \
             = $9, frailty_scale = $10, composite_risk = $11, recommendation = $12, \
-            clinician_notes = $13, signed_at = $14, graded_at = $15, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            clinician_notes = $13, signed_at = $14, graded_at = $15, provisional = \
+            COALESCE($16, provisional), missing_items = COALESCE($17, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.pre_operative_assessment_by_patient_id)
@@ -97,6 +107,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

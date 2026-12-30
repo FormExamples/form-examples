@@ -1,4 +1,4 @@
-<!ELEMENT medical_fit_note_grade (id,created_at,updated_at,deleted_at?,medical_fit_note_id,outcome,approval_status,duration_days,adjustment_count,graded_at)>
+<!ELEMENT medical_fit_note_grade (id,created_at,updated_at,deleted_at?,medical_fit_note_id,outcome,approval_status,duration_days,adjustment_count,graded_at,provisional,missing_items)>
 <!ATTLIST medical_fit_note_grade xmlns CDATA #FIXED "https://formexamples.github.io/medical-fit-note/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT duration_days (#PCDATA)>
 <!ELEMENT adjustment_count (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

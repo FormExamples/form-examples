@@ -19,7 +19,9 @@ CREATE TABLE cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade (
     interpretation VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (interpretation IN ('negative', 'low', 'positive', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_cage_alcohol_questionnaire_grade_updated_at
@@ -53,3 +55,8 @@ COMMENT ON COLUMN cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade.in
     'Derived interpretation: negative (total 0), low (total 1), or positive (total >= 2). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

@@ -12,4 +12,6 @@
 <above_phototherapy_threshold>yes</above_phototherapy_threshold>
 <above_exchange_threshold>yes</above_exchange_threshold>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </bhutani_bilirubin_nomogram_grade>

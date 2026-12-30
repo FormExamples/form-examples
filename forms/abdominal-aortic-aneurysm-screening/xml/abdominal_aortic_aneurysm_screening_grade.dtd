@@ -1,4 +1,4 @@
-<!ELEMENT abdominal_aortic_aneurysm_screening_grade (id,created_at,updated_at,deleted_at?,abdominal_aortic_aneurysm_screening_id,category,surveillance_band,recommended_action,growth_cm,graded_at)>
+<!ELEMENT abdominal_aortic_aneurysm_screening_grade (id,created_at,updated_at,deleted_at?,abdominal_aortic_aneurysm_screening_id,category,surveillance_band,recommended_action,growth_cm,graded_at,provisional,missing_items)>
 <!ATTLIST abdominal_aortic_aneurysm_screening_grade xmlns CDATA #FIXED "https://formexamples.github.io/abdominal-aortic-aneurysm-screening/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT recommended_action (#PCDATA)>
 <!ELEMENT growth_cm (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

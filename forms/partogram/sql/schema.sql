@@ -430,7 +430,9 @@ CREATE TABLE partogram.partogram_grade (
         CHECK (progress_status IN ('normal', 'alertLineCrossed', 'actionLineCrossed', '')),
     latest_dilatation_cm NUMERIC(3,1)
         CHECK (latest_dilatation_cm IS NULL OR latest_dilatation_cm BETWEEN 0 AND 10),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_partogram_grade_updated_at
@@ -456,6 +458,11 @@ COMMENT ON COLUMN partogram.partogram_grade.latest_dilatation_cm IS
     'Latest observed cervical dilatation in centimetres (0-10) that the engine plotted against the reference lines.';
 COMMENT ON COLUMN partogram.partogram_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN partogram.partogram_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN partogram.partogram_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 06_create_table_partogram_grade.sql

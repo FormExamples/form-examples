@@ -25,6 +25,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub anticoagulation_recommendation: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -33,9 +37,11 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO cha2ds2_vasc_grades (cha2ds2_vasc_id, \
             congestive_heart_failure_points, hypertension_points, age_points, \
-            diabetes_points, stroke_points, vascular_disease_points, sex_points, total_score, \
-            risk_band, annual_stroke_risk_percent, anticoagulation_recommendation, graded_at) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING *",
+            diabetes_points, stroke_points, vascular_disease_points, sex_points, \
+            total_score, risk_band, annual_stroke_risk_percent, \
+            anticoagulation_recommendation, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, \
+            COALESCE($14, FALSE), COALESCE($15, '[]')) RETURNING *",
         )
         .bind(self.cha2ds2_vasc_id)
         .bind(self.congestive_heart_failure_points)
@@ -50,6 +56,8 @@ impl Params {
         .bind(self.annual_stroke_risk_percent)
         .bind(&self.anticoagulation_recommendation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -62,8 +70,9 @@ impl Params {
             $5, diabetes_points = $6, stroke_points = $7, vascular_disease_points = $8, \
             sex_points = $9, total_score = $10, risk_band = $11, \
             annual_stroke_risk_percent = $12, anticoagulation_recommendation = $13, \
-            graded_at = $14, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $14, provisional = COALESCE($15, provisional), missing_items = \
+            COALESCE($16, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.cha2ds2_vasc_id)
@@ -79,6 +88,8 @@ impl Params {
         .bind(self.annual_stroke_risk_percent)
         .bind(&self.anticoagulation_recommendation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

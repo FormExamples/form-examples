@@ -15,6 +15,10 @@ pub struct Params {
     #[validate(range(min = -99.9, max = 99.9))]
     pub latest_dilatation_cm: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -22,12 +26,15 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO partogram_grades (partogram_id, progress_status, \
-            latest_dilatation_cm, graded_at) VALUES ($1, $2, $3, $4) RETURNING *",
+            latest_dilatation_cm, graded_at, provisional, missing_items) VALUES ($1, $2, \
+            $3, $4, COALESCE($5, FALSE), COALESCE($6, '[]')) RETURNING *",
         )
         .bind(self.partogram_id)
         .bind(&self.progress_status)
         .bind(self.latest_dilatation_cm)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -36,14 +43,17 @@ impl Params {
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
             "UPDATE partogram_grades SET partogram_id = $2, progress_status = $3, \
-            latest_dilatation_cm = $4, graded_at = $5, updated_at = now() WHERE id = $1 \
-            AND deleted_at IS NULL RETURNING *",
+            latest_dilatation_cm = $4, graded_at = $5, provisional = COALESCE($6, \
+            provisional), missing_items = COALESCE($7, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.partogram_id)
         .bind(&self.progress_status)
         .bind(self.latest_dilatation_cm)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

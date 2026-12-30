@@ -399,7 +399,9 @@ CREATE TABLE zarit_burden_interview.zarit_burden_interview_grade (
         CHECK (burden_band IN ('little-or-none', 'mild-to-moderate', 'moderate-to-severe', 'severe', 'lower', 'high', '')),
     short_form_score INT,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_zarit_burden_interview_grade_updated_at
@@ -429,6 +431,11 @@ COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade.short_form
     'Summed rating over the 12-item short-form subset (items 1,2,3,6,9,10,11,12,17,20,21,22); 0-48 when complete, or NULL when not computed.';
 COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_zarit_burden_interview_grade.sql

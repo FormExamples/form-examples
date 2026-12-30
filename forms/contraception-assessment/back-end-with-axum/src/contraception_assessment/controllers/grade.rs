@@ -23,6 +23,10 @@ pub struct Params {
     pub ukmec_condom_female: Option<i32>,
     pub ukmec_diaphragm: Option<i32>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -32,8 +36,9 @@ impl Params {
             "INSERT INTO grades (assessment_id, overall_highest_ukmec_category, \
             ukmec_cocp, ukmec_pop, ukmec_patch, ukmec_ring, ukmec_injection, \
             ukmec_implant, ukmec_cu_iud, ukmec_lng_ius, ukmec_condom_male, \
-            ukmec_condom_female, ukmec_diaphragm, graded_at) VALUES ($1, $2, $3, $4, $5, \
-            $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING *",
+            ukmec_condom_female, ukmec_diaphragm, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, \
+            COALESCE($15, FALSE), COALESCE($16, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.overall_highest_ukmec_category)
@@ -49,6 +54,8 @@ impl Params {
         .bind(self.ukmec_condom_female)
         .bind(self.ukmec_diaphragm)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -60,8 +67,9 @@ impl Params {
             ukmec_cocp = $4, ukmec_pop = $5, ukmec_patch = $6, ukmec_ring = $7, \
             ukmec_injection = $8, ukmec_implant = $9, ukmec_cu_iud = $10, ukmec_lng_ius \
             = $11, ukmec_condom_male = $12, ukmec_condom_female = $13, ukmec_diaphragm = \
-            $14, graded_at = $15, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            $14, graded_at = $15, provisional = COALESCE($16, provisional), \
+            missing_items = COALESCE($17, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -78,6 +86,8 @@ impl Params {
         .bind(self.ukmec_condom_female)
         .bind(self.ukmec_diaphragm)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

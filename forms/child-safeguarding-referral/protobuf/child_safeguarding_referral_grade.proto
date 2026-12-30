@@ -29,4 +29,6 @@ message ChildSafeguardingReferralGrade {
   ChildSafeguardingReferralGradeUrgencyEnum urgency = 7;  // VARCHAR(15)
   int32 completeness_percent = 8;  // INTEGER
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

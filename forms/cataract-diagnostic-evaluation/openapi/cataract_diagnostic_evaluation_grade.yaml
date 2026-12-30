@@ -371,6 +371,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine computed this grading result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -383,6 +389,8 @@ components:
         - clinician_notes
         - signed_by_name
         - graded_at
+        - provisional
+        - missing_items
       description: Computed and signed-off grading result for one cataract diagnostic evaluation. Stores both the engine-computed values and the clinician-final values with an override reason.
     CataractDiagnosticEvaluationGradeCreate:
       type: object
@@ -449,6 +457,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine computed this grading result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - cataract_diagnostic_evaluation_id
         - computed_locs_iii_severity_right
@@ -459,6 +473,8 @@ components:
         - clinician_notes
         - signed_by_name
         - graded_at
+        - provisional
+        - missing_items
     CataractDiagnosticEvaluationGradePatch:
       type: object
       description: Partial merge-patch fields for a CataractDiagnosticEvaluationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -524,3 +540,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine computed this grading result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

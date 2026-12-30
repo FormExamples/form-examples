@@ -2589,6 +2589,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2601,6 +2608,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed four-axis grading result: appropriateness (indication match / NICE UTI, 1-9),
         preanalytical specimen suitability, request completeness, and triage priority.'
     UrinalysisTestRequestGradeCreate:
@@ -2683,6 +2692,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - urinalysisTestRequestId
       - appropriatenessBand
@@ -2693,6 +2709,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
     UrinalysisTestRequestGradeFlag:
       type: object
       properties:
@@ -2927,6 +2945,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     UrinalysisTestRequestGradeRule:
       type: object
       properties:

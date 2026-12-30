@@ -23,6 +23,10 @@ pub struct Params {
     pub clinician_notes: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -33,8 +37,9 @@ impl Params {
             (holter_monitor_test_result_id, result_classification, abnormality_severity, \
             reporting_category, report_completeness_percent, follow_up_urgency, \
             target_timeframe, recommended_action, recommendation, clinician_notes, \
-            signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
-            $12) RETURNING *",
+            signed_at, graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, \
+            $5, $6, $7, $8, $9, $10, $11, $12, COALESCE($13, FALSE), COALESCE($14, \
+            '[]')) RETURNING *",
         )
         .bind(self.holter_monitor_test_result_id)
         .bind(&self.result_classification)
@@ -48,6 +53,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -59,8 +66,9 @@ impl Params {
             $2, result_classification = $3, abnormality_severity = $4, \
             reporting_category = $5, report_completeness_percent = $6, follow_up_urgency \
             = $7, target_timeframe = $8, recommended_action = $9, recommendation = $10, \
-            clinician_notes = $11, signed_at = $12, graded_at = $13, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            clinician_notes = $11, signed_at = $12, graded_at = $13, provisional = \
+            COALESCE($14, provisional), missing_items = COALESCE($15, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.holter_monitor_test_result_id)
@@ -75,6 +83,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

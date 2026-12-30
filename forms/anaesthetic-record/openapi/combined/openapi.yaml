@@ -3358,6 +3358,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -3365,6 +3372,8 @@ components:
       - status
       - completenessPercent
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed completeness grading result for an anaesthetic record: overall status and
         completeness percent.'
     AnaestheticRecordGradeCreate:
@@ -3392,11 +3401,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - anaestheticRecordId
       - status
       - completenessPercent
       - gradedAt
+      - provisional
+      - missingItems
     AnaestheticRecordGradeFlag:
       type: object
       properties:
@@ -3579,6 +3597,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     AnaestheticRecordGradeRule:
       type: object
       properties:

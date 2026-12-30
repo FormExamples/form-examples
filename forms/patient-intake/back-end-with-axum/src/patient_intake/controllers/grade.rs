@@ -20,19 +20,28 @@ pub struct Params {
     pub risk_factor_count: i32,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO grades (assessment_id, risk_level, risk_factor_count, graded_at) \
-            VALUES ($1, $2, $3, $4) RETURNING *",
+            "INSERT INTO grades (assessment_id, risk_level, risk_factor_count, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, COALESCE($5, FALSE), \
+            COALESCE($6, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(&self.risk_level)
         .bind(self.risk_factor_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -41,14 +50,17 @@ impl Params {
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, risk_level = $3, risk_factor_count = \
-            $4, graded_at = $5, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            $4, graded_at = $5, provisional = COALESCE($6, provisional), missing_items = \
+            COALESCE($7, missing_items), updated_at = now() WHERE id = $1 AND deleted_at \
+            IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
         .bind(&self.risk_level)
         .bind(self.risk_factor_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

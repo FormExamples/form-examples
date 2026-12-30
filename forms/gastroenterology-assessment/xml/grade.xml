@@ -10,4 +10,6 @@
 <red_flag_count>2</red_flag_count>
 <urgent_referral_recommended>true</urgent_referral_recommended>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

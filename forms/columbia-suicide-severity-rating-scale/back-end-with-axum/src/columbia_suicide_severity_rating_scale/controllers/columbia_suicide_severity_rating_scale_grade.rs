@@ -20,6 +20,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub management_recommendation: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -29,7 +33,8 @@ impl Params {
             "INSERT INTO columbia_suicide_severity_rating_scale_grades \
             (columbia_suicide_severity_rating_scale_id, ideation_level, any_behaviour, \
             recent_behaviour, risk_tier, positive_features, management_recommendation, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, \
+            $8, COALESCE($9, FALSE), COALESCE($10, '[]')) RETURNING *",
         )
         .bind(self.columbia_suicide_severity_rating_scale_id)
         .bind(self.ideation_level)
@@ -39,6 +44,8 @@ impl Params {
         .bind(&self.positive_features)
         .bind(&self.management_recommendation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -49,8 +56,9 @@ impl Params {
             "UPDATE columbia_suicide_severity_rating_scale_grades SET \
             columbia_suicide_severity_rating_scale_id = $2, ideation_level = $3, \
             any_behaviour = $4, recent_behaviour = $5, risk_tier = $6, positive_features \
-            = $7, management_recommendation = $8, graded_at = $9, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            = $7, management_recommendation = $8, graded_at = $9, provisional = \
+            COALESCE($10, provisional), missing_items = COALESCE($11, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.columbia_suicide_severity_rating_scale_id)
@@ -61,6 +69,8 @@ impl Params {
         .bind(&self.positive_features)
         .bind(&self.management_recommendation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

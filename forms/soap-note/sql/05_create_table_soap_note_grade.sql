@@ -25,7 +25,9 @@ CREATE TABLE soap_note.soap_note_grade (
     plan_present VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (plan_present IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_soap_note_grade_updated_at
@@ -59,3 +61,8 @@ COMMENT ON COLUMN soap_note.soap_note_grade.plan_present IS
     'Whether the Plan section is present (yes/no).';
 COMMENT ON COLUMN soap_note.soap_note_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN soap_note.soap_note_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN soap_note.soap_note_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

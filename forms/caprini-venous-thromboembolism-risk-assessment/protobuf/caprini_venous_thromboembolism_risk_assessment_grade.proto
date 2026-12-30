@@ -23,4 +23,6 @@ message CapriniVenousThromboembolismRiskAssessmentGrade {
   CapriniVenousThromboembolismRiskAssessmentGradeRiskBandEnum risk_band = 7;  // VARCHAR(10)
   string prophylaxis_recommendation = 8;  // TEXT
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

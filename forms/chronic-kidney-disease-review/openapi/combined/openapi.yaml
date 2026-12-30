@@ -2251,12 +2251,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
       - chronicKidneyDiseaseReviewId
       - reviewStatus
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed KDIGO classification and completeness grading result for a CKD annual review:
         G-stage, albuminuria stage, KDIGO risk zone, review status, the selected blood-pressure target
         and whether it is met, and the completeness score. 1:1 with the parent review.'
@@ -2347,10 +2356,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - chronicKidneyDiseaseReviewId
       - reviewStatus
       - gradedAt
+      - provisional
+      - missingItems
     ChronicKidneyDiseaseReviewGradeFlag:
       type: object
       properties:
@@ -2607,6 +2625,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     ChronicKidneyDiseaseReviewGradeRule:
       type: object
       properties:

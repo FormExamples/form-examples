@@ -18,16 +18,21 @@ pub struct Params {
     pub missing_pillars: String,
     pub completeness_score: Option<i32>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO heart_failure_review_grades (heart_failure_review_id, nyha_status, \
-            medication_optimisation_status, review_status, indicated_pillars, \
-            prescribed_pillars, missing_pillars, completeness_score, graded_at) VALUES ($1, \
-            $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *",
+            "INSERT INTO heart_failure_review_grades (heart_failure_review_id, \
+            nyha_status, medication_optimisation_status, review_status, \
+            indicated_pillars, prescribed_pillars, missing_pillars, completeness_score, \
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, \
+            $8, $9, COALESCE($10, FALSE), COALESCE($11, '[]')) RETURNING *",
         )
         .bind(self.heart_failure_review_id)
         .bind(&self.nyha_status)
@@ -38,6 +43,8 @@ impl Params {
         .bind(&self.missing_pillars)
         .bind(self.completeness_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -48,8 +55,9 @@ impl Params {
             "UPDATE heart_failure_review_grades SET heart_failure_review_id = $2, \
             nyha_status = $3, medication_optimisation_status = $4, review_status = $5, \
             indicated_pillars = $6, prescribed_pillars = $7, missing_pillars = $8, \
-            completeness_score = $9, graded_at = $10, updated_at = now() WHERE id = $1 \
-            AND deleted_at IS NULL RETURNING *",
+            completeness_score = $9, graded_at = $10, provisional = COALESCE($11, \
+            provisional), missing_items = COALESCE($12, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.heart_failure_review_id)
@@ -61,6 +69,8 @@ impl Params {
         .bind(&self.missing_pillars)
         .bind(self.completeness_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

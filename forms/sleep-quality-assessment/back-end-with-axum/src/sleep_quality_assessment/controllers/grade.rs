@@ -20,6 +20,10 @@ pub struct Params {
     pub psqi_component7_daytime_dysfunction: Option<i32>,
     pub sleep_quality_category: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -30,8 +34,9 @@ impl Params {
             psqi_component1_subjective_quality, psqi_component2_sleep_latency, \
             psqi_component3_sleep_duration, psqi_component4_sleep_efficiency, \
             psqi_component5_sleep_disturbances, psqi_component6_sleep_medication, \
-            psqi_component7_daytime_dysfunction, sleep_quality_category, graded_at) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *",
+            psqi_component7_daytime_dysfunction, sleep_quality_category, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, COALESCE($12, FALSE), COALESCE($13, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.psqi_global_score)
@@ -44,6 +49,8 @@ impl Params {
         .bind(self.psqi_component7_daytime_dysfunction)
         .bind(&self.sleep_quality_category)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -56,8 +63,9 @@ impl Params {
             psqi_component3_sleep_duration = $6, psqi_component4_sleep_efficiency = $7, \
             psqi_component5_sleep_disturbances = $8, psqi_component6_sleep_medication = \
             $9, psqi_component7_daytime_dysfunction = $10, sleep_quality_category = $11, \
-            graded_at = $12, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $12, provisional = COALESCE($13, provisional), missing_items = \
+            COALESCE($14, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -71,6 +79,8 @@ impl Params {
         .bind(self.psqi_component7_daytime_dysfunction)
         .bind(&self.sleep_quality_category)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

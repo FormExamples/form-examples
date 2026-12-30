@@ -28,7 +28,9 @@ CREATE TABLE waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_ris
 
     prevention_actions TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_waterlow_pressure_ulcer_risk_assessment_grade_updated_at
@@ -78,3 +80,8 @@ COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulce
     'Recommended prevention actions (support surface, repositioning, skin care) for the derived band.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

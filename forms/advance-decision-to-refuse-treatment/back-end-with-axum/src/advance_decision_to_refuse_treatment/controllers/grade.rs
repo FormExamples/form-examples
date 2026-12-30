@@ -12,18 +12,25 @@ pub struct Params {
     pub assessment_id: Uuid,
     pub validity_level: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO grades (assessment_id, validity_level, graded_at) VALUES ($1, \
-            $2, $3) RETURNING *",
+            "INSERT INTO grades (assessment_id, validity_level, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, COALESCE($4, FALSE), COALESCE($5, '[]')) \
+            RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(&self.validity_level)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -32,12 +39,16 @@ impl Params {
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, validity_level = $3, graded_at = $4, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($5, provisional), missing_items = COALESCE($6, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
         .bind(&self.validity_level)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

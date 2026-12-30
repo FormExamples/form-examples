@@ -26,6 +26,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub monitoring_frequency: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -37,8 +41,9 @@ impl Params {
             respiratory_rate_score, respiratory_effort_score, oxygen_saturation_score, \
             supplemental_oxygen_score, heart_rate_score, capillary_refill_score, \
             consciousness_score, risk_band, single_parameter_trigger, concern_trigger, \
-            monitoring_frequency, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
-            $11, $12, $13, $14, $15) RETURNING *",
+            monitoring_frequency, graded_at, provisional, missing_items) VALUES ($1, $2, \
+            $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, COALESCE($16, \
+            FALSE), COALESCE($17, '[]')) RETURNING *",
         )
         .bind(self.paediatric_early_warning_score_id)
         .bind(self.aggregate_score)
@@ -55,6 +60,8 @@ impl Params {
         .bind(&self.concern_trigger)
         .bind(&self.monitoring_frequency)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -69,8 +76,9 @@ impl Params {
             supplemental_oxygen_score = $8, heart_rate_score = $9, \
             capillary_refill_score = $10, consciousness_score = $11, risk_band = $12, \
             single_parameter_trigger = $13, concern_trigger = $14, monitoring_frequency \
-            = $15, graded_at = $16, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            = $15, graded_at = $16, provisional = COALESCE($17, provisional), \
+            missing_items = COALESCE($18, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.paediatric_early_warning_score_id)
@@ -88,6 +96,8 @@ impl Params {
         .bind(&self.concern_trigger)
         .bind(&self.monitoring_frequency)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

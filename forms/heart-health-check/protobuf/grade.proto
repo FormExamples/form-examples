@@ -22,4 +22,6 @@ message Grade {
   double ten_year_risk_percent = 7;  // NUMERIC(5, 1) — numeric(5, 1)
   int32 heart_age = 8;  // SMALLINT
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

@@ -30,6 +30,12 @@ pub struct Params {
     pub polypharmacy_domain_score: Option<i32>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -38,8 +44,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, cfs_score, cfs_category, \
             functional_domain_score, cognitive_domain_score, mobility_domain_score, \
-            nutrition_domain_score, polypharmacy_domain_score, graded_at) VALUES ($1, \
-            $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *",
+            nutrition_domain_score, polypharmacy_domain_score, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, COALESCE($10, \
+            FALSE), COALESCE($11, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.cfs_score)
@@ -50,6 +57,8 @@ impl Params {
         .bind(self.nutrition_domain_score)
         .bind(self.polypharmacy_domain_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -60,8 +69,9 @@ impl Params {
             "UPDATE grades SET assessment_id = $2, cfs_score = $3, cfs_category = $4, \
             functional_domain_score = $5, cognitive_domain_score = $6, \
             mobility_domain_score = $7, nutrition_domain_score = $8, \
-            polypharmacy_domain_score = $9, graded_at = $10, updated_at = now() WHERE id \
-            = $1 AND deleted_at IS NULL RETURNING *",
+            polypharmacy_domain_score = $9, graded_at = $10, provisional = COALESCE($11, \
+            provisional), missing_items = COALESCE($12, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -73,6 +83,8 @@ impl Params {
         .bind(self.nutrition_domain_score)
         .bind(self.polypharmacy_domain_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

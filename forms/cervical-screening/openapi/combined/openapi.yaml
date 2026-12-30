@@ -1976,6 +1976,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -1984,6 +1991,8 @@ components:
       - managementAction
       - status
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed result classification for a cervical-screening record: result class, recommended
         management action, and completeness status.'
     CervicalScreeningGradeCreate:
@@ -2037,12 +2046,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - cervicalScreeningId
       - resultClass
       - managementAction
       - status
       - gradedAt
+      - provisional
+      - missingItems
     CervicalScreeningGradeFlag:
       type: object
       properties:
@@ -2260,6 +2278,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     CervicalScreeningGradeRule:
       type: object
       properties:

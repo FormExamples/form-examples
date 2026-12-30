@@ -18,6 +18,10 @@ pub struct Params {
     #[validate(range(min = -999.9, max = 999.9))]
     pub growth_cm: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -26,8 +30,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO abdominal_aortic_aneurysm_screening_grades \
             (abdominal_aortic_aneurysm_screening_id, category, surveillance_band, \
-            recommended_action, growth_cm, graded_at) VALUES ($1, $2, $3, $4, $5, $6) \
-            RETURNING *",
+            recommended_action, growth_cm, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), COALESCE($8, '[]')) RETURNING \
+            *",
         )
         .bind(self.abdominal_aortic_aneurysm_screening_id)
         .bind(&self.category)
@@ -35,6 +40,8 @@ impl Params {
         .bind(&self.recommended_action)
         .bind(self.growth_cm)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -45,7 +52,9 @@ impl Params {
             "UPDATE abdominal_aortic_aneurysm_screening_grades SET \
             abdominal_aortic_aneurysm_screening_id = $2, category = $3, \
             surveillance_band = $4, recommended_action = $5, growth_cm = $6, graded_at = \
-            $7, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            $7, provisional = COALESCE($8, provisional), missing_items = COALESCE($9, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.abdominal_aortic_aneurysm_screening_id)
@@ -54,6 +63,8 @@ impl Params {
         .bind(&self.recommended_action)
         .bind(self.growth_cm)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

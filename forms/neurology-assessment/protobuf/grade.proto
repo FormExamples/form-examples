@@ -25,4 +25,6 @@ message Grade {
   int32 modified_rankin_score = 8;  // INTEGER
   int32 barthel_index = 9;  // INTEGER
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

@@ -373,7 +373,9 @@ CREATE TABLE has_bled_score_for_major_bleeding_risk.has_bled_score_for_major_ble
 
     modifiable_factors TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_has_bled_score_for_major_bleeding_risk_grade_updated_at
@@ -419,6 +421,11 @@ COMMENT ON COLUMN has_bled_score_for_major_bleeding_risk.has_bled_score_for_majo
     'Free-text summary of the correctable bleeding-risk factors surfaced by the score (uncontrolled hypertension, labile INR, antiplatelets/NSAIDs, excess alcohol).';
 COMMENT ON COLUMN has_bled_score_for_major_bleeding_risk.has_bled_score_for_major_bleeding_risk_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN has_bled_score_for_major_bleeding_risk.has_bled_score_for_major_bleeding_risk_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN has_bled_score_for_major_bleeding_risk.has_bled_score_for_major_bleeding_risk_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_has_bled_score_for_major_bleeding_risk_grade.sql

@@ -9,7 +9,9 @@ CREATE TABLE framingham_risk_score_for_hard_coronary_heart_disease.grade (
         CHECK (ten_year_risk_percent >= 0 AND ten_year_risk_percent <= 100),
     risk_category VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (risk_category IN ('low', 'intermediate', 'high', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -36,3 +38,8 @@ COMMENT ON COLUMN framingham_risk_score_for_hard_coronary_heart_disease.grade.up
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN framingham_risk_score_for_hard_coronary_heart_disease.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN framingham_risk_score_for_hard_coronary_heart_disease.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN framingham_risk_score_for_hard_coronary_heart_disease.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

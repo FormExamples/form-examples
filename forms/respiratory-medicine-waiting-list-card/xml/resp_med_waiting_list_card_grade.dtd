@@ -1,4 +1,4 @@
-<!ELEMENT resp_med_waiting_list_card_grade (id,created_at,updated_at,deleted_at?,resp_med_waiting_list_card_id,waiting_time_status,clinical_priority,target_wait_weeks,days_waited,weeks_waited,days_to_target,days_to_breach,days_to_appointment,grader_notes,graded_at)>
+<!ELEMENT resp_med_waiting_list_card_grade (id,created_at,updated_at,deleted_at?,resp_med_waiting_list_card_id,waiting_time_status,clinical_priority,target_wait_weeks,days_waited,weeks_waited,days_to_target,days_to_breach,days_to_appointment,grader_notes,graded_at,provisional,missing_items)>
 <!ATTLIST resp_med_waiting_list_card_grade xmlns CDATA #FIXED "https://formexamples.github.io/respiratory-medicine-waiting-list-card/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -15,3 +15,5 @@
 <!ELEMENT days_to_appointment (#PCDATA)>
 <!ELEMENT grader_notes (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

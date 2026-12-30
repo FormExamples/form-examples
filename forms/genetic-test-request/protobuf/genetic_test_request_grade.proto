@@ -49,4 +49,6 @@ message GeneticTestRequestGrade {
   string clinician_notes = 13;  // TEXT
   string signed_at = 14;  // TIMESTAMPTZ — iso 8601
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

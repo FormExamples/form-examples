@@ -56,4 +56,6 @@ message ApgarScoreGrade {
   ApgarScoreGradeSummaryBandEnum summary_band = 12;  // VARCHAR(20)
   ApgarScoreGradeTrendEnum trend = 13;  // VARCHAR(20)
   string graded_at = 14;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 15;  // BOOLEAN
+  string missing_items = 16;  // JSONB — json
 }

@@ -575,7 +575,9 @@ CREATE TABLE medication_reconciliation.medication_reconciliation_grade (
         CHECK (unintentional_count >= 0),
     high_risk_unintentional_count INTEGER NOT NULL DEFAULT 0
         CHECK (high_risk_unintentional_count >= 0),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_medication_reconciliation_grade_updated_at
@@ -605,6 +607,11 @@ COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade.high
     'Number of unintentional discrepancies on a high-risk medicine (anticoagulant, insulin, or opioid).';
 COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 09_create_table_medication_reconciliation_grade.sql

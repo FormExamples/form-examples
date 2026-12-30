@@ -9,7 +9,9 @@ CREATE TABLE asthma_assessment.grade (
         CHECK (act_total_score IS NULL OR (act_total_score >= 5 AND act_total_score <= 25)),
     control_level VARCHAR(40) NOT NULL DEFAULT ''
         CHECK (control_level IN ('well-controlled', 'well-controlled-but-could-be-better', 'not-well-controlled', 'very-poorly-controlled', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -36,3 +38,8 @@ COMMENT ON COLUMN asthma_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN asthma_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN asthma_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN asthma_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

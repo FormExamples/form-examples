@@ -23,7 +23,9 @@ CREATE TABLE structured_medication_review.structured_medication_review_grade (
         CHECK (burden_band IN ('low', 'moderate', 'high', '')),
     medicine_count INTEGER NOT NULL DEFAULT 0,
     regular_medicine_count INTEGER NOT NULL DEFAULT 0,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_structured_medication_review_grade_updated_at
@@ -59,3 +61,8 @@ COMMENT ON COLUMN structured_medication_review.structured_medication_review_grad
     'Count of regular medicines that count toward polypharmacy.';
 COMMENT ON COLUMN structured_medication_review.structured_medication_review_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN structured_medication_review.structured_medication_review_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN structured_medication_review.structured_medication_review_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

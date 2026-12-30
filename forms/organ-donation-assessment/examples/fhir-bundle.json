@@ -259,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Organ Donation Assessment grading result",
-        "summary": "Eligibility: suitable; Overall Risk Level: low"
+        "summary": "Eligibility: suitable; Overall Risk Level: low; Provisional: True; Missing Items: Example Missing Items"
       }
     },
     {

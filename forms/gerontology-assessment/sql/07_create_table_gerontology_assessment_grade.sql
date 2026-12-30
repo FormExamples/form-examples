@@ -19,7 +19,9 @@ CREATE TABLE gerontology_assessment.grade (
         CHECK (nutrition_domain_score IS NULL OR nutrition_domain_score >= 0),
     polypharmacy_domain_score INTEGER
         CHECK (polypharmacy_domain_score IS NULL OR polypharmacy_domain_score >= 0),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -56,3 +58,8 @@ COMMENT ON COLUMN gerontology_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN gerontology_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN gerontology_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN gerontology_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

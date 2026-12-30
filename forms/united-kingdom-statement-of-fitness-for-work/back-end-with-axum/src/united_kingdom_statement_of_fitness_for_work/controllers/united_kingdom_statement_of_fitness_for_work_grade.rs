@@ -25,6 +25,10 @@ pub struct Params {
     pub clinician_override: String,
     pub clinician_override_reason: String,
     pub clinician_final_recommendation: String,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -36,8 +40,9 @@ impl Params {
             adaptation_intensity, adaptation_count, period_days, period_compliance, \
             recommendation, is_within_first_six_months_of_condition, is_valid, \
             grader_notes, graded_at, clinician_override, clinician_override_reason, \
-            clinician_final_recommendation) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, \
-            $10, $11, $12, $13, $14) RETURNING *",
+            clinician_final_recommendation, provisional, missing_items) VALUES ($1, $2, \
+            $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, COALESCE($15, FALSE), \
+            COALESCE($16, '[]')) RETURNING *",
         )
         .bind(self.united_kingdom_statement_of_fitness_for_work_id)
         .bind(&self.fitness_category)
@@ -53,6 +58,8 @@ impl Params {
         .bind(&self.clinician_override)
         .bind(&self.clinician_override_reason)
         .bind(&self.clinician_final_recommendation)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -66,8 +73,9 @@ impl Params {
             period_compliance = $7, recommendation = $8, \
             is_within_first_six_months_of_condition = $9, is_valid = $10, grader_notes = \
             $11, graded_at = $12, clinician_override = $13, clinician_override_reason = \
-            $14, clinician_final_recommendation = $15, updated_at = now() WHERE id = $1 \
-            AND deleted_at IS NULL RETURNING *",
+            $14, clinician_final_recommendation = $15, provisional = COALESCE($16, \
+            provisional), missing_items = COALESCE($17, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.united_kingdom_statement_of_fitness_for_work_id)
@@ -84,6 +92,8 @@ impl Params {
         .bind(&self.clinician_override)
         .bind(&self.clinician_override_reason)
         .bind(&self.clinician_final_recommendation)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

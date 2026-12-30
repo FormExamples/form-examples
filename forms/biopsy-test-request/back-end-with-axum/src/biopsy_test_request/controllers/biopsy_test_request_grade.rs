@@ -24,6 +24,10 @@ pub struct Params {
     pub clinician_notes: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -34,7 +38,8 @@ impl Params {
             appropriateness_score, appropriateness_band, bleeding_risk_band, \
             anticoagulant_action, completeness_percent, triage_tier, target_timeframe, \
             two_week_wait_eligible, recommendation, clinician_notes, signed_at, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) \
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, \
+            $8, $9, $10, $11, $12, $13, COALESCE($14, FALSE), COALESCE($15, '[]')) \
             RETURNING *",
         )
         .bind(self.biopsy_test_request_id)
@@ -50,6 +55,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -61,8 +68,9 @@ impl Params {
             appropriateness_score = $3, appropriateness_band = $4, bleeding_risk_band = \
             $5, anticoagulant_action = $6, completeness_percent = $7, triage_tier = $8, \
             target_timeframe = $9, two_week_wait_eligible = $10, recommendation = $11, \
-            clinician_notes = $12, signed_at = $13, graded_at = $14, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            clinician_notes = $12, signed_at = $13, graded_at = $14, provisional = \
+            COALESCE($15, provisional), missing_items = COALESCE($16, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.biopsy_test_request_id)
@@ -78,6 +86,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

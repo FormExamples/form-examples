@@ -23,6 +23,10 @@ pub struct Params {
     #[validate(range(min = -999.99, max = 999.99))]
     pub estimated_mortality_percent: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -32,8 +36,9 @@ impl Params {
             "INSERT INTO model_for_end_stage_liver_disease_score_grades \
             (model_for_end_stage_liver_disease_score_id, bilirubin_mg_dl, \
             creatinine_mg_dl, creatinine_adjusted, dialysis_rule_applied, meld_score, \
-            mortality_band, estimated_mortality_percent, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6, $7, $8, $9) RETURNING *",
+            mortality_band, estimated_mortality_percent, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, COALESCE($10, \
+            FALSE), COALESCE($11, '[]')) RETURNING *",
         )
         .bind(self.model_for_end_stage_liver_disease_score_id)
         .bind(self.bilirubin_mg_dl)
@@ -44,6 +49,8 @@ impl Params {
         .bind(&self.mortality_band)
         .bind(self.estimated_mortality_percent)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -55,8 +62,9 @@ impl Params {
             model_for_end_stage_liver_disease_score_id = $2, bilirubin_mg_dl = $3, \
             creatinine_mg_dl = $4, creatinine_adjusted = $5, dialysis_rule_applied = $6, \
             meld_score = $7, mortality_band = $8, estimated_mortality_percent = $9, \
-            graded_at = $10, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $10, provisional = COALESCE($11, provisional), missing_items = \
+            COALESCE($12, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.model_for_end_stage_liver_disease_score_id)
@@ -68,6 +76,8 @@ impl Params {
         .bind(&self.mortality_band)
         .bind(self.estimated_mortality_percent)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

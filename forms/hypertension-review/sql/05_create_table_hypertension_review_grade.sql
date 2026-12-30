@@ -29,7 +29,9 @@ CREATE TABLE hypertension_review.hypertension_review_grade (
     home_target_systolic INTEGER,
     home_target_diastolic INTEGER,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_hypertension_review_grade_updated_at
@@ -69,3 +71,8 @@ COMMENT ON COLUMN hypertension_review.hypertension_review_grade.home_target_dias
     'Selected home/ambulatory diastolic target in mmHg (5 mmHg below the clinic target).';
 COMMENT ON COLUMN hypertension_review.hypertension_review_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN hypertension_review.hypertension_review_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN hypertension_review.hypertension_review_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

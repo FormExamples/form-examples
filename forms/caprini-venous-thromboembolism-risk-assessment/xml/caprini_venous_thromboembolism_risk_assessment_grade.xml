@@ -9,4 +9,6 @@
 <risk_band>very-low</risk_band>
 <prophylaxis_recommendation>Example text.</prophylaxis_recommendation>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </caprini_venous_thromboembolism_risk_assessment_grade>

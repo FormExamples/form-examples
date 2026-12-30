@@ -17,15 +17,21 @@ pub struct Params {
     pub total_score: Option<i32>,
     pub interpretation: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO cage_alcohol_questionnaire_grades (cage_alcohol_questionnaire_id, \
-            cut_down_point, annoyed_point, guilty_point, eye_opener_point, total_score, \
-            interpretation, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
+            "INSERT INTO cage_alcohol_questionnaire_grades \
+            (cage_alcohol_questionnaire_id, cut_down_point, annoyed_point, guilty_point, \
+            eye_opener_point, total_score, interpretation, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, COALESCE($9, FALSE), \
+            COALESCE($10, '[]')) RETURNING *",
         )
         .bind(self.cage_alcohol_questionnaire_id)
         .bind(self.cut_down_point)
@@ -35,6 +41,8 @@ impl Params {
         .bind(self.total_score)
         .bind(&self.interpretation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -45,7 +53,9 @@ impl Params {
             "UPDATE cage_alcohol_questionnaire_grades SET cage_alcohol_questionnaire_id = \
             $2, cut_down_point = $3, annoyed_point = $4, guilty_point = $5, \
             eye_opener_point = $6, total_score = $7, interpretation = $8, graded_at = \
-            $9, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            $9, provisional = COALESCE($10, provisional), missing_items = COALESCE($11, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.cage_alcohol_questionnaire_id)
@@ -56,6 +66,8 @@ impl Params {
         .bind(self.total_score)
         .bind(&self.interpretation)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

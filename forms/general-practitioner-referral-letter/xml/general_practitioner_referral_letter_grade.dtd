@@ -1,4 +1,4 @@
-<!ELEMENT general_practitioner_referral_letter_grade (id,created_at,updated_at,deleted_at?,general_practitioner_referral_letter_id,status,urgency,completeness_percent,graded_at)>
+<!ELEMENT general_practitioner_referral_letter_grade (id,created_at,updated_at,deleted_at?,general_practitioner_referral_letter_id,status,urgency,completeness_percent,graded_at,provisional,missing_items)>
 <!ATTLIST general_practitioner_referral_letter_grade xmlns CDATA #FIXED "https://formexamples.github.io/general-practitioner-referral-letter/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -9,3 +9,5 @@
 <!ELEMENT urgency (#PCDATA)>
 <!ELEMENT completeness_percent (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

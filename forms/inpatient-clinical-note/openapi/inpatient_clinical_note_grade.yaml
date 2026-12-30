@@ -444,6 +444,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -464,6 +470,8 @@ components:
         - escalation_documented
         - communication_documented
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed grading result for an inpatient clinical note: documentation-completeness status and percentage over the note-type-specific required-component set, max-band clinical acuity band, NEWS2 aggregate, and per-component presence flags."
     InpatientClinicalNoteGradeCreate:
       type: object
@@ -603,6 +611,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - inpatient_clinical_note_id
         - status
@@ -621,6 +635,8 @@ components:
         - escalation_documented
         - communication_documented
         - graded_at
+        - provisional
+        - missing_items
     InpatientClinicalNoteGradePatch:
       type: object
       description: Partial merge-patch fields for a InpatientClinicalNoteGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -759,3 +775,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

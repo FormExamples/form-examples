@@ -1964,11 +1964,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
       - assessmentId
       - gradedAt
+      - provisional
+      - missingItems
       description: Computed UKMEC grading result per contraceptive method. UKMEC 1 = no restriction, 2
         = advantages outweigh risks, 3 = risks outweigh advantages, 4 = unacceptable health risk. One-to-one
         child of assessment.
@@ -2058,9 +2067,18 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - assessmentId
       - gradedAt
+      - provisional
+      - missingItems
     GradePatch:
       type: object
       description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
@@ -2147,6 +2165,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     GradingAdditionalFlag:
       type: object
       properties:

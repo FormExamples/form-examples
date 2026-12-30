@@ -47,6 +47,12 @@ pub struct Params {
     pub signed_at: Option<DateTimeWithTimeZone>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -58,8 +64,9 @@ impl Params {
             left_eye_cylinder_class, presbyopia_class, anisometropia_diopters, \
             anisometropia_significant, prism_present, computed_complexity, \
             final_complexity, override_reason, follow_up_interval_months, \
-            prescriber_notes, signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, \
-            $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING *",
+            prescriber_notes, signed_at, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, \
+            COALESCE($17, FALSE), COALESCE($18, '[]')) RETURNING *",
         )
         .bind(self.eye_prescription_id)
         .bind(&self.right_eye_sphere_class)
@@ -77,6 +84,8 @@ impl Params {
         .bind(&self.prescriber_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -90,8 +99,9 @@ impl Params {
             $7, anisometropia_diopters = $8, anisometropia_significant = $9, \
             prism_present = $10, computed_complexity = $11, final_complexity = $12, \
             override_reason = $13, follow_up_interval_months = $14, prescriber_notes = \
-            $15, signed_at = $16, graded_at = $17, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            $15, signed_at = $16, graded_at = $17, provisional = COALESCE($18, \
+            provisional), missing_items = COALESCE($19, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.eye_prescription_id)
@@ -110,6 +120,8 @@ impl Params {
         .bind(&self.prescriber_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

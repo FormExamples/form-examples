@@ -2094,6 +2094,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2106,6 +2113,8 @@ components:
       - reviewNotes
       - signedBy
       - gradedAt
+      - provisional
+      - missingItems
       description: Computed and signed-off grading result for an agile-consulting scorecard. One-to-one
         with agile_consulting_scorecard_for_hiring_help. Stores total score (0-16), manifesto subtotal
         (0-4), principles subtotal (0-12), the engine-computed and respondent-final readiness bands (low/borderline/medium/high),
@@ -2194,6 +2203,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - agileConsultingScorecardId
       - computedBand
@@ -2204,6 +2220,8 @@ components:
       - reviewNotes
       - signedBy
       - gradedAt
+      - provisional
+      - missingItems
     AgileConsultingScorecardForHiringHelpGradeFlag:
       type: object
       properties:
@@ -2445,6 +2463,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     AgileConsultingScorecardForHiringHelpGradeRule:
       type: object
       properties:

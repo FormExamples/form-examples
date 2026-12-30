@@ -15,7 +15,9 @@ CREATE TABLE anion_gap_calculator.anion_gap_calculator_grade (
     corrected_anion_gap NUMERIC(6,2),
     classification VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (classification IN ('normal', 'high', 'very-high', 'low', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_anion_gap_calculator_grade_updated_at
@@ -43,3 +45,8 @@ COMMENT ON COLUMN anion_gap_calculator.anion_gap_calculator_grade.classification
     'Classification band using the corrected gap when available, else the raw gap: low, normal, high, or very-high.';
 COMMENT ON COLUMN anion_gap_calculator.anion_gap_calculator_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN anion_gap_calculator.anion_gap_calculator_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN anion_gap_calculator.anion_gap_calculator_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

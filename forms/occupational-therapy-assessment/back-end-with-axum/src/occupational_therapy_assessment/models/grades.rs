@@ -29,6 +29,10 @@ pub struct Model {
     pub satisfaction_category: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    pub provisional: bool,
+    /// Missing items.
+    pub missing_items: serde_json::Value,
 }
 /// Grades.
 pub type Grades = Model;

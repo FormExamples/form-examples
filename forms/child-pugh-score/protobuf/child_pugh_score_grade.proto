@@ -36,4 +36,6 @@ message ChildPughScoreGrade {
   string two_year_survival = 14;  // VARCHAR(20) — max 20 chars
   ChildPughScoreGradeSurgicalRiskEnum surgical_risk = 15;  // VARCHAR(10)
   string graded_at = 16;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 17;  // BOOLEAN
+  string missing_items = 18;  // JSONB — json
 }

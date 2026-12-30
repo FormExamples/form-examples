@@ -1908,12 +1908,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
       - assessmentId
       - strokeSeverity
       - gradedAt
+      - provisional
+      - missingItems
       description: Computed NIHSS stroke severity grading result. One-to-one child of assessment.
     GradeCreate:
       type: object
@@ -1946,10 +1955,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - assessmentId
       - strokeSeverity
       - gradedAt
+      - provisional
+      - missingItems
     GradePatch:
       type: object
       description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
@@ -1981,6 +1999,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     GradingAdditionalFlag:
       type: object
       properties:

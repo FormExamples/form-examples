@@ -10,4 +10,6 @@
 <heart_age>0.0</heart_age>
 <linear_predictor>0.0</linear_predictor>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </qrisk3_cardiovascular_disease_risk_score_grade>

@@ -982,6 +982,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -993,6 +1000,8 @@ components:
       - recommendation
       - managerNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed four-axis grade for a neurodiversity reasonable-adjustments request: Equality
         Act 2010 eligibility, impact / wellbeing risk, request completeness, and handling priority. Being
         neurodivergent will often amount to a disability under the Equality Act 2010; a substantial and

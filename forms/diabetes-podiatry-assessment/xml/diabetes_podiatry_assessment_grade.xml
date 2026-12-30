@@ -13,4 +13,6 @@
 <review_interval_months>1</review_interval_months>
 <status>complete</status>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </diabetes_podiatry_assessment_grade>

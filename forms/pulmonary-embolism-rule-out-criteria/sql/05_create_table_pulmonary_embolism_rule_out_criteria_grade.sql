@@ -20,7 +20,9 @@ CREATE TABLE pulmonary_embolism_rule_out_criteria.pulmonary_embolism_rule_out_cr
     applicable VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (applicable IN ('yes', 'no', '')),
     recommended_pathway TEXT NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_pulmonary_embolism_rule_out_criteria_grade_updated_at
@@ -50,3 +52,8 @@ COMMENT ON COLUMN pulmonary_embolism_rule_out_criteria.pulmonary_embolism_rule_o
     'Recommended pathway: no further testing when perc-negative, otherwise D-dimer and/or imaging per local policy.';
 COMMENT ON COLUMN pulmonary_embolism_rule_out_criteria.pulmonary_embolism_rule_out_criteria_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN pulmonary_embolism_rule_out_criteria.pulmonary_embolism_rule_out_criteria_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN pulmonary_embolism_rule_out_criteria.pulmonary_embolism_rule_out_criteria_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

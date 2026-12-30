@@ -18,4 +18,6 @@
 <clinician_override>yes</clinician_override>
 <clinician_override_reason>Example text.</clinician_override_reason>
 <clinician_final_recommendation>standard</clinician_final_recommendation>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </united_kingdom_statement_of_fitness_for_work_grade>

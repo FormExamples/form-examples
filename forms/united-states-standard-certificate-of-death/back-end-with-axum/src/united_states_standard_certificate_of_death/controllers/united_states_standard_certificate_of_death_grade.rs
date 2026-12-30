@@ -16,6 +16,10 @@ pub struct Params {
     pub underlying_cause: String,
     pub referral_indicated: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -23,14 +27,18 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO united_states_standard_certificate_of_death_grades \
-            (united_states_standard_certificate_of_death_id, validity_class, underlying_cause, \
-            referral_indicated, graded_at) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+            (united_states_standard_certificate_of_death_id, validity_class, \
+            underlying_cause, referral_indicated, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, '[]')) \
+            RETURNING *",
         )
         .bind(self.united_states_standard_certificate_of_death_id)
         .bind(&self.validity_class)
         .bind(&self.underlying_cause)
         .bind(&self.referral_indicated)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -40,7 +48,8 @@ impl Params {
         sqlx::query_as(
             "UPDATE united_states_standard_certificate_of_death_grades SET \
             united_states_standard_certificate_of_death_id = $2, validity_class = $3, \
-            underlying_cause = $4, referral_indicated = $5, graded_at = $6, \
+            underlying_cause = $4, referral_indicated = $5, graded_at = $6, provisional \
+            = COALESCE($7, provisional), missing_items = COALESCE($8, missing_items), \
             updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
@@ -49,6 +58,8 @@ impl Params {
         .bind(&self.underlying_cause)
         .bind(&self.referral_indicated)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

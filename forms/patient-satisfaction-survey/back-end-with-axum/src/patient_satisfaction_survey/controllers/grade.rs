@@ -29,6 +29,10 @@ pub struct Params {
     #[validate(range(min = -9999.9, max = 9999.9))]
     pub domain_overall_score: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -38,8 +42,9 @@ impl Params {
             "INSERT INTO grades (assessment_id, normalized_score, satisfaction_category, \
             domain_access_score, domain_communication_score, domain_clinical_care_score, \
             domain_staff_score, domain_environment_score, domain_discharge_score, \
-            domain_overall_score, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, \
-            $10, $11) RETURNING *",
+            domain_overall_score, graded_at, provisional, missing_items) VALUES ($1, $2, \
+            $3, $4, $5, $6, $7, $8, $9, $10, $11, COALESCE($12, FALSE), COALESCE($13, \
+            '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.normalized_score)
@@ -52,6 +57,8 @@ impl Params {
         .bind(self.domain_discharge_score)
         .bind(self.domain_overall_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -64,7 +71,9 @@ impl Params {
             domain_communication_score = $6, domain_clinical_care_score = $7, \
             domain_staff_score = $8, domain_environment_score = $9, \
             domain_discharge_score = $10, domain_overall_score = $11, graded_at = $12, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($13, provisional), missing_items = COALESCE($14, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -78,6 +87,8 @@ impl Params {
         .bind(self.domain_discharge_score)
         .bind(self.domain_overall_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

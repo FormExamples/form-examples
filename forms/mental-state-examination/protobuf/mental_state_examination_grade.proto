@@ -78,4 +78,6 @@ message MentalStateExaminationGrade {
   MentalStateExaminationGradeInsightDocumentedEnum insight_documented = 14;  // VARCHAR(5)
   MentalStateExaminationGradeCognitionDocumentedEnum cognition_documented = 15;  // VARCHAR(5)
   string graded_at = 16;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 17;  // BOOLEAN
+  string missing_items = 18;  // JSONB — json
 }

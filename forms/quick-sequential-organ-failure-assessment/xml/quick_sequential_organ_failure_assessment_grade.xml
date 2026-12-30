@@ -12,4 +12,6 @@
 <risk_band>lower</risk_band>
 <threshold_met>yes</threshold_met>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </quick_sequential_organ_failure_assessment_grade>

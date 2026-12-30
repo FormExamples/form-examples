@@ -31,4 +31,6 @@ message SequentialOrganFailureAssessmentGrade {
   SequentialOrganFailureAssessmentGradeMortalityBandEnum mortality_band = 14;  // VARCHAR(10)
   bool sepsis3 = 15;  // BOOLEAN
   string graded_at = 16;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 17;  // BOOLEAN
+  string missing_items = 18;  // JSONB — json
 }

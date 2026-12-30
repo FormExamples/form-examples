@@ -406,7 +406,9 @@ CREATE TABLE diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade (
     status VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (status IN ('complete', 'incomplete', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_diabetes_podiatry_assessment_grade_updated_at
@@ -442,6 +444,11 @@ COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grad
     'Completeness status: complete when both feet are fully examined and the renal replacement therapy question is answered; otherwise incomplete.';
 COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_diabetes_podiatry_assessment_grade.sql

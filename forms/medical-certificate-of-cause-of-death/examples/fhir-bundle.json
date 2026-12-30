@@ -247,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Medical Certificate Of Cause Of Death grading result",
-        "summary": "Validity Class: valid; Underlying Cause: Example Underlying Cause; Coroner Referral Indicated: yes"
+        "summary": "Validity Class: valid; Underlying Cause: Example Underlying Cause; Coroner Referral Indicated: yes; Provisional: True; Missing Items: Example Missing Items"
       }
     },
     {

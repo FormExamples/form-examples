@@ -14,4 +14,6 @@
 <positive_features></positive_features>
 <motoric_subtype>hypoactive</motoric_subtype>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </confusion_assessment_method_grade>

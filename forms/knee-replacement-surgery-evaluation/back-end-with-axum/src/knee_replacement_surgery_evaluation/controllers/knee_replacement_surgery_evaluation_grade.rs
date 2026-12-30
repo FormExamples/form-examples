@@ -23,6 +23,10 @@ pub struct Params {
     pub signed_by_name: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -33,8 +37,9 @@ impl Params {
             (knee_replacement_surgery_evaluation_id, oks_total, computed_oks_category, \
             final_oks_category, max_kellgren_lawrence_grade, computed_candidacy, \
             final_candidacy, override_reason, clinician_notes, signed_by_name, \
-            signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
-            $12) RETURNING *",
+            signed_at, graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, \
+            $5, $6, $7, $8, $9, $10, $11, $12, COALESCE($13, FALSE), COALESCE($14, \
+            '[]')) RETURNING *",
         )
         .bind(self.knee_replacement_surgery_evaluation_id)
         .bind(self.oks_total)
@@ -48,6 +53,8 @@ impl Params {
         .bind(&self.signed_by_name)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -60,8 +67,9 @@ impl Params {
             computed_oks_category = $4, final_oks_category = $5, \
             max_kellgren_lawrence_grade = $6, computed_candidacy = $7, final_candidacy = \
             $8, override_reason = $9, clinician_notes = $10, signed_by_name = $11, \
-            signed_at = $12, graded_at = $13, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            signed_at = $12, graded_at = $13, provisional = COALESCE($14, provisional), \
+            missing_items = COALESCE($15, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.knee_replacement_surgery_evaluation_id)
@@ -76,6 +84,8 @@ impl Params {
         .bind(&self.signed_by_name)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

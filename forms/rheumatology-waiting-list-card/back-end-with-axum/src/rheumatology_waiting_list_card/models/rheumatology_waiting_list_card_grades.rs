@@ -25,6 +25,8 @@ pub struct Model {
     pub grader_notes: String,
     pub graded_at: DateTimeWithTimeZone,
     pub rheumatology_waiting_list_card_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

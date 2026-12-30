@@ -9,4 +9,6 @@
 <nyha_class>I</nyha_class>
 <overall_risk_level>low</overall_risk_level>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

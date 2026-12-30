@@ -21,4 +21,6 @@ message Grade {
   string assessment_id = 5;  // UUID — uuid
   GradeValidityLevelEnum validity_level = 6;  // VARCHAR(12)
   string graded_at = 7;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 8;  // BOOLEAN
+  string missing_items = 9;  // JSONB — json
 }

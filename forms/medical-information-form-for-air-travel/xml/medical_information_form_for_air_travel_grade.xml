@@ -13,4 +13,6 @@
 <valid_until>2026-01-15</valid_until>
 <signed_at>2026-04-09T10:00:00Z</signed_at>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </medical_information_form_for_air_travel_grade>

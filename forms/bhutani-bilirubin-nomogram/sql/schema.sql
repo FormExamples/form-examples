@@ -358,7 +358,9 @@ CREATE TABLE bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade (
     above_exchange_threshold VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (above_exchange_threshold IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_bhutani_bilirubin_nomogram_grade_updated_at
@@ -392,6 +394,11 @@ COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.ab
     'Whether the measured TSB is at or above the exchange-transfusion threshold: yes or no.';
 COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_bhutani_bilirubin_nomogram_grade.sql

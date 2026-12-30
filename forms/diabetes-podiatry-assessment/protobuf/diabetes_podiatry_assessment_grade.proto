@@ -65,4 +65,6 @@ message DiabetesPodiatryAssessmentGrade {
   int32 review_interval_months = 11;  // INTEGER
   DiabetesPodiatryAssessmentGradeStatusEnum status = 12;  // VARCHAR(15)
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 14;  // BOOLEAN
+  string missing_items = 15;  // JSONB — json
 }

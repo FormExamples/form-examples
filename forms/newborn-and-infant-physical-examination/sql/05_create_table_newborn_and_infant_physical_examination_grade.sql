@@ -30,7 +30,9 @@ CREATE TABLE newborn_and_infant_physical_examination.newborn_and_infant_physical
         CHECK (completeness IN ('complete', 'incomplete', '')),
     completeness_percent INTEGER,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_newborn_and_infant_physical_examination_grade_updated_at
@@ -66,3 +68,8 @@ COMMENT ON COLUMN newborn_and_infant_physical_examination.newborn_and_infant_phy
     'Completeness percentage (0..100): applicable key components examined / total applicable key components x 100.';
 COMMENT ON COLUMN newborn_and_infant_physical_examination.newborn_and_infant_physical_examination_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN newborn_and_infant_physical_examination.newborn_and_infant_physical_examination_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN newborn_and_infant_physical_examination.newborn_and_infant_physical_examination_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

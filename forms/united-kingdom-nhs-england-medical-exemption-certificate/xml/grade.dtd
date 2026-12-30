@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,application_id,outcome,redirect_to,result_category,result_score,result_notes,valid_from,valid_until,validity_years,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,application_id,outcome,redirect_to,result_category,result_score,result_notes,valid_from,valid_until,validity_years,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/united-kingdom-nhs-england-medical-exemption-certificate/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -14,3 +14,5 @@
 <!ELEMENT valid_until (#PCDATA)>
 <!ELEMENT validity_years (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

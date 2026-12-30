@@ -17,4 +17,6 @@
 <signed_by_name>Example</signed_by_name>
 <signed_at>2026-04-09T10:00:00Z</signed_at>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </health_screening_questionnaire_grade>

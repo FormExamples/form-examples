@@ -9,4 +9,6 @@
 <das28_method>das28_esr</das28_method>
 <disease_activity_level>remission</disease_activity_level>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

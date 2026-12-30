@@ -22,4 +22,6 @@ message UnitedKingdomVehicleRegistrationApplicationGrade {
   int32 fee_due_as_pence = 7;  // INTEGER
   int32 missing_item_count = 8;  // INTEGER
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

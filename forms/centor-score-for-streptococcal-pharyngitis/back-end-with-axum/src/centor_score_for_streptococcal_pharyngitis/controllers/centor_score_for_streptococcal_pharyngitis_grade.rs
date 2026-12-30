@@ -18,6 +18,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub management: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -26,8 +30,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO centor_score_for_streptococcal_pharyngitis_grades \
             (centor_score_for_streptococcal_pharyngitis_id, centor_score, age_modifier, \
-            mcisaac_score, risk_band, management, graded_at) VALUES ($1, $2, $3, $4, $5, $6, \
-            $7) RETURNING *",
+            mcisaac_score, risk_band, management, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, $6, $7, COALESCE($8, FALSE), COALESCE($9, '[]')) \
+            RETURNING *",
         )
         .bind(self.centor_score_for_streptococcal_pharyngitis_id)
         .bind(self.centor_score)
@@ -36,6 +41,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.management)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -46,8 +53,9 @@ impl Params {
             "UPDATE centor_score_for_streptococcal_pharyngitis_grades SET \
             centor_score_for_streptococcal_pharyngitis_id = $2, centor_score = $3, \
             age_modifier = $4, mcisaac_score = $5, risk_band = $6, management = $7, \
-            graded_at = $8, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $8, provisional = COALESCE($9, provisional), missing_items = \
+            COALESCE($10, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.centor_score_for_streptococcal_pharyngitis_id)
@@ -57,6 +65,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.management)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

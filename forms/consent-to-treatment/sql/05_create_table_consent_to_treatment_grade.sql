@@ -11,7 +11,9 @@ CREATE TABLE consent_to_treatment.grade (
         CHECK (sections_complete >= 0 AND sections_complete <= 8),
     sections_total INTEGER NOT NULL DEFAULT 8
         CHECK (sections_total = 8),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -40,3 +42,8 @@ COMMENT ON COLUMN consent_to_treatment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN consent_to_treatment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN consent_to_treatment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN consent_to_treatment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

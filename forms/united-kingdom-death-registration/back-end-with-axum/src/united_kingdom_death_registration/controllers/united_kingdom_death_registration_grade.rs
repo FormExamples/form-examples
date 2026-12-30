@@ -20,6 +20,10 @@ pub struct Params {
     pub days_since_confirmation: Option<i32>,
     #[serde(default)]
     pub informant_qualified: Option<String>,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -28,8 +32,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO united_kingdom_death_registration_grades \
             (united_kingdom_death_registration_id, graded_at, registration_class, \
-            deadline_status, days_since_confirmation, informant_qualified) VALUES ($1, \
-            $2, COALESCE($3, ''), COALESCE($4, ''), $5, COALESCE($6, '')) RETURNING *",
+            deadline_status, days_since_confirmation, informant_qualified, provisional, \
+            missing_items) VALUES ($1, $2, COALESCE($3, ''), COALESCE($4, ''), $5, \
+            COALESCE($6, ''), COALESCE($7, FALSE), COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.united_kingdom_death_registration_id)
         .bind(self.graded_at)
@@ -37,6 +42,8 @@ impl Params {
         .bind(&self.deadline_status)
         .bind(self.days_since_confirmation)
         .bind(&self.informant_qualified)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -48,8 +55,9 @@ impl Params {
             united_kingdom_death_registration_id = $2, graded_at = $3, \
             registration_class = COALESCE($4, registration_class), deadline_status = \
             COALESCE($5, deadline_status), days_since_confirmation = $6, \
-            informant_qualified = COALESCE($7, informant_qualified), updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            informant_qualified = COALESCE($7, informant_qualified), provisional = \
+            COALESCE($8, provisional), missing_items = COALESCE($9, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.united_kingdom_death_registration_id)
@@ -58,6 +66,8 @@ impl Params {
         .bind(&self.deadline_status)
         .bind(self.days_since_confirmation)
         .bind(&self.informant_qualified)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

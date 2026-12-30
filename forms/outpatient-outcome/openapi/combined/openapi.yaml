@@ -4626,6 +4626,13 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -4637,6 +4644,8 @@ components:
       - operationalGrade
       - resultNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Outpatient Outcome Composite Grade (OOCG) result: four per-domain letter grades and
         the overall grade (worst-of-four).'
     OutpatientOutcomeGradeCreate:
@@ -4705,6 +4714,13 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - outpatientOutcomeId
       - overallGrade
@@ -4714,6 +4730,8 @@ components:
       - operationalGrade
       - resultNotes
       - gradedAt
+      - provisional
+      - missingItems
     OutpatientOutcomeGradeFlag:
       type: object
       properties:
@@ -4890,6 +4908,13 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     OutpatientOutcomeGradeRule:
       type: object
       properties:

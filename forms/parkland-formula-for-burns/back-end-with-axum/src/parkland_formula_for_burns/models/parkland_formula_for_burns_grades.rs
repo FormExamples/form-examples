@@ -25,6 +25,8 @@ pub struct Model {
     pub urine_output_target_max_ml_h: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
     pub parkland_formula_for_burns_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

@@ -427,7 +427,9 @@ CREATE TABLE united_states_vehicle_bill_of_sale.united_states_vehicle_bill_of_sa
     state_rule_known VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (state_rule_known IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_states_vehicle_bill_of_sale_grade_updated_at
@@ -455,6 +457,11 @@ COMMENT ON COLUMN united_states_vehicle_bill_of_sale.united_states_vehicle_bill_
     'Whether the state rule was found in the engine STATE_RULES table (yes) or the uniform default was used (no).';
 COMMENT ON COLUMN united_states_vehicle_bill_of_sale.united_states_vehicle_bill_of_sale_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_vehicle_bill_of_sale.united_states_vehicle_bill_of_sale_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_vehicle_bill_of_sale.united_states_vehicle_bill_of_sale_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_united_states_vehicle_bill_of_sale_grade.sql

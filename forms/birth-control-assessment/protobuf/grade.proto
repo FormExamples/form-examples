@@ -75,4 +75,6 @@ message Grade {
   GradeMecCategoryIusEnum mec_category_ius = 11;  // VARCHAR(5)
   GradeOverallRiskLevelEnum overall_risk_level = 12;  // VARCHAR(10)
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 14;  // BOOLEAN
+  string missing_items = 15;  // JSONB — json
 }

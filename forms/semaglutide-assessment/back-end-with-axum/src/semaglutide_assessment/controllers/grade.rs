@@ -14,6 +14,10 @@ pub struct Params {
     pub absolute_contraindication_count: i32,
     pub relative_contraindication_count: i32,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -21,14 +25,17 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, eligibility_status, \
-            absolute_contraindication_count, relative_contraindication_count, graded_at) \
-            VALUES ($1, $2, $3, $4, $5) RETURNING *",
+            absolute_contraindication_count, relative_contraindication_count, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), \
+            COALESCE($7, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(&self.eligibility_status)
         .bind(self.absolute_contraindication_count)
         .bind(self.relative_contraindication_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -38,8 +45,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, eligibility_status = $3, \
             absolute_contraindication_count = $4, relative_contraindication_count = $5, \
-            graded_at = $6, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $6, provisional = COALESCE($7, provisional), missing_items = \
+            COALESCE($8, missing_items), updated_at = now() WHERE id = $1 AND deleted_at \
+            IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -47,6 +55,8 @@ impl Params {
         .bind(self.absolute_contraindication_count)
         .bind(self.relative_contraindication_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

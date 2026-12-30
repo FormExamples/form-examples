@@ -21,16 +21,22 @@ pub struct Params {
     pub positive_features: String,
     pub motoric_subtype: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO confusion_assessment_method_grades (confusion_assessment_method_id, \
-            classification, delirium_present, feature_1_positive, feature_2_positive, \
-            feature_3_positive, feature_4_positive, positive_features, motoric_subtype, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING *",
+            "INSERT INTO confusion_assessment_method_grades \
+            (confusion_assessment_method_id, classification, delirium_present, \
+            feature_1_positive, feature_2_positive, feature_3_positive, \
+            feature_4_positive, positive_features, motoric_subtype, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            COALESCE($11, FALSE), COALESCE($12, '[]')) RETURNING *",
         )
         .bind(self.confusion_assessment_method_id)
         .bind(&self.classification)
@@ -42,6 +48,8 @@ impl Params {
         .bind(&self.positive_features)
         .bind(&self.motoric_subtype)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -52,8 +60,9 @@ impl Params {
             "UPDATE confusion_assessment_method_grades SET confusion_assessment_method_id \
             = $2, classification = $3, delirium_present = $4, feature_1_positive = $5, \
             feature_2_positive = $6, feature_3_positive = $7, feature_4_positive = $8, \
-            positive_features = $9, motoric_subtype = $10, graded_at = $11, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            positive_features = $9, motoric_subtype = $10, graded_at = $11, provisional \
+            = COALESCE($12, provisional), missing_items = COALESCE($13, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.confusion_assessment_method_id)
@@ -66,6 +75,8 @@ impl Params {
         .bind(&self.positive_features)
         .bind(&self.motoric_subtype)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

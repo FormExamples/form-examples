@@ -380,7 +380,9 @@ CREATE TABLE padua_venous_thromboembolism_risk_assessment.padua_venous_thromboem
         CHECK (risk_band IN ('low', 'high', '')),
     prophylaxis_recommendation TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_padua_venous_thromboembolism_risk_assessment_grade_updated_at
@@ -430,6 +432,11 @@ COMMENT ON COLUMN padua_venous_thromboembolism_risk_assessment.padua_venous_thro
     'Prophylaxis recommendation gated by the bleeding-risk check: pharmacological, mechanical, or none.';
 COMMENT ON COLUMN padua_venous_thromboembolism_risk_assessment.padua_venous_thromboembolism_risk_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN padua_venous_thromboembolism_risk_assessment.padua_venous_thromboembolism_risk_assessment_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN padua_venous_thromboembolism_risk_assessment.padua_venous_thromboembolism_risk_assessment_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_padua_venous_thromboembolism_risk_assessment_grade.sql

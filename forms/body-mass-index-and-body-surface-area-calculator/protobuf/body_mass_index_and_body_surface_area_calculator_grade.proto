@@ -26,4 +26,6 @@ message BodyMassIndexAndBodySurfaceAreaCalculatorGrade {
   double bsa_mosteller = 8;  // NUMERIC(5,3) — numeric(5,3)
   double bsa_du_bois = 9;  // NUMERIC(5,3) — numeric(5,3)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

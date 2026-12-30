@@ -2138,6 +2138,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2148,6 +2155,8 @@ components:
       - summaryBand
       - trend
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Apgar grading result (1:1): per-timepoint totals and bands for the canonical
         1/5/10-minute timepoints, an overall summary band, and the trend across scored timepoints.'
     ApgarScoreGradeCreate:
@@ -2227,6 +2236,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - apgarScoreId
       - bandOneMinute
@@ -2235,6 +2251,8 @@ components:
       - summaryBand
       - trend
       - gradedAt
+      - provisional
+      - missingItems
     ApgarScoreGradeFlag:
       type: object
       properties:
@@ -2472,6 +2490,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     ApgarScoreGradeRule:
       type: object
       properties:

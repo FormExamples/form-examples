@@ -15,4 +15,6 @@
 <urine_output_target_min_ml_h>0.0</urine_output_target_min_ml_h>
 <urine_output_target_max_ml_h>0.0</urine_output_target_max_ml_h>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </parkland_formula_for_burns_grade>

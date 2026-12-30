@@ -16,6 +16,10 @@ pub struct Params {
     pub underlying_cause: String,
     pub coroner_referral_indicated: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -24,13 +28,16 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO medical_certificate_of_cause_of_death_grades \
             (medical_certificate_of_cause_of_death_id, validity_class, underlying_cause, \
-            coroner_referral_indicated, graded_at) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+            coroner_referral_indicated, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, '[]')) RETURNING *",
         )
         .bind(self.medical_certificate_of_cause_of_death_id)
         .bind(&self.validity_class)
         .bind(&self.underlying_cause)
         .bind(&self.coroner_referral_indicated)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -41,7 +48,9 @@ impl Params {
             "UPDATE medical_certificate_of_cause_of_death_grades SET \
             medical_certificate_of_cause_of_death_id = $2, validity_class = $3, \
             underlying_cause = $4, coroner_referral_indicated = $5, graded_at = $6, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($7, provisional), missing_items = COALESCE($8, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.medical_certificate_of_cause_of_death_id)
@@ -49,6 +58,8 @@ impl Params {
         .bind(&self.underlying_cause)
         .bind(&self.coroner_referral_indicated)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

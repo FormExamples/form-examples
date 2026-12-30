@@ -3178,6 +3178,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -3185,6 +3192,8 @@ components:
       - status
       - completenessPercent
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed completeness grading result for a nursing care plan: overall status and completeness
         percent.'
     NursingCarePlanGradeCreate:
@@ -3213,11 +3222,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - nursingCarePlanId
       - status
       - completenessPercent
       - gradedAt
+      - provisional
+      - missingItems
     NursingCarePlanGradeFlag:
       type: object
       properties:
@@ -3413,6 +3431,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     NursingCarePlanGradeRule:
       type: object
       properties:

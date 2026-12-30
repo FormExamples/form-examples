@@ -25,4 +25,6 @@ message Grade {
   int32 neurogenetics_score = 10;  // INTEGER
   int32 reproductive_genetics_score = 11;  // INTEGER
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

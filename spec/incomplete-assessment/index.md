@@ -23,7 +23,12 @@ scored forms returned their lowest or "normal" result when blank.
 6. **Both front ends follow the same rule**, in the engine, not only by blocking submit.
 7. **The database can store it.** A grade column for a score that can be withheld allows
    `NULL` and has no default; one for a band allows `''` and defaults to it. A CHECK uses
-   the engine's own words. `bin/test-engine-sql-values` checks this.
+   the engine's own words. Every SQL grade table also carries
+   `provisional BOOLEAN NOT NULL DEFAULT FALSE` and
+   `missing_items JSONB NOT NULL DEFAULT '[]'::jsonb` so a reader of the database sees
+   whether a saved grade is provisional and which items were unanswered without parsing
+   flag text. `bin/test-engine-sql-values` and `bin/sql-grade-provisional-columns --check`
+   check this.
 8. **Blank checks must grade the selected forms.** Reject unknown options,
    unknown or repeated names and empty runs. Only the documented forms without
    scoring engines may be skipped during a full run. A missing or broken

@@ -24,4 +24,6 @@ message Grade {
   int32 ukmec_condom_female = 16;  // INTEGER
   int32 ukmec_diaphragm = 17;  // INTEGER
   string graded_at = 18;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 19;  // BOOLEAN
+  string missing_items = 20;  // JSONB — json
 }

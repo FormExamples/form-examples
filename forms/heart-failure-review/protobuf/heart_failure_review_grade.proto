@@ -42,4 +42,6 @@ message HeartFailureReviewGrade {
   string missing_pillars = 11;  // VARCHAR(200) — max 200 chars
   int32 completeness_score = 12;  // INTEGER
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 14;  // BOOLEAN
+  string missing_items = 15;  // JSONB — json
 }

@@ -290,7 +290,9 @@ CREATE TABLE dental_assessment.grade (
         CHECK (severity_level IN ('caries-free', 'very-low', 'low', 'moderate', 'high', 'very-high', '')),
     periodontal_risk VARCHAR(10) NOT NULL DEFAULT 'low'
         CHECK (periodontal_risk IN ('low', 'moderate', 'high')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -325,6 +327,11 @@ COMMENT ON COLUMN dental_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN dental_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN dental_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN dental_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_dental_assessment_grade.sql

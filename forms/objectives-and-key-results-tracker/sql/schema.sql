@@ -470,7 +470,9 @@ CREATE TABLE objectives_and_key_results_tracker.okr_grade (
 
     signed_by TEXT NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_okr_grade_updated_at
@@ -504,6 +506,11 @@ COMMENT ON COLUMN objectives_and_key_results_tracker.okr_grade.triage_notes IS '
 COMMENT ON COLUMN objectives_and_key_results_tracker.okr_grade.signed_by IS 'Name or identifier of the reviewer who signed off.';
 COMMENT ON COLUMN objectives_and_key_results_tracker.okr_grade.signed_at IS 'Timestamp of the reviewer electronic signature.';
 COMMENT ON COLUMN objectives_and_key_results_tracker.okr_grade.graded_at IS 'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN objectives_and_key_results_tracker.okr_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN objectives_and_key_results_tracker.okr_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 --rollback DROP TABLE okr_grade;
 

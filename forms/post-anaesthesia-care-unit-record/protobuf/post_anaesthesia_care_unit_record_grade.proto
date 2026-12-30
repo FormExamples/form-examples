@@ -33,4 +33,6 @@ message PostAnaesthesiaCareUnitRecordGrade {
   int32 padss_total = 13;  // INT
   PostAnaesthesiaCareUnitRecordGradePadssStreetFitEnum padss_street_fit = 14;  // VARCHAR(5)
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

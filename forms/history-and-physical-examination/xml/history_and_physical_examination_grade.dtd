@@ -1,4 +1,4 @@
-<!ELEMENT history_and_physical_examination_grade (id,created_at,updated_at,deleted_at?,history_and_physical_examination_id,status,completeness_percent,graded_at)>
+<!ELEMENT history_and_physical_examination_grade (id,created_at,updated_at,deleted_at?,history_and_physical_examination_id,status,completeness_percent,graded_at,provisional,missing_items)>
 <!ATTLIST history_and_physical_examination_grade xmlns CDATA #FIXED "https://formexamples.github.io/history-and-physical-examination/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -8,3 +8,5 @@
 <!ELEMENT status (#PCDATA)>
 <!ELEMENT completeness_percent (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

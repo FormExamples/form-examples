@@ -28,4 +28,6 @@ message Grade {
   int32 psqi_component7_daytime_dysfunction = 13;  // INTEGER
   GradeSleepQualityCategoryEnum sleep_quality_category = 14;  // VARCHAR(20)
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

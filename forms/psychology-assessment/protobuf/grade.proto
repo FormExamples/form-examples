@@ -45,4 +45,6 @@ message Grade {
   int32 stress_score = 10;  // INTEGER
   GradeStressSeverityEnum stress_severity = 11;  // VARCHAR(20)
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

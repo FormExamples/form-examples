@@ -2155,6 +2155,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the decision.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2164,6 +2171,8 @@ components:
       - footXrayIndicated
       - recommendedAction
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Ottawa Ankle Rules decision result: the derived unable-to-bear-weight finding
         and the two independent imaging decisions. One-to-one with the parent assessment.'
     OttawaAnkleRulesGradeCreate:
@@ -2207,6 +2216,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the decision.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - ottawaAnkleRulesId
       - unableToBearWeight
@@ -2214,6 +2230,8 @@ components:
       - footXrayIndicated
       - recommendedAction
       - gradedAt
+      - provisional
+      - missingItems
     OttawaAnkleRulesGradeFlag:
       type: object
       properties:
@@ -2412,6 +2430,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the decision.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     OttawaAnkleRulesGradeRule:
       type: object
       properties:

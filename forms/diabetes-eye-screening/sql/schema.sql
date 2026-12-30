@@ -383,7 +383,9 @@ CREATE TABLE diabetes_eye_screening.diabetes_eye_screening_grade (
     status VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (status IN ('complete', 'incomplete', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_diabetes_eye_screening_grade_updated_at
@@ -419,6 +421,11 @@ COMMENT ON COLUMN diabetes_eye_screening.diabetes_eye_screening_grade.status IS
     'Completeness status: complete when both eyes have an R and M grade (or are marked ungradable); otherwise incomplete.';
 COMMENT ON COLUMN diabetes_eye_screening.diabetes_eye_screening_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN diabetes_eye_screening.diabetes_eye_screening_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN diabetes_eye_screening.diabetes_eye_screening_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_diabetes_eye_screening_grade.sql

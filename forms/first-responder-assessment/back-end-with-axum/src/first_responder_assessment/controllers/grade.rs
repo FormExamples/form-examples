@@ -18,6 +18,10 @@ pub struct Params {
     pub overall_competency: String,
     pub overall_fitness: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -26,8 +30,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, physical_fitness_level, \
             clinical_skills_level, equipment_vehicle_level, communication_level, \
-            psychological_level, overall_competency, overall_fitness, graded_at) VALUES \
-            ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *",
+            psychological_level, overall_competency, overall_fitness, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, \
+            COALESCE($10, FALSE), COALESCE($11, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(&self.physical_fitness_level)
@@ -38,6 +43,8 @@ impl Params {
         .bind(&self.overall_competency)
         .bind(&self.overall_fitness)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -48,8 +55,9 @@ impl Params {
             "UPDATE grades SET assessment_id = $2, physical_fitness_level = $3, \
             clinical_skills_level = $4, equipment_vehicle_level = $5, \
             communication_level = $6, psychological_level = $7, overall_competency = $8, \
-            overall_fitness = $9, graded_at = $10, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            overall_fitness = $9, graded_at = $10, provisional = COALESCE($11, \
+            provisional), missing_items = COALESCE($12, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -61,6 +69,8 @@ impl Params {
         .bind(&self.overall_competency)
         .bind(&self.overall_fitness)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

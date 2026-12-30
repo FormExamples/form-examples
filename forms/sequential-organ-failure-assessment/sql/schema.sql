@@ -390,7 +390,9 @@ CREATE TABLE sequential_organ_failure_assessment.sequential_organ_failure_assess
         CHECK (mortality_band IN ('low', 'moderate', 'high', 'veryHigh', 'extreme', '')),
     sepsis3 BOOLEAN,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_sequential_organ_failure_assessment_grade_updated_at
@@ -432,6 +434,11 @@ COMMENT ON COLUMN sequential_organ_failure_assessment.sequential_organ_failure_a
     'Sepsis-3 flag: true when infection is suspected and delta-SOFA is >= 2. Null while an answer it needs is missing.';
 COMMENT ON COLUMN sequential_organ_failure_assessment.sequential_organ_failure_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN sequential_organ_failure_assessment.sequential_organ_failure_assessment_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN sequential_organ_failure_assessment.sequential_organ_failure_assessment_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_sequential_organ_failure_assessment_grade.sql

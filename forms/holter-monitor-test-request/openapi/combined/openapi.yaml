@@ -2227,6 +2227,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2238,6 +2245,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed four-axis grading result: appropriateness (AHA/ACC ambulatory ECG 1-9), urgency
         / triage, request completeness, and clinical priority.'
     HolterMonitorTestRequestGradeCreate:
@@ -2313,6 +2322,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - holterMonitorTestRequestId
       - appropriatenessBand
@@ -2322,6 +2338,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
     HolterMonitorTestRequestGradeFlag:
       type: object
       properties:
@@ -2546,6 +2564,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     HolterMonitorTestRequestGradeRule:
       type: object
       properties:

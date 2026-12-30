@@ -1957,6 +1957,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -1966,6 +1973,8 @@ components:
       - symptomaticPathway
       - status
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed result classification for a bowel-cancer-screening FIT record: result class,
         recommended management action, symptomatic-pathway indicator, and completeness status.'
     BowelCancerScreeningFitGradeCreate:
@@ -2012,6 +2021,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - bowelCancerScreeningFitId
       - resultClass
@@ -2019,6 +2035,8 @@ components:
       - symptomaticPathway
       - status
       - gradedAt
+      - provisional
+      - missingItems
     BowelCancerScreeningFitGradeFlag:
       type: object
       properties:
@@ -2217,6 +2235,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     BowelCancerScreeningFitGradeRule:
       type: object
       properties:

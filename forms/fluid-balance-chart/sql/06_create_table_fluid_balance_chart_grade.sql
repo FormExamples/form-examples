@@ -21,7 +21,9 @@ CREATE TABLE fluid_balance_chart.fluid_balance_chart_grade (
     urine_output_ml_kg_h NUMERIC(8,4),
     fluid_status VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (fluid_status IN ('balanced', 'positive', 'negative', 'oliguria', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_fluid_balance_chart_grade_updated_at
@@ -59,3 +61,8 @@ COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade.fluid_status IS
     'Classified fluid status: balanced, positive, negative, or oliguria.';
 COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

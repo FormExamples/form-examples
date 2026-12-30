@@ -2000,6 +2000,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2011,6 +2018,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed four-axis grading result: appropriateness (BSACI / EAACI indication match,
         1-9), validity-and-safety, request completeness, and triage priority.'
     AllergySkinTestRequestGradeCreate:
@@ -2086,6 +2095,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - allergySkinTestRequestId
       - appropriatenessBand
@@ -2095,6 +2111,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
     AllergySkinTestRequestGradeFlag:
       type: object
       properties:
@@ -2325,6 +2343,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     AllergySkinTestRequestGradeRule:
       type: object
       properties:

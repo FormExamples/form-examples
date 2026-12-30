@@ -24,6 +24,12 @@ pub struct Params {
     pub jurisdiction_met: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -32,14 +38,17 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO united_kingdom_divorce_application_grades \
             (united_kingdom_divorce_application_id, application_class, \
-            earliest_eligible_date, jurisdiction_met, graded_at) VALUES ($1, $2, $3, $4, \
-            $5) RETURNING *",
+            earliest_eligible_date, jurisdiction_met, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, \
+            '[]')) RETURNING *",
         )
         .bind(self.united_kingdom_divorce_application_id)
         .bind(&self.application_class)
         .bind(self.earliest_eligible_date)
         .bind(&self.jurisdiction_met)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -50,7 +59,9 @@ impl Params {
             "UPDATE united_kingdom_divorce_application_grades SET \
             united_kingdom_divorce_application_id = $2, application_class = $3, \
             earliest_eligible_date = $4, jurisdiction_met = $5, graded_at = $6, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($7, provisional), missing_items = COALESCE($8, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.united_kingdom_divorce_application_id)
@@ -58,6 +69,8 @@ impl Params {
         .bind(self.earliest_eligible_date)
         .bind(&self.jurisdiction_met)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

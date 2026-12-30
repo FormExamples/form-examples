@@ -366,6 +366,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -374,6 +380,8 @@ components:
         - clinical_priority
         - grader_notes
         - graded_at
+        - provisional
+        - missing_items
       description: Computed grading result for a waiting list card. One-to-one child of the card. Stores the Waiting Time Status, clinical priority, and derived day / week counts used by the dashboard and patient view.
     ClinBiologyWaitingListCardGradeCreate:
       type: object
@@ -435,12 +443,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - clin_biology_waiting_list_card_id
         - waiting_time_status
         - clinical_priority
         - grader_notes
         - graded_at
+        - provisional
+        - missing_items
     ClinBiologyWaitingListCardGradePatch:
       type: object
       description: Partial merge-patch fields for a ClinBiologyWaitingListCardGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -501,3 +517,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

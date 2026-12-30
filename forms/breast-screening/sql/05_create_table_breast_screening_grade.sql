@@ -44,7 +44,9 @@ CREATE TABLE breast_screening.breast_screening_grade (
     status VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (status IN ('complete', 'incomplete', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_breast_screening_grade_updated_at
@@ -74,3 +76,8 @@ COMMENT ON COLUMN breast_screening.breast_screening_grade.status IS
     'Completeness status: complete when eligibility, consent, views, image adequacy, the reading outcome, and (after a recall) the imaging classification are all present; otherwise incomplete.';
 COMMENT ON COLUMN breast_screening.breast_screening_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN breast_screening.breast_screening_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN breast_screening.breast_screening_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

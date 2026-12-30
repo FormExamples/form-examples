@@ -10,4 +10,6 @@
 <duration_days>1</duration_days>
 <adjustment_count>2</adjustment_count>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </medical_fit_note_grade>

@@ -15,6 +15,10 @@ pub struct Params {
     pub burden_band: String,
     pub short_form_score: Option<i32>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -22,8 +26,9 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO zarit_burden_interview_grades (zarit_burden_interview_id, \
-            total_score, max_score, burden_band, short_form_score, graded_at) VALUES ($1, $2, \
-            $3, $4, $5, $6) RETURNING *",
+            total_score, max_score, burden_band, short_form_score, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, \
+            FALSE), COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.zarit_burden_interview_id)
         .bind(self.total_score)
@@ -31,6 +36,8 @@ impl Params {
         .bind(&self.burden_band)
         .bind(self.short_form_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -40,8 +47,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE zarit_burden_interview_grades SET zarit_burden_interview_id = $2, \
             total_score = $3, max_score = $4, burden_band = $5, short_form_score = $6, \
-            graded_at = $7, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $7, provisional = COALESCE($8, provisional), missing_items = \
+            COALESCE($9, missing_items), updated_at = now() WHERE id = $1 AND deleted_at \
+            IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.zarit_burden_interview_id)
@@ -50,6 +58,8 @@ impl Params {
         .bind(&self.burden_band)
         .bind(self.short_form_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

@@ -96,6 +96,30 @@
         ]
       },
       "valueDateTime": "2026-04-09T10:00:00+00:00"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:united-kingdom-council-tax-discount-application",
+            "code": "provisional",
+            "display": "Provisional"
+          }
+        ]
+      },
+      "valueBoolean": true
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:united-kingdom-council-tax-discount-application",
+            "code": "missing_items",
+            "display": "Missing Items"
+          }
+        ]
+      },
+      "valueString": "Example Missing Items"
     }
   ]
 }

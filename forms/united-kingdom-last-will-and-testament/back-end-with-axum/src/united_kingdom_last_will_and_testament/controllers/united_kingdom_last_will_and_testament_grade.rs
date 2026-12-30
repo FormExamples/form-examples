@@ -26,6 +26,12 @@ pub struct Params {
     pub formality_risk: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -34,8 +40,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO united_kingdom_last_will_and_testament_grades \
             (united_kingdom_last_will_and_testament_id, validity_class, \
-            shares_total_percent, witness_count, formality_risk, graded_at) VALUES ($1, \
-            $2, $3, $4, $5, $6) RETURNING *",
+            shares_total_percent, witness_count, formality_risk, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), \
+            COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.united_kingdom_last_will_and_testament_id)
         .bind(&self.validity_class)
@@ -43,6 +50,8 @@ impl Params {
         .bind(self.witness_count)
         .bind(&self.formality_risk)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -53,8 +62,9 @@ impl Params {
             "UPDATE united_kingdom_last_will_and_testament_grades SET \
             united_kingdom_last_will_and_testament_id = $2, validity_class = $3, \
             shares_total_percent = $4, witness_count = $5, formality_risk = $6, \
-            graded_at = $7, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $7, provisional = COALESCE($8, provisional), missing_items = \
+            COALESCE($9, missing_items), updated_at = now() WHERE id = $1 AND deleted_at \
+            IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.united_kingdom_last_will_and_testament_id)
@@ -63,6 +73,8 @@ impl Params {
         .bind(self.witness_count)
         .bind(&self.formality_risk)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

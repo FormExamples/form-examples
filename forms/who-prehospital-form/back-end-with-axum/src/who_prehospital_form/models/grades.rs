@@ -19,6 +19,8 @@ pub struct Model {
     pub result_notes: String,
     pub graded_at: DateTimeWithTimeZone,
     pub assessment_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

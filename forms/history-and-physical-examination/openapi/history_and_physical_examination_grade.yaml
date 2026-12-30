@@ -330,12 +330,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
         - history_and_physical_examination_id
         - status
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed documentation-completeness grading result for an H&P clerking record: status (complete/partial/incomplete) and completeness percentage over the ten required components."
     HistoryAndPhysicalExaminationGradeCreate:
       type: object
@@ -361,10 +369,18 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - history_and_physical_examination_id
         - status
         - graded_at
+        - provisional
+        - missing_items
     HistoryAndPhysicalExaminationGradePatch:
       type: object
       description: Partial merge-patch fields for a HistoryAndPhysicalExaminationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -389,3 +405,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

@@ -337,6 +337,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -344,6 +350,8 @@ components:
         - risk_band
         - management
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed TIMI grading result: summed total score (0-7), derived risk band (low/intermediate/high), looked-up 14-day composite-event risk percentage, and a management recommendation."
     TimiRiskScoreForAcuteCoronarySyndromeGradeCreate:
       type: object
@@ -376,11 +384,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - timi_risk_score_for_acute_coronary_syndrome_id
         - risk_band
         - management
         - graded_at
+        - provisional
+        - missing_items
     TimiRiskScoreForAcuteCoronarySyndromeGradePatch:
       type: object
       description: Partial merge-patch fields for a TimiRiskScoreForAcuteCoronarySyndromeGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -412,3 +428,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

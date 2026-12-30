@@ -16,6 +16,10 @@ pub struct Params {
     pub abe_group: Option<String>,
     pub review_status: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -24,8 +28,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO chronic_obstructive_pulmonary_disease_review_grades \
             (chronic_obstructive_pulmonary_disease_review_id, gold_airflow_grade, \
-            symptom_burden, exacerbation_risk, abe_group, review_status, graded_at) VALUES \
-            ($1, $2, $3, $4, $5, $6, $7) RETURNING *",
+            symptom_burden, exacerbation_risk, abe_group, review_status, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, COALESCE($8, \
+            FALSE), COALESCE($9, '[]')) RETURNING *",
         )
         .bind(self.chronic_obstructive_pulmonary_disease_review_id)
         .bind(&self.gold_airflow_grade)
@@ -34,6 +39,8 @@ impl Params {
         .bind(&self.abe_group)
         .bind(&self.review_status)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -44,8 +51,9 @@ impl Params {
             "UPDATE chronic_obstructive_pulmonary_disease_review_grades SET \
             chronic_obstructive_pulmonary_disease_review_id = $2, gold_airflow_grade = \
             $3, symptom_burden = $4, exacerbation_risk = $5, abe_group = $6, \
-            review_status = $7, graded_at = $8, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            review_status = $7, graded_at = $8, provisional = COALESCE($9, provisional), \
+            missing_items = COALESCE($10, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.chronic_obstructive_pulmonary_disease_review_id)
@@ -55,6 +63,8 @@ impl Params {
         .bind(&self.abe_group)
         .bind(&self.review_status)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

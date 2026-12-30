@@ -2588,12 +2588,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
       - sequentialOrganFailureAssessmentId
       - mortalityBand
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed SOFA grading result: per-system 0-4 sub-scores, summed total (0-24), delta-SOFA
         versus baseline, derived mortality band, and the Sepsis-3 flag.'
     SequentialOrganFailureAssessmentGradeCreate:
@@ -2677,10 +2686,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - sequentialOrganFailureAssessmentId
       - mortalityBand
       - gradedAt
+      - provisional
+      - missingItems
     SequentialOrganFailureAssessmentGradeFlag:
       type: object
       properties:
@@ -2916,6 +2934,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     SequentialOrganFailureAssessmentGradeRule:
       type: object
       properties:

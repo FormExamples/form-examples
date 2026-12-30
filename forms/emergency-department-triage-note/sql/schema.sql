@@ -432,7 +432,9 @@ CREATE TABLE emergency_department_triage_note.emergency_department_triage_note_g
     target_minutes INT
         CHECK (target_minutes IS NULL OR target_minutes IN (0, 10, 60, 120, 240)),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_emergency_department_triage_note_grade_updated_at
@@ -466,6 +468,11 @@ COMMENT ON COLUMN emergency_department_triage_note.emergency_department_triage_n
     'Target minutes to first clinical assessment derived from the level: 0, 10, 60, 120, or 240.';
 COMMENT ON COLUMN emergency_department_triage_note.emergency_department_triage_note_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN emergency_department_triage_note.emergency_department_triage_note_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN emergency_department_triage_note.emergency_department_triage_note_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_emergency_department_triage_note_grade.sql

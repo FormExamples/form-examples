@@ -1,4 +1,4 @@
-<!ELEMENT united_states_divorce_petition_grade (id,created_at,updated_at,deleted_at?,united_states_divorce_petition_id,readiness_class,property_regime,earliest_decree_date,state_rule_known,graded_at)>
+<!ELEMENT united_states_divorce_petition_grade (id,created_at,updated_at,deleted_at?,united_states_divorce_petition_id,readiness_class,property_regime,earliest_decree_date,state_rule_known,graded_at,provisional,missing_items)>
 <!ATTLIST united_states_divorce_petition_grade xmlns CDATA #FIXED "https://formexamples.github.io/united-states-divorce-petition/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT earliest_decree_date (#PCDATA)>
 <!ELEMENT state_rule_known (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

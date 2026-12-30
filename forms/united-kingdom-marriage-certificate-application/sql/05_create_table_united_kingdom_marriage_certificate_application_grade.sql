@@ -20,7 +20,9 @@ CREATE TABLE united_kingdom_marriage_certificate_application.united_kingdom_marr
     latest_ceremony_date DATE,
     immigration_referral_indicated VARCHAR(3) NOT NULL DEFAULT '' CHECK (immigration_referral_indicated IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_kingdom_marriage_certificate_application_grade_updated_at
@@ -56,3 +58,8 @@ COMMENT ON COLUMN united_kingdom_marriage_certificate_application.united_kingdom
     'Whether a party''s immigration status means notice must be given together and may be referred to the Home Office (yes/no).';
 COMMENT ON COLUMN united_kingdom_marriage_certificate_application.united_kingdom_marriage_certificate_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_kingdom_marriage_certificate_application.united_kingdom_marriage_certificate_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_kingdom_marriage_certificate_application.united_kingdom_marriage_certificate_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

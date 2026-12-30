@@ -31,4 +31,6 @@ message HasBledScoreForMajorBleedingRiskGrade {
   HasBledScoreForMajorBleedingRiskGradeRiskBandEnum risk_band = 16;  // VARCHAR(10)
   string modifiable_factors = 17;  // TEXT
   string graded_at = 18;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 19;  // BOOLEAN
+  string missing_items = 20;  // JSONB — json
 }

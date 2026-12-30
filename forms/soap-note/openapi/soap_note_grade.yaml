@@ -358,6 +358,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -368,6 +374,8 @@ components:
         - assessment_present
         - plan_present
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed documentation-completeness grading result for a SOAP note: status (complete/partial/incomplete), completeness percentage, and per-section presence flags."
     SoapNoteGradeCreate:
       type: object
@@ -421,6 +429,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - soap_note_id
         - status
@@ -429,6 +443,8 @@ components:
         - assessment_present
         - plan_present
         - graded_at
+        - provisional
+        - missing_items
     SoapNoteGradePatch:
       type: object
       description: Partial merge-patch fields for a SoapNoteGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -481,3 +497,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

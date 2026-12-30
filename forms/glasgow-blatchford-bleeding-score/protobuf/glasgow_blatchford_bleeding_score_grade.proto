@@ -30,4 +30,6 @@ message GlasgowBlatchfordBleedingScoreGrade {
   GlasgowBlatchfordBleedingScoreGradeRiskBandEnum risk_band = 15;  // VARCHAR(20)
   string recommended_management = 16;  // TEXT
   string graded_at = 17;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 18;  // BOOLEAN
+  string missing_items = 19;  // JSONB — json
 }

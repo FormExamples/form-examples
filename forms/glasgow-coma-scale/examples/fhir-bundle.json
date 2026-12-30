@@ -247,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Glasgow Coma Scale grading result",
-        "summary": "Eye Score: 5; Verbal Score: 5; Motor Score: 5; Total Score: 5; Breakdown: Example Breakdown; Total Display: Example Total Display; Severity Band: mild; Pupil Reactivity Score: 5; Gcs P: 1"
+        "summary": "Eye Score: 5; Verbal Score: 5; Motor Score: 5; Total Score: 5; Breakdown: Example Breakdown; Total Display: Example Total Display; Severity Band: mild; Pupil Reactivity Score: 5; Gcs P: 1; Provisional: True; Missing Items: Example Missing Items"
       }
     },
     {

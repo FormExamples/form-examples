@@ -433,8 +433,13 @@ still open stay in Phase 15 and are only named here.
 - [ ] A clinician decides the open questions in
   [`docs/clinical-review.md`](docs/clinical-review.md), the Parkland rate first.
 - [ ] **A20** Maintainer: DNS, TLS and the custom domain for the public site.
-- [ ] Store `provisional` and the missing items with a saved grade: no column holds them,
-  so a reader of the database sees only the flag.
+- [x] Store `provisional` and the missing items with a saved grade: no column holds them,
+  so a reader of the database sees only the flag. Updated
+  [`spec/incomplete-assessment/index.md`](spec/incomplete-assessment/index.md), added
+  `bin/sql-grade-provisional-columns` (`provisional BOOLEAN NOT NULL DEFAULT FALSE`,
+  `missing_items JSONB NOT NULL DEFAULT '[]'::jsonb` across all 367 SQL grade tables),
+  propagated migrations/models/controllers via `bin/axum-sql-columns`, and regenerated
+  all derived representations (XML, FHIR R5, protobuf, OpenAPI, setup scripts, examples).
 - [x] Stop writing `deleted_at` into the generated XML samples. Updated
   `bin/xml-representations/generate-xml-representations.py` (omits `<deleted_at>`
   from samples and emits `deleted_at?` in DTDs), regenerated all 383 forms, and

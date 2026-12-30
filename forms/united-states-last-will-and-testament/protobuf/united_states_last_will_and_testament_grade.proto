@@ -44,4 +44,6 @@ message UnitedStatesLastWillAndTestamentGrade {
   UnitedStatesLastWillAndTestamentGradeFederalEstateTaxExposureEnum federal_estate_tax_exposure = 11;  // VARCHAR(3)
   UnitedStatesLastWillAndTestamentGradeStateRuleSourceEnum state_rule_source = 12;  // VARCHAR(20)
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 14;  // BOOLEAN
+  string missing_items = 15;  // JSONB — json
 }

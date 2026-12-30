@@ -2232,6 +2232,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2244,6 +2251,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed four-axis grading result: appropriateness (NICE CG146 / NOGG / FRAX, 1-9),
         radiation safety, request completeness, and triage priority.'
     DexaBoneDensityTestRequestGradeCreate:
@@ -2324,6 +2333,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - dexaBoneDensityTestRequestId
       - appropriatenessBand
@@ -2334,6 +2350,8 @@ components:
       - recommendation
       - clinicianNotes
       - gradedAt
+      - provisional
+      - missingItems
     DexaBoneDensityTestRequestGradeFlag:
       type: object
       properties:
@@ -2563,6 +2581,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     DexaBoneDensityTestRequestGradeRule:
       type: object
       properties:

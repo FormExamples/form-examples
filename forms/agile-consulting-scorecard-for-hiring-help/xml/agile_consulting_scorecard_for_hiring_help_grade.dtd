@@ -1,4 +1,4 @@
-<!ELEMENT agile_consulting_scorecard_for_hiring_help_grade (id,created_at,updated_at,deleted_at?,agile_consulting_scorecard_id,score_total,manifesto_subtotal,principles_subtotal,computed_band,final_band,override_reason,recommendation,recommended_focus_areas,review_notes,signed_by,signed_at,graded_at)>
+<!ELEMENT agile_consulting_scorecard_for_hiring_help_grade (id,created_at,updated_at,deleted_at?,agile_consulting_scorecard_id,score_total,manifesto_subtotal,principles_subtotal,computed_band,final_band,override_reason,recommendation,recommended_focus_areas,review_notes,signed_by,signed_at,graded_at,provisional,missing_items)>
 <!ATTLIST agile_consulting_scorecard_for_hiring_help_grade xmlns CDATA #FIXED "https://formexamples.github.io/agile-consulting-scorecard-for-hiring-help/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -17,3 +17,5 @@
 <!ELEMENT signed_by (#PCDATA)>
 <!ELEMENT signed_at (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

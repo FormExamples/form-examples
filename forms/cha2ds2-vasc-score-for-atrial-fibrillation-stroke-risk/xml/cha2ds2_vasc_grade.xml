@@ -17,4 +17,6 @@
 <annual_stroke_risk_percent>50.0</annual_stroke_risk_percent>
 <anticoagulation_recommendation>Example text.</anticoagulation_recommendation>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </cha2ds2_vasc_grade>

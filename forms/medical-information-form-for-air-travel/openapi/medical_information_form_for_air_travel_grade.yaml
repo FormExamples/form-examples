@@ -355,6 +355,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -365,6 +371,8 @@ components:
         - desk_recommendation
         - physician_notes
         - graded_at
+        - provisional
+        - missing_items
       description: Computed and signed-off MEDIF result. Stores both the engine-computed fitness-to-fly band and the physician-final band with an override reason.
     MedicalInformationFormForAirTravelGradeCreate:
       type: object
@@ -415,6 +423,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - medical_information_form_for_air_travel_id
         - computed_fitness_band
@@ -423,6 +437,8 @@ components:
         - desk_recommendation
         - physician_notes
         - graded_at
+        - provisional
+        - missing_items
     MedicalInformationFormForAirTravelGradePatch:
       type: object
       description: Partial merge-patch fields for a MedicalInformationFormForAirTravelGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -472,3 +488,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

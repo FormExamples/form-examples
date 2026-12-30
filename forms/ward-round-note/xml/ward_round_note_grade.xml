@@ -16,4 +16,6 @@
 <plan_documented>yes</plan_documented>
 <escalation_documented>yes</escalation_documented>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </ward_round_note_grade>

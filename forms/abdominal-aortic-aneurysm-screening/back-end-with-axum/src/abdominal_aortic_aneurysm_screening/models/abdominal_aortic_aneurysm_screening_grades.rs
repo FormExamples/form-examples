@@ -20,6 +20,8 @@ pub struct Model {
     pub growth_cm: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
     pub abdominal_aortic_aneurysm_screening_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

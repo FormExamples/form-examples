@@ -21,6 +21,10 @@ pub struct Params {
     pub valid_until: Option<Date>,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -30,8 +34,9 @@ impl Params {
             "INSERT INTO medical_information_form_for_air_travel_grades \
             (medical_information_form_for_air_travel_id, computed_fitness_band, \
             final_fitness_band, override_reason, desk_recommendation, physician_notes, \
-            valid_until, signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, \
-            $9) RETURNING *",
+            valid_until, signed_at, graded_at, provisional, missing_items) VALUES ($1, \
+            $2, $3, $4, $5, $6, $7, $8, $9, COALESCE($10, FALSE), COALESCE($11, '[]')) \
+            RETURNING *",
         )
         .bind(self.medical_information_form_for_air_travel_id)
         .bind(&self.computed_fitness_band)
@@ -42,6 +47,8 @@ impl Params {
         .bind(self.valid_until)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -53,7 +60,9 @@ impl Params {
             medical_information_form_for_air_travel_id = $2, computed_fitness_band = $3, \
             final_fitness_band = $4, override_reason = $5, desk_recommendation = $6, \
             physician_notes = $7, valid_until = $8, signed_at = $9, graded_at = $10, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($11, provisional), missing_items = COALESCE($12, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.medical_information_form_for_air_travel_id)
@@ -65,6 +74,8 @@ impl Params {
         .bind(self.valid_until)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

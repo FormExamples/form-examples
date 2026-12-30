@@ -10,4 +10,6 @@
 <latest_ceremony_date>2026-01-15</latest_ceremony_date>
 <immigration_referral_indicated>yes</immigration_referral_indicated>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </united_kingdom_marriage_certificate_application_grade>

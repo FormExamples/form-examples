@@ -280,7 +280,9 @@ CREATE TABLE care_privacy_notice.grade (
         CHECK (sections_complete >= 0 AND sections_complete <= 3),
     sections_total INTEGER NOT NULL DEFAULT 3
         CHECK (sections_total = 3),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -309,6 +311,11 @@ COMMENT ON COLUMN care_privacy_notice.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN care_privacy_notice.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN care_privacy_notice.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN care_privacy_notice.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_care_privacy_notice_grade.sql

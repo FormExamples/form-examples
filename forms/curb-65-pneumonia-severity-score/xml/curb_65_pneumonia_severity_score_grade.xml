@@ -15,4 +15,6 @@
 <risk_band>low</risk_band>
 <recommended_setting></recommended_setting>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </curb_65_pneumonia_severity_score_grade>

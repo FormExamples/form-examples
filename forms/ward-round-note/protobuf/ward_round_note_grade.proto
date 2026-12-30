@@ -77,4 +77,6 @@ message WardRoundNoteGrade {
   WardRoundNoteGradePlanDocumentedEnum plan_documented = 14;  // VARCHAR(5)
   WardRoundNoteGradeEscalationDocumentedEnum escalation_documented = 15;  // VARCHAR(5)
   string graded_at = 16;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 17;  // BOOLEAN
+  string missing_items = 18;  // JSONB — json
 }

@@ -419,6 +419,12 @@ components:
           type: string
           format: date-time
           description: Timestamp the engine last computed this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -439,6 +445,8 @@ components:
         - top_action_3
         - coach_notes
         - graded_at
+        - provisional
+        - missing_items
       description: Computed grading and signed-off action plan. One-to-one with agile_checklist.
     AgileChecklistGradeCreate:
       type: object
@@ -553,6 +561,12 @@ components:
           type: string
           format: date-time
           description: Timestamp the engine last computed this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - agile_checklist_id
         - answered_count
@@ -571,6 +585,8 @@ components:
         - top_action_3
         - coach_notes
         - graded_at
+        - provisional
+        - missing_items
     AgileChecklistGradePatch:
       type: object
       description: Partial merge-patch fields for a AgileChecklistGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -684,3 +700,9 @@ components:
           type: string
           format: date-time
           description: Timestamp the engine last computed this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

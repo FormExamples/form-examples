@@ -1,4 +1,4 @@
-<!ELEMENT edinburgh_postnatal_depression_scale_grade (id,created_at,updated_at,deleted_at?,edinburgh_postnatal_depression_scale_id,total_score,interpretation,item_10_score,self_harm_flag,graded_at)>
+<!ELEMENT edinburgh_postnatal_depression_scale_grade (id,created_at,updated_at,deleted_at?,edinburgh_postnatal_depression_scale_id,total_score,interpretation,item_10_score,self_harm_flag,graded_at,provisional,missing_items)>
 <!ATTLIST edinburgh_postnatal_depression_scale_grade xmlns CDATA #FIXED "https://formexamples.github.io/edinburgh-postnatal-depression-scale/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT item_10_score (#PCDATA)>
 <!ELEMENT self_harm_flag (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

@@ -2406,6 +2406,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2413,6 +2420,8 @@ components:
       - riskBand
       - prophylaxisRecommendation
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Caprini grading result: summed total score, derived risk band (very-low /
         low / moderate / high), and the recommended prophylaxis strategy.'
     CapriniVenousThromboembolismRiskAssessmentGradeCreate:
@@ -2449,11 +2458,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - capriniVenousThromboembolismRiskAssessmentId
       - riskBand
       - prophylaxisRecommendation
       - gradedAt
+      - provisional
+      - missingItems
     CapriniVenousThromboembolismRiskAssessmentGradeFlag:
       type: object
       properties:
@@ -2642,6 +2660,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     CapriniVenousThromboembolismRiskAssessmentGradeRule:
       type: object
       properties:

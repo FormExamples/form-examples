@@ -2401,6 +2401,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2411,6 +2418,8 @@ components:
       - urineOutputMl
       - fluidStatus
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed grading result for a fluid balance chart: intake/output totals, net balance,
         urine output rate, and the classified fluid status; 1:1 with the chart.'
     FluidBalanceChartGradeCreate:
@@ -2472,6 +2481,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - fluidBalanceChartId
       - totalIntakeMl
@@ -2480,6 +2496,8 @@ components:
       - urineOutputMl
       - fluidStatus
       - gradedAt
+      - provisional
+      - missingItems
     FluidBalanceChartGradeFlag:
       type: object
       properties:
@@ -2696,6 +2714,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     FluidBalanceChartGradeRule:
       type: object
       properties:

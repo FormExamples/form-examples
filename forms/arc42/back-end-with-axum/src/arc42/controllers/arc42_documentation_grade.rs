@@ -60,6 +60,12 @@ pub struct Params {
     /// Completeness section 12.
     #[validate(length(max = TEXT_MAX))]
     pub completeness_section_12: String,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -71,8 +77,9 @@ impl Params {
             completeness_section_2, completeness_section_3, completeness_section_4, \
             completeness_section_5, completeness_section_6, completeness_section_7, \
             completeness_section_8, completeness_section_9, completeness_section_10, \
-            completeness_section_11, completeness_section_12) VALUES ($1, $2, $3, $4, \
-            $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING *",
+            completeness_section_11, completeness_section_12, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            $13, $14, $15, $16, COALESCE($17, FALSE), COALESCE($18, '[]')) RETURNING *",
         )
         .bind(self.arc42_documentation_id)
         .bind(&self.computed_maturity)
@@ -90,6 +97,8 @@ impl Params {
         .bind(&self.completeness_section_10)
         .bind(&self.completeness_section_11)
         .bind(&self.completeness_section_12)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -104,8 +113,9 @@ impl Params {
             completeness_section_5 = $10, completeness_section_6 = $11, \
             completeness_section_7 = $12, completeness_section_8 = $13, \
             completeness_section_9 = $14, completeness_section_10 = $15, \
-            completeness_section_11 = $16, completeness_section_12 = $17, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            completeness_section_11 = $16, completeness_section_12 = $17, provisional = \
+            COALESCE($18, provisional), missing_items = COALESCE($19, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.arc42_documentation_id)
@@ -124,6 +134,8 @@ impl Params {
         .bind(&self.completeness_section_10)
         .bind(&self.completeness_section_11)
         .bind(&self.completeness_section_12)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

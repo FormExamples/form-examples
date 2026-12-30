@@ -358,6 +358,12 @@ components:
           type: string
           format: date-time
           description: Timestamp the grade was last (re-)computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -368,6 +374,8 @@ components:
         - result_notes
         - validity_years
         - graded_at
+        - provisional
+        - missing_items
       description: Computed eligibility determination for an FP92A application.
     GradeCreate:
       type: object
@@ -421,6 +429,12 @@ components:
           type: string
           format: date-time
           description: Timestamp the grade was last (re-)computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - application_id
         - outcome
@@ -429,6 +443,8 @@ components:
         - result_notes
         - validity_years
         - graded_at
+        - provisional
+        - missing_items
     GradePatch:
       type: object
       description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -481,3 +497,9 @@ components:
           type: string
           format: date-time
           description: Timestamp the grade was last (re-)computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

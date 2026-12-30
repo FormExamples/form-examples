@@ -20,17 +20,22 @@ pub struct Params {
     pub above_phototherapy_threshold: String,
     pub above_exchange_threshold: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO bhutani_bilirubin_nomogram_grades (bhutani_bilirubin_nomogram_id, \
-            risk_zone, percentile_band, phototherapy_threshold_umol_l, \
-            exchange_threshold_umol_l, above_phototherapy_threshold, \
-            above_exchange_threshold, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) \
-            RETURNING *",
+            "INSERT INTO bhutani_bilirubin_nomogram_grades \
+            (bhutani_bilirubin_nomogram_id, risk_zone, percentile_band, \
+            phototherapy_threshold_umol_l, exchange_threshold_umol_l, \
+            above_phototherapy_threshold, above_exchange_threshold, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, \
+            COALESCE($9, FALSE), COALESCE($10, '[]')) RETURNING *",
         )
         .bind(self.bhutani_bilirubin_nomogram_id)
         .bind(&self.risk_zone)
@@ -40,6 +45,8 @@ impl Params {
         .bind(&self.above_phototherapy_threshold)
         .bind(&self.above_exchange_threshold)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -50,8 +57,9 @@ impl Params {
             "UPDATE bhutani_bilirubin_nomogram_grades SET bhutani_bilirubin_nomogram_id = \
             $2, risk_zone = $3, percentile_band = $4, phototherapy_threshold_umol_l = \
             $5, exchange_threshold_umol_l = $6, above_phototherapy_threshold = $7, \
-            above_exchange_threshold = $8, graded_at = $9, updated_at = now() WHERE id = \
-            $1 AND deleted_at IS NULL RETURNING *",
+            above_exchange_threshold = $8, graded_at = $9, provisional = COALESCE($10, \
+            provisional), missing_items = COALESCE($11, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.bhutani_bilirubin_nomogram_id)
@@ -62,6 +70,8 @@ impl Params {
         .bind(&self.above_phototherapy_threshold)
         .bind(&self.above_exchange_threshold)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

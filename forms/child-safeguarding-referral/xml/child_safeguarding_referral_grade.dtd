@@ -1,4 +1,4 @@
-<!ELEMENT child_safeguarding_referral_grade (id,created_at,updated_at,deleted_at?,child_safeguarding_referral_id,status,urgency,completeness_percent,graded_at)>
+<!ELEMENT child_safeguarding_referral_grade (id,created_at,updated_at,deleted_at?,child_safeguarding_referral_id,status,urgency,completeness_percent,graded_at,provisional,missing_items)>
 <!ATTLIST child_safeguarding_referral_grade xmlns CDATA #FIXED "https://formexamples.github.io/child-safeguarding-referral/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -9,3 +9,5 @@
 <!ELEMENT urgency (#PCDATA)>
 <!ELEMENT completeness_percent (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

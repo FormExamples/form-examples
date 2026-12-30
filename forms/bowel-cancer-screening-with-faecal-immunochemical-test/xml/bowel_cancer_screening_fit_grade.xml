@@ -10,4 +10,6 @@
 <symptomatic_pathway>true</symptomatic_pathway>
 <status>complete</status>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </bowel_cancer_screening_fit_grade>

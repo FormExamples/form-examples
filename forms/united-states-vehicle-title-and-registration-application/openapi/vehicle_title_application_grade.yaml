@@ -361,6 +361,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -372,6 +378,8 @@ components:
         - outstanding_item_count
         - state_rule_known
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed completeness and eligibility result for a vehicle title and registration application: application class, VIN status, odometer-disclosure requirement, brand-or-lien issue, and outstanding-item count."
     VehicleTitleApplicationGradeCreate:
       type: object
@@ -428,6 +436,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - vehicle_title_application_id
         - application_class
@@ -437,6 +451,8 @@ components:
         - outstanding_item_count
         - state_rule_known
         - graded_at
+        - provisional
+        - missing_items
     VehicleTitleApplicationGradePatch:
       type: object
       description: Partial merge-patch fields for a VehicleTitleApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -492,3 +508,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

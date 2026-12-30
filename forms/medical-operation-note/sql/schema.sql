@@ -1067,7 +1067,9 @@ CREATE TABLE medical_operation_note.medical_operation_note_grade (
         CHECK (recommendation IN ('routine-recovery', 'enhanced-monitoring', 'critical-care', 'urgent-review', 'datix-required', '')),
     surgeon_notes TEXT NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_medical_operation_note_grade_updated_at
@@ -1111,6 +1113,11 @@ COMMENT ON COLUMN medical_operation_note.medical_operation_note_grade.signed_at 
     'Timestamp of surgeon electronic signature on the grade.';
 COMMENT ON COLUMN medical_operation_note.medical_operation_note_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN medical_operation_note.medical_operation_note_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN medical_operation_note.medical_operation_note_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 12_create_table_medical_operation_note_grade.sql

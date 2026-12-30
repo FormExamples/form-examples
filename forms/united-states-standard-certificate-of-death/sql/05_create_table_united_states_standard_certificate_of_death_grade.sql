@@ -12,7 +12,9 @@ CREATE TABLE united_states_standard_certificate_of_death.united_states_standard_
     underlying_cause TEXT NOT NULL DEFAULT '',
     referral_indicated VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (referral_indicated IN ('yes', 'no', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_states_standard_certificate_of_death_grade_updated_at
@@ -40,3 +42,8 @@ COMMENT ON COLUMN united_states_standard_certificate_of_death.united_states_stan
     'Whether a medical-examiner or coroner referral criterion is indicated (yes/no).';
 COMMENT ON COLUMN united_states_standard_certificate_of_death.united_states_standard_certificate_of_death_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_standard_certificate_of_death.united_states_standard_certificate_of_death_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_standard_certificate_of_death.united_states_standard_certificate_of_death_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

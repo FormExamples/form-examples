@@ -358,6 +358,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -367,6 +373,8 @@ components:
         - exacerbation_risk
         - review_status
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed GOLD airflow-grade, ABE-group and completeness grading result for a COPD annual review: GOLD airflow-limitation grade (1-4), symptom and exacerbation axes, combined ABE assessment group, and review-completeness status. 1:1 with the parent review."
     ChronicObstructivePulmonaryDiseaseReviewGradeCreate:
       type: object
@@ -420,6 +428,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - chronic_obstructive_pulmonary_disease_review_id
         - gold_airflow_grade
@@ -427,6 +441,8 @@ components:
         - exacerbation_risk
         - review_status
         - graded_at
+        - provisional
+        - missing_items
     ChronicObstructivePulmonaryDiseaseReviewGradePatch:
       type: object
       description: Partial merge-patch fields for a ChronicObstructivePulmonaryDiseaseReviewGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -479,3 +495,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

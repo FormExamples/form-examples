@@ -16,4 +16,6 @@
 <mortality_band>low</mortality_band>
 <sepsis3>true</sepsis3>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </sequential_organ_failure_assessment_grade>

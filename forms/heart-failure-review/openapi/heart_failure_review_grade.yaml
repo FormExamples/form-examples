@@ -360,6 +360,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -369,6 +375,8 @@ components:
         - review_status
         - missing_pillars
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed classification and completeness grading result for a heart-failure annual review: NYHA functional status, medication-optimisation status against the indicated pillar set, review-completeness status and score, and the indicated / prescribed / missing pillar breakdown. 1:1 with the parent review."
     HeartFailureReviewGradeCreate:
       type: object
@@ -424,6 +432,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - heart_failure_review_id
         - nyha_status
@@ -431,6 +445,8 @@ components:
         - review_status
         - missing_pillars
         - graded_at
+        - provisional
+        - missing_items
     HeartFailureReviewGradePatch:
       type: object
       description: Partial merge-patch fields for a HeartFailureReviewGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -485,3 +501,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

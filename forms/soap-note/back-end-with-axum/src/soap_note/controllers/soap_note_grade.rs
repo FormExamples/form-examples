@@ -17,15 +17,20 @@ pub struct Params {
     pub plan_present: String,
     pub graded_at: DateTimeWithTimeZone,
     pub soap_note_id: Uuid,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO soap_note_grades (status, completeness_percent, subjective_present, \
-            objective_present, assessment_present, plan_present, graded_at, soap_note_id) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
+            "INSERT INTO soap_note_grades (status, completeness_percent, \
+            subjective_present, objective_present, assessment_present, plan_present, \
+            graded_at, soap_note_id, provisional, missing_items) VALUES ($1, $2, $3, $4, \
+            $5, $6, $7, $8, COALESCE($9, FALSE), COALESCE($10, '[]')) RETURNING *",
         )
         .bind(&self.status)
         .bind(self.completeness_percent)
@@ -35,6 +40,8 @@ impl Params {
         .bind(&self.plan_present)
         .bind(self.graded_at)
         .bind(self.soap_note_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -44,8 +51,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE soap_note_grades SET status = $2, completeness_percent = $3, \
             subjective_present = $4, objective_present = $5, assessment_present = $6, \
-            plan_present = $7, graded_at = $8, soap_note_id = $9, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            plan_present = $7, graded_at = $8, soap_note_id = $9, provisional = \
+            COALESCE($10, provisional), missing_items = COALESCE($11, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(&self.status)
@@ -56,6 +64,8 @@ impl Params {
         .bind(&self.plan_present)
         .bind(self.graded_at)
         .bind(self.soap_note_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

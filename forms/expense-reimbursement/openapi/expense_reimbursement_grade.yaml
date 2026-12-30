@@ -354,6 +354,12 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -363,6 +369,8 @@ components:
         - recommendation
         - manager_notes
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed three-axis grade for an expense reimbursement claim: policy compliance, completeness and approval tier."
     ExpenseReimbursementGradeCreate:
       type: object
@@ -412,6 +420,12 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - expense_reimbursement_id
         - compliance_band
@@ -419,6 +433,8 @@ components:
         - recommendation
         - manager_notes
         - graded_at
+        - provisional
+        - missing_items
     ExpenseReimbursementGradePatch:
       type: object
       description: Partial merge-patch fields for a ExpenseReimbursementGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -467,3 +483,9 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

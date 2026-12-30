@@ -34,4 +34,6 @@ message ModifiedEarlyWarningScoreGrade {
   ModifiedEarlyWarningScoreGradeRiskBandEnum risk_band = 13;  // VARCHAR(10)
   string monitoring_frequency = 14;  // TEXT
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

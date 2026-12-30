@@ -11,4 +11,6 @@
 <left_ear_recommendation>hearing-aid</left_ear_recommendation>
 <right_ear_recommendation>hearing-aid</right_ear_recommendation>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

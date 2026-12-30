@@ -404,6 +404,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -420,6 +426,8 @@ components:
         - clinician_notes
         - signed_by_name
         - graded_at
+        - provisional
+        - missing_items
       description: Computed and signed-off classification and urgency result for one hernia diagnostic evaluation. Stores both the engine-computed values and the clinician-final values with an override reason.
     HerniaDiagnosticEvaluationGradeCreate:
       type: object
@@ -519,6 +527,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - hernia_diagnostic_evaluation_id
         - hernia_type
@@ -533,6 +547,8 @@ components:
         - clinician_notes
         - signed_by_name
         - graded_at
+        - provisional
+        - missing_items
     HerniaDiagnosticEvaluationGradePatch:
       type: object
       description: Partial merge-patch fields for a HerniaDiagnosticEvaluationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -631,3 +647,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

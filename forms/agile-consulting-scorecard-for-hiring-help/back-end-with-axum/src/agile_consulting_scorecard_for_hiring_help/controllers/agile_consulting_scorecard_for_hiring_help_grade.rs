@@ -41,6 +41,12 @@ pub struct Params {
     pub graded_at: DateTimeWithTimeZone,
     /// Agile consulting scorecard for hiring help id.
     pub agile_consulting_scorecard_id: Uuid,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -50,9 +56,9 @@ impl Params {
             "INSERT INTO agile_consulting_scorecard_for_hiring_help_grades (score_total, \
             manifesto_subtotal, principles_subtotal, computed_band, final_band, \
             override_reason, recommendation, recommended_focus_areas, review_notes, \
-            signed_by, signed_at, graded_at, \
-            agile_consulting_scorecard_id) VALUES ($1, $2, $3, $4, $5, \
-            $6, $7, $8, $9, $10, $11, $12, $13) RETURNING *",
+            signed_by, signed_at, graded_at, agile_consulting_scorecard_id, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            $13, COALESCE($14, FALSE), COALESCE($15, '[]')) RETURNING *",
         )
         .bind(self.score_total)
         .bind(self.manifesto_subtotal)
@@ -67,6 +73,8 @@ impl Params {
         .bind(self.signed_at)
         .bind(self.graded_at)
         .bind(self.agile_consulting_scorecard_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -78,7 +86,8 @@ impl Params {
             $2, manifesto_subtotal = $3, principles_subtotal = $4, computed_band = $5, \
             final_band = $6, override_reason = $7, recommendation = $8, \
             recommended_focus_areas = $9, review_notes = $10, signed_by = $11, signed_at \
-            = $12, graded_at = $13, agile_consulting_scorecard_id = $14, \
+            = $12, graded_at = $13, agile_consulting_scorecard_id = $14, provisional = \
+            COALESCE($15, provisional), missing_items = COALESCE($16, missing_items), \
             updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
@@ -95,6 +104,8 @@ impl Params {
         .bind(self.signed_at)
         .bind(self.graded_at)
         .bind(self.agile_consulting_scorecard_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

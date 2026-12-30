@@ -15,7 +15,9 @@ CREATE TABLE united_states_marriage_license_application.united_states_marriage_l
     application_class VARCHAR(14) NOT NULL DEFAULT '' CHECK (application_class IN ('ready-to-apply', 'incomplete', 'not-eligible', '')),
     earliest_ceremony_date DATE,
     license_expiry_date DATE,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_states_marriage_license_application_grade_updated_at
@@ -43,3 +45,8 @@ COMMENT ON COLUMN united_states_marriage_license_application.united_states_marri
     'Derived last valid ceremony date: license issue date plus the state validity period; null when the issue date is unknown.';
 COMMENT ON COLUMN united_states_marriage_license_application.united_states_marriage_license_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_marriage_license_application.united_states_marriage_license_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_marriage_license_application.united_states_marriage_license_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

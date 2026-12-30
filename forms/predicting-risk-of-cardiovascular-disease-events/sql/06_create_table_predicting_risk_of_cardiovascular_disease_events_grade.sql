@@ -16,7 +16,9 @@ CREATE TABLE predicting_risk_of_cardiovascular_disease_events.grade (
     override_reason             TEXT NOT NULL DEFAULT ''
                                 CHECK (risk_category_override IS NULL OR override_reason != ''),
     -- Timestamp of when the grading engine ran
-    graded_at                   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    graded_at                   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 -- Auto-update updated_at on every row change
@@ -48,3 +50,8 @@ COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.updated
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

@@ -11,7 +11,9 @@ CREATE TABLE heart_health_check.grade (
         CHECK (ten_year_risk_percent >= 0 AND ten_year_risk_percent <= 100),
     heart_age SMALLINT
         CHECK (heart_age IS NULL OR (heart_age >= 0 AND heart_age <= 150)),
-    graded_at TIMESTAMPTZ
+    graded_at TIMESTAMPTZ,
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -40,3 +42,8 @@ COMMENT ON COLUMN heart_health_check.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN heart_health_check.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN heart_health_check.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN heart_health_check.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

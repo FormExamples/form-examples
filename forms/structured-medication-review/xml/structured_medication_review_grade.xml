@@ -13,4 +13,6 @@
 <medicine_count>2</medicine_count>
 <regular_medicine_count>2</regular_medicine_count>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </structured_medication_review_grade>

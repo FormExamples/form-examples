@@ -86,4 +86,6 @@ message EyePrescriptionGrade {
   string prescriber_notes = 18;  // TEXT
   string signed_at = 19;  // TIMESTAMPTZ — iso 8601
   string graded_at = 20;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 21;  // BOOLEAN
+  string missing_items = 22;  // JSONB — json
 }

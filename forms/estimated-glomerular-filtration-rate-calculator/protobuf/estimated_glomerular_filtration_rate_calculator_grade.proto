@@ -26,4 +26,6 @@ message EstimatedGlomerularFiltrationRateCalculatorGrade {
   EstimatedGlomerularFiltrationRateCalculatorGradeGStageEnum g_stage = 8;  // VARCHAR(3)
   string g_stage_label = 9;  // VARCHAR(60) — max 60 chars
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

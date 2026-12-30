@@ -18,6 +18,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub invasive_strategy: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -25,9 +29,10 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO grace_score_for_acute_coronary_syndrome_grades \
-            (grace_score_for_acute_coronary_syndrome_id, grace_score, in_hospital_risk_band, \
-            six_month_risk_band, overall_band, invasive_strategy, graded_at) VALUES ($1, $2, \
-            $3, $4, $5, $6, $7) RETURNING *",
+            (grace_score_for_acute_coronary_syndrome_id, grace_score, \
+            in_hospital_risk_band, six_month_risk_band, overall_band, invasive_strategy, \
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, \
+            COALESCE($8, FALSE), COALESCE($9, '[]')) RETURNING *",
         )
         .bind(self.grace_score_for_acute_coronary_syndrome_id)
         .bind(self.grace_score)
@@ -36,6 +41,8 @@ impl Params {
         .bind(&self.overall_band)
         .bind(&self.invasive_strategy)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -46,8 +53,9 @@ impl Params {
             "UPDATE grace_score_for_acute_coronary_syndrome_grades SET \
             grace_score_for_acute_coronary_syndrome_id = $2, grace_score = $3, \
             in_hospital_risk_band = $4, six_month_risk_band = $5, overall_band = $6, \
-            invasive_strategy = $7, graded_at = $8, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            invasive_strategy = $7, graded_at = $8, provisional = COALESCE($9, \
+            provisional), missing_items = COALESCE($10, missing_items), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.grace_score_for_acute_coronary_syndrome_id)
@@ -57,6 +65,8 @@ impl Params {
         .bind(&self.overall_band)
         .bind(&self.invasive_strategy)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

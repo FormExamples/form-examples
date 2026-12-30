@@ -29,4 +29,6 @@ message UnitedKingdomLastWillAndTestamentGrade {
   int32 witness_count = 8;  // INTEGER
   UnitedKingdomLastWillAndTestamentGradeFormalityRiskEnum formality_risk = 9;  // VARCHAR(5)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

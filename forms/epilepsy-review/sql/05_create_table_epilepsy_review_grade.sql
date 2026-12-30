@@ -22,7 +22,9 @@ CREATE TABLE epilepsy_review.epilepsy_review_grade (
         CHECK (review_status IN ('complete', 'partial', 'incomplete', '')),
     completeness_score INTEGER,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_epilepsy_review_grade_updated_at
@@ -50,3 +52,8 @@ COMMENT ON COLUMN epilepsy_review.epilepsy_review_grade.completeness_score IS
     'Count of documented required review domains.';
 COMMENT ON COLUMN epilepsy_review.epilepsy_review_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN epilepsy_review.epilepsy_review_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN epilepsy_review.epilepsy_review_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

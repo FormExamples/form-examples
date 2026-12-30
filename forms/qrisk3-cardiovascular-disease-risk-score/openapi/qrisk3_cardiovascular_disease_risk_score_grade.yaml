@@ -338,12 +338,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
         - qrisk3_cardiovascular_disease_risk_score_id
         - risk_band
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed QRISK3 grading result: the linear predictor, the 10-year CVD risk percentage, the derived risk band, and the estimated heart age."
     Qrisk3CardiovascularDiseaseRiskScoreGradeCreate:
       type: object
@@ -377,10 +385,18 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - qrisk3_cardiovascular_disease_risk_score_id
         - risk_band
         - graded_at
+        - provisional
+        - missing_items
     Qrisk3CardiovascularDiseaseRiskScoreGradePatch:
       type: object
       description: Partial merge-patch fields for a Qrisk3CardiovascularDiseaseRiskScoreGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -413,3 +429,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

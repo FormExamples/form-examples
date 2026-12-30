@@ -19,6 +19,10 @@ pub struct Params {
     pub manager_notes: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -27,7 +31,8 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO expense_reimbursement_grades (expense_reimbursement_id, \
             compliance_band, completeness_percent, approval_tier, recommendation, \
-            manager_notes, signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) \
+            manager_notes, signed_at, graded_at, provisional, missing_items) VALUES ($1, \
+            $2, $3, $4, $5, $6, $7, $8, COALESCE($9, FALSE), COALESCE($10, '[]')) \
             RETURNING *",
         )
         .bind(self.expense_reimbursement_id)
@@ -38,6 +43,8 @@ impl Params {
         .bind(&self.manager_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -48,7 +55,9 @@ impl Params {
             "UPDATE expense_reimbursement_grades SET expense_reimbursement_id = $2, \
             compliance_band = $3, completeness_percent = $4, approval_tier = $5, \
             recommendation = $6, manager_notes = $7, signed_at = $8, graded_at = $9, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($10, provisional), missing_items = COALESCE($11, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.expense_reimbursement_id)
@@ -59,6 +68,8 @@ impl Params {
         .bind(&self.manager_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

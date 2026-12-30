@@ -28,6 +28,10 @@ pub struct Params {
     pub graded_at: DateTimeWithTimeZone,
     #[serde(default)]
     pub nutrition_points: Option<i32>,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -39,8 +43,9 @@ impl Params {
             sex_points, age_points, continence_points, mobility_points, \
             tissue_malnutrition_points, neurological_deficit_points, \
             major_surgery_trauma_points, medication_points, total_score, risk_band, \
-            prevention_actions, graded_at, nutrition_points) VALUES ($1, $2, $3, $4, $5, \
-            $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING *",
+            prevention_actions, graded_at, nutrition_points, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, \
+            $16, COALESCE($17, FALSE), COALESCE($18, '[]')) RETURNING *",
         )
         .bind(self.waterlow_pressure_ulcer_risk_assessment_id)
         .bind(self.build_points)
@@ -58,6 +63,8 @@ impl Params {
         .bind(&self.prevention_actions)
         .bind(self.graded_at)
         .bind(self.nutrition_points)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -72,7 +79,9 @@ impl Params {
             neurological_deficit_points = $10, major_surgery_trauma_points = $11, \
             medication_points = $12, total_score = $13, risk_band = $14, \
             prevention_actions = $15, graded_at = $16, nutrition_points = $17, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($18, provisional), missing_items = COALESCE($19, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.waterlow_pressure_ulcer_risk_assessment_id)
@@ -91,6 +100,8 @@ impl Params {
         .bind(&self.prevention_actions)
         .bind(self.graded_at)
         .bind(self.nutrition_points)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

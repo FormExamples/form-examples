@@ -397,7 +397,9 @@ CREATE TABLE bronchoscopy_test_result.bronchoscopy_test_result_grade (
         CHECK (recommendation IN ('no-action', 'routine-follow-up', 'further-imaging', 'specialist-referral', 'urgent-review', '')),
     clinician_notes TEXT NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_bronchoscopy_test_result_grade_updated_at
@@ -439,6 +441,11 @@ COMMENT ON COLUMN bronchoscopy_test_result.bronchoscopy_test_result_grade.signed
     'Timestamp of the reporting clinician electronic signature.';
 COMMENT ON COLUMN bronchoscopy_test_result.bronchoscopy_test_result_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN bronchoscopy_test_result.bronchoscopy_test_result_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN bronchoscopy_test_result.bronchoscopy_test_result_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_bronchoscopy_test_result_grade.sql

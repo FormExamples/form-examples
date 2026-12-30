@@ -1,4 +1,4 @@
-<!ELEMENT hearing_test_request_grade (id,created_at,updated_at,deleted_at?,hearing_test_request_id,appropriateness_score,appropriateness_band,triage_tier,target_timeframe,completeness_percent,priority_band,recommendation,clinician_notes,signed_at,graded_at)>
+<!ELEMENT hearing_test_request_grade (id,created_at,updated_at,deleted_at?,hearing_test_request_id,appropriateness_score,appropriateness_band,triage_tier,target_timeframe,completeness_percent,priority_band,recommendation,clinician_notes,signed_at,graded_at,provisional,missing_items)>
 <!ATTLIST hearing_test_request_grade xmlns CDATA #FIXED "https://formexamples.github.io/hearing-test-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -15,3 +15,5 @@
 <!ELEMENT clinician_notes (#PCDATA)>
 <!ELEMENT signed_at (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

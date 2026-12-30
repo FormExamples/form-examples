@@ -20,6 +20,8 @@ pub struct Model {
     pub g_stage_label: String,
     pub graded_at: DateTimeWithTimeZone,
     pub estimated_glomerular_filtration_rate_calculator_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

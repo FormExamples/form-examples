@@ -324,6 +324,30 @@
           }
         ]
       }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:arc42",
+            "code": "provisional",
+            "display": "Provisional"
+          }
+        ]
+      },
+      "valueBoolean": true
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:arc42",
+            "code": "missing_items",
+            "display": "Missing Items"
+          }
+        ]
+      },
+      "valueString": "Example Missing Items"
     }
   ]
 }

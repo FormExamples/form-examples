@@ -14,4 +14,6 @@
 <blood_pressure_at_target>true</blood_pressure_at_target>
 <completeness_score>5</completeness_score>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </chronic_kidney_disease_review_grade>

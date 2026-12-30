@@ -22,6 +22,10 @@ pub struct Params {
     pub linear_predictor: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
     pub qrisk3_cardiovascular_disease_risk_score_id: Uuid,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -30,7 +34,8 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO qrisk3_cardiovascular_disease_risk_score_grades \
             (ten_year_risk_percent, risk_band, heart_age, linear_predictor, graded_at, \
-            qrisk3_cardiovascular_disease_risk_score_id) VALUES ($1, $2, $3, $4, $5, $6) \
+            qrisk3_cardiovascular_disease_risk_score_id, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), COALESCE($8, '[]')) \
             RETURNING *",
         )
         .bind(self.ten_year_risk_percent)
@@ -39,6 +44,8 @@ impl Params {
         .bind(self.linear_predictor)
         .bind(self.graded_at)
         .bind(self.qrisk3_cardiovascular_disease_risk_score_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -49,7 +56,9 @@ impl Params {
             "UPDATE qrisk3_cardiovascular_disease_risk_score_grades SET \
             ten_year_risk_percent = $2, risk_band = $3, heart_age = $4, linear_predictor \
             = $5, graded_at = $6, qrisk3_cardiovascular_disease_risk_score_id = $7, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($8, provisional), missing_items = COALESCE($9, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.ten_year_risk_percent)
@@ -58,6 +67,8 @@ impl Params {
         .bind(self.linear_predictor)
         .bind(self.graded_at)
         .bind(self.qrisk3_cardiovascular_disease_risk_score_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }
@@ -104,6 +115,10 @@ pub struct PatchParams {
     pub graded_at: PatchValue<DateTimeWithTimeZone>,
     #[serde(default)]
     pub qrisk3_cardiovascular_disease_risk_score_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
 }
 
 impl PatchParams {
@@ -119,6 +134,8 @@ impl PatchParams {
             qrisk3_cardiovascular_disease_risk_score_id: self
                 .qrisk3_cardiovascular_disease_risk_score_id
                 .apply(current.qrisk3_cardiovascular_disease_risk_score_id),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
         }
     }
 }

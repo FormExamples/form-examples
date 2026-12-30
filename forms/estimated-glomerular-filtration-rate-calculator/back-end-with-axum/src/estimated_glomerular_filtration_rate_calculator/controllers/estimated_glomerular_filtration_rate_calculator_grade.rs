@@ -18,6 +18,10 @@ pub struct Params {
     pub g_stage: Option<String>,
     pub g_stage_label: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -26,8 +30,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO estimated_glomerular_filtration_rate_calculator_grades \
             (estimated_glomerular_filtration_rate_calculator_id, serum_creatinine_mg_dl, \
-            egfr_ml_min_1_73m2, g_stage, g_stage_label, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6) RETURNING *",
+            egfr_ml_min_1_73m2, g_stage, g_stage_label, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), \
+            COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.estimated_glomerular_filtration_rate_calculator_id)
         .bind(self.serum_creatinine_mg_dl)
@@ -35,6 +40,8 @@ impl Params {
         .bind(&self.g_stage)
         .bind(&self.g_stage_label)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -45,8 +52,9 @@ impl Params {
             "UPDATE estimated_glomerular_filtration_rate_calculator_grades SET \
             estimated_glomerular_filtration_rate_calculator_id = $2, \
             serum_creatinine_mg_dl = $3, egfr_ml_min_1_73m2 = $4, g_stage = $5, \
-            g_stage_label = $6, graded_at = $7, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            g_stage_label = $6, graded_at = $7, provisional = COALESCE($8, provisional), \
+            missing_items = COALESCE($9, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.estimated_glomerular_filtration_rate_calculator_id)
@@ -55,6 +63,8 @@ impl Params {
         .bind(&self.g_stage)
         .bind(&self.g_stage_label)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

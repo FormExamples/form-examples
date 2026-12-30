@@ -15,6 +15,10 @@ pub struct Params {
     pub missing_evidence_count: i32,
     pub replacement_limit_reached: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -22,14 +26,17 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO ss5_application_grades (ss5_application_id, application_class, \
-            missing_evidence_count, replacement_limit_reached, graded_at) VALUES ($1, $2, $3, \
-            $4, $5) RETURNING *",
+            missing_evidence_count, replacement_limit_reached, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, \
+            '[]')) RETURNING *",
         )
         .bind(self.ss5_application_id)
         .bind(&self.application_class)
         .bind(self.missing_evidence_count)
         .bind(&self.replacement_limit_reached)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -37,9 +44,11 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE ss5_application_grades SET ss5_application_id = $2, application_class = $3, \
-            missing_evidence_count = $4, replacement_limit_reached = $5, graded_at = $6, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE ss5_application_grades SET ss5_application_id = $2, application_class \
+            = $3, missing_evidence_count = $4, replacement_limit_reached = $5, graded_at \
+            = $6, provisional = COALESCE($7, provisional), missing_items = COALESCE($8, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.ss5_application_id)
@@ -47,6 +56,8 @@ impl Params {
         .bind(self.missing_evidence_count)
         .bind(&self.replacement_limit_reached)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

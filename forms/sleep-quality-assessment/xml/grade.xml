@@ -15,4 +15,6 @@
 <psqi_component7_daytime_dysfunction>1</psqi_component7_daytime_dysfunction>
 <sleep_quality_category>good</sleep_quality_category>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

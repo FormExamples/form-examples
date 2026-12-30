@@ -18,6 +18,8 @@ pub struct Model {
     pub latest_dilatation_cm: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
     pub partogram_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

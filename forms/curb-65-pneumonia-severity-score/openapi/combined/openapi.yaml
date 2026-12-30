@@ -2243,6 +2243,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2251,6 +2258,8 @@ components:
       - riskBand
       - recommendedSetting
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed CURB-65 (or CRB-65 fallback) grading result: per-criterion 0-or-1 sub-scores,
         summed total, score variant used, derived mortality-risk band, and recommended site-of-care disposition.'
     Curb65PneumoniaSeverityScoreGradeCreate:
@@ -2323,12 +2332,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - curb65PneumoniaSeverityScoreId
       - scoreVariant
       - riskBand
       - recommendedSetting
       - gradedAt
+      - provisional
+      - missingItems
     Curb65PneumoniaSeverityScoreGradeFlag:
       type: object
       properties:
@@ -2556,6 +2574,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     Curb65PneumoniaSeverityScoreGradeRule:
       type: object
       properties:

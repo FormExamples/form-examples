@@ -2106,6 +2106,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2114,6 +2121,8 @@ components:
       - decision
       - recommendedAction
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Ottawa Knee Rule grading result: the binary imaging decision (xray_indicated)
         and decision label. One-to-one with the parent assessment.'
     OttawaKneeRuleGradeCreate:
@@ -2148,12 +2157,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - ottawaKneeRuleId
       - xrayIndicated
       - decision
       - recommendedAction
       - gradedAt
+      - provisional
+      - missingItems
     OttawaKneeRuleGradeFlag:
       type: object
       properties:
@@ -2340,6 +2358,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     OttawaKneeRuleGradeRule:
       type: object
       properties:

@@ -48,4 +48,6 @@ message AgileConsultingScorecardForHiringHelpGrade {
   string signed_by = 15;  // VARCHAR(255) — max 255 chars
   string signed_at = 16;  // TIMESTAMPTZ — iso 8601
   string graded_at = 17;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 18;  // BOOLEAN
+  string missing_items = 19;  // JSONB — json
 }

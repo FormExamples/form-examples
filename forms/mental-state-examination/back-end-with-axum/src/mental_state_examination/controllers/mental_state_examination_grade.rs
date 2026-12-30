@@ -21,17 +21,22 @@ pub struct Params {
     pub insight_documented: String,
     pub cognition_documented: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO mental_state_examination_grades (mental_state_examination_id, status, \
-            risk_level, completeness_percent, appearance_behaviour_documented, \
-            speech_documented, emotion_documented, perception_documented, thought_documented, \
-            insight_documented, cognition_documented, graded_at) VALUES ($1, $2, $3, $4, $5, \
-            $6, $7, $8, $9, $10, $11, $12) RETURNING *",
+            "INSERT INTO mental_state_examination_grades (mental_state_examination_id, \
+            status, risk_level, completeness_percent, appearance_behaviour_documented, \
+            speech_documented, emotion_documented, perception_documented, \
+            thought_documented, insight_documented, cognition_documented, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, $12, COALESCE($13, FALSE), COALESCE($14, '[]')) RETURNING *",
         )
         .bind(self.mental_state_examination_id)
         .bind(&self.status)
@@ -45,6 +50,8 @@ impl Params {
         .bind(&self.insight_documented)
         .bind(&self.cognition_documented)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -57,7 +64,9 @@ impl Params {
             appearance_behaviour_documented = $6, speech_documented = $7, \
             emotion_documented = $8, perception_documented = $9, thought_documented = \
             $10, insight_documented = $11, cognition_documented = $12, graded_at = $13, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($14, provisional), missing_items = COALESCE($15, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.mental_state_examination_id)
@@ -72,6 +81,8 @@ impl Params {
         .bind(&self.insight_documented)
         .bind(&self.cognition_documented)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

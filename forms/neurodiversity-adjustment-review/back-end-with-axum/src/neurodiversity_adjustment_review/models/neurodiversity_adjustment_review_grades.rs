@@ -10,7 +10,7 @@ use crate::support::prelude::*;
 
 /// One row.
 #[allow(missing_docs)]
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, sqlx::FromRow)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Model {
     /// Created at.
@@ -42,6 +42,10 @@ pub struct Model {
     pub graded_at: DateTimeWithTimeZone,
     /// Foreign key to the parent review (unique, 1:1).
     pub neurodiversity_adjustment_review_id: Uuid,
+    /// Provisional.
+    pub provisional: bool,
+    /// Missing items.
+    pub missing_items: serde_json::Value,
 }
 /// Neurodiversity adjustment review grades entity alias.
 pub type NeurodiversityAdjustmentReviewGrades = Model;

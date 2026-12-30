@@ -369,6 +369,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -376,6 +382,8 @@ components:
         - risk_band
         - modifiable_factors
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed HAS-BLED grading result: per-criterion 0-1 sub-scores, summed total (0-9), derived risk band, and a summary of modifiable bleeding-risk factors."
     HasBledScoreForMajorBleedingRiskGradeCreate:
       type: object
@@ -440,11 +448,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - has_bled_score_for_major_bleeding_risk_id
         - risk_band
         - modifiable_factors
         - graded_at
+        - provisional
+        - missing_items
     HasBledScoreForMajorBleedingRiskGradePatch:
       type: object
       description: Partial merge-patch fields for a HasBledScoreForMajorBleedingRiskGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -508,3 +524,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

@@ -355,6 +355,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -365,6 +371,8 @@ components:
         - urine_output_ml
         - fluid_status
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed grading result for a fluid balance chart: intake/output totals, net balance, urine output rate, and the classified fluid status; 1:1 with the chart."
     FluidBalanceChartGradeCreate:
       type: object
@@ -415,6 +423,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - fluid_balance_chart_id
         - total_intake_ml
@@ -423,6 +437,8 @@ components:
         - urine_output_ml
         - fluid_status
         - graded_at
+        - provisional
+        - missing_items
     FluidBalanceChartGradePatch:
       type: object
       description: Partial merge-patch fields for a FluidBalanceChartGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -472,3 +488,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

@@ -75,4 +75,6 @@ message Grade {
   GradeOverallCompetencyEnum overall_competency = 11;  // VARCHAR(20)
   GradeOverallFitnessEnum overall_fitness = 12;  // VARCHAR(30)
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 14;  // BOOLEAN
+  string missing_items = 15;  // JSONB — json
 }

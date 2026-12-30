@@ -302,7 +302,9 @@ CREATE TABLE contraception_assessment.grade (
         CHECK (ukmec_condom_female IS NULL OR (ukmec_condom_female >= 1 AND ukmec_condom_female <= 4)),
     ukmec_diaphragm INTEGER
         CHECK (ukmec_diaphragm IS NULL OR (ukmec_diaphragm >= 1 AND ukmec_diaphragm <= 4)),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -349,6 +351,11 @@ COMMENT ON COLUMN contraception_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN contraception_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN contraception_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN contraception_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_contraception_assessment_grade.sql

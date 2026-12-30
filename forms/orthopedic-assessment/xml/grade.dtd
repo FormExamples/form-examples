@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,dash_score,disability_category,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,dash_score,disability_category,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/orthopedic-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -8,3 +8,5 @@
 <!ELEMENT dash_score (#PCDATA)>
 <!ELEMENT disability_category (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

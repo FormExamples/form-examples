@@ -2824,6 +2824,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2833,6 +2840,8 @@ components:
       - missingCount
       - executionRisk
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed readiness classification for a health care power of attorney: ready-to-execute,
         incomplete, or execution-risk, plus the state rule set applied.'
     UnitedStatesHealthCarePowerOfAttorneyGradeCreate:
@@ -2872,6 +2881,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - unitedStatesHealthCarePowerOfAttorneyId
       - readinessClass
@@ -2879,6 +2895,8 @@ components:
       - missingCount
       - executionRisk
       - gradedAt
+      - provisional
+      - missingItems
     UnitedStatesHealthCarePowerOfAttorneyGradeFlag:
       type: object
       properties:
@@ -3097,6 +3115,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     UnitedStatesHealthCarePowerOfAttorneyGradeRule:
       type: object
       properties:

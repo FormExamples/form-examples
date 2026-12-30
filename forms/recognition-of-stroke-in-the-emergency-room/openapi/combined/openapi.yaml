@@ -2433,6 +2433,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2440,6 +2447,8 @@ components:
       - strokeLikely
       - glucoseExcluded
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed ROSIER grading result: signed total (-2..+5), derived band against the strict
         > 0 threshold, and whether the hypoglycaemia mimic was excluded before scoring.'
     RecognitionOfStrokeInTheEmergencyRoomGradeCreate:
@@ -2476,11 +2485,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - recognitionOfStrokeInTheEmergencyRoomId
       - strokeLikely
       - glucoseExcluded
       - gradedAt
+      - provisional
+      - missingItems
     RecognitionOfStrokeInTheEmergencyRoomGradeFlag:
       type: object
       properties:
@@ -2666,6 +2684,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     RecognitionOfStrokeInTheEmergencyRoomGradeRule:
       type: object
       properties:

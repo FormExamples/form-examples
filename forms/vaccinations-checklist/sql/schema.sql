@@ -290,7 +290,9 @@ CREATE TABLE vaccinations_checklist.grade (
         CHECK (covid_complete IN ('yes', 'no', '')),
     flu_current VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (flu_current IN ('yes', 'no', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -325,6 +327,11 @@ COMMENT ON COLUMN vaccinations_checklist.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN vaccinations_checklist.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN vaccinations_checklist.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN vaccinations_checklist.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_vaccinations_checklist_grade.sql

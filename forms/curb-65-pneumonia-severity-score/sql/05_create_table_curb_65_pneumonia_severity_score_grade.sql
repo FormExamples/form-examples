@@ -25,7 +25,9 @@ CREATE TABLE curb_65_pneumonia_severity_score.curb_65_pneumonia_severity_score_g
         CHECK (risk_band IN ('low', 'intermediate', 'high', '')),
     recommended_setting TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_curb_65_pneumonia_severity_score_grade_updated_at
@@ -65,3 +67,8 @@ COMMENT ON COLUMN curb_65_pneumonia_severity_score.curb_65_pneumonia_severity_sc
     'Recommended site-of-care disposition for the band (e.g. consider home/outpatient, short-stay/supervised, hospitalise).';
 COMMENT ON COLUMN curb_65_pneumonia_severity_score.curb_65_pneumonia_severity_score_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN curb_65_pneumonia_severity_score.curb_65_pneumonia_severity_score_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN curb_65_pneumonia_severity_score.curb_65_pneumonia_severity_score_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

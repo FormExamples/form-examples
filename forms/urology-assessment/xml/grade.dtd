@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,ipss_total_score,ipss_qol_score,symptom_severity,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,ipss_total_score,ipss_qol_score,symptom_severity,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/urology-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -9,3 +9,5 @@
 <!ELEMENT ipss_qol_score (#PCDATA)>
 <!ELEMENT symptom_severity (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

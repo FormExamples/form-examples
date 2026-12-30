@@ -28,4 +28,6 @@ message ModelForEndStageLiverDiseaseScoreGrade {
   ModelForEndStageLiverDiseaseScoreGradeMortalityBandEnum mortality_band = 11;  // VARCHAR(10)
   double estimated_mortality_percent = 12;  // NUMERIC(5,2) — numeric(5,2)
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 14;  // BOOLEAN
+  string missing_items = 15;  // JSONB — json
 }

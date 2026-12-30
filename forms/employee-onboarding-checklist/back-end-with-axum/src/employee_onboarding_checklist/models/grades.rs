@@ -31,6 +31,10 @@ pub struct Model {
     pub items_total: i32,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    pub provisional: bool,
+    /// Missing items.
+    pub missing_items: serde_json::Value,
 }
 /// Grades.
 pub type Grades = Model;

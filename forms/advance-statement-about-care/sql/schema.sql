@@ -503,7 +503,9 @@ CREATE TABLE advance_statement_about_care.grade (
         CHECK (sections_completed >= 0),
     total_sections INTEGER NOT NULL DEFAULT 9
         CHECK (total_sections >= 0),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -531,6 +533,11 @@ COMMENT ON COLUMN advance_statement_about_care.grade.total_sections IS
     'Total number of sections in the advance statement.';
 COMMENT ON COLUMN advance_statement_about_care.grade.graded_at IS
     'Timestamp when the completeness grading was computed.';
+
+COMMENT ON COLUMN advance_statement_about_care.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN advance_statement_about_care.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_advance_statement_about_care_grade.sql

@@ -1,4 +1,4 @@
-<!ELEMENT mental_state_examination_grade (id,created_at,updated_at,deleted_at?,mental_state_examination_id,status,risk_level,completeness_percent,appearance_behaviour_documented,speech_documented,emotion_documented,perception_documented,thought_documented,insight_documented,cognition_documented,graded_at)>
+<!ELEMENT mental_state_examination_grade (id,created_at,updated_at,deleted_at?,mental_state_examination_id,status,risk_level,completeness_percent,appearance_behaviour_documented,speech_documented,emotion_documented,perception_documented,thought_documented,insight_documented,cognition_documented,graded_at,provisional,missing_items)>
 <!ATTLIST mental_state_examination_grade xmlns CDATA #FIXED "https://formexamples.github.io/mental-state-examination/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -16,3 +16,5 @@
 <!ELEMENT insight_documented (#PCDATA)>
 <!ELEMENT cognition_documented (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

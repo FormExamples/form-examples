@@ -22,17 +22,23 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub monitoring_frequency: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO modified_early_warning_score_grades (modified_early_warning_score_id, \
-            aggregate_score, systolic_blood_pressure_score, heart_rate_score, \
-            respiratory_rate_score, temperature_score, avpu_score, single_parameter_trigger, \
-            risk_band, monitoring_frequency, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, \
-            $8, $9, $10, $11) RETURNING *",
+            "INSERT INTO modified_early_warning_score_grades \
+            (modified_early_warning_score_id, aggregate_score, \
+            systolic_blood_pressure_score, heart_rate_score, respiratory_rate_score, \
+            temperature_score, avpu_score, single_parameter_trigger, risk_band, \
+            monitoring_frequency, graded_at, provisional, missing_items) VALUES ($1, $2, \
+            $3, $4, $5, $6, $7, $8, $9, $10, $11, COALESCE($12, FALSE), COALESCE($13, \
+            '[]')) RETURNING *",
         )
         .bind(self.modified_early_warning_score_id)
         .bind(self.aggregate_score)
@@ -45,6 +51,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.monitoring_frequency)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -57,8 +65,9 @@ impl Params {
             systolic_blood_pressure_score = $4, heart_rate_score = $5, \
             respiratory_rate_score = $6, temperature_score = $7, avpu_score = $8, \
             single_parameter_trigger = $9, risk_band = $10, monitoring_frequency = $11, \
-            graded_at = $12, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $12, provisional = COALESCE($13, provisional), missing_items = \
+            COALESCE($14, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.modified_early_warning_score_id)
@@ -72,6 +81,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.monitoring_frequency)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

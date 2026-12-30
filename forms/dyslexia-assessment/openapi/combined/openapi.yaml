@@ -1920,6 +1920,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -1928,6 +1935,8 @@ components:
       - lowestDomainName
       - overallRiskLevel
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed dyslexia severity grading result. Severity: none (85-115), mild (70-84),
         moderate (55-69), severe (<55). One-to-one child of assessment.'
     GradeCreate:
@@ -1971,12 +1980,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - assessmentId
       - severityLevel
       - lowestDomainName
       - overallRiskLevel
       - gradedAt
+      - provisional
+      - missingItems
     GradePatch:
       type: object
       description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
@@ -2018,6 +2036,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     GradingAdditionalFlag:
       type: object
       properties:

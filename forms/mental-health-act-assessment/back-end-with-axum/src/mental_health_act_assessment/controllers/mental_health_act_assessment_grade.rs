@@ -14,21 +14,29 @@ pub struct Params {
     pub recommended_section_class: String,
     pub urgency: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO mental_health_act_assessment_grades (mental_health_act_assessment_id, \
-            completeness_status, recommended_section_class, urgency, graded_at) VALUES ($1, \
-            $2, $3, $4, $5) RETURNING *",
+            "INSERT INTO mental_health_act_assessment_grades \
+            (mental_health_act_assessment_id, completeness_status, \
+            recommended_section_class, urgency, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, '[]')) \
+            RETURNING *",
         )
         .bind(self.mental_health_act_assessment_id)
         .bind(&self.completeness_status)
         .bind(&self.recommended_section_class)
         .bind(&self.urgency)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -38,8 +46,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE mental_health_act_assessment_grades SET \
             mental_health_act_assessment_id = $2, completeness_status = $3, \
-            recommended_section_class = $4, urgency = $5, graded_at = $6, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            recommended_section_class = $4, urgency = $5, graded_at = $6, provisional = \
+            COALESCE($7, provisional), missing_items = COALESCE($8, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.mental_health_act_assessment_id)
@@ -47,6 +56,8 @@ impl Params {
         .bind(&self.recommended_section_class)
         .bind(&self.urgency)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

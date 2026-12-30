@@ -25,6 +25,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub modifiable_factors: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -32,11 +36,12 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO has_bled_score_for_major_bleeding_risk_grades \
-            (has_bled_score_for_major_bleeding_risk_id, hypertension_points, renal_points, \
-            liver_points, stroke_points, bleeding_points, labile_inr_points, elderly_points, \
-            drugs_points, alcohol_points, total_score, risk_band, modifiable_factors, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) \
-            RETURNING *",
+            (has_bled_score_for_major_bleeding_risk_id, hypertension_points, \
+            renal_points, liver_points, stroke_points, bleeding_points, \
+            labile_inr_points, elderly_points, drugs_points, alcohol_points, \
+            total_score, risk_band, modifiable_factors, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            $13, $14, COALESCE($15, FALSE), COALESCE($16, '[]')) RETURNING *",
         )
         .bind(self.has_bled_score_for_major_bleeding_risk_id)
         .bind(self.hypertension_points)
@@ -52,6 +57,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.modifiable_factors)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -64,8 +71,9 @@ impl Params {
             renal_points = $4, liver_points = $5, stroke_points = $6, bleeding_points = \
             $7, labile_inr_points = $8, elderly_points = $9, drugs_points = $10, \
             alcohol_points = $11, total_score = $12, risk_band = $13, modifiable_factors \
-            = $14, graded_at = $15, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            = $14, graded_at = $15, provisional = COALESCE($16, provisional), \
+            missing_items = COALESCE($17, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.has_bled_score_for_major_bleeding_risk_id)
@@ -82,6 +90,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.modifiable_factors)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

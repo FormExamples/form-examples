@@ -22,6 +22,8 @@ pub struct Model {
     pub above_exchange_threshold: String,
     pub graded_at: DateTimeWithTimeZone,
     pub bhutani_bilirubin_nomogram_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

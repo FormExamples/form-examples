@@ -12,4 +12,6 @@
 <priority_name>Immediate</priority_name>
 <target_minutes>1</target_minutes>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </emergency_department_triage_note_grade>

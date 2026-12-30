@@ -23,6 +23,8 @@ pub struct Model {
     pub estimated_mortality_percent: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
     pub model_for_end_stage_liver_disease_score_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

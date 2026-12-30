@@ -353,7 +353,9 @@ CREATE TABLE recognition_of_stroke_in_the_emergency_room.recognition_of_stroke_i
     glucose_excluded VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (glucose_excluded IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_recognition_of_stroke_in_the_emergency_room_grade_updated_at
@@ -381,6 +383,11 @@ COMMENT ON COLUMN recognition_of_stroke_in_the_emergency_room.recognition_of_str
     'Whether the hypoglycaemia mimic was excluded or corrected before the score was applied.';
 COMMENT ON COLUMN recognition_of_stroke_in_the_emergency_room.recognition_of_stroke_in_the_emergency_room_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN recognition_of_stroke_in_the_emergency_room.recognition_of_stroke_in_the_emergency_room_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN recognition_of_stroke_in_the_emergency_room.recognition_of_stroke_in_the_emergency_room_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_recognition_of_stroke_in_the_emergency_room_grade.sql

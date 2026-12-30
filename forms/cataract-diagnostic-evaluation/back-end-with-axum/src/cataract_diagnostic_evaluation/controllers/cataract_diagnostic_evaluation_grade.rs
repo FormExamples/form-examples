@@ -22,6 +22,10 @@ pub struct Params {
     pub signed_by_name: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -32,8 +36,9 @@ impl Params {
             (cataract_diagnostic_evaluation_id, computed_locs_iii_severity_right, \
             computed_locs_iii_severity_left, computed_surgical_candidacy, \
             final_surgical_candidacy, override_reason, functional_impact_score, \
-            clinician_notes, signed_by_name, signed_at, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *",
+            clinician_notes, signed_by_name, signed_at, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
+            COALESCE($12, FALSE), COALESCE($13, '[]')) RETURNING *",
         )
         .bind(self.cataract_diagnostic_evaluation_id)
         .bind(&self.computed_locs_iii_severity_right)
@@ -46,6 +51,8 @@ impl Params {
         .bind(&self.signed_by_name)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -58,7 +65,9 @@ impl Params {
             $3, computed_locs_iii_severity_left = $4, computed_surgical_candidacy = $5, \
             final_surgical_candidacy = $6, override_reason = $7, functional_impact_score \
             = $8, clinician_notes = $9, signed_by_name = $10, signed_at = $11, graded_at \
-            = $12, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            = $12, provisional = COALESCE($13, provisional), missing_items = \
+            COALESCE($14, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.cataract_diagnostic_evaluation_id)
@@ -72,6 +81,8 @@ impl Params {
         .bind(&self.signed_by_name)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

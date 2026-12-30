@@ -48,6 +48,12 @@ pub struct Params {
     pub signed_at: Option<DateTimeWithTimeZone>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -57,9 +63,10 @@ impl Params {
             "INSERT INTO meeting_grades (meeting_id, duration_minutes, agenda_item_count, \
             participant_count, accepted_count, declined_count, attended_count, \
             action_item_count, output_count, outcome_count, completion_status, \
-            overall_health, override_reason, notes, signed_by, signed_at, graded_at) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, \
-            $16, $17) RETURNING *",
+            overall_health, override_reason, notes, signed_by, signed_at, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, $12, $13, $14, $15, $16, $17, COALESCE($18, FALSE), COALESCE($19, \
+            '[]')) RETURNING *",
         )
         .bind(self.meeting_id)
         .bind(self.duration_minutes)
@@ -78,6 +85,8 @@ impl Params {
         .bind(&self.signed_by)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -90,8 +99,9 @@ impl Params {
             declined_count = $7, attended_count = $8, action_item_count = $9, \
             output_count = $10, outcome_count = $11, completion_status = $12, \
             overall_health = $13, override_reason = $14, notes = $15, signed_by = $16, \
-            signed_at = $17, graded_at = $18, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            signed_at = $17, graded_at = $18, provisional = COALESCE($19, provisional), \
+            missing_items = COALESCE($20, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.meeting_id)
@@ -111,6 +121,8 @@ impl Params {
         .bind(&self.signed_by)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

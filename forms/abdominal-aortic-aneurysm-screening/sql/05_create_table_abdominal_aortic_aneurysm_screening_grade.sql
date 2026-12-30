@@ -34,7 +34,9 @@ CREATE TABLE abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_scree
     recommended_action TEXT NOT NULL DEFAULT '',
     growth_cm NUMERIC(4,1),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_abdominal_aortic_aneurysm_screening_grade_updated_at
@@ -64,3 +66,8 @@ COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_
     'Interval growth in centimetres (current minus prior diameter) when both are present; null otherwise.';
 COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_screening_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_screening_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_screening_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

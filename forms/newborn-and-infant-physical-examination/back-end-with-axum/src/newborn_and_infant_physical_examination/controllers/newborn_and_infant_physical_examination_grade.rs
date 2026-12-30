@@ -18,6 +18,10 @@ pub struct Params {
     pub completeness: String,
     pub completeness_percent: Option<i32>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -26,8 +30,10 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO newborn_and_infant_physical_examination_grades \
             (newborn_and_infant_physical_examination_id, eyes_result, heart_result, \
-            hips_result, testes_result, overall_outcome, completeness, completeness_percent, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *",
+            hips_result, testes_result, overall_outcome, completeness, \
+            completeness_percent, graded_at, provisional, missing_items) VALUES ($1, $2, \
+            $3, $4, $5, $6, $7, $8, $9, COALESCE($10, FALSE), COALESCE($11, '[]')) \
+            RETURNING *",
         )
         .bind(self.newborn_and_infant_physical_examination_id)
         .bind(&self.eyes_result)
@@ -38,6 +44,8 @@ impl Params {
         .bind(&self.completeness)
         .bind(self.completeness_percent)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -49,7 +57,9 @@ impl Params {
             newborn_and_infant_physical_examination_id = $2, eyes_result = $3, \
             heart_result = $4, hips_result = $5, testes_result = $6, overall_outcome = \
             $7, completeness = $8, completeness_percent = $9, graded_at = $10, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($11, provisional), missing_items = COALESCE($12, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.newborn_and_infant_physical_examination_id)
@@ -61,6 +71,8 @@ impl Params {
         .bind(&self.completeness)
         .bind(self.completeness_percent)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

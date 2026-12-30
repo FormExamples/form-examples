@@ -360,6 +360,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -368,6 +374,8 @@ components:
         - risk_band
         - recommended_setting
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed CURB-65 (or CRB-65 fallback) grading result: per-criterion 0-or-1 sub-scores, summed total, score variant used, derived mortality-risk band, and recommended site-of-care disposition."
     Curb65PneumoniaSeverityScoreGradeCreate:
       type: object
@@ -423,12 +431,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - curb_65_pneumonia_severity_score_id
         - score_variant
         - risk_band
         - recommended_setting
         - graded_at
+        - provisional
+        - missing_items
     Curb65PneumoniaSeverityScoreGradePatch:
       type: object
       description: Partial merge-patch fields for a Curb65PneumoniaSeverityScoreGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -483,3 +499,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

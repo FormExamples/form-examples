@@ -13,4 +13,6 @@
 <mortality_band>low</mortality_band>
 <estimated_mortality_percent>50.0</estimated_mortality_percent>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </model_for_end_stage_liver_disease_score_grade>

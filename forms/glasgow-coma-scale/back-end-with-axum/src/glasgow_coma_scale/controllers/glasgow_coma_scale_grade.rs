@@ -20,6 +20,10 @@ pub struct Params {
     pub pupil_reactivity_score: Option<i32>,
     pub gcs_p: Option<i32>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -27,9 +31,10 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO glasgow_coma_scale_grades (glasgow_coma_scale_id, eye_score, \
-            verbal_score, motor_score, total_score, breakdown, total_display, severity_band, \
-            pupil_reactivity_score, gcs_p, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, \
-            $9, $10, $11) RETURNING *",
+            verbal_score, motor_score, total_score, breakdown, total_display, \
+            severity_band, pupil_reactivity_score, gcs_p, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
+            COALESCE($12, FALSE), COALESCE($13, '[]')) RETURNING *",
         )
         .bind(self.glasgow_coma_scale_id)
         .bind(self.eye_score)
@@ -42,6 +47,8 @@ impl Params {
         .bind(self.pupil_reactivity_score)
         .bind(self.gcs_p)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -52,8 +59,9 @@ impl Params {
             "UPDATE glasgow_coma_scale_grades SET glasgow_coma_scale_id = $2, eye_score = \
             $3, verbal_score = $4, motor_score = $5, total_score = $6, breakdown = $7, \
             total_display = $8, severity_band = $9, pupil_reactivity_score = $10, gcs_p \
-            = $11, graded_at = $12, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            = $11, graded_at = $12, provisional = COALESCE($13, provisional), \
+            missing_items = COALESCE($14, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.glasgow_coma_scale_id)
@@ -67,6 +75,8 @@ impl Params {
         .bind(self.pupil_reactivity_score)
         .bind(self.gcs_p)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

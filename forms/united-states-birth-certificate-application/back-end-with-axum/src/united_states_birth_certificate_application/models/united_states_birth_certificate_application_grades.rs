@@ -19,6 +19,8 @@ pub struct Model {
     pub state_rule_applied: String,
     pub expected_fee_usd: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

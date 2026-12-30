@@ -23,6 +23,8 @@ pub struct Model {
     pub state_rule_source: String,
     pub graded_at: DateTimeWithTimeZone,
     pub united_states_last_will_and_testament_id: Uuid,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

@@ -16,15 +16,21 @@ pub struct Params {
     pub within_window: Option<bool>,
     pub avoidable_repeat: Option<bool>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO newborn_blood_spot_screening_grades (newborn_blood_spot_screening_id, \
-            overall_outcome, referral_status, sample_adequate, within_window, \
-            avoidable_repeat, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *",
+            "INSERT INTO newborn_blood_spot_screening_grades \
+            (newborn_blood_spot_screening_id, overall_outcome, referral_status, \
+            sample_adequate, within_window, avoidable_repeat, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, COALESCE($8, FALSE), \
+            COALESCE($9, '[]')) RETURNING *",
         )
         .bind(self.newborn_blood_spot_screening_id)
         .bind(&self.overall_outcome)
@@ -33,6 +39,8 @@ impl Params {
         .bind(self.within_window)
         .bind(self.avoidable_repeat)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -43,8 +51,9 @@ impl Params {
             "UPDATE newborn_blood_spot_screening_grades SET \
             newborn_blood_spot_screening_id = $2, overall_outcome = $3, referral_status \
             = $4, sample_adequate = $5, within_window = $6, avoidable_repeat = $7, \
-            graded_at = $8, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $8, provisional = COALESCE($9, provisional), missing_items = \
+            COALESCE($10, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.newborn_blood_spot_screening_id)
@@ -54,6 +63,8 @@ impl Params {
         .bind(self.within_window)
         .bind(self.avoidable_repeat)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

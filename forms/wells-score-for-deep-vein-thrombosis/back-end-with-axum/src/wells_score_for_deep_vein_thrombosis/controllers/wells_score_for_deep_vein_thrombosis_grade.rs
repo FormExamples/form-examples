@@ -17,6 +17,10 @@ pub struct Params {
     pub recommended_pathway: String,
     pub graded_at: DateTimeWithTimeZone,
     pub wells_score_for_deep_vein_thrombosis_id: Uuid,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -25,8 +29,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO wells_score_for_deep_vein_thrombosis_grades (wells_score, \
             two_level_band, three_level_band, recommended_pathway, graded_at, \
-            wells_score_for_deep_vein_thrombosis_id) VALUES ($1, $2, $3, $4, $5, $6) \
-            RETURNING *",
+            wells_score_for_deep_vein_thrombosis_id, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), COALESCE($8, '[]')) RETURNING \
+            *",
         )
         .bind(self.wells_score)
         .bind(&self.two_level_band)
@@ -34,6 +39,8 @@ impl Params {
         .bind(&self.recommended_pathway)
         .bind(self.graded_at)
         .bind(self.wells_score_for_deep_vein_thrombosis_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -43,8 +50,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE wells_score_for_deep_vein_thrombosis_grades SET wells_score = $2, \
             two_level_band = $3, three_level_band = $4, recommended_pathway = $5, \
-            graded_at = $6, wells_score_for_deep_vein_thrombosis_id = $7, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            graded_at = $6, wells_score_for_deep_vein_thrombosis_id = $7, provisional = \
+            COALESCE($8, provisional), missing_items = COALESCE($9, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.wells_score)
@@ -53,6 +61,8 @@ impl Params {
         .bind(&self.recommended_pathway)
         .bind(self.graded_at)
         .bind(self.wells_score_for_deep_vein_thrombosis_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

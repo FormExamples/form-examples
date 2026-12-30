@@ -1,4 +1,4 @@
-<!ELEMENT united_states_health_care_power_of_attorney_grade (id,created_at,updated_at,deleted_at?,united_states_health_care_power_of_attorney_id,readiness_class,rule_set_name,missing_count,execution_risk,graded_at)>
+<!ELEMENT united_states_health_care_power_of_attorney_grade (id,created_at,updated_at,deleted_at?,united_states_health_care_power_of_attorney_id,readiness_class,rule_set_name,missing_count,execution_risk,graded_at,provisional,missing_items)>
 <!ATTLIST united_states_health_care_power_of_attorney_grade xmlns CDATA #FIXED "https://formexamples.github.io/united-states-health-care-power-of-attorney/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT missing_count (#PCDATA)>
 <!ELEMENT execution_risk (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

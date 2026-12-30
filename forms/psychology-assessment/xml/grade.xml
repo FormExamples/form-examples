@@ -12,4 +12,6 @@
 <stress_score>5</stress_score>
 <stress_severity>normal</stress_severity>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

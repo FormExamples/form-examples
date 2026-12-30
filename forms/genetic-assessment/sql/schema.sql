@@ -597,7 +597,9 @@ CREATE TABLE genetic_assessment.grade (
         CHECK (neurogenetics_score >= 0),
     reproductive_genetics_score INTEGER NOT NULL DEFAULT 0
         CHECK (reproductive_genetics_score >= 0),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -632,6 +634,11 @@ COMMENT ON COLUMN genetic_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN genetic_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN genetic_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN genetic_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 09_create_table_genetic_assessment_grade.sql

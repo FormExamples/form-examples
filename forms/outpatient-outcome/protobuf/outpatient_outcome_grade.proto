@@ -63,4 +63,6 @@ message OutpatientOutcomeGrade {
   OutpatientOutcomeGradeOperationalGradeEnum operational_grade = 10;  // CHAR(1)
   string result_notes = 11;  // TEXT
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 13;  // BOOLEAN
+  string missing_items = 14;  // JSONB — json
 }

@@ -52,4 +52,6 @@ message ChronicKidneyDiseaseReviewGrade {
   bool blood_pressure_at_target = 12;  // BOOLEAN
   int32 completeness_score = 13;  // INTEGER
   string graded_at = 14;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 15;  // BOOLEAN
+  string missing_items = 16;  // JSONB — json
 }

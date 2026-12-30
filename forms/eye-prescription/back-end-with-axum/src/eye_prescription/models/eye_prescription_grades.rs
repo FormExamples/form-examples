@@ -49,6 +49,10 @@ pub struct Model {
     pub signed_at: Option<DateTimeWithTimeZone>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    pub provisional: bool,
+    /// Missing items.
+    pub missing_items: serde_json::Value,
 }
 /// Eye prescription grades.
 pub type EyePrescriptionGrades = Model;

@@ -289,7 +289,9 @@ CREATE TABLE mobility_assessment.grade (
     tug_time_seconds NUMERIC(5,1),
     tug_risk_category VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (tug_risk_category IN ('normal', 'moderate_risk', 'high_risk', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -324,6 +326,11 @@ COMMENT ON COLUMN mobility_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN mobility_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN mobility_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN mobility_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_mobility_assessment_grade.sql

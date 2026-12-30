@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,result_category,result_score,result_notes,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,result_category,result_score,result_notes,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/who-counter-referral-form/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -9,3 +9,5 @@
 <!ELEMENT result_score (#PCDATA)>
 <!ELEMENT result_notes (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

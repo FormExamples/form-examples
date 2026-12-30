@@ -15,6 +15,10 @@ pub struct Params {
     pub rule_count: i32,
     pub flag_count: i32,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -22,8 +26,9 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO return_to_work_grades (return_to_work_id, fitness_statement, \
-            restriction_priority, rule_count, flag_count, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6) RETURNING *",
+            restriction_priority, rule_count, flag_count, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), \
+            COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.return_to_work_id)
         .bind(&self.fitness_statement)
@@ -31,6 +36,8 @@ impl Params {
         .bind(self.rule_count)
         .bind(self.flag_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -40,7 +47,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE return_to_work_grades SET return_to_work_id = $2, fitness_statement = \
             $3, restriction_priority = $4, rule_count = $5, flag_count = $6, graded_at = \
-            $7, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            $7, provisional = COALESCE($8, provisional), missing_items = COALESCE($9, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.return_to_work_id)
@@ -49,6 +58,8 @@ impl Params {
         .bind(self.rule_count)
         .bind(self.flag_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

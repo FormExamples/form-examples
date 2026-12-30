@@ -15,7 +15,9 @@ CREATE TABLE prenatal_assessment.grade (
         CHECK (medical_risk IN ('low', 'moderate', 'high', '')),
     mental_health_risk VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (mental_health_risk IN ('low', 'moderate', 'high', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -48,3 +50,8 @@ COMMENT ON COLUMN prenatal_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN prenatal_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN prenatal_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN prenatal_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,validity_level,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,validity_level,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/advance-decision-to-refuse-treatment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -7,3 +7,5 @@
 <!ELEMENT assessment_id (#PCDATA)>
 <!ELEMENT validity_level (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

@@ -19,7 +19,9 @@ CREATE TABLE general_practitioner_referral_letter.general_practitioner_referral_
         CHECK (urgency IN ('routine', 'urgent', 'two-week-wait', 'emergency', '')),
     completeness_percent INTEGER,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_general_practitioner_referral_letter_grade_updated_at
@@ -47,3 +49,8 @@ COMMENT ON COLUMN general_practitioner_referral_letter.general_practitioner_refe
     'Completeness percentage (0..100): present mandatory fields / total mandatory fields x 100.';
 COMMENT ON COLUMN general_practitioner_referral_letter.general_practitioner_referral_letter_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN general_practitioner_referral_letter.general_practitioner_referral_letter_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN general_practitioner_referral_letter.general_practitioner_referral_letter_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

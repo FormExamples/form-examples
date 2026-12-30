@@ -42,7 +42,9 @@ CREATE TABLE paediatric_early_warning_score.paediatric_early_warning_score_grade
     -- Recommended monitoring frequency / escalation response for the band
     monitoring_frequency TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_paediatric_early_warning_score_grade_updated_at
@@ -90,3 +92,8 @@ COMMENT ON COLUMN paediatric_early_warning_score.paediatric_early_warning_score_
     'Recommended monitoring frequency and escalation response for the escalation band (e.g. routine observations, hourly, continuous with immediate senior review).';
 COMMENT ON COLUMN paediatric_early_warning_score.paediatric_early_warning_score_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN paediatric_early_warning_score.paediatric_early_warning_score_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN paediatric_early_warning_score.paediatric_early_warning_score_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

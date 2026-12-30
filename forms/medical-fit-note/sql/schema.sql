@@ -315,7 +315,9 @@ CREATE TABLE medical_fit_note.medical_fit_note_grade (
     approval_status VARCHAR(20) NOT NULL DEFAULT '' CHECK (approval_status IN ('approved', 'needs-completion', 'blocked', '')),
     duration_days INTEGER,
     adjustment_count INTEGER CHECK (adjustment_count IS NULL OR adjustment_count BETWEEN 0 AND 4),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_medical_fit_note_grade_updated_at
@@ -345,6 +347,11 @@ COMMENT ON COLUMN medical_fit_note.medical_fit_note_grade.adjustment_count IS
     'Adjustment count.';
 COMMENT ON COLUMN medical_fit_note.medical_fit_note_grade.graded_at IS
     'Graded at.';
+
+COMMENT ON COLUMN medical_fit_note.medical_fit_note_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN medical_fit_note.medical_fit_note_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_medical_fit_note_grade.sql

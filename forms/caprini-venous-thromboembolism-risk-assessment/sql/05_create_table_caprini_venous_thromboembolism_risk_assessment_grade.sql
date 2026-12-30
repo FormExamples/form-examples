@@ -18,7 +18,9 @@ CREATE TABLE caprini_venous_thromboembolism_risk_assessment.caprini_venous_throm
         CHECK (risk_band IN ('very-low', 'low', 'moderate', 'high', '')),
     prophylaxis_recommendation TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_caprini_venous_thromboembolism_risk_assessment_grade_updated_at
@@ -46,3 +48,8 @@ COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_
     'Recommended prophylaxis strategy: early-ambulation, mechanical, pharmacological-or-mechanical, or pharmacological-plus-mechanical (downgraded to mechanical when the bleeding risk is high).';
 COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

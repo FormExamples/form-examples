@@ -21,7 +21,9 @@ CREATE TABLE united_states_social_security_card_application.ss5_application_grad
     replacement_limit_reached VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (replacement_limit_reached IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_ss5_application_grade_updated_at
@@ -49,3 +51,8 @@ COMMENT ON COLUMN united_states_social_security_card_application.ss5_application
     'Whether a replacement card limit (3 per year or 10 per lifetime) is already reached (yes/no).';
 COMMENT ON COLUMN united_states_social_security_card_application.ss5_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_social_security_card_application.ss5_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_social_security_card_application.ss5_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

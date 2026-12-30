@@ -3921,6 +3921,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -3939,6 +3946,8 @@ components:
       - notes
       - signedBy
       - gradedAt
+      - provisional
+      - missingItems
       description: Computed and signed-off validation result for a meeting. One-to-one with meeting. Stores
         the derived counts and completion status from validateMeeting() plus the organiser sign-off.
     MeetingGradeCreate:
@@ -4029,6 +4038,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - meetingId
       - agendaItemCount
@@ -4045,6 +4061,8 @@ components:
       - notes
       - signedBy
       - gradedAt
+      - provisional
+      - missingItems
     MeetingGradeFlag:
       type: object
       properties:
@@ -4311,6 +4329,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     MeetingGradeRule:
       type: object
       properties:

@@ -18,6 +18,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub recommended_pathway: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -26,8 +30,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO wells_score_for_pulmonary_embolism_grades \
             (wells_score_for_pulmonary_embolism_id, wells_score, two_level_band, \
-            three_level_band, recommended_pathway, graded_at) VALUES ($1, $2, $3, $4, $5, $6) \
-            RETURNING *",
+            three_level_band, recommended_pathway, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), \
+            COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.wells_score_for_pulmonary_embolism_id)
         .bind(self.wells_score)
@@ -35,6 +40,8 @@ impl Params {
         .bind(&self.three_level_band)
         .bind(&self.recommended_pathway)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -45,7 +52,9 @@ impl Params {
             "UPDATE wells_score_for_pulmonary_embolism_grades SET \
             wells_score_for_pulmonary_embolism_id = $2, wells_score = $3, two_level_band \
             = $4, three_level_band = $5, recommended_pathway = $6, graded_at = $7, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($8, provisional), missing_items = COALESCE($9, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.wells_score_for_pulmonary_embolism_id)
@@ -54,6 +63,8 @@ impl Params {
         .bind(&self.three_level_band)
         .bind(&self.recommended_pathway)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

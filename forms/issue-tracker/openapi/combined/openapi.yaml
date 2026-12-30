@@ -2507,6 +2507,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2519,6 +2526,8 @@ components:
       - triageNotes
       - signedBy
       - gradedAt
+      - provisional
+      - missingItems
       description: Computed and signed-off grading result for an issue. One-to-one with issue_tracker.
         Stores both engine-computed and triager-final composite priority, the seven dimension scores,
         and a triage recommendation.
@@ -2629,6 +2638,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - issueTrackerId
       - scoreByFailureCondition
@@ -2639,6 +2655,8 @@ components:
       - triageNotes
       - signedBy
       - gradedAt
+      - provisional
+      - missingItems
     IssueTrackerGradeFlag:
       type: object
       properties:
@@ -2918,6 +2936,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     IssueTrackerGradeRule:
       type: object
       properties:

@@ -506,7 +506,9 @@ CREATE TABLE family_and_general_medicine_waiting_list_card.family_general_waitin
     days_to_breach INTEGER,
     days_to_appointment INTEGER,
     grader_notes TEXT NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_family_general_waiting_list_card_grade_updated_at
@@ -549,6 +551,11 @@ COMMENT ON COLUMN family_and_general_medicine_waiting_list_card.family_general_w
     'Free-text grader notes (typically empty; populated when the engine cannot compute).';
 COMMENT ON COLUMN family_and_general_medicine_waiting_list_card.family_general_waiting_list_card_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN family_and_general_medicine_waiting_list_card.family_general_waiting_list_card_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN family_and_general_medicine_waiting_list_card.family_general_waiting_list_card_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 06_create_table_family_general_waiting_list_card_grade.sql

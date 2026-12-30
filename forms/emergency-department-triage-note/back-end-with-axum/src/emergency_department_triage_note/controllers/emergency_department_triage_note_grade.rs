@@ -17,6 +17,10 @@ pub struct Params {
     pub priority_name: String,
     pub target_minutes: Option<i32>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -24,9 +28,10 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO emergency_department_triage_note_grades \
-            (emergency_department_triage_note_id, news2_total, news2_any_parameter_three, \
-            priority_level, priority_colour, priority_name, target_minutes, graded_at) VALUES \
-            ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
+            (emergency_department_triage_note_id, news2_total, \
+            news2_any_parameter_three, priority_level, priority_colour, priority_name, \
+            target_minutes, graded_at, provisional, missing_items) VALUES ($1, $2, $3, \
+            $4, $5, $6, $7, $8, COALESCE($9, FALSE), COALESCE($10, '[]')) RETURNING *",
         )
         .bind(self.emergency_department_triage_note_id)
         .bind(self.news2_total)
@@ -36,6 +41,8 @@ impl Params {
         .bind(&self.priority_name)
         .bind(self.target_minutes)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -46,8 +53,9 @@ impl Params {
             "UPDATE emergency_department_triage_note_grades SET \
             emergency_department_triage_note_id = $2, news2_total = $3, \
             news2_any_parameter_three = $4, priority_level = $5, priority_colour = $6, \
-            priority_name = $7, target_minutes = $8, graded_at = $9, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            priority_name = $7, target_minutes = $8, graded_at = $9, provisional = \
+            COALESCE($10, provisional), missing_items = COALESCE($11, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.emergency_department_triage_note_id)
@@ -58,6 +66,8 @@ impl Params {
         .bind(&self.priority_name)
         .bind(self.target_minutes)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

@@ -16,22 +16,29 @@ pub struct Params {
     pub prophylaxis_recommendation: String,
     pub graded_at: DateTimeWithTimeZone,
     pub caprini_venous_thromboembolism_risk_assessment_id: Uuid,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO caprini_venous_thromboembolism_risk_assessment_grades (total_score, \
-            risk_band, prophylaxis_recommendation, graded_at, \
-            caprini_venous_thromboembolism_risk_assessment_id) VALUES ($1, $2, $3, $4, $5) \
-            RETURNING *",
+            "INSERT INTO caprini_venous_thromboembolism_risk_assessment_grades \
+            (total_score, risk_band, prophylaxis_recommendation, graded_at, \
+            caprini_venous_thromboembolism_risk_assessment_id, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, \
+            '[]')) RETURNING *",
         )
         .bind(self.total_score)
         .bind(&self.risk_band)
         .bind(&self.prophylaxis_recommendation)
         .bind(self.graded_at)
         .bind(self.caprini_venous_thromboembolism_risk_assessment_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -41,8 +48,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE caprini_venous_thromboembolism_risk_assessment_grades SET total_score \
             = $2, risk_band = $3, prophylaxis_recommendation = $4, graded_at = $5, \
-            caprini_venous_thromboembolism_risk_assessment_id = $6, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            caprini_venous_thromboembolism_risk_assessment_id = $6, provisional = \
+            COALESCE($7, provisional), missing_items = COALESCE($8, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.total_score)
@@ -50,6 +58,8 @@ impl Params {
         .bind(&self.prophylaxis_recommendation)
         .bind(self.graded_at)
         .bind(self.caprini_venous_thromboembolism_risk_assessment_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

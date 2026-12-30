@@ -13,4 +13,6 @@
 <federal_estate_tax_exposure>yes</federal_estate_tax_exposure>
 <state_rule_source>state-table</state_rule_source>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </united_states_last_will_and_testament_grade>

@@ -345,6 +345,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -352,6 +358,8 @@ components:
         - overall_outcome
         - referral_status
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed classification for a newborn-blood-spot-screening record: overall screening outcome, referral status, and derived sample-quality flags."
     NewbornBloodSpotScreeningGradeCreate:
       type: object
@@ -392,11 +400,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - newborn_blood_spot_screening_id
         - overall_outcome
         - referral_status
         - graded_at
+        - provisional
+        - missing_items
     NewbornBloodSpotScreeningGradePatch:
       type: object
       description: Partial merge-patch fields for a NewbornBloodSpotScreeningGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -436,3 +452,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

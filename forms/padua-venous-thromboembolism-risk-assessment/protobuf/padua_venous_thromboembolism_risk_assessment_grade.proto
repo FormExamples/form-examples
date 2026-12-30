@@ -32,4 +32,6 @@ message PaduaVenousThromboembolismRiskAssessmentGrade {
   PaduaVenousThromboembolismRiskAssessmentGradeRiskBandEnum risk_band = 18;  // VARCHAR(10)
   string prophylaxis_recommendation = 19;  // TEXT
   string graded_at = 20;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 21;  // BOOLEAN
+  string missing_items = 22;  // JSONB — json
 }

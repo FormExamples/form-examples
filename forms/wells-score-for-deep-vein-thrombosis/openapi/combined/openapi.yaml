@@ -2437,6 +2437,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2445,6 +2452,8 @@ components:
       - threeLevelBand
       - recommendedPathway
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Wells DVT grading result: total score, two-level band, three-level band,
         and recommended investigation pathway. One-to-one with the parent assessment.'
     WellsScoreForDeepVeinThrombosisGradeCreate:
@@ -2485,12 +2494,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - wellsScoreForDeepVeinThrombosisId
       - twoLevelBand
       - threeLevelBand
       - recommendedPathway
       - gradedAt
+      - provisional
+      - missingItems
     WellsScoreForDeepVeinThrombosisGradeFlag:
       type: object
       properties:
@@ -2683,6 +2701,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     WellsScoreForDeepVeinThrombosisGradeRule:
       type: object
       properties:

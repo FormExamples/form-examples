@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,mmse_total_score,cognitive_category,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,mmse_total_score,cognitive_category,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/cognitive-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -8,3 +8,5 @@
 <!ELEMENT mmse_total_score (#PCDATA)>
 <!ELEMENT cognitive_category (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

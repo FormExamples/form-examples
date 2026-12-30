@@ -53,7 +53,9 @@ CREATE TABLE inpatient_clinical_note.inpatient_clinical_note_grade (
     communication_documented VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (communication_documented IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_inpatient_clinical_note_grade_updated_at
@@ -113,3 +115,8 @@ COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.communic
     'Whether the communication component is documented (yes/no).';
 COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

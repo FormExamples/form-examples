@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""bin/sql-grade-provisional-columns — add `provisional` and `missing_items` to SQL grade tables.
+
+Per `spec/incomplete-assessment/index.md` Rule 7, every form's SQL grade table
+(table named `grade` or ending in `_grade`, excluding `*_grade_rule` and
+`*_grade_flag`) stores:
+  - `provisional BOOLEAN NOT NULL DEFAULT FALSE`
+  - `missing_items JSONB NOT NULL DEFAULT '[]'::jsonb`
+
+together with `COMMENT ON COLUMN` documentation, so a reader of the database
+can tell whether a saved grade is provisional and which items were unanswered
+without relying only on flag rows.
+
+Idempotent. After applying, regenerate derived artefacts (`schema.sql`, `xml/`,
+`fhir/r5/`, `protobuf/`, `openapi/`, `back-end-with-axum-setup`, and
+`bin/axum-sql-columns`).
+
+Usage:
+  bin/sql-grade-provisional-columns [--check] [--all|<slug>...]
+  bin/sql-grade-provisional-columns --help
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FORMS_DIR = REPO_ROOT / "forms"
+
+CREATE_TABLE_RE = re.compile(
+    r'CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:(?P<schema>\w+)\.)?"?(?P<table>\w+)"?\s*\(',
+    re.IGNORECASE,
+)
+
+
+def is_grade_table(name: str) -> bool:
+    return (name == "grade" or name.endswith("_grade")) and not name.endswith(
+        ("_grade_rule", "_grade_flag")
+    )
+
+
+def find_table_close(text: str, start: int) -> int:
+    depth = 1
+    quoted = False
+    for idx in range(start, len(text)):
+        ch = text[idx]
+        if ch == "'":
+            quoted = not quoted
+        elif not quoted:
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    return idx
+    return -1
+
+
+def find_insert_offset(body: str) -> tuple[int, str]:
+    """Find the insertion byte offset right after the last column definition (before
+    any top-level table constraint or at the end of body), plus indentation."""
+    # Split body at top-level commas (outside quotes, parens, and line comments).
+    spans: list[tuple[int, int]] = []
+    depth = 0
+    quoted = False
+    in_comment = False
+    seg_start = 0
+    for i, ch in enumerate(body):
+        if in_comment:
+            if ch == "\n":
+                in_comment = False
+            continue
+        if not quoted and ch == "-" and i + 1 < len(body) and body[i + 1] == "-":
+            in_comment = True
+            continue
+        if ch == "'":
+            quoted = not quoted
+        elif not quoted:
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            elif ch == "," and depth == 0:
+                spans.append((seg_start, i))
+                seg_start = i + 1
+    spans.append((seg_start, len(body)))
+
+    table_level = ("CONSTRAINT", "PRIMARY", "UNIQUE", "FOREIGN", "CHECK", "EXCLUDE")
+    last_col_end = len(body)
+    indent = "    "
+    for start, end in spans:
+        raw = body[start:end]
+        code = re.sub(r"--[^\n]*", "", raw).strip()
+        if not code:
+            continue
+        head = code.split(None, 1)[0].strip('"').upper()
+        if head in table_level:
+            break
+        last_col_end = end
+        for line in raw.splitlines():
+            if line.strip() and not line.strip().startswith("--"):
+                m = re.match(r"^(\s*)", line)
+                if m and m.group(1):
+                    indent = m.group(1)
+                break
+    return last_col_end, indent
+
+
+def update_grade_sql(path: Path, write: bool) -> bool:
+    text = path.read_text(encoding="utf-8")
+    matches = list(CREATE_TABLE_RE.finditer(text))
+    changed = False
+
+    # Process in reverse offset order so insertions don't shift earlier spans.
+    for match in reversed(matches):
+        table = match.group("table")
+        schema = match.group("schema")
+        if not is_grade_table(table):
+            continue
+        close_idx = find_table_close(text, match.end())
+        if close_idx < 0:
+            continue
+        body = text[match.end() : close_idx]
+        has_prov = bool(re.search(r'(?m)^\s*"?provisional"?\s+', body))
+        has_miss = bool(re.search(r'(?m)^\s*"?missing_items"?\s+', body))
+        if has_prov and has_miss:
+            continue
+
+        insert_pos, indent = find_insert_offset(body)
+        before = body[:insert_pos]
+        after = body[insert_pos:]
+        # Trim trailing whitespace/comments from `before` so the comma attaches cleanly to the column def.
+        m_trail = re.search(r"((?:\s|--[^\n]*\n?)*)$", before)
+        trail = m_trail.group(1) if m_trail else ""
+        head = before[: len(before) - len(trail)]
+
+        cols_to_add: list[str] = []
+        if not has_prov:
+            cols_to_add.append(f"{indent}provisional BOOLEAN NOT NULL DEFAULT FALSE")
+        if not has_miss:
+            cols_to_add.append(f"{indent}missing_items JSONB NOT NULL DEFAULT '[]'::jsonb")
+
+        inserted = ",\n" + ",\n".join(cols_to_add)
+        new_body = head + inserted + trail + after
+        text = text[: match.end()] + new_body + text[close_idx:]
+
+        # Append COMMENT ON COLUMN statements if missing.
+        qual = f"{schema}.{table}" if schema else table
+        comments = []
+        if not has_prov and f"{table}.provisional" not in text:
+            comments.append(
+                f"COMMENT ON COLUMN {qual}.provisional IS\n"
+                "    'True when the grade is provisional because one or more scored items are unanswered.';\n"
+            )
+        if not has_miss and f"{table}.missing_items" not in text:
+            comments.append(
+                f"COMMENT ON COLUMN {qual}.missing_items IS\n"
+                "    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';\n"
+            )
+        if comments:
+            rollback_match = re.search(r"(?m)^--rollback\b", text)
+            block = "\n" + "".join(comments)
+            if rollback_match:
+                pos = rollback_match.start()
+                text = text[:pos].rstrip() + "\n" + block + "\n" + text[pos:]
+            else:
+                text = text.rstrip() + "\n" + block
+
+        changed = True
+
+    if changed and write:
+        path.write_text(text, encoding="utf-8")
+    return changed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+
+    slugs = (
+        sorted(p.name for p in FORMS_DIR.iterdir() if p.is_dir() and (p / "sql").is_dir())
+        if (args.all or not args.slugs)
+        else args.slugs
+    )
+
+    changed_forms: list[str] = []
+    for slug in slugs:
+        sql_dir = FORMS_DIR / slug / "sql"
+        if not sql_dir.is_dir():
+            print(f"error: unknown form slug: {slug}", file=sys.stderr)
+            return 2
+        form_changed = False
+        for path in sorted(sql_dir.glob("[0-9]*.sql")):
+            if path.name == "schema.sql":
+                continue
+            if update_grade_sql(path, write=not args.check):
+                form_changed = True
+        if form_changed:
+            changed_forms.append(slug)
+
+    if args.check:
+        if changed_forms:
+            print(
+                f"sql-grade-provisional-columns: {len(changed_forms)} form(s) missing provisional/missing_items:",
+                file=sys.stderr,
+            )
+            for s in changed_forms[:20]:
+                print(f"  {s}", file=sys.stderr)
+            return 1
+        print(f"sql-grade-provisional-columns: {len(slugs)} form(s) clean")
+        return 0
+
+    print(f"sql-grade-provisional-columns: updated {len(changed_forms)} form(s) of {len(slugs)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

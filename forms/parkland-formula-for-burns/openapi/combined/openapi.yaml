@@ -2167,11 +2167,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
       - parklandFormulaForBurnsId
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Parkland-formula result: total 24-hour volume, phase volumes and rates (time-offset),
         and the urine-output titration band (1:1 with the parent calculation record).'
     ParklandFormulaForBurnsGradeCreate:
@@ -2250,9 +2259,18 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - parklandFormulaForBurnsId
       - gradedAt
+      - provisional
+      - missingItems
     ParklandFormulaForBurnsGradeFlag:
       type: object
       properties:
@@ -2489,6 +2507,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     ParklandFormulaForBurnsGradeRule:
       type: object
       properties:

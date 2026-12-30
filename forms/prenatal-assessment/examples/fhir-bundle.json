@@ -259,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Prenatal Assessment grading result",
-        "summary": "Risk Level: low; Risk Score: 5; Obstetric Risk: low; Medical Risk: low; Mental Health Risk: low"
+        "summary": "Risk Level: low; Risk Score: 5; Obstetric Risk: low; Medical Risk: low; Mental Health Risk: low; Provisional: True; Missing Items: Example Missing Items"
       }
     },
     {

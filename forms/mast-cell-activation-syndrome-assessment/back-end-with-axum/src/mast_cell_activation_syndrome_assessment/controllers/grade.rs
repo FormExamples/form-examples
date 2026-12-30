@@ -20,6 +20,10 @@ pub struct Params {
     pub severity_level: String,
     pub trigger_count: i32,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -29,8 +33,9 @@ impl Params {
             "INSERT INTO grades (assessment_id, total_symptom_score, \
             dermatological_score, gastrointestinal_score, cardiovascular_score, \
             respiratory_score, neurological_score, organ_system_count, severity_level, \
-            trigger_count, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
-            $11) RETURNING *",
+            trigger_count, graded_at, provisional, missing_items) VALUES ($1, $2, $3, \
+            $4, $5, $6, $7, $8, $9, $10, $11, COALESCE($12, FALSE), COALESCE($13, '[]')) \
+            RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.total_symptom_score)
@@ -43,6 +48,8 @@ impl Params {
         .bind(&self.severity_level)
         .bind(self.trigger_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -53,8 +60,9 @@ impl Params {
             "UPDATE grades SET assessment_id = $2, total_symptom_score = $3, \
             dermatological_score = $4, gastrointestinal_score = $5, cardiovascular_score \
             = $6, respiratory_score = $7, neurological_score = $8, organ_system_count = \
-            $9, severity_level = $10, trigger_count = $11, graded_at = $12, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            $9, severity_level = $10, trigger_count = $11, graded_at = $12, provisional \
+            = COALESCE($13, provisional), missing_items = COALESCE($14, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -68,6 +76,8 @@ impl Params {
         .bind(&self.severity_level)
         .bind(self.trigger_count)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

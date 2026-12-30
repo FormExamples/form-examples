@@ -432,7 +432,9 @@ CREATE TABLE cardiology_request.cardiology_request_grade (
         CHECK (recommendation IN ('accept', 'query-referrer', 'redirect', 'reject', '')),
     clinician_notes TEXT NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_cardiology_request_grade_updated_at
@@ -470,6 +472,11 @@ COMMENT ON COLUMN cardiology_request.cardiology_request_grade.signed_at IS
     'Timestamp of the triage clinician electronic signature.';
 COMMENT ON COLUMN cardiology_request.cardiology_request_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN cardiology_request.cardiology_request_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN cardiology_request.cardiology_request_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_cardiology_request_grade.sql

@@ -360,6 +360,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -367,6 +373,8 @@ components:
         - discharge_ready
         - padss_street_fit
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed PACU grading result: per-parameter Aldrete sub-scores, the summed Aldrete total (0-10), the derived discharge-readiness band, and the optional PADSS total and street-fitness result."
     PostAnaesthesiaCareUnitRecordGradeCreate:
       type: object
@@ -422,11 +430,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - post_anaesthesia_care_unit_record_id
         - discharge_ready
         - padss_street_fit
         - graded_at
+        - provisional
+        - missing_items
     PostAnaesthesiaCareUnitRecordGradePatch:
       type: object
       description: Partial merge-patch fields for a PostAnaesthesiaCareUnitRecordGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -481,3 +497,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

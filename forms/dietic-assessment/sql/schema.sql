@@ -1378,7 +1378,9 @@ CREATE TABLE dietic_assessment.dietic_assessment_grade (
     dietitian_notes TEXT NOT NULL DEFAULT '',
     signed_by_name VARCHAR(255) NOT NULL DEFAULT '',
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_dietic_assessment_grade_updated_at
@@ -1446,6 +1448,11 @@ COMMENT ON COLUMN dietic_assessment.dietic_assessment_grade.signed_at IS
     'Timestamp of the dietitian electronic signature.';
 COMMENT ON COLUMN dietic_assessment.dietic_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN dietic_assessment.dietic_assessment_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN dietic_assessment.dietic_assessment_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 09_create_table_dietic_assessment_grade.sql

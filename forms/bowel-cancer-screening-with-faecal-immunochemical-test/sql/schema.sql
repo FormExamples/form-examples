@@ -374,7 +374,9 @@ CREATE TABLE bowel_cancer_screening_with_faecal_immunochemical_test.bowel_cancer
     status VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (status IN ('complete', 'incomplete', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_bowel_cancer_screening_fit_grade_updated_at
@@ -404,6 +406,11 @@ COMMENT ON COLUMN bowel_cancer_screening_with_faecal_immunochemical_test.bowel_c
     'Completeness status: complete when the fields required for the reached branch are present; otherwise incomplete.';
 COMMENT ON COLUMN bowel_cancer_screening_with_faecal_immunochemical_test.bowel_cancer_screening_fit_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN bowel_cancer_screening_with_faecal_immunochemical_test.bowel_cancer_screening_fit_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN bowel_cancer_screening_with_faecal_immunochemical_test.bowel_cancer_screening_fit_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_bowel_cancer_screening_fit_grade.sql

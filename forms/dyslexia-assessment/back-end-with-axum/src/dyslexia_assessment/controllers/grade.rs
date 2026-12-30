@@ -15,6 +15,10 @@ pub struct Params {
     pub lowest_domain_name: String,
     pub overall_risk_level: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -22,8 +26,9 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, severity_level, lowest_domain_score, \
-            lowest_domain_name, overall_risk_level, graded_at) VALUES ($1, $2, $3, $4, \
-            $5, $6) RETURNING *",
+            lowest_domain_name, overall_risk_level, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), \
+            COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(&self.severity_level)
@@ -31,6 +36,8 @@ impl Params {
         .bind(&self.lowest_domain_name)
         .bind(&self.overall_risk_level)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -40,8 +47,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, severity_level = $3, \
             lowest_domain_score = $4, lowest_domain_name = $5, overall_risk_level = $6, \
-            graded_at = $7, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $7, provisional = COALESCE($8, provisional), missing_items = \
+            COALESCE($9, missing_items), updated_at = now() WHERE id = $1 AND deleted_at \
+            IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -50,6 +58,8 @@ impl Params {
         .bind(&self.lowest_domain_name)
         .bind(&self.overall_risk_level)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

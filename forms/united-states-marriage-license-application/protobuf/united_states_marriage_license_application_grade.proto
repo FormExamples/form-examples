@@ -22,4 +22,6 @@ message UnitedStatesMarriageLicenseApplicationGrade {
   string earliest_ceremony_date = 7;  // DATE — iso 8601 date
   string license_expiry_date = 8;  // DATE — iso 8601 date
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

@@ -26,7 +26,9 @@ CREATE TABLE post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record
     padss_street_fit VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (padss_street_fit IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_post_anaesthesia_care_unit_record_grade_updated_at
@@ -66,3 +68,8 @@ COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_r
     'PADSS street-fitness result: yes (PADSS total >= 9), no, or empty when PADSS was not scored.';
 COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

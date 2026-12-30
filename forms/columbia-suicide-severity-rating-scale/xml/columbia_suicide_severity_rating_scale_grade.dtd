@@ -1,4 +1,4 @@
-<!ELEMENT columbia_suicide_severity_rating_scale_grade (id,created_at,updated_at,deleted_at?,columbia_suicide_severity_rating_scale_id,ideation_level,any_behaviour,recent_behaviour,risk_tier,positive_features,management_recommendation,graded_at)>
+<!ELEMENT columbia_suicide_severity_rating_scale_grade (id,created_at,updated_at,deleted_at?,columbia_suicide_severity_rating_scale_id,ideation_level,any_behaviour,recent_behaviour,risk_tier,positive_features,management_recommendation,graded_at,provisional,missing_items)>
 <!ATTLIST columbia_suicide_severity_rating_scale_grade xmlns CDATA #FIXED "https://formexamples.github.io/columbia-suicide-severity-rating-scale/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -12,3 +12,5 @@
 <!ELEMENT positive_features (#PCDATA)>
 <!ELEMENT management_recommendation (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

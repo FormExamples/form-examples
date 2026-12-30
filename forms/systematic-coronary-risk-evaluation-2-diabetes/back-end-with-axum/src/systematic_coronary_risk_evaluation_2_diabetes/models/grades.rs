@@ -18,6 +18,8 @@ pub struct Model {
     pub graded_at: DateTimeWithTimeZone,
     pub assessment_id: Uuid,
     pub ten_year_risk_percent: Option<f64>,
+    pub provisional: bool,
+    pub missing_items: serde_json::Value,
 }
 
 impl Model {

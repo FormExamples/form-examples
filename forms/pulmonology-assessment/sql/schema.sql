@@ -456,7 +456,9 @@ CREATE TABLE pulmonology_assessment.grade (
         CHECK (exacerbation_risk IN ('low', 'high', '')),
     composite_score INTEGER NOT NULL DEFAULT 0
         CHECK (composite_score >= 0),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -491,6 +493,11 @@ COMMENT ON COLUMN pulmonology_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN pulmonology_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN pulmonology_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN pulmonology_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 07_create_table_pulmonology_assessment_grade.sql

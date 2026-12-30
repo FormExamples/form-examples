@@ -39,6 +39,12 @@ pub struct Params {
     pub graded_at: DateTimeWithTimeZone,
     /// Medical operation note ID.
     pub medical_operation_note_id: Uuid,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -48,8 +54,10 @@ impl Params {
             "INSERT INTO medical_operation_note_grades (computed_composite_risk, \
             final_composite_risk, override_reason, worst_clavien_dindo_grade, \
             asa_physical_status, blood_loss_band, counts_agreed, never_event_suspected, \
-            recommendation, surgeon_notes, signed_at, graded_at, medical_operation_note_id) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING *",
+            recommendation, surgeon_notes, signed_at, graded_at, \
+            medical_operation_note_id, provisional, missing_items) VALUES ($1, $2, $3, \
+            $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, COALESCE($14, FALSE), \
+            COALESCE($15, '[]')) RETURNING *",
         )
         .bind(&self.computed_composite_risk)
         .bind(&self.final_composite_risk)
@@ -64,6 +72,8 @@ impl Params {
         .bind(self.signed_at)
         .bind(self.graded_at)
         .bind(self.medical_operation_note_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -76,7 +86,9 @@ impl Params {
             $5, asa_physical_status = $6, blood_loss_band = $7, counts_agreed = $8, \
             never_event_suspected = $9, recommendation = $10, surgeon_notes = $11, \
             signed_at = $12, graded_at = $13, medical_operation_note_id = $14, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($15, provisional), missing_items = COALESCE($16, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(&self.computed_composite_risk)
@@ -92,6 +104,8 @@ impl Params {
         .bind(self.signed_at)
         .bind(self.graded_at)
         .bind(self.medical_operation_note_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

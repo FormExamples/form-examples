@@ -16,19 +16,29 @@ pub struct Params {
     #[validate(range(min = -999999.99, max = 999999.99))]
     pub expected_fee_usd: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO united_states_birth_certificate_application_grades (united_states_birth_certificate_application_id, application_class, state_rule_applied, expected_fee_usd, graded_at) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+            "INSERT INTO united_states_birth_certificate_application_grades \
+            (united_states_birth_certificate_application_id, application_class, \
+            state_rule_applied, expected_fee_usd, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, COALESCE($6, FALSE), COALESCE($7, '[]')) \
+            RETURNING *",
         )
         .bind(self.united_states_birth_certificate_application_id)
         .bind(&self.application_class)
         .bind(&self.state_rule_applied)
         .bind(self.expected_fee_usd)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -36,7 +46,11 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE united_states_birth_certificate_application_grades SET united_states_birth_certificate_application_id = $2, application_class = $3, state_rule_applied = $4, expected_fee_usd = $5, graded_at = $6, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE united_states_birth_certificate_application_grades SET \
+            united_states_birth_certificate_application_id = $2, application_class = $3, \
+            state_rule_applied = $4, expected_fee_usd = $5, graded_at = $6, provisional \
+            = COALESCE($7, provisional), missing_items = COALESCE($8, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.united_states_birth_certificate_application_id)
@@ -44,6 +58,8 @@ impl Params {
         .bind(&self.state_rule_applied)
         .bind(self.expected_fee_usd)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

@@ -34,4 +34,6 @@ message UnitedStatesVehicleBillOfSaleGrade {
   UnitedStatesVehicleBillOfSaleGradeOdometerDisclosureExemptEnum odometer_disclosure_exempt = 7;  // VARCHAR(5)
   UnitedStatesVehicleBillOfSaleGradeStateRuleKnownEnum state_rule_known = 8;  // VARCHAR(5)
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

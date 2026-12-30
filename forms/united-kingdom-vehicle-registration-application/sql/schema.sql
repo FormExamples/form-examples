@@ -388,7 +388,9 @@ CREATE TABLE united_kingdom_vehicle_registration_application.united_kingdom_vehi
     validity_class VARCHAR(30) NOT NULL DEFAULT '' CHECK (validity_class IN ('ready-to-submit', 'incomplete', 'needs-supporting-documents', '')),
     fee_due_as_pence INTEGER,
     missing_item_count INTEGER NOT NULL DEFAULT 0,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_kingdom_vehicle_registration_application_grade_updated_at
@@ -416,6 +418,11 @@ COMMENT ON COLUMN united_kingdom_vehicle_registration_application.united_kingdom
     'Number of missing data items and documents found.';
 COMMENT ON COLUMN united_kingdom_vehicle_registration_application.united_kingdom_vehicle_registration_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_kingdom_vehicle_registration_application.united_kingdom_vehicle_registration_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_kingdom_vehicle_registration_application.united_kingdom_vehicle_registration_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_united_kingdom_vehicle_registration_application_grade.sql

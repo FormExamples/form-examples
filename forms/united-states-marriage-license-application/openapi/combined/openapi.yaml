@@ -2622,12 +2622,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
       - unitedStatesMarriageLicenseApplicationId
       - applicationClass
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed eligibility classification for a marriage license application: ready-to-apply,
         incomplete, or not-eligible, plus the derived earliest ceremony date and license expiry date.'
     UnitedStatesMarriageLicenseApplicationGradeCreate:
@@ -2666,10 +2675,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - unitedStatesMarriageLicenseApplicationId
       - applicationClass
       - gradedAt
+      - provisional
+      - missingItems
     UnitedStatesMarriageLicenseApplicationGradeFlag:
       type: object
       properties:
@@ -2902,6 +2920,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     UnitedStatesMarriageLicenseApplicationGradeRule:
       type: object
       properties:

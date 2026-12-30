@@ -340,6 +340,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -348,6 +354,8 @@ components:
         - filed_late
         - qualifying_exemptions
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed eligibility result for a property tax exemption application: class (likely-eligible/incomplete/likely-ineligible), state filing deadline, late flag and qualifying exemptions."
     PropertyTaxExemptionApplicationGradeCreate:
       type: object
@@ -383,12 +391,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - property_tax_exemption_application_id
         - eligibility_class
         - filed_late
         - qualifying_exemptions
         - graded_at
+        - provisional
+        - missing_items
     PropertyTaxExemptionApplicationGradePatch:
       type: object
       description: Partial merge-patch fields for a PropertyTaxExemptionApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -423,3 +439,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

@@ -32,6 +32,12 @@ pub struct Params {
     pub override_reason: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -40,7 +46,8 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, risk_category, ten_year_risk_percent, \
             thirty_year_risk_percent, risk_category_override, override_reason, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *",
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, \
+            COALESCE($8, FALSE), COALESCE($9, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(&self.risk_category)
@@ -49,6 +56,8 @@ impl Params {
         .bind(&self.risk_category_override)
         .bind(&self.override_reason)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -59,7 +68,9 @@ impl Params {
             "UPDATE grades SET assessment_id = $2, risk_category = $3, \
             ten_year_risk_percent = $4, thirty_year_risk_percent = $5, \
             risk_category_override = $6, override_reason = $7, graded_at = $8, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($9, provisional), missing_items = COALESCE($10, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -69,6 +80,8 @@ impl Params {
         .bind(&self.risk_category_override)
         .bind(&self.override_reason)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

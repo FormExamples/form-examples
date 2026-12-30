@@ -28,7 +28,9 @@ CREATE TABLE chronic_kidney_disease_review.chronic_kidney_disease_review_grade (
     blood_pressure_at_target BOOLEAN,
     completeness_score INTEGER,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_chronic_kidney_disease_review_grade_updated_at
@@ -66,3 +68,8 @@ COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_gr
     'Integer count of recorded review bundle items (eGFR, ACR, BP, medication review, core bloods).';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

@@ -2186,6 +2186,13 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2195,6 +2202,8 @@ components:
       - recommendation
       - managerNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed three-axis grade for an expense reimbursement claim: policy compliance, completeness
         and approval tier.'
     ExpenseReimbursementGradeCreate:
@@ -2250,6 +2259,13 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - expenseReimbursementId
       - complianceBand
@@ -2257,6 +2273,8 @@ components:
       - recommendation
       - managerNotes
       - gradedAt
+      - provisional
+      - missingItems
     ExpenseReimbursementGradeFlag:
       type: object
       properties:
@@ -2469,6 +2487,13 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     ExpenseReimbursementGradeRule:
       type: object
       properties:

@@ -324,7 +324,9 @@ CREATE TABLE body_mass_index_and_body_surface_area_calculator.body_mass_index_an
         CHECK (bmi_category IN ('underweight', 'normal', 'overweight', 'obese-class-1', 'obese-class-2', 'obese-class-3', '')),
     bsa_mosteller NUMERIC(5,3),
     bsa_du_bois NUMERIC(5,3),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_body_mass_index_and_body_surface_area_calculator_grade_updated_at
@@ -354,6 +356,11 @@ COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_ind
     'Body surface area in m^2 by the Du Bois formula (null when either input is missing).';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_body_mass_index_and_body_surface_area_calculator_grade.sql

@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,eligibility_status,absolute_contraindication_count,relative_contraindication_count,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,eligibility_status,absolute_contraindication_count,relative_contraindication_count,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/semaglutide-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -9,3 +9,5 @@
 <!ELEMENT absolute_contraindication_count (#PCDATA)>
 <!ELEMENT relative_contraindication_count (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

@@ -21,4 +21,6 @@ message NursingCarePlanGrade {
   NursingCarePlanGradeStatusEnum status = 6;  // VARCHAR(15)
   int32 completeness_percent = 7;  // INTEGER
   string graded_at = 8;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 9;  // BOOLEAN
+  string missing_items = 10;  // JSONB — json
 }

@@ -827,7 +827,9 @@ CREATE TABLE outpatient_outcome.outpatient_outcome_grade (
         CHECK (operational_grade IN ('A', 'B', 'C', 'D', 'E', '')),
 
     result_notes TEXT NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_outpatient_outcome_grade_updated_at
@@ -862,6 +864,11 @@ COMMENT ON COLUMN outpatient_outcome.outpatient_outcome_grade.result_notes IS
 
 COMMENT ON COLUMN outpatient_outcome.outpatient_outcome_grade.graded_at IS
     'Graded at.';
+
+COMMENT ON COLUMN outpatient_outcome.outpatient_outcome_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN outpatient_outcome.outpatient_outcome_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 14_create_table_outpatient_outcome_grade.sql

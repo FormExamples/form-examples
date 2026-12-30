@@ -275,7 +275,9 @@ CREATE TABLE united_kingdom_maternity_certificate_mat_b1.grade (
     result_category VARCHAR(100) NOT NULL DEFAULT '',
     result_score NUMERIC,
     result_notes TEXT NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -298,6 +300,11 @@ COMMENT ON COLUMN united_kingdom_maternity_certificate_mat_b1.grade.updated_at I
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN united_kingdom_maternity_certificate_mat_b1.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN united_kingdom_maternity_certificate_mat_b1.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_kingdom_maternity_certificate_mat_b1.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_united_kingdom_maternity_certificate_mat_b1_grade.sql

@@ -26,4 +26,6 @@ message ZaritBurdenInterviewGrade {
   ZaritBurdenInterviewGradeBurdenBandEnum burden_band = 8;  // VARCHAR(20)
   int32 short_form_score = 9;  // INT
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

@@ -16,7 +16,9 @@ CREATE TABLE united_states_health_care_power_of_attorney.united_states_health_ca
     missing_count INTEGER NOT NULL DEFAULT 0 CHECK (missing_count >= 0),
     execution_risk VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (execution_risk IN ('yes', 'no', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_states_health_care_power_of_attorney_grade_updated_at
@@ -46,3 +48,8 @@ COMMENT ON COLUMN united_states_health_care_power_of_attorney.united_states_heal
     'Whether an execution defect could invalidate the directive (yes/no).';
 COMMENT ON COLUMN united_states_health_care_power_of_attorney.united_states_health_care_power_of_attorney_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_health_care_power_of_attorney.united_states_health_care_power_of_attorney_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_health_care_power_of_attorney.united_states_health_care_power_of_attorney_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

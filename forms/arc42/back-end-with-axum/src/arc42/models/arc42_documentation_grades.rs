@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::support::prelude::*;
 
 /// Model.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, sqlx::FromRow)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Model {
     /// Created at.
@@ -49,6 +49,10 @@ pub struct Model {
     pub completeness_section_11: String,
     /// Completeness section 12.
     pub completeness_section_12: String,
+    /// Provisional.
+    pub provisional: bool,
+    /// Missing items.
+    pub missing_items: serde_json::Value,
 }
 /// Arc42 documentation grades.
 pub type Arc42DocumentationGrades = Model;

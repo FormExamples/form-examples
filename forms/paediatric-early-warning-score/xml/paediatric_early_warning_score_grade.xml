@@ -19,4 +19,6 @@
 <concern_trigger>yes</concern_trigger>
 <monitoring_frequency>twice daily</monitoring_frequency>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </paediatric_early_warning_score_grade>

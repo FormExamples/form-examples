@@ -10,4 +10,6 @@
 <unintentional_count>2</unintentional_count>
 <high_risk_unintentional_count>2</high_risk_unintentional_count>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </medication_reconciliation_grade>

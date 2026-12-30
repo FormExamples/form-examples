@@ -2614,6 +2614,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2621,6 +2628,8 @@ components:
       - applicationClass
       - jurisdictionMet
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed readiness classification for a divorce or dissolution application: application
         class (ready-to-apply/incomplete/not-eligible-yet), earliest eligible date for the stage, and
         whether a jurisdiction ground is met.'
@@ -2660,11 +2669,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - unitedKingdomDivorceApplicationId
       - applicationClass
       - jurisdictionMet
       - gradedAt
+      - provisional
+      - missingItems
     UnitedKingdomDivorceApplicationGradeFlag:
       type: object
       properties:
@@ -2879,6 +2897,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     UnitedKingdomDivorceApplicationGradeRule:
       type: object
       properties:

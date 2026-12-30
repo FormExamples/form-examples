@@ -9,7 +9,9 @@ CREATE TABLE autism_assessment.grade (
         CHECK (aq10_score >= 0 AND aq10_score <= 10),
     threshold_category VARCHAR(30) NOT NULL DEFAULT ''
         CHECK (threshold_category IN ('below_threshold', 'referral_recommended', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_grade_updated_at
@@ -36,3 +38,8 @@ COMMENT ON COLUMN autism_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN autism_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN autism_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN autism_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

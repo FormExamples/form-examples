@@ -36,6 +36,10 @@ pub struct Params {
     pub signed_by_name: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -49,9 +53,10 @@ impl Params {
             nrs_2002_score, sarcf_score, scoff_score, refeeding_risk, \
             energy_requirement_kcal, protein_requirement_g, computed_composite_risk, \
             final_composite_risk, override_reason, recommendation, dietitian_notes, \
-            signed_by_name, signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, \
-            $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, \
-            $23, $24, $25) RETURNING *",
+            signed_by_name, signed_at, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, \
+            $18, $19, $20, $21, $22, $23, $24, $25, COALESCE($26, FALSE), COALESCE($27, \
+            '[]')) RETURNING *",
         )
         .bind(self.dietic_assessment_id)
         .bind(self.must_bmi_score)
@@ -78,6 +83,8 @@ impl Params {
         .bind(&self.signed_by_name)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -94,8 +101,9 @@ impl Params {
             energy_requirement_kcal = $17, protein_requirement_g = $18, \
             computed_composite_risk = $19, final_composite_risk = $20, override_reason = \
             $21, recommendation = $22, dietitian_notes = $23, signed_by_name = $24, \
-            signed_at = $25, graded_at = $26, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            signed_at = $25, graded_at = $26, provisional = COALESCE($27, provisional), \
+            missing_items = COALESCE($28, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.dietic_assessment_id)
@@ -123,6 +131,8 @@ impl Params {
         .bind(&self.signed_by_name)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

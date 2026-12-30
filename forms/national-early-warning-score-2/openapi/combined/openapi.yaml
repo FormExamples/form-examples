@@ -2236,6 +2236,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2245,6 +2252,8 @@ components:
       - monitoringFrequency
       - recommendation
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed NEWS2 grading result: per-parameter subscores, aggregate total (0-20+), red-score
         indicator, derived clinical-risk band, and RCP-recommended monitoring frequency and escalation
         response. One row per observation record (1:1).'
@@ -2336,6 +2345,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - nationalEarlyWarningScore2Id
       - anySingleParameterThree
@@ -2343,6 +2359,8 @@ components:
       - monitoringFrequency
       - recommendation
       - gradedAt
+      - provisional
+      - missingItems
     NationalEarlyWarningScore2GradeFlag:
       type: object
       properties:
@@ -2612,6 +2630,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     NationalEarlyWarningScore2GradeRule:
       type: object
       properties:

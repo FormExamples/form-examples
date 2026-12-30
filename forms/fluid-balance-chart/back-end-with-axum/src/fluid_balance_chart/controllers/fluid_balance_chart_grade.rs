@@ -27,16 +27,21 @@ pub struct Params {
     pub urine_output_ml_kg_h: Option<f64>,
     pub fluid_status: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO fluid_balance_chart_grades (fluid_balance_chart_id, total_intake_ml, \
-            total_output_ml, net_balance_ml, urine_output_ml, hours_observed, weight_kg, \
-            urine_output_ml_kg_h, fluid_status, graded_at) VALUES ($1, $2, $3, $4, $5, $6, \
-            $7, $8, $9, $10) RETURNING *",
+            "INSERT INTO fluid_balance_chart_grades (fluid_balance_chart_id, \
+            total_intake_ml, total_output_ml, net_balance_ml, urine_output_ml, \
+            hours_observed, weight_kg, urine_output_ml_kg_h, fluid_status, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            COALESCE($11, FALSE), COALESCE($12, '[]')) RETURNING *",
         )
         .bind(self.fluid_balance_chart_id)
         .bind(self.total_intake_ml)
@@ -48,6 +53,8 @@ impl Params {
         .bind(self.urine_output_ml_kg_h)
         .bind(&self.fluid_status)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -58,8 +65,9 @@ impl Params {
             "UPDATE fluid_balance_chart_grades SET fluid_balance_chart_id = $2, \
             total_intake_ml = $3, total_output_ml = $4, net_balance_ml = $5, \
             urine_output_ml = $6, hours_observed = $7, weight_kg = $8, \
-            urine_output_ml_kg_h = $9, fluid_status = $10, graded_at = $11, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            urine_output_ml_kg_h = $9, fluid_status = $10, graded_at = $11, provisional \
+            = COALESCE($12, provisional), missing_items = COALESCE($13, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.fluid_balance_chart_id)
@@ -72,6 +80,8 @@ impl Params {
         .bind(self.urine_output_ml_kg_h)
         .bind(&self.fluid_status)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

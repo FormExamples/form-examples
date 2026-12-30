@@ -2479,6 +2479,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2487,6 +2494,8 @@ components:
       - filedLate
       - qualifyingExemptions
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed eligibility result for a property tax exemption application: class (likely-eligible/incomplete/likely-ineligible),
         state filing deadline, late flag and qualifying exemptions.'
     PropertyTaxExemptionApplicationGradeCreate:
@@ -2528,12 +2537,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - propertyTaxExemptionApplicationId
       - eligibilityClass
       - filedLate
       - qualifyingExemptions
       - gradedAt
+      - provisional
+      - missingItems
     PropertyTaxExemptionApplicationGradeFlag:
       type: object
       properties:
@@ -2745,6 +2763,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     PropertyTaxExemptionApplicationGradeRule:
       type: object
       properties:

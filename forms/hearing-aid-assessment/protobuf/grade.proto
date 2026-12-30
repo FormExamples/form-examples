@@ -47,4 +47,6 @@ message Grade {
   GradeLeftEarRecommendationEnum left_ear_recommendation = 9;  // VARCHAR(30)
   GradeRightEarRecommendationEnum right_ear_recommendation = 10;  // VARCHAR(30)
   string graded_at = 11;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 12;  // BOOLEAN
+  string missing_items = 13;  // JSONB — json
 }

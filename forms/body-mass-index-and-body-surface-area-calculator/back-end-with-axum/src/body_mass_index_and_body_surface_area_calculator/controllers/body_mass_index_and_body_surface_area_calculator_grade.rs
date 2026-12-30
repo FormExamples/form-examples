@@ -19,6 +19,10 @@ pub struct Params {
     #[validate(range(min = -99.999, max = 99.999))]
     pub bsa_du_bois: Option<f64>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -27,8 +31,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO body_mass_index_and_body_surface_area_calculator_grades \
             (body_mass_index_and_body_surface_area_calculator_id, bmi, bmi_category, \
-            bsa_mosteller, bsa_du_bois, graded_at) VALUES ($1, $2, $3, $4, $5, $6) \
-            RETURNING *",
+            bsa_mosteller, bsa_du_bois, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), COALESCE($8, '[]')) RETURNING \
+            *",
         )
         .bind(self.body_mass_index_and_body_surface_area_calculator_id)
         .bind(self.bmi)
@@ -36,6 +41,8 @@ impl Params {
         .bind(self.bsa_mosteller)
         .bind(self.bsa_du_bois)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -46,7 +53,9 @@ impl Params {
             "UPDATE body_mass_index_and_body_surface_area_calculator_grades SET \
             body_mass_index_and_body_surface_area_calculator_id = $2, bmi = $3, \
             bmi_category = $4, bsa_mosteller = $5, bsa_du_bois = $6, graded_at = $7, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($8, provisional), missing_items = COALESCE($9, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.body_mass_index_and_body_surface_area_calculator_id)
@@ -55,6 +64,8 @@ impl Params {
         .bind(self.bsa_mosteller)
         .bind(self.bsa_du_bois)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

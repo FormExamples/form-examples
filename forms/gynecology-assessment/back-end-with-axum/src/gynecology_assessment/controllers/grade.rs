@@ -26,6 +26,12 @@ pub struct Params {
     pub urogenital_symptom_score: Option<i32>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -34,7 +40,8 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, severity_level, total_symptom_score, \
             menstrual_domain_score, pelvic_symptom_score, urogenital_symptom_score, \
-            graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *",
+            graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, \
+            COALESCE($8, FALSE), COALESCE($9, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(&self.severity_level)
@@ -43,6 +50,8 @@ impl Params {
         .bind(self.pelvic_symptom_score)
         .bind(self.urogenital_symptom_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -52,8 +61,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, severity_level = $3, \
             total_symptom_score = $4, menstrual_domain_score = $5, pelvic_symptom_score \
-            = $6, urogenital_symptom_score = $7, graded_at = $8, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            = $6, urogenital_symptom_score = $7, graded_at = $8, provisional = \
+            COALESCE($9, provisional), missing_items = COALESCE($10, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -63,6 +73,8 @@ impl Params {
         .bind(self.pelvic_symptom_score)
         .bind(self.urogenital_symptom_score)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

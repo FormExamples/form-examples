@@ -330,12 +330,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
         - assessment_id
         - cognitive_category
         - graded_at
+        - provisional
+        - missing_items
       description: Computed MMSE grading result. Score 24-30 normal, 18-23 mild impairment, 0-17 severe impairment. One-to-one child of assessment.
     GradeCreate:
       type: object
@@ -361,10 +369,18 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - assessment_id
         - cognitive_category
         - graded_at
+        - provisional
+        - missing_items
     GradePatch:
       type: object
       description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -389,3 +405,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading was computed.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

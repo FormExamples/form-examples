@@ -2480,6 +2480,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2490,6 +2497,8 @@ components:
       - assessmentPresent
       - planPresent
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed documentation-completeness grading result for a SOAP note: status (complete/partial/incomplete),
         completeness percentage, and per-section presence flags.'
     SoapNoteGradeCreate:
@@ -2548,6 +2557,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - soapNoteId
       - status
@@ -2556,6 +2572,8 @@ components:
       - assessmentPresent
       - planPresent
       - gradedAt
+      - provisional
+      - missingItems
     SoapNoteGradeFlag:
       type: object
       properties:
@@ -2769,6 +2787,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     SoapNoteGradeRule:
       type: object
       properties:

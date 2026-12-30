@@ -342,7 +342,9 @@ CREATE TABLE four_a_test_for_delirium.four_a_test_for_delirium_grade (
     interpretation VARCHAR(40) NOT NULL DEFAULT ''
         CHECK (interpretation IN ('unlikely', 'possibleCognitiveImpairment', 'possibleDelirium', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_four_a_test_for_delirium_grade_updated_at
@@ -376,6 +378,11 @@ COMMENT ON COLUMN four_a_test_for_delirium.four_a_test_for_delirium_grade.interp
     'Derived interpretation band: unlikely (0), possibleCognitiveImpairment (1-3), or possibleDelirium (>= 4). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN four_a_test_for_delirium.four_a_test_for_delirium_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN four_a_test_for_delirium.four_a_test_for_delirium_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN four_a_test_for_delirium.four_a_test_for_delirium_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_four_a_test_for_delirium_grade.sql

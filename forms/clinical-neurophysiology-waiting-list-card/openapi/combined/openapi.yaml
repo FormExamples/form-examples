@@ -2564,6 +2564,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2572,6 +2579,8 @@ components:
       - clinicalPriority
       - graderNotes
       - gradedAt
+      - provisional
+      - missingItems
       description: Computed grading result for a waiting list card. One-to-one child of the card. Stores
         the Waiting Time Status, clinical priority, and derived day / week counts used by the dashboard
         and patient view.
@@ -2648,12 +2657,21 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - clinNeurophysWaitingListCardId
       - waitingTimeStatus
       - clinicalPriority
       - graderNotes
       - gradedAt
+      - provisional
+      - missingItems
     ClinNeurophysWaitingListCardGradeFlag:
       type: object
       properties:
@@ -2884,6 +2902,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     ClinNeurophysWaitingListCardGradeRule:
       type: object
       properties:

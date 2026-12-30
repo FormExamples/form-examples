@@ -15,7 +15,9 @@ CREATE TABLE hematology_assessment.grade (
     override_reason             TEXT NOT NULL DEFAULT ''
                                 CHECK (abnormality_level_override IS NULL OR override_reason != ''),
     -- Timestamp of when the grading engine ran
-    graded_at                   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    graded_at                   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 -- Auto-update updated_at on every row change
@@ -45,3 +47,8 @@ COMMENT ON COLUMN hematology_assessment.grade.updated_at IS
     'Timestamp when this row was updated.';
 COMMENT ON COLUMN hematology_assessment.grade.deleted_at IS
     'Timestamp when this row was deleted.';
+
+COMMENT ON COLUMN hematology_assessment.grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN hematology_assessment.grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

@@ -15,4 +15,6 @@
 <days_to_appointment>1</days_to_appointment>
 <grader_notes>Example text.</grader_notes>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </neurology_waiting_list_card_grade>

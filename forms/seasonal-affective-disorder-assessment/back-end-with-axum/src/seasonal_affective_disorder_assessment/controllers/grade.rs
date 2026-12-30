@@ -16,6 +16,10 @@ pub struct Params {
     pub phq9_severity: String,
     pub combined_severity: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -23,8 +27,9 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, gss_total, gss_category, phq9_total, \
-            phq9_severity, combined_severity, graded_at) VALUES ($1, $2, $3, $4, $5, $6, \
-            $7) RETURNING *",
+            phq9_severity, combined_severity, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, $6, $7, COALESCE($8, FALSE), COALESCE($9, '[]')) \
+            RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.gss_total)
@@ -33,6 +38,8 @@ impl Params {
         .bind(&self.phq9_severity)
         .bind(&self.combined_severity)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -42,7 +49,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, gss_total = $3, gss_category = $4, \
             phq9_total = $5, phq9_severity = $6, combined_severity = $7, graded_at = $8, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($9, provisional), missing_items = COALESCE($10, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -52,6 +61,8 @@ impl Params {
         .bind(&self.phq9_severity)
         .bind(&self.combined_severity)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

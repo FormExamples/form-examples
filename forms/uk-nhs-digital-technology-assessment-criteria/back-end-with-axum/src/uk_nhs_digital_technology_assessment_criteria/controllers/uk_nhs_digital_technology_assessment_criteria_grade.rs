@@ -46,6 +46,12 @@ pub struct Params {
     pub signed_at: Option<DateTimeWithTimeZone>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Provisional.
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    /// Missing items.
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -57,8 +63,9 @@ impl Params {
             mandatory_met, advisory_total, advisory_met, section_a_result, \
             section_b_result, section_c_result, section_d_result, section_e_result, \
             section_f_result, section_g_result, assessor_override_reason, final_outcome, \
-            signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
-            $12, $13, $14, $15, $16, $17) RETURNING *",
+            signed_at, graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, \
+            $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, COALESCE($18, \
+            FALSE), COALESCE($19, '[]')) RETURNING *",
         )
         .bind(self.uk_nhs_digital_technology_assessment_criteria_id)
         .bind(&self.outcome)
@@ -77,6 +84,8 @@ impl Params {
         .bind(&self.final_outcome)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -90,8 +99,9 @@ impl Params {
             = $7, section_a_result = $8, section_b_result = $9, section_c_result = $10, \
             section_d_result = $11, section_e_result = $12, section_f_result = $13, \
             section_g_result = $14, assessor_override_reason = $15, final_outcome = $16, \
-            signed_at = $17, graded_at = $18, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            signed_at = $17, graded_at = $18, provisional = COALESCE($19, provisional), \
+            missing_items = COALESCE($20, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.uk_nhs_digital_technology_assessment_criteria_id)
@@ -111,6 +121,8 @@ impl Params {
         .bind(&self.final_outcome)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

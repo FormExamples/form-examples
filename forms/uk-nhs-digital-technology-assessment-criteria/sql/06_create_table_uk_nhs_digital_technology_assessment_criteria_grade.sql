@@ -19,7 +19,9 @@ CREATE TABLE uk_nhs_digital_technology_assessment_criteria.uk_nhs_digital_techno
     assessor_override_reason VARCHAR(500) NOT NULL DEFAULT '',
     final_outcome VARCHAR(20) NOT NULL DEFAULT '' CHECK (final_outcome IN ('meets','conditional','does-not-meet','incomplete','')),
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_uk_nhs_digital_technology_assessment_criteria_grade_updated_at
@@ -71,3 +73,8 @@ COMMENT ON COLUMN uk_nhs_digital_technology_assessment_criteria.uk_nhs_digital_t
     'Timestamp when the assessor signed off.';
 COMMENT ON COLUMN uk_nhs_digital_technology_assessment_criteria.uk_nhs_digital_technology_assessment_criteria_grade.graded_at IS
     'Timestamp when the outcome was computed.';
+
+COMMENT ON COLUMN uk_nhs_digital_technology_assessment_criteria.uk_nhs_digital_technology_assessment_criteria_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN uk_nhs_digital_technology_assessment_criteria.uk_nhs_digital_technology_assessment_criteria_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

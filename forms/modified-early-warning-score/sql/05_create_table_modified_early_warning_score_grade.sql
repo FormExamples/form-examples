@@ -33,7 +33,9 @@ CREATE TABLE modified_early_warning_score.modified_early_warning_score_grade (
         CHECK (risk_band IN ('low', 'medium', 'high', '')),
     monitoring_frequency TEXT NOT NULL DEFAULT '',
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_modified_early_warning_score_grade_updated_at
@@ -73,3 +75,8 @@ COMMENT ON COLUMN modified_early_warning_score.modified_early_warning_score_grad
     'Recommended monitoring frequency for the risk band (e.g. routine, increased, hourly, continuous).';
 COMMENT ON COLUMN modified_early_warning_score.modified_early_warning_score_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN modified_early_warning_score.modified_early_warning_score_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN modified_early_warning_score.modified_early_warning_score_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

@@ -1,4 +1,4 @@
-<!ELEMENT soap_note_grade (id,created_at,updated_at,deleted_at?,soap_note_id,status,completeness_percent,subjective_present,objective_present,assessment_present,plan_present,graded_at)>
+<!ELEMENT soap_note_grade (id,created_at,updated_at,deleted_at?,soap_note_id,status,completeness_percent,subjective_present,objective_present,assessment_present,plan_present,graded_at,provisional,missing_items)>
 <!ATTLIST soap_note_grade xmlns CDATA #FIXED "https://formexamples.github.io/soap-note/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -12,3 +12,5 @@
 <!ELEMENT assessment_present (#PCDATA)>
 <!ELEMENT plan_present (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

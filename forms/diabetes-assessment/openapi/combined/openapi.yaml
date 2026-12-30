@@ -2252,6 +2252,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading engine produced this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2259,6 +2266,8 @@ components:
       - controlLevel
       - controlScore
       - gradedAt
+      - provisional
+      - missingItems
       description: 1:1 with assessment. Stores computed diabetes control level and composite score.
     GradeCreate:
       type: object
@@ -2287,11 +2296,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading engine produced this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - assessmentId
       - controlLevel
       - controlScore
       - gradedAt
+      - provisional
+      - missingItems
     GradePatch:
       type: object
       description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
@@ -2319,6 +2337,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the grading engine produced this result.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     GradingAdditionalFlag:
       type: object
       properties:

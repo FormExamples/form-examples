@@ -341,6 +341,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -350,6 +356,8 @@ components:
         - missing_count
         - execution_risk
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed readiness classification for a health care power of attorney: ready-to-execute, incomplete, or execution-risk, plus the state rule set applied."
     UnitedStatesHealthCarePowerOfAttorneyGradeCreate:
       type: object
@@ -386,6 +394,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - united_states_health_care_power_of_attorney_id
         - readiness_class
@@ -393,6 +407,8 @@ components:
         - missing_count
         - execution_risk
         - graded_at
+        - provisional
+        - missing_items
     UnitedStatesHealthCarePowerOfAttorneyGradePatch:
       type: object
       description: Partial merge-patch fields for a UnitedStatesHealthCarePowerOfAttorneyGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -428,3 +444,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

@@ -15,7 +15,9 @@ CREATE TABLE corrected_calcium_calculator.corrected_calcium_calculator_grade (
     corrected_calcium_mmol_l NUMERIC(4,2),
     classification VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (classification IN ('hypocalcaemia', 'normal', 'hypercalcaemia', 'unknown', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_corrected_calcium_calculator_grade_updated_at
@@ -41,3 +43,8 @@ COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grad
     'Classification against the adult reference range 2.20-2.60 mmol/L: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown.';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

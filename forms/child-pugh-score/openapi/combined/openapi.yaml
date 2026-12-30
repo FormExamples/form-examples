@@ -1953,6 +1953,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -1962,6 +1969,8 @@ components:
       - twoYearSurvival
       - surgicalRisk
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed Child-Pugh grading result: per-parameter points, summed total (5-15), derived
         class (A/B/C), and banded survival and surgical-risk estimates.'
     ChildPughScoreGradeCreate:
@@ -2037,6 +2046,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - childPughScoreId
       - childPughClass
@@ -2044,6 +2060,8 @@ components:
       - twoYearSurvival
       - surgicalRisk
       - gradedAt
+      - provisional
+      - missingItems
     ChildPughScoreGradeFlag:
       type: object
       properties:
@@ -2265,6 +2283,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     ChildPughScoreGradeRule:
       type: object
       properties:

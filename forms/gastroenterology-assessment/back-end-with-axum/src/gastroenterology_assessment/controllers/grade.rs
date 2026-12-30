@@ -15,6 +15,10 @@ pub struct Params {
     pub red_flag_count: i32,
     pub urgent_referral_recommended: bool,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -22,8 +26,9 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, severity_score, severity_level, \
-            red_flag_count, urgent_referral_recommended, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6) RETURNING *",
+            red_flag_count, urgent_referral_recommended, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), \
+            COALESCE($8, '[]')) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.severity_score)
@@ -31,6 +36,8 @@ impl Params {
         .bind(self.red_flag_count)
         .bind(self.urgent_referral_recommended)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -40,7 +47,9 @@ impl Params {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, severity_score = $3, severity_level = \
             $4, red_flag_count = $5, urgent_referral_recommended = $6, graded_at = $7, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            provisional = COALESCE($8, provisional), missing_items = COALESCE($9, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -49,6 +58,8 @@ impl Params {
         .bind(self.red_flag_count)
         .bind(self.urgent_referral_recommended)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

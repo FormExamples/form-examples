@@ -23,6 +23,10 @@ pub struct Params {
     pub clinician_notes: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -32,8 +36,9 @@ impl Params {
             "INSERT INTO x_ray_test_request_grades (x_ray_test_request_id, \
             appropriateness_score, appropriateness_band, radiation_safety_band, \
             radiation_dose_band, completeness_percent, triage_tier, target_timeframe, \
-            recommendation, clinician_notes, signed_at, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING *",
+            recommendation, clinician_notes, signed_at, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            COALESCE($13, FALSE), COALESCE($14, '[]')) RETURNING *",
         )
         .bind(self.x_ray_test_request_id)
         .bind(self.appropriateness_score)
@@ -47,6 +52,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -58,8 +65,9 @@ impl Params {
             appropriateness_score = $3, appropriateness_band = $4, radiation_safety_band \
             = $5, radiation_dose_band = $6, completeness_percent = $7, triage_tier = $8, \
             target_timeframe = $9, recommendation = $10, clinician_notes = $11, \
-            signed_at = $12, graded_at = $13, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            signed_at = $12, graded_at = $13, provisional = COALESCE($14, provisional), \
+            missing_items = COALESCE($15, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.x_ray_test_request_id)
@@ -74,6 +82,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

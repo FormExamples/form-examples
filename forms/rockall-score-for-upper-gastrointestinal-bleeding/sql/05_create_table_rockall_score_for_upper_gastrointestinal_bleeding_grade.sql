@@ -22,7 +22,9 @@ CREATE TABLE rockall_score_for_upper_gastrointestinal_bleeding.rockall_score_for
     risk_band VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (risk_band IN ('low', 'intermediate', 'high', 'clinical-only', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_rockall_score_for_upper_gastrointestinal_bleeding_grade_updated_at
@@ -60,3 +62,8 @@ COMMENT ON COLUMN rockall_score_for_upper_gastrointestinal_bleeding.rockall_scor
     'Derived risk band: low (full <= 2, or clinical 0), intermediate (full 3-4), high (full >= 5), or clinical-only (no endoscopy and clinical > 0).';
 COMMENT ON COLUMN rockall_score_for_upper_gastrointestinal_bleeding.rockall_score_for_upper_gastrointestinal_bleeding_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN rockall_score_for_upper_gastrointestinal_bleeding.rockall_score_for_upper_gastrointestinal_bleeding_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN rockall_score_for_upper_gastrointestinal_bleeding.rockall_score_for_upper_gastrointestinal_bleeding_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

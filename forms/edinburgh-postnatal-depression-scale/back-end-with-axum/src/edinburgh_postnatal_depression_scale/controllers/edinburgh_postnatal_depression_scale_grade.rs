@@ -15,6 +15,10 @@ pub struct Params {
     pub item_10_score: Option<i32>,
     pub self_harm_flag: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -23,8 +27,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO edinburgh_postnatal_depression_scale_grades \
             (edinburgh_postnatal_depression_scale_id, total_score, interpretation, \
-            item_10_score, self_harm_flag, graded_at) VALUES ($1, $2, $3, $4, $5, $6) \
-            RETURNING *",
+            item_10_score, self_harm_flag, graded_at, provisional, missing_items) VALUES \
+            ($1, $2, $3, $4, $5, $6, COALESCE($7, FALSE), COALESCE($8, '[]')) RETURNING \
+            *",
         )
         .bind(self.edinburgh_postnatal_depression_scale_id)
         .bind(self.total_score)
@@ -32,6 +37,8 @@ impl Params {
         .bind(self.item_10_score)
         .bind(&self.self_harm_flag)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -42,7 +49,9 @@ impl Params {
             "UPDATE edinburgh_postnatal_depression_scale_grades SET \
             edinburgh_postnatal_depression_scale_id = $2, total_score = $3, \
             interpretation = $4, item_10_score = $5, self_harm_flag = $6, graded_at = \
-            $7, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            $7, provisional = COALESCE($8, provisional), missing_items = COALESCE($9, \
+            missing_items), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.edinburgh_postnatal_depression_scale_id)
@@ -51,6 +60,8 @@ impl Params {
         .bind(self.item_10_score)
         .bind(&self.self_harm_flag)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

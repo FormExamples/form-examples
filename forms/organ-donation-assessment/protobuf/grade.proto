@@ -30,4 +30,6 @@ message Grade {
   GradeOverallRiskLevelEnum overall_risk_level = 7;  // VARCHAR(10)
   double donor_risk_index = 8;  // NUMERIC(4,2) — numeric(4,2)
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

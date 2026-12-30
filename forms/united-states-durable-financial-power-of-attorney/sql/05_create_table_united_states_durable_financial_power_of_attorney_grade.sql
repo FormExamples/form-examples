@@ -13,7 +13,9 @@ CREATE TABLE united_states_durable_financial_power_of_attorney.united_states_dur
     validity_class VARCHAR(20) NOT NULL DEFAULT '' CHECK (validity_class IN ('ready-to-execute', 'incomplete', 'execution-risk', '')),
     governing_state TEXT NOT NULL DEFAULT '',
     execution_risk_indicated VARCHAR(5) NOT NULL DEFAULT '' CHECK (execution_risk_indicated IN ('yes', 'no', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_dpoa_grade_updated_at
@@ -41,3 +43,8 @@ COMMENT ON COLUMN united_states_durable_financial_power_of_attorney.united_state
     'Whether an execution risk is indicated (yes/no).';
 COMMENT ON COLUMN united_states_durable_financial_power_of_attorney.united_states_durable_financial_power_of_attorney_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_durable_financial_power_of_attorney.united_states_durable_financial_power_of_attorney_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_durable_financial_power_of_attorney.united_states_durable_financial_power_of_attorney_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

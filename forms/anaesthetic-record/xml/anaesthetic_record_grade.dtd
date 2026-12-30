@@ -1,4 +1,4 @@
-<!ELEMENT anaesthetic_record_grade (id,created_at,updated_at,deleted_at?,anaesthetic_record_id,status,completeness_percent,graded_at)>
+<!ELEMENT anaesthetic_record_grade (id,created_at,updated_at,deleted_at?,anaesthetic_record_id,status,completeness_percent,graded_at,provisional,missing_items)>
 <!ATTLIST anaesthetic_record_grade xmlns CDATA #FIXED "https://formexamples.github.io/anaesthetic-record/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -8,3 +8,5 @@
 <!ELEMENT status (#PCDATA)>
 <!ELEMENT completeness_percent (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

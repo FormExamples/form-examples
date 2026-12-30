@@ -23,7 +23,9 @@ CREATE TABLE model_for_end_stage_liver_disease_score.model_for_end_stage_liver_d
         CHECK (mortality_band IN ('low', 'moderate', 'high', 'very-high', 'extreme', '')),
     estimated_mortality_percent NUMERIC(5,2),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_model_for_end_stage_liver_disease_score_grade_updated_at
@@ -59,3 +61,8 @@ COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_li
     'Estimated 3-month mortality as a percentage for the mapped band.';
 COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_liver_disease_score_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_liver_disease_score_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_liver_disease_score_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

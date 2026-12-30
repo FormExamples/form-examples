@@ -31,4 +31,6 @@ message ReturnToWorkGrade {
   int32 rule_count = 8;  // INTEGER
   int32 flag_count = 9;  // INTEGER
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

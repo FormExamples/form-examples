@@ -26,7 +26,9 @@ CREATE TABLE heart_failure_review.heart_failure_review_grade (
     missing_pillars VARCHAR(200) NOT NULL DEFAULT '',
     completeness_score INTEGER,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_heart_failure_review_grade_updated_at
@@ -62,3 +64,8 @@ COMMENT ON COLUMN heart_failure_review.heart_failure_review_grade.completeness_s
     'Review-completeness score 0-100 (round of 100 * documented domains / 6).';
 COMMENT ON COLUMN heart_failure_review.heart_failure_review_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN heart_failure_review.heart_failure_review_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN heart_failure_review.heart_failure_review_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

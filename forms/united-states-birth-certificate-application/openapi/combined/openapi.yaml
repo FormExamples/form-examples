@@ -2288,6 +2288,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2295,6 +2302,8 @@ components:
       - applicationClass
       - stateRuleApplied
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed classification for a birth certificate application: ready-to-submit, incomplete,
         or ineligible-requester, with the applicable state and expected fee.'
     UnitedStatesBirthCertificateApplicationGradeCreate:
@@ -2333,11 +2342,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - unitedStatesBirthCertificateApplicationId
       - applicationClass
       - stateRuleApplied
       - gradedAt
+      - provisional
+      - missingItems
     UnitedStatesBirthCertificateApplicationGradeFlag:
       type: object
       properties:
@@ -2549,6 +2567,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     UnitedStatesBirthCertificateApplicationGradeRule:
       type: object
       properties:

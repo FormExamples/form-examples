@@ -1,4 +1,4 @@
-<!ELEMENT epilepsy_review_grade (id,created_at,updated_at,deleted_at?,epilepsy_review_id,seizure_control,review_status,completeness_score,graded_at)>
+<!ELEMENT epilepsy_review_grade (id,created_at,updated_at,deleted_at?,epilepsy_review_id,seizure_control,review_status,completeness_score,graded_at,provisional,missing_items)>
 <!ATTLIST epilepsy_review_grade xmlns CDATA #FIXED "https://formexamples.github.io/epilepsy-review/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -9,3 +9,5 @@
 <!ELEMENT review_status (#PCDATA)>
 <!ELEMENT completeness_score (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

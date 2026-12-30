@@ -336,6 +336,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -343,6 +349,8 @@ components:
         - status
         - health_action_plan_complete
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed documentation-completeness grading result for an annual health check: status (complete/incomplete), completeness percentage against required components, and Health Action Plan completeness."
     LearningDisabilityAnnualHealthCheckGradeCreate:
       type: object
@@ -374,11 +382,19 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - learning_disability_annual_health_check_id
         - status
         - health_action_plan_complete
         - graded_at
+        - provisional
+        - missing_items
     LearningDisabilityAnnualHealthCheckGradePatch:
       type: object
       description: Partial merge-patch fields for a LearningDisabilityAnnualHealthCheckGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -409,3 +425,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

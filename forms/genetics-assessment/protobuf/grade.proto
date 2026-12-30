@@ -15,4 +15,6 @@ message Grade {
   double result_score = 7;  // NUMERIC — numeric
   string result_notes = 8;  // TEXT
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

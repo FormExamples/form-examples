@@ -40,4 +40,6 @@ message NephrologyWaitingListCardGrade {
   int32 days_to_appointment = 13;  // INTEGER
   string grader_notes = 14;  // TEXT
   string graded_at = 15;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 16;  // BOOLEAN
+  string missing_items = 17;  // JSONB — json
 }

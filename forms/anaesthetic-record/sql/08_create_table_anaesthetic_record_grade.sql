@@ -15,7 +15,9 @@ CREATE TABLE anaesthetic_record.anaesthetic_record_grade (
         CHECK (status IN ('complete', 'partial', 'incomplete', '')),
     completeness_percent INTEGER NOT NULL DEFAULT 0
         CHECK (completeness_percent BETWEEN 0 AND 100),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_anaesthetic_record_grade_updated_at
@@ -41,3 +43,8 @@ COMMENT ON COLUMN anaesthetic_record.anaesthetic_record_grade.completeness_perce
     'Proportion (0-100) of mandatory-item rules satisfied.';
 COMMENT ON COLUMN anaesthetic_record.anaesthetic_record_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN anaesthetic_record.anaesthetic_record_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN anaesthetic_record.anaesthetic_record_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

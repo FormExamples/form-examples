@@ -17,6 +17,10 @@ pub struct Params {
     pub risk_band: String,
     pub threshold_met: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -26,7 +30,8 @@ impl Params {
             "INSERT INTO quick_sequential_organ_failure_assessment_grades \
             (quick_sequential_organ_failure_assessment_id, respiratory_rate_point, \
             mentation_point, systolic_blood_pressure_point, total_score, risk_band, \
-            threshold_met, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
+            threshold_met, graded_at, provisional, missing_items) VALUES ($1, $2, $3, \
+            $4, $5, $6, $7, $8, COALESCE($9, FALSE), COALESCE($10, '[]')) RETURNING *",
         )
         .bind(self.quick_sequential_organ_failure_assessment_id)
         .bind(self.respiratory_rate_point)
@@ -36,6 +41,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.threshold_met)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -46,8 +53,9 @@ impl Params {
             "UPDATE quick_sequential_organ_failure_assessment_grades SET \
             quick_sequential_organ_failure_assessment_id = $2, respiratory_rate_point = \
             $3, mentation_point = $4, systolic_blood_pressure_point = $5, total_score = \
-            $6, risk_band = $7, threshold_met = $8, graded_at = $9, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            $6, risk_band = $7, threshold_met = $8, graded_at = $9, provisional = \
+            COALESCE($10, provisional), missing_items = COALESCE($11, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.quick_sequential_organ_failure_assessment_id)
@@ -58,6 +66,8 @@ impl Params {
         .bind(&self.risk_band)
         .bind(&self.threshold_met)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

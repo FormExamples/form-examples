@@ -19,6 +19,10 @@ pub struct Params {
     pub summary_band: String,
     pub trend: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -27,8 +31,9 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO apgar_score_grades (apgar_score_id, total_one_minute, \
             total_five_minute, total_ten_minute, band_one_minute, band_five_minute, \
-            band_ten_minute, summary_band, trend, graded_at) VALUES ($1, $2, $3, $4, $5, $6, \
-            $7, $8, $9, $10) RETURNING *",
+            band_ten_minute, summary_band, trend, graded_at, provisional, missing_items) \
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, COALESCE($11, FALSE), \
+            COALESCE($12, '[]')) RETURNING *",
         )
         .bind(self.apgar_score_id)
         .bind(self.total_one_minute)
@@ -40,6 +45,8 @@ impl Params {
         .bind(&self.summary_band)
         .bind(&self.trend)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -50,8 +57,9 @@ impl Params {
             "UPDATE apgar_score_grades SET apgar_score_id = $2, total_one_minute = $3, \
             total_five_minute = $4, total_ten_minute = $5, band_one_minute = $6, \
             band_five_minute = $7, band_ten_minute = $8, summary_band = $9, trend = $10, \
-            graded_at = $11, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $11, provisional = COALESCE($12, provisional), missing_items = \
+            COALESCE($13, missing_items), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.apgar_score_id)
@@ -64,6 +72,8 @@ impl Params {
         .bind(&self.summary_band)
         .bind(&self.trend)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

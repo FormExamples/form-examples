@@ -24,6 +24,10 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub grader_notes: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -33,8 +37,9 @@ impl Params {
             "INSERT INTO cardiology_waiting_list_card_grades \
             (cardiology_waiting_list_card_id, waiting_time_status, clinical_priority, \
             target_wait_weeks, days_waited, weeks_waited, days_to_target, \
-            days_to_breach, days_to_appointment, grader_notes, graded_at) VALUES ($1, \
-            $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *",
+            days_to_breach, days_to_appointment, grader_notes, graded_at, provisional, \
+            missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
+            COALESCE($12, FALSE), COALESCE($13, '[]')) RETURNING *",
         )
         .bind(self.cardiology_waiting_list_card_id)
         .bind(&self.waiting_time_status)
@@ -47,6 +52,8 @@ impl Params {
         .bind(self.days_to_appointment)
         .bind(&self.grader_notes)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -58,8 +65,9 @@ impl Params {
             cardiology_waiting_list_card_id = $2, waiting_time_status = $3, \
             clinical_priority = $4, target_wait_weeks = $5, days_waited = $6, \
             weeks_waited = $7, days_to_target = $8, days_to_breach = $9, \
-            days_to_appointment = $10, grader_notes = $11, graded_at = $12, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            days_to_appointment = $10, grader_notes = $11, graded_at = $12, provisional \
+            = COALESCE($13, provisional), missing_items = COALESCE($14, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.cardiology_waiting_list_card_id)
@@ -73,6 +81,8 @@ impl Params {
         .bind(self.days_to_appointment)
         .bind(&self.grader_notes)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

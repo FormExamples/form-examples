@@ -2791,6 +2791,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2798,6 +2805,8 @@ components:
       - eligibilityClass
       - indicativeOutcome
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed completeness and eligibility result for a Council Tax discount application.
         The engine classifies the application as likely-eligible, incomplete or likely-ineligible, counts
         the adults and states the indicative outcome. It is not a decision: eligibility is decided by
@@ -2845,11 +2854,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - unitedKingdomCouncilTaxDiscountApplicationId
       - eligibilityClass
       - indicativeOutcome
       - gradedAt
+      - provisional
+      - missingItems
     UnitedKingdomCouncilTaxDiscountApplicationGradeFlag:
       type: object
       properties:
@@ -3068,6 +3086,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     UnitedKingdomCouncilTaxDiscountApplicationGradeRule:
       type: object
       properties:

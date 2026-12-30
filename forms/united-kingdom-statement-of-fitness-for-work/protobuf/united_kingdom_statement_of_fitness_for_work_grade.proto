@@ -84,4 +84,6 @@ message UnitedKingdomStatementOfFitnessForWorkGrade {
   UnitedKingdomStatementOfFitnessForWorkGradeClinicianOverrideEnum clinician_override = 16;  // VARCHAR(5)
   string clinician_override_reason = 17;  // VARCHAR(500) — max 500 chars
   UnitedKingdomStatementOfFitnessForWorkGradeClinicianFinalRecommendationEnum clinician_final_recommendation = 18;  // VARCHAR(30)
+  bool provisional = 19;  // BOOLEAN
+  string missing_items = 20;  // JSONB — json
 }

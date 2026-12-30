@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,eligibility,overall_risk_level,hla_match_level,collection_method,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at?,assessment_id,eligibility,overall_risk_level,hla_match_level,collection_method,graded_at,provisional,missing_items)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/bone-marrow-donation-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -10,3 +10,5 @@
 <!ELEMENT hla_match_level (#PCDATA)>
 <!ELEMENT collection_method (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

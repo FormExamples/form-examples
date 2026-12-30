@@ -11,4 +11,6 @@
 <risk_category_override>low</risk_category_override>
 <override_reason>Example text.</override_reason>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </grade>

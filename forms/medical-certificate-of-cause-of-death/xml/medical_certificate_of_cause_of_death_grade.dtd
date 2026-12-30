@@ -1,4 +1,4 @@
-<!ELEMENT medical_certificate_of_cause_of_death_grade (id,created_at,updated_at,deleted_at?,medical_certificate_of_cause_of_death_id,validity_class,underlying_cause,coroner_referral_indicated,graded_at)>
+<!ELEMENT medical_certificate_of_cause_of_death_grade (id,created_at,updated_at,deleted_at?,medical_certificate_of_cause_of_death_id,validity_class,underlying_cause,coroner_referral_indicated,graded_at,provisional,missing_items)>
 <!ATTLIST medical_certificate_of_cause_of_death_grade xmlns CDATA #FIXED "https://formexamples.github.io/medical-certificate-of-cause-of-death/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -9,3 +9,5 @@
 <!ELEMENT underlying_cause (#PCDATA)>
 <!ELEMENT coroner_referral_indicated (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

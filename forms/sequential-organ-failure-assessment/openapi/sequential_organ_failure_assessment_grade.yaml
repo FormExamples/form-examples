@@ -363,12 +363,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
         - sequential_organ_failure_assessment_id
         - mortality_band
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed SOFA grading result: per-system 0-4 sub-scores, summed total (0-24), delta-SOFA versus baseline, derived mortality band, and the Sepsis-3 flag."
     SequentialOrganFailureAssessmentGradeCreate:
       type: object
@@ -427,10 +435,18 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - sequential_organ_failure_assessment_id
         - mortality_band
         - graded_at
+        - provisional
+        - missing_items
     SequentialOrganFailureAssessmentGradePatch:
       type: object
       description: Partial merge-patch fields for a SequentialOrganFailureAssessmentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -488,3 +504,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

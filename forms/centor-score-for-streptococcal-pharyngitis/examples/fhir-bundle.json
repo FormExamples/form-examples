@@ -80,7 +80,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Centor Score For Streptococcal Pharyngitis grading result",
-        "summary": "Centor Score: 5; Age Modifier: 45; Mcisaac Score: 5; Risk Band: low; Management: Example Management"
+        "summary": "Centor Score: 5; Age Modifier: 45; Mcisaac Score: 5; Risk Band: low; Management: Example Management; Provisional: True; Missing Items: Example Missing Items"
       }
     },
     {

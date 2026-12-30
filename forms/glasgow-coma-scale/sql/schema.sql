@@ -377,7 +377,9 @@ CREATE TABLE glasgow_coma_scale.glasgow_coma_scale_grade (
     pupil_reactivity_score INT,
     gcs_p INT,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_glasgow_coma_scale_grade_updated_at
@@ -417,6 +419,11 @@ COMMENT ON COLUMN glasgow_coma_scale.glasgow_coma_scale_grade.gcs_p IS
     'Secondary GCS-Pupils score = total - PRS (1-15); null when total or PRS is undefined.';
 COMMENT ON COLUMN glasgow_coma_scale.glasgow_coma_scale_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN glasgow_coma_scale.glasgow_coma_scale_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN glasgow_coma_scale.glasgow_coma_scale_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_glasgow_coma_scale_grade.sql

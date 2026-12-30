@@ -9,4 +9,6 @@
 <odometer_disclosure_exempt>yes</odometer_disclosure_exempt>
 <state_rule_known>yes</state_rule_known>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </united_states_vehicle_bill_of_sale_grade>

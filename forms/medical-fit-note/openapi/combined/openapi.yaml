@@ -2278,6 +2278,13 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2285,6 +2292,8 @@ components:
       - outcome
       - approvalStatus
       - gradedAt
+      - provisional
+      - missingItems
       description: Medical fit note grade.
     MedicalFitNoteGradeCreate:
       type: object
@@ -2326,11 +2335,20 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - medicalFitNoteId
       - outcome
       - approvalStatus
       - gradedAt
+      - provisional
+      - missingItems
     MedicalFitNoteGradeFlag:
       type: object
       properties:
@@ -2533,6 +2551,13 @@ components:
           type: string
           format: date-time
           description: Graded at.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     MedicalFitNoteGradeRule:
       type: object
       properties:

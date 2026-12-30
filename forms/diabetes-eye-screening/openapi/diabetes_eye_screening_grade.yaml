@@ -373,6 +373,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -384,6 +390,8 @@ components:
         - referral
         - status
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed worst-eye classification and outcome for a diabetes-eye-screening record: worst retinopathy and maculopathy grade, any-ungradable marker, recall / referral pathway, recall interval, and completeness status."
     DiabetesEyeScreeningGradeCreate:
       type: object
@@ -452,6 +460,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - diabetes_eye_screening_id
         - worst_retinopathy
@@ -461,6 +475,8 @@ components:
         - referral
         - status
         - graded_at
+        - provisional
+        - missing_items
     DiabetesEyeScreeningGradePatch:
       type: object
       description: Partial merge-patch fields for a DiabetesEyeScreeningGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -528,3 +544,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the classification.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

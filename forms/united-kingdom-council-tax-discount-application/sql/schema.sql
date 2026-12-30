@@ -389,7 +389,9 @@ CREATE TABLE united_kingdom_council_tax_discount_application.united_kingdom_coun
     eligibility_class VARCHAR(20) NOT NULL DEFAULT '' CHECK (eligibility_class IN ('likely-eligible', 'incomplete', 'likely-ineligible', '')),
     counted_adults INTEGER,
     indicative_outcome VARCHAR(30) NOT NULL DEFAULT '' CHECK (indicative_outcome IN ('25-percent-discount', '50-percent-discount', 'full-exemption', 'smi-disregard', 'band-reduction', 'care-leaver-relief', 'means-tested-reduction', 'none', '')),
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_united_kingdom_council_tax_discount_application_grade_updated_at
@@ -417,6 +419,11 @@ COMMENT ON COLUMN united_kingdom_council_tax_discount_application.united_kingdom
     'Indicative outcome if the authority agrees: 25-percent-discount, 50-percent-discount, full-exemption, smi-disregard, band-reduction, care-leaver-relief, means-tested-reduction or none.';
 COMMENT ON COLUMN united_kingdom_council_tax_discount_application.united_kingdom_council_tax_discount_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_kingdom_council_tax_discount_application.united_kingdom_council_tax_discount_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_kingdom_council_tax_discount_application.united_kingdom_council_tax_discount_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 06_create_table_united_kingdom_council_tax_discount_application_grade.sql

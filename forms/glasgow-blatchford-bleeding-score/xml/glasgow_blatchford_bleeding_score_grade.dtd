@@ -1,4 +1,4 @@
-<!ELEMENT glasgow_blatchford_bleeding_score_grade (id,created_at,updated_at,deleted_at?,glasgow_blatchford_bleeding_score_id,blood_urea_points,haemoglobin_points,systolic_blood_pressure_points,pulse_point,melaena_point,syncope_point,hepatic_disease_point,cardiac_failure_point,total_score,risk_band,recommended_management,graded_at)>
+<!ELEMENT glasgow_blatchford_bleeding_score_grade (id,created_at,updated_at,deleted_at?,glasgow_blatchford_bleeding_score_id,blood_urea_points,haemoglobin_points,systolic_blood_pressure_points,pulse_point,melaena_point,syncope_point,hepatic_disease_point,cardiac_failure_point,total_score,risk_band,recommended_management,graded_at,provisional,missing_items)>
 <!ATTLIST glasgow_blatchford_bleeding_score_grade xmlns CDATA #FIXED "https://formexamples.github.io/glasgow-blatchford-bleeding-score/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -17,3 +17,5 @@
 <!ELEMENT risk_band (#PCDATA)>
 <!ELEMENT recommended_management (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

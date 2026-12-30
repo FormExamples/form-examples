@@ -14,7 +14,9 @@ CREATE TABLE united_states_property_tax_exemption_application.property_tax_exemp
     filing_deadline DATE,
     filed_late VARCHAR(5) NOT NULL DEFAULT '' CHECK (filed_late IN ('yes', 'no', '')),
     qualifying_exemptions TEXT NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_property_tax_exemption_application_grade_updated_at
@@ -44,3 +46,8 @@ COMMENT ON COLUMN united_states_property_tax_exemption_application.property_tax_
     'Comma-separated exemptions claimed that pass the state age, income and rating tests.';
 COMMENT ON COLUMN united_states_property_tax_exemption_application.property_tax_exemption_application_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';
+
+COMMENT ON COLUMN united_states_property_tax_exemption_application.property_tax_exemption_application_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN united_states_property_tax_exemption_application.property_tax_exemption_application_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

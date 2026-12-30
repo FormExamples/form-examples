@@ -366,6 +366,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -377,6 +383,8 @@ components:
         - recommendation
         - clinician_notes
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed four-axis vetting grade: referral appropriateness, safety / red-flag, request completeness, and triage priority. A red flag (suspected acute coronary syndrome, exertional syncope, new-onset heart failure) drives the safety axis and auto-escalates the triage tier regardless of the other axes."
     CardiologyRequestGradeCreate:
       type: object
@@ -438,6 +446,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - cardiology_request_id
         - appropriateness_band
@@ -447,6 +461,8 @@ components:
         - recommendation
         - clinician_notes
         - graded_at
+        - provisional
+        - missing_items
     CardiologyRequestGradePatch:
       type: object
       description: Partial merge-patch fields for a CardiologyRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -507,3 +523,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

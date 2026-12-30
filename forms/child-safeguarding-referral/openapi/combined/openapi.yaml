@@ -2084,6 +2084,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - createdAt
       - updatedAt
@@ -2091,6 +2098,8 @@ components:
       - status
       - urgency
       - gradedAt
+      - provisional
+      - missingItems
       description: 'Computed grading result for a child safeguarding referral: completeness/validity status
         (complete/partial/incomplete), urgency classification (emergency/urgent/standard), and completeness
         percentage.'
@@ -2131,11 +2140,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
       required:
       - childSafeguardingReferralId
       - status
       - urgency
       - gradedAt
+      - provisional
+      - missingItems
     ChildSafeguardingReferralGradeFlag:
       type: object
       properties:
@@ -2336,6 +2354,13 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missingItems:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment
+            is incomplete.
     ChildSafeguardingReferralGradeRule:
       type: object
       properties:

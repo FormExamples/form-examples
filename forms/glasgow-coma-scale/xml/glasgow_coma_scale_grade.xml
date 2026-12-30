@@ -15,4 +15,6 @@
 <pupil_reactivity_score>5</pupil_reactivity_score>
 <gcs_p>1</gcs_p>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </glasgow_coma_scale_grade>

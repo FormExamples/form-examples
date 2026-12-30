@@ -20,6 +20,10 @@ pub struct Params {
     pub home_target_diastolic: Option<i32>,
     pub graded_at: DateTimeWithTimeZone,
     pub hypertension_review_id: Uuid,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -28,9 +32,10 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO hypertension_review_grades (control_status, hypertension_stage, \
             review_status, primary_source, target_group, clinic_target_systolic, \
-            clinic_target_diastolic, home_target_systolic, home_target_diastolic, graded_at, \
-            hypertension_review_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) \
-            RETURNING *",
+            clinic_target_diastolic, home_target_systolic, home_target_diastolic, \
+            graded_at, hypertension_review_id, provisional, missing_items) VALUES ($1, \
+            $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, COALESCE($12, FALSE), \
+            COALESCE($13, '[]')) RETURNING *",
         )
         .bind(&self.control_status)
         .bind(&self.hypertension_stage)
@@ -43,6 +48,8 @@ impl Params {
         .bind(self.home_target_diastolic)
         .bind(self.graded_at)
         .bind(self.hypertension_review_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -54,8 +61,9 @@ impl Params {
             hypertension_stage = $3, review_status = $4, primary_source = $5, \
             target_group = $6, clinic_target_systolic = $7, clinic_target_diastolic = \
             $8, home_target_systolic = $9, home_target_diastolic = $10, graded_at = $11, \
-            hypertension_review_id = $12, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            hypertension_review_id = $12, provisional = COALESCE($13, provisional), \
+            missing_items = COALESCE($14, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(&self.control_status)
@@ -69,6 +77,8 @@ impl Params {
         .bind(self.home_target_diastolic)
         .bind(self.graded_at)
         .bind(self.hypertension_review_id)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

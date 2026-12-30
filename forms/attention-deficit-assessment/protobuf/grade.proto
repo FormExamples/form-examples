@@ -20,4 +20,6 @@ message Grade {
   int32 part_a_darkly_shaded_count = 6;  // INTEGER
   GradeScreeningResultEnum screening_result = 7;  // VARCHAR(30)
   string graded_at = 8;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 9;  // BOOLEAN
+  string missing_items = 10;  // JSONB — json
 }

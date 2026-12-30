@@ -340,6 +340,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - created_at
         - updated_at
@@ -348,6 +354,8 @@ components:
         - three_level_band
         - recommended_pathway
         - graded_at
+        - provisional
+        - missing_items
       description: "Computed Wells PE grading result: total score, two-level band, three-level band, and recommended diagnostic pathway. One-to-one with the parent assessment."
     WellsScoreForPulmonaryEmbolismGradeCreate:
       type: object
@@ -383,12 +391,20 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
       required:
         - wells_score_for_pulmonary_embolism_id
         - two_level_band
         - three_level_band
         - recommended_pathway
         - graded_at
+        - provisional
+        - missing_items
     WellsScoreForPulmonaryEmbolismGradePatch:
       type: object
       description: Partial merge-patch fields for a WellsScoreForPulmonaryEmbolismGrade (omitted fields keep their stored values; explicit null clears nullable fields).
@@ -423,3 +439,9 @@ components:
           type: string
           format: date-time
           description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

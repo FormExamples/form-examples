@@ -854,7 +854,9 @@ CREATE TABLE arc42.arc42_documentation_grade (
     completeness_section_9 TEXT NOT NULL DEFAULT '' CHECK (completeness_section_9 IN ('empty', 'partial', 'complete', '')),
     completeness_section_10 TEXT NOT NULL DEFAULT '' CHECK (completeness_section_10 IN ('empty', 'partial', 'complete', '')),
     completeness_section_11 TEXT NOT NULL DEFAULT '' CHECK (completeness_section_11 IN ('empty', 'partial', 'complete', '')),
-    completeness_section_12 TEXT NOT NULL DEFAULT '' CHECK (completeness_section_12 IN ('empty', 'partial', 'complete', ''))
+    completeness_section_12 TEXT NOT NULL DEFAULT '' CHECK (completeness_section_12 IN ('empty', 'partial', 'complete', '')),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_arc42_documentation_grade_updated_at
@@ -883,6 +885,11 @@ COMMENT ON COLUMN arc42.arc42_documentation_grade.completeness_section_9 IS '§9
 COMMENT ON COLUMN arc42.arc42_documentation_grade.completeness_section_10 IS '§10 Quality Requirements completeness: empty, partial, or complete.';
 COMMENT ON COLUMN arc42.arc42_documentation_grade.completeness_section_11 IS '§11 Risks & Technical Debt completeness: empty, partial, or complete.';
 COMMENT ON COLUMN arc42.arc42_documentation_grade.completeness_section_12 IS '§12 Glossary completeness: empty, partial, or complete.';
+
+COMMENT ON COLUMN arc42.arc42_documentation_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN arc42.arc42_documentation_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 18_create_table_arc42_documentation_grade.sql

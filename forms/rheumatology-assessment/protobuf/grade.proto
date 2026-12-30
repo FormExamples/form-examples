@@ -29,4 +29,6 @@ message Grade {
   GradeDas28MethodEnum das28_method = 7;  // VARCHAR(10)
   GradeDiseaseActivityLevelEnum disease_activity_level = 8;  // VARCHAR(20)
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
 }

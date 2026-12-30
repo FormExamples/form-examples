@@ -20,6 +20,10 @@ pub struct Params {
     pub padss_total: Option<i32>,
     pub padss_street_fit: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -28,9 +32,10 @@ impl Params {
         sqlx::query_as(
             "INSERT INTO post_anaesthesia_care_unit_record_grades \
             (post_anaesthesia_care_unit_record_id, activity_score, respiration_score, \
-            circulation_score, consciousness_score, oxygen_saturation_score, aldrete_total, \
-            discharge_ready, padss_total, padss_street_fit, graded_at) VALUES ($1, $2, $3, \
-            $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *",
+            circulation_score, consciousness_score, oxygen_saturation_score, \
+            aldrete_total, discharge_ready, padss_total, padss_street_fit, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, COALESCE($12, FALSE), COALESCE($13, '[]')) RETURNING *",
         )
         .bind(self.post_anaesthesia_care_unit_record_id)
         .bind(self.activity_score)
@@ -43,6 +48,8 @@ impl Params {
         .bind(self.padss_total)
         .bind(&self.padss_street_fit)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -54,8 +61,9 @@ impl Params {
             post_anaesthesia_care_unit_record_id = $2, activity_score = $3, \
             respiration_score = $4, circulation_score = $5, consciousness_score = $6, \
             oxygen_saturation_score = $7, aldrete_total = $8, discharge_ready = $9, \
-            padss_total = $10, padss_street_fit = $11, graded_at = $12, updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            padss_total = $10, padss_street_fit = $11, graded_at = $12, provisional = \
+            COALESCE($13, provisional), missing_items = COALESCE($14, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.post_anaesthesia_care_unit_record_id)
@@ -69,6 +77,8 @@ impl Params {
         .bind(self.padss_total)
         .bind(&self.padss_street_fit)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

@@ -354,7 +354,9 @@ CREATE TABLE ottawa_ankle_rules.ottawa_ankle_rules_grade (
     foot_xray_indicated VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (foot_xray_indicated IN ('yes', 'no', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_ottawa_ankle_rules_grade_updated_at
@@ -384,6 +386,11 @@ COMMENT ON COLUMN ottawa_ankle_rules.ottawa_ankle_rules_grade.recommended_action
     'Recommended imaging action derived from the two decisions (e.g. request ankle and foot radiographs, no imaging indicated).';
 COMMENT ON COLUMN ottawa_ankle_rules.ottawa_ankle_rules_grade.graded_at IS
     'Timestamp when the engine last computed the decision.';
+
+COMMENT ON COLUMN ottawa_ankle_rules.ottawa_ankle_rules_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN ottawa_ankle_rules.ottawa_ankle_rules_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_ottawa_ankle_rules_grade.sql

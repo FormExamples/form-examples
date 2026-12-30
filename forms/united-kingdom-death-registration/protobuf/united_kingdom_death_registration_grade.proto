@@ -41,4 +41,6 @@ message UnitedKingdomDeathRegistrationGrade {
   int32 days_since_confirmation = 8;  // INTEGER
   UnitedKingdomDeathRegistrationGradeInformantQualifiedEnum informant_qualified = 9;  // VARCHAR(5)
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 11;  // BOOLEAN
+  string missing_items = 12;  // JSONB — json
 }

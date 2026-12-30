@@ -19,7 +19,9 @@ CREATE TABLE edinburgh_postnatal_depression_scale.edinburgh_postnatal_depression
     self_harm_flag VARCHAR(3) NOT NULL DEFAULT ''
         CHECK (self_harm_flag IN ('yes', 'no', '')),
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_edinburgh_postnatal_depression_scale_grade_updated_at
@@ -49,3 +51,8 @@ COMMENT ON COLUMN edinburgh_postnatal_depression_scale.edinburgh_postnatal_depre
     'Mandatory self-harm flag: yes when item 10 > 0 (regardless of total), otherwise no.';
 COMMENT ON COLUMN edinburgh_postnatal_depression_scale.edinburgh_postnatal_depression_scale_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN edinburgh_postnatal_depression_scale.edinburgh_postnatal_depression_scale_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN edinburgh_postnatal_depression_scale.edinburgh_postnatal_depression_scale_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

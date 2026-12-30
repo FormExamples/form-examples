@@ -51,4 +51,6 @@ message MedicalRenalTransplantRecipientRequestGrade {
   string clinician_notes = 14;  // VARCHAR(1000) — max 1000 chars
   string signed_at = 15;  // TIMESTAMPTZ — iso 8601
   string graded_at = 16;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 17;  // BOOLEAN
+  string missing_items = 18;  // JSONB — json
 }

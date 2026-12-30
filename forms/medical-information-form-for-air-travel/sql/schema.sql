@@ -674,7 +674,9 @@ CREATE TABLE medical_information_form_for_air_travel.medical_information_form_fo
     physician_notes TEXT NOT NULL DEFAULT '',
     valid_until DATE,
     signed_at TIMESTAMPTZ,
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_medical_information_form_for_air_travel_grade_updated_at
@@ -710,6 +712,11 @@ COMMENT ON COLUMN medical_information_form_for_air_travel.medical_information_fo
     'Timestamp of physician electronic signature.';
 COMMENT ON COLUMN medical_information_form_for_air_travel.medical_information_form_for_air_travel_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
+
+COMMENT ON COLUMN medical_information_form_for_air_travel.medical_information_form_for_air_travel_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN medical_information_form_for_air_travel.medical_information_form_for_air_travel_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';
 
 -- ========================================================================
 -- END 05_create_table_medical_information_form_for_air_travel_grade.sql

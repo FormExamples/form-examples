@@ -17,7 +17,9 @@ CREATE TABLE recommended_summary_plan_for_emergency_care_and_treatment.respect_g
         CHECK (status IN ('complete', 'incomplete', '')),
     completeness_percent INTEGER,
 
-    graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    provisional BOOLEAN NOT NULL DEFAULT FALSE,
+    missing_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
 CREATE TRIGGER trigger_respect_grade_updated_at
@@ -43,3 +45,8 @@ COMMENT ON COLUMN recommended_summary_plan_for_emergency_care_and_treatment.resp
     'Completeness percentage (0..100): populated mandatory fields / total mandatory fields x 100, reported for both statuses.';
 COMMENT ON COLUMN recommended_summary_plan_for_emergency_care_and_treatment.respect_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';
+
+COMMENT ON COLUMN recommended_summary_plan_for_emergency_care_and_treatment.respect_grade.provisional IS
+    'True when the grade is provisional because one or more scored items are unanswered.';
+COMMENT ON COLUMN recommended_summary_plan_for_emergency_care_and_treatment.respect_grade.missing_items IS
+    'JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.';

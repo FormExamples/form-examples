@@ -27,6 +27,10 @@ pub struct Params {
     pub clinician_notes: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -38,8 +42,9 @@ impl Params {
             final_asa_grade, asa_emergency_suffix, override_reason, mallampati_class, \
             rcri_score, stopbang_score, frailty_scale, fried_phenotype_score, \
             fried_frailty_category, composite_risk, recommendation, clinician_notes, \
-            signed_at, graded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
-            $12, $13, $14, $15, $16) RETURNING *",
+            signed_at, graded_at, provisional, missing_items) VALUES ($1, $2, $3, $4, \
+            $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, COALESCE($17, FALSE), \
+            COALESCE($18, '[]')) RETURNING *",
         )
         .bind(self.pre_operative_assessment_by_clinician_id)
         .bind(&self.computed_asa_grade)
@@ -57,6 +62,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -70,8 +77,9 @@ impl Params {
             mallampati_class = $7, rcri_score = $8, stopbang_score = $9, frailty_scale = \
             $10, fried_phenotype_score = $11, fried_frailty_category = $12, \
             composite_risk = $13, recommendation = $14, clinician_notes = $15, signed_at \
-            = $16, graded_at = $17, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            = $16, graded_at = $17, provisional = COALESCE($18, provisional), \
+            missing_items = COALESCE($19, missing_items), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.pre_operative_assessment_by_clinician_id)
@@ -90,6 +98,8 @@ impl Params {
         .bind(&self.clinician_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

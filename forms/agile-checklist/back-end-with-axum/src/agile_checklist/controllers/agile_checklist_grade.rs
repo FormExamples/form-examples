@@ -37,6 +37,10 @@ pub struct Params {
     pub coach_notes: String,
     pub signed_at: Option<DateTimeWithTimeZone>,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    pub provisional: Option<bool>,
+    #[serde(default)]
+    pub missing_items: Option<serde_json::Value>,
 }
 
 impl Params {
@@ -48,9 +52,10 @@ impl Params {
             stakeholders_yes_count, stakeholders_applicable_count, stakeholders_percent, \
             practices_yes_count, practices_applicable_count, practices_percent, \
             overall_percent, teams_band, stakeholders_band, practices_band, maturity, \
-            top_action_1, top_action_2, top_action_3, coach_notes, signed_at, graded_at) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, \
-            $16, $17, $18, $19, $20, $21, $22) RETURNING *",
+            top_action_1, top_action_2, top_action_3, coach_notes, signed_at, graded_at, \
+            provisional, missing_items) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, COALESCE($23, \
+            FALSE), COALESCE($24, '[]')) RETURNING *",
         )
         .bind(self.agile_checklist_id)
         .bind(self.answered_count)
@@ -74,6 +79,8 @@ impl Params {
         .bind(&self.coach_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_one(db)
         .await
     }
@@ -88,8 +95,9 @@ impl Params {
             practices_applicable_count = $11, practices_percent = $12, overall_percent = \
             $13, teams_band = $14, stakeholders_band = $15, practices_band = $16, \
             maturity = $17, top_action_1 = $18, top_action_2 = $19, top_action_3 = $20, \
-            coach_notes = $21, signed_at = $22, graded_at = $23, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            coach_notes = $21, signed_at = $22, graded_at = $23, provisional = \
+            COALESCE($24, provisional), missing_items = COALESCE($25, missing_items), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.agile_checklist_id)
@@ -114,6 +122,8 @@ impl Params {
         .bind(&self.coach_notes)
         .bind(self.signed_at)
         .bind(self.graded_at)
+        .bind(self.provisional)
+        .bind(&self.missing_items)
         .fetch_optional(db)
         .await
     }

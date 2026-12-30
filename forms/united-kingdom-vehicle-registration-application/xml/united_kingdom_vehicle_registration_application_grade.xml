@@ -9,4 +9,6 @@
 <fee_due_as_pence>1</fee_due_as_pence>
 <missing_item_count>2</missing_item_count>
 <graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
 </united_kingdom_vehicle_registration_application_grade>
