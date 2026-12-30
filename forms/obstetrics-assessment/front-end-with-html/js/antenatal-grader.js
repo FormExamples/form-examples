@@ -57,18 +57,14 @@ function calculateAntenatalRisk(data) {
   const firedRules = [];
 
   for (const rule of ng201Rules) {
-    try {
-      const risk = rule.evaluate(data);
-      if (risk) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          risk
-        });
-      }
-    } catch (e) {
-      console.warn(`NG201 rule ${rule.id} evaluation failed:`, e);
+    const risk = rule.evaluate(data);
+    if (risk) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        risk
+      });
     }
   }
 

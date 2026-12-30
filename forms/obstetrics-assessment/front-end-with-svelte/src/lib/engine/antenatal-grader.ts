@@ -17,19 +17,14 @@ export function calculateAntenatalRisk(data: AssessmentData): GradingResult {
   const firedRules: FiredRule[] = [];
 
   for (const rule of ng201Rules) {
-    try {
-      const risk = rule.evaluate(data);
-      if (risk) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          risk
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading.
-      console.warn(`NG201 rule ${rule.id} evaluation failed:`, e);
+    const risk = rule.evaluate(data);
+    if (risk) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        risk
+      });
     }
   }
 
