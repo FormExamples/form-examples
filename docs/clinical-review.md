@@ -137,6 +137,18 @@ record the decision in that form's spec.
   for cylinder `axisDegrees` whenever a non-zero cylinder is prescribed, and for
   patient `birthDate`, `issueDate`, and `expiryDate` before reporting `simple`
   prescription complexity.
+- Review [lumbar puncture requests](../forms/lumbar-puncture-test-request/spec/index.md)
+  requirement for all Axis C mandatory booking fields (`completenessPercent === 100`)
+  before recommending `accept`, contraindicating suspected raised ICP whenever
+  `ctHeadStatus !== 'done-normal'` (including `'not-required'`), and requiring
+  `anticoagulantAgent` / `antiplateletAgent` when ticked.
+- Review [lumbar puncture results](../forms/lumbar-puncture-test-result/spec/index.md)
+  handling of heavily blood-stained taps (`csfAppearance === 'blood-stained'`
+  with `csfRedCellCount > 100,000`) as `inconclusive` (withholding
+  `abnormalitySeverity`), treating `cloudy`, `turbid`, and `xanthochromic`
+  appearances as abnormal even without checkboxes ticked, and requiring
+  `findingsNarrative` and valid non-negative CSF counts/biochemistry before
+  reporting `normal`.
 - Review [Holter monitor results](../forms/holter-monitor-test-result/spec/index.md)
   precedence preserving abnormal findings over `analysedPercent < 50`,
   withholding `abnormalitySeverity` on `inconclusive` studies, requiring

@@ -18,6 +18,15 @@ for them.
 
 ### Fixed
 
+- Require `completenessPercent === 100`, `anticoagulantAgent`/`antiplateletAgent`
+  when ticked, non-negative INR/platelets, and `ctHeadStatus === 'done-normal'`
+  for suspected raised ICP in `lumbar-puncture-test-request`; classify heavily
+  blood-stained taps as `inconclusive` (withholding `abnormalitySeverity`),
+  treat `cloudy`/`turbid`/`xanthochromic` appearances as abnormal, require
+  `findingsNarrative` and valid non-negative CSF measurements before reporting
+  `normal`, and remove unreachable branches in `lumbar-puncture-test-result`;
+  add 10 single-cleared-answer omission checks and cover both engines to 100.0%
+  on both stacks.
 - Preserve abnormal findings over `analysedPercent < 50` in
   `holter-monitor-test-result`, withhold `abnormalitySeverity` on `inconclusive`
   studies, include `predominantRhythm === 'atrial-fibrillation'` and

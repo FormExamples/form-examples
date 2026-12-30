@@ -933,5 +933,45 @@
         "observations": ["respiratoryRate", "oxygenSaturation", "oxygenDelivery", "systolicBloodPressure", "pulseRate", "acvpu", "temperatureCelsius"]
       }
     }
+  ],
+  "lumbar-puncture-test-request": [
+    {
+      "persona": "routine-suspected-ms-cleared-complete",
+      "before": {"appropriatenessBand": "usually-appropriate", "recommendation": "accept"},
+      "after": {"appropriatenessBand": "", "recommendation": "query-referrer"},
+      "flag": "F-MISSING-INDICATION-001",
+      "required": {"procedure": ["primaryIndication"]}
+    },
+    {
+      "persona": "routine-suspected-ms-cleared-complete",
+      "before": {"recommendation": "accept"},
+      "after": {"recommendation": "query-referrer"},
+      "flag": "F-MISSING-CLINICAL-QUESTION-001",
+      "required": {"procedure": ["clinicalQuestion"]}
+    },
+    {
+      "persona": "urgent-guillain-barre-anticoagulant-caution",
+      "before": {"contraindicationBand": "caution", "provisional": false},
+      "after": {"contraindicationBand": "caution", "provisional": true},
+      "flag": "F-UNANSWERED-001",
+      "required": {"bleeding": ["anticoagulantAgent"]}
+    },
+    {
+      "persona": "routine-suspected-ms-cleared-complete",
+      "set": {"bleeding": {"takingAntiplatelet": true, "antiplateletAgent": "Clopidogrel"}},
+      "before": {"contraindicationBand": "caution", "provisional": false},
+      "after": {"contraindicationBand": "caution", "provisional": true},
+      "flag": "F-UNANSWERED-001",
+      "required": {"bleeding": ["antiplateletAgent"]}
+    }
+  ],
+  "lumbar-puncture-test-result": [
+    {
+      "persona": "normal-clear-csf-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["csfAppearance", "csfWhiteCellCount", "csfProteinGL", "csfGlucoseMmolL", "findingsNarrative", "impression"]}
+    }
   ]
 }

@@ -5,6 +5,54 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['lumbar-puncture-test-request', 'lumbar-puncture-test-result']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const req = slug === 'lumbar-puncture-test-request';
+      const name = req ? 'routine-suspected-ms-cleared-complete' : 'normal-clear-csf-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (req) {
+        const rec = report.locator('.band-badge').first();
+        await expect(rec).toContainText('Accept');
+        await page.uncheck('#bleeding-screenComplete');
+        await submit.click();
+        await expect(rec).toContainText('Query the referrer');
+        await expect(report).toContainText('safety questions');
+        await page.check('#bleeding-localSkinInfection');
+        await submit.click();
+        await expect(rec).toContainText('Reject');
+      } else {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.fill('#csfWhiteCellCount', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('CSF white cell count');
+        await page.fill('#csfWhiteCellCount', '2');
+        await page.selectOption('#csfAppearance', 'blood-stained');
+        await page.fill('#csfRedCellCount', '150000');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.check('#bacterialMeningitisPattern');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['holter-monitor-test-result', 'inpatient-clinical-note']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
