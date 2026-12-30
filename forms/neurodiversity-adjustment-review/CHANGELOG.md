@@ -13,8 +13,7 @@ file only records changes scoped to the **Neurodiversity Adjustment Review** for
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering unrated adjustments, barriers, high-risk non-escalated next steps, no-next-review path, and occupational-health re-referral recommendations for 100% scoring-engine line coverage on both stacks.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
