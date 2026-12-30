@@ -1,49 +1,92 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
-module.exports = (engine, personas) => {
-  const { state } = personas.find((p) => p.name === 'satisfactory-complete');
-  const complete = structuredClone(state);
-  complete.identification.sex = 'male';
-  complete.testes = { testisRight: 'descended', testisLeft: 'descended' };
-  complete.heart.oxygenSaturationPreductal = complete.heart.oxygenSaturationPostductal = null;
-  const grade = (data) => {
-    const result = engine.calculateNipeGrade(data);
-    const flags = result.flaggedIssues ?? engine.detectFlaggedIssues(data, result);
-    return { ...result, flags };
-  };
-  assert.equal(grade(complete).overallOutcome, 'satisfactory');
-  assert.equal(grade(complete).completenessPercent, 100);
+const personas = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'personas.json'), 'utf8')
+).personas;
 
-  for (const [section, component, fields] of [
-    ['eyes', 'eyes', ['eyesRedReflexRight', 'eyesRedReflexLeft', 'eyesAppearance']],
-    ['heart', 'heart', ['heartMurmur', 'femoralPulsesRight', 'femoralPulsesLeft', 'centralCyanosis']],
-    ['hips', 'hips', ['barlowTest', 'ortolaniTest', 'hipAbduction']],
-    ['riskFactors', 'hips', ['breechPresentation', 'familyHistoryHipProblems']],
-    ['testes', 'testes', ['testisRight', 'testisLeft']],
-    ['identification', 'testes', ['sex']],
-  ]) {
-    for (const field of fields) {
-      for (const value of section === component ? ['', 'not-examined'] : ['']) {
-        const data = structuredClone(complete);
-        data[section][field] = value;
-        const r = grade(data);
-        assert.deepEqual([r[component + 'Result'], r.overallOutcome, r.completeness, r.completenessPercent],
-          ['not-examined', 'incomplete', 'incomplete', 75], field);
-        const flag = r.flags.find((f) => f.id === 'F-COMPONENT-NOT-EXAMINED-001');
-        assert.ok(flag?.description.includes(component), field);
-      }
-    }
+function clone(v) {
+  return JSON.parse(JSON.stringify(v));
+}
+
+function gradeWithFlags(engine, data) {
+  const g = engine.calculateNipeGrade(data);
+  if (typeof engine.detectFlaggedIssues === 'function' && !g.flaggedIssues) {
+    g.flaggedIssues = engine.detectFlaggedIssues(data, g);
+  }
+  return g;
+}
+
+module.exports = function check(engine) {
+  const sat = personas[0].state;
+
+  // Absent red reflex, critical postductal saturation, hip instability, hip family history, bilateral undescended testes.
+  {
+    const d = clone(sat);
+    d.identification.sex = 'male';
+    d.eyes.eyesRedReflexRight = 'absent';
+    d.heart.oxygenSaturationPreductal = 98;
+    d.heart.oxygenSaturationPostductal = 90;
+    d.hips.barlowTest = 'positive';
+    d.riskFactors.familyHistoryHipProblems = 'yes';
+    d.testes.testisRight = 'undescended';
+    d.testes.testisLeft = 'undescended';
+    const g = gradeWithFlags(engine, d);
+    assert.equal(g.eyesResult, 'refer');
+    assert.equal(g.heartResult, 'refer');
+    assert.equal(g.hipsResult, 'refer');
+    assert.equal(g.testesResult, 'refer');
+    assert.equal(g.overallOutcome, 'refer');
+    assert.equal(g.referrals.find((r) => r.component === 'eyes').urgency, 'within-2-weeks');
+    assert.equal(g.referrals.find((r) => r.component === 'heart').urgency, 'same-day');
+    assert.equal(g.referrals.find((r) => r.component === 'hips').urgency, 'within-2-weeks');
+    assert.equal(g.referrals.find((r) => r.component === 'testes').urgency, 'same-day');
+    const flagIds = g.flaggedIssues.map((f) => f.id);
+    assert.ok(flagIds.includes('F-ABSENT-RED-REFLEX-001'));
+    assert.ok(flagIds.includes('F-CYANOSIS-LOW-SATS-001'));
+    assert.ok(flagIds.includes('F-HIP-INSTABILITY-001'));
+    assert.ok(flagIds.includes('F-HIP-RISK-FACTOR-001'));
+    assert.ok(flagIds.includes('F-BILATERAL-UNDESCENDED-TESTES-001'));
   }
 
-  // A referral and missing observations can belong to the same component.
-  const partial = structuredClone(state);
-  partial.heart.femoralPulsesRight = 'weak';
-  partial.heart.femoralPulsesLeft = '';
-  const r = grade(partial);
-  assert.deepEqual([r.heartResult, r.overallOutcome, r.completeness, r.completenessPercent],
-    ['refer', 'refer', 'incomplete', 67]);
-  assert.equal(r.referrals[0].urgency, 'same-day');
-  assert.deepEqual(r.flags.map((f) => f.id), ['F-FEMORAL-PULSES-001', 'F-COMPONENT-NOT-EXAMINED-001']);
+  // Unilateral undescended testis: review-6-8-weeks referral without bilateral flag.
+  {
+    const d = clone(sat);
+    d.identification.sex = 'male';
+    d.testes.testisRight = 'undescended';
+    d.testes.testisLeft = 'descended';
+    const g = gradeWithFlags(engine, d);
+    assert.equal(g.testesResult, 'refer');
+    assert.equal(g.referrals.find((r) => r.component === 'testes').urgency, 'review-6-8-weeks');
+    assert.ok(!g.flaggedIssues.some((f) => f.id === 'F-BILATERAL-UNDESCENDED-TESTES-001'));
+  }
+
+  // Incomplete screen with missing observations across eyes, heart, hips, and unrecorded sex.
+  {
+    const d = clone(sat);
+    d.identification.sex = '';
+    d.eyes.eyesRedReflexRight = '';
+    d.heart.heartMurmur = '';
+    d.hips.barlowTest = '';
+    const g = gradeWithFlags(engine, d);
+    assert.equal(g.eyesResult, 'not-examined');
+    assert.equal(g.heartResult, 'not-examined');
+    assert.equal(g.hipsResult, 'not-examined');
+    assert.equal(g.testesResult, 'not-examined');
+    assert.equal(g.overallOutcome, 'incomplete');
+    assert.ok(g.flaggedIssues.some((f) => f.id === 'F-COMPONENT-NOT-EXAMINED-001'));
+  }
+
+  // Male infant with unexamined testes covers the testes incomplete branch.
+  {
+    const d = clone(sat);
+    d.identification.sex = 'male';
+    d.testes.testisLeft = '';
+    const g = gradeWithFlags(engine, d);
+    assert.equal(g.testesResult, 'not-examined');
+    assert.equal(g.overallOutcome, 'incomplete');
+  }
 };

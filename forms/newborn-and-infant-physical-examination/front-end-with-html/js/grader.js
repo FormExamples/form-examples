@@ -168,17 +168,13 @@ function calculateNipeGrade(data) {
   const firedRules = [];
   for (const rule of nipeReferRules) {
     if (rule.component === 'testes' && testesResult === 'not-applicable') continue;
-    try {
-      if (rule.evaluate(d)) {
-        firedRules.push({
-          id: rule.id,
-          component: rule.component,
-          category: rule.category,
-          description: rule.description
-        });
-      }
-    } catch (e) {
-      console.warn(`NIPE rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(d)) {
+      firedRules.push({
+        id: rule.id,
+        component: rule.component,
+        category: rule.category,
+        description: rule.description
+      });
     }
   }
   firedRules.push({

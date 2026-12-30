@@ -147,14 +147,7 @@ export function calculateNipeGrade(data: AssessmentData): GradingResult {
   const firedRules: FiredRule[] = [];
   for (const rule of nipeReferRules) {
     if (rule.component === 'testes' && testesResult === 'not-applicable') continue;
-    let fired = false;
-    try {
-      fired = rule.evaluate(d) === true;
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading.
-      console.warn(`NIPE rule ${rule.id} evaluation failed:`, e);
-    }
-    if (fired) {
+    if (rule.evaluate(d) === true) {
       firedRules.push({
         id: rule.id,
         component: rule.component,
