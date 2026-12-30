@@ -15,6 +15,7 @@ file only records changes scoped to the **Predicting Risk of Cardiovascular Dise
 ### Added
 - 10- and 30-year risk of ASCVD and heart failure in both reports and the PDF.
 - `FLAG-RANGE-001`, `FLAG-INCOMPLETE-001`, `FLAG-INCOMPLETE-002` and `FLAG-MODEL-001`.
+- `examples/engine-checks.cjs` covering out-of-range inputs, multi-factor rules, and all safety flags to 100.0% line coverage on both engines.
 
 ### Changed
 - The risk is now the published AHA PREVENT base equations. Before, it was an invented
