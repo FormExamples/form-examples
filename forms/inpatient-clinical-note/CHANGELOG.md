@@ -23,6 +23,12 @@ file only records changes scoped to the **Inpatient Clinical Note** form.
 - `as_str()` on `NoteType`, `CompletenessStatus`, `AcuityBand`, `ComponentKey`,
   and `FlagPriority`, plus `from_wire()` where a string is parsed back. A test
   asserts these agree with the `serde` representation for every variant.
+- `examples/engine-checks.cjs` covering SpO2 scale-2 and extreme NEWS2 parameter
+  bands, `news2Applicable === 'no'`, all critical/escalate acuity rules
+  (`A-NEWS2-CRITICAL`, `A-NEW-CONFUSION`, `A-ABNORMAL-UNRESOLVED`, `A-ARREST`,
+  `A-CRITICAL-CARE`, `A-ORGAN-SUPPORT`), `partial` completeness and
+  `admission-clerking` extra required components, all safety flags, and
+  derived-NEWS2 single-parameter omissions.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
