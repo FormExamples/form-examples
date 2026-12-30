@@ -18,6 +18,11 @@ for them.
 
 ### Fixed
 
+- Remove unreachable `try/catch` blocks in
+  `newborn-and-infant-physical-examination` and `obstetrics-assessment`, add 55
+  single-cleared-answer omission checks and Playwright edited-report tests for
+  `neurodiversity-adjustment-review` and `obstetrics-assessment`, and cover all
+  three engines to 100.0% on both stacks.
 - Require `specimenType` and `findingsNarrative` before reporting `normal` and
   withhold `abnormalitySeverity` on `inconclusive` reports in
   `microbiology-culture-test-result`; require units, positive lab values,

@@ -1160,5 +1160,135 @@
         "albumin": ["albumin"]
       }
     }
+  ],
+  "neurodiversity-adjustment-review": [
+    {
+      "persona": "effective-maintain",
+      "before": {"wellbeingRiskBand": "ok", "recommendation": "maintain"},
+      "after": {"wellbeingRiskBand": "", "recommendation": ""},
+      "flag": "F-WELLBEING-UNANSWERED-001",
+      "required": {"experience": ["workerSatisfied", "wellbeingChange"]}
+    },
+    {
+      "persona": "effective-maintain",
+      "before": {"nextStepUrgency": "review-scheduled", "recommendation": "maintain"},
+      "after": {"nextStepUrgency": "none", "recommendation": "schedule-next-review"},
+      "flag": "F-NO-NEXT-REVIEW-001",
+      "required": {"review": ["nextReviewDate"]}
+    },
+    {
+      "persona": "effective-maintain",
+      "set": {
+        "effectiveness": {
+          "effectivenessEquipmentTechnology": "",
+          "effectivenessWorkingArrangements": "",
+          "effectivenessCommunication": "",
+          "effectivenessSupportMentoring": "",
+          "effectivenessRecruitmentProcess": "",
+          "effectivenessPolicyDress": "",
+          "effectivenessOther": ""
+        }
+      },
+      "before": {"wellbeingRiskBand": "ok", "recommendation": "maintain"},
+      "after": {"wellbeingRiskBand": "", "recommendation": ""},
+      "flag": "F-WELLBEING-UNANSWERED-001",
+      "required": {"effectiveness": ["effectivenessWorkingEnvironment"]}
+    }
+  ],
+  "obstetrics-assessment": [
+    {
+      "persona": "low-midwifery-led",
+      "before": {"riskLevel": "low", "provisional": false},
+      "after": {"riskLevel": "", "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "maternalDemographics": ["ageAtBooking", "bmi"],
+        "obstetricHistory": ["gravidity"],
+        "medicalHistory": [
+          "cardiacDisease",
+          "preExistingDiabetes",
+          "chronicHypertension",
+          "renalDisease",
+          "previousVte",
+          "thrombophilia",
+          "hivPositive",
+          "autoimmuneDisease",
+          "epilepsy",
+          "thyroidDisease",
+          "hepatitis",
+          "bariatricSurgery"
+        ],
+        "currentPregnancy": ["gestationWeeks", "multiplePregnancy", "ivfConception"],
+        "lifestyleSocialFactors": [
+          "smokingStatus",
+          "alcoholUse",
+          "substanceUse",
+          "domesticAbuse",
+          "safeguardingConcerns",
+          "femaleGenitalMutilation",
+          "asylumOrRefugee",
+          "housingInsecurity"
+        ],
+        "screeningResults": ["antibodyScreenPositive", "infectionScreenAbnormal"],
+        "mentalHealthAssessment": [
+          "whooley1",
+          "whooley2",
+          "gad2Q1",
+          "gad2Q2",
+          "previousPostnatalDepression",
+          "previousSevereMentalIllness",
+          "selfHarmIdeation"
+        ]
+      }
+    },
+    {
+      "persona": "low-midwifery-led",
+      "set": {
+        "obstetricHistory": {
+          "gravidity": 2,
+          "parity": 1,
+          "previousMiscarriages": 0,
+          "previousStillbirths": 0,
+          "previousNeonatalDeaths": 0,
+          "previousPretermBirth": "no",
+          "previousPreEclampsia": "no",
+          "previousGestationalDiabetes": "no",
+          "previousCaesarean": "no",
+          "previousPostpartumHaemorrhage": "no",
+          "previousShoulderDystocia": "no",
+          "previousCongenitalAnomaly": "no"
+        },
+        "currentPregnancy": {"gestationWeeks": 29},
+        "screeningResults": {
+          "combinedTestResult": "lower-chance",
+          "anomalyScanFindings": "normal",
+          "gttResult": "not-indicated"
+        },
+        "fetalAssessment": {
+          "reducedFetalMovements": "no",
+          "growthConcern": "no"
+        }
+      },
+      "before": {"riskLevel": "low", "provisional": false},
+      "after": {"riskLevel": "", "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "obstetricHistory": [
+          "parity",
+          "previousMiscarriages",
+          "previousStillbirths",
+          "previousNeonatalDeaths",
+          "previousPretermBirth",
+          "previousPreEclampsia",
+          "previousGestationalDiabetes",
+          "previousCaesarean",
+          "previousPostpartumHaemorrhage",
+          "previousShoulderDystocia",
+          "previousCongenitalAnomaly"
+        ],
+        "screeningResults": ["combinedTestResult", "anomalyScanFindings", "gttResult"],
+        "fetalAssessment": ["reducedFetalMovements", "growthConcern"]
+      }
+    }
   ]
 }

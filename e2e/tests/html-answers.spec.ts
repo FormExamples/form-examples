@@ -5,6 +5,56 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['neurodiversity-adjustment-review', 'obstetrics-assessment']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const nd = slug === 'neurodiversity-adjustment-review';
+      const name = nd ? 'effective-maintain' : 'low-midwifery-led';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      if (!nd) {
+        Object.assign(state.maternalDemographics, {
+          givenName: 'Test',
+          familyName: 'Patient',
+          dateOfBirth: '1998-04-10',
+          height: 165,
+          weight: 62
+        });
+      }
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (nd) {
+        await expect(report).toContainText('Maintain the current adjustments');
+        await page.selectOption('#experience-wellbeingChange', '');
+        await submit.click();
+        await expect(report).toContainText('Incomplete');
+        await expect(report).toContainText('wellbeing change');
+        await page.selectOption('#experience-wellbeingChange', 'worse');
+        await submit.click();
+        await expect(report).toContainText('Adjust the adjustments');
+      } else {
+        const badge = report.locator('.risk-badge').first();
+        await expect(badge).toHaveText('LOW');
+        await page.fill('#maternalDemographics-weight', '');
+        await submit.click();
+        await expect(badge).toHaveText('INCOMPLETE');
+        await page.fill('#maternalDemographics-weight', '110');
+        await submit.click();
+        await expect(badge).toHaveText('HIGH');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['microbiology-culture-test-result', 'model-for-end-stage-liver-disease-score']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

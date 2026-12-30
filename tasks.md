@@ -37,15 +37,17 @@ Resume B10 and B14 together. Completed in this session:
 `medical-human-leukocyte-and-disease-association-request` (`f8f9bf49ae`),
 `medical-information-form-for-air-travel` (`1a0215147e`),
 `medical-operation-note` (`d5b20f5433`), `microbiology-culture-test-result`
-(`f81665c8a8`), and `model-for-end-stage-liver-disease-score` (`f433e2c478`),
-all at >=99% HTML and Svelte line coverage, with 360 new single-cleared-answer
-checks (713 total across 52 forms), Playwright edited-report browser tests, and
-updated `etc/engine-coverage-baseline.tsv` (95 forms at >=99% on both stacks).
+(`f81665c8a8`), `model-for-end-stage-liver-disease-score` (`f433e2c478`),
+`neurodiversity-adjustment-review` (`096c29bd3a`),
+`newborn-and-infant-physical-examination` (`d840225501`), and
+`obstetrics-assessment` (`c9af04c2e4`),
+all at >=99% HTML and Svelte line coverage, with 415 new single-cleared-answer
+checks (768 total across 54 forms), Playwright edited-report browser tests, and
+updated `etc/engine-coverage-baseline.tsv` (98 forms at >=99% on both stacks).
 
-Of the 18 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with `neurodiversity-adjustment-review`,
-`newborn-and-infant-physical-examination` (coverage lift), and
-`obstetrics-assessment`.
+Of the 16 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, continue alphabetically with `pediatric-assessment`,
+`perioperative-optimization`, and `pet-scan-test-result`.
 
 - [ ] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec
