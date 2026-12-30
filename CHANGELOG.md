@@ -18,6 +18,45 @@ for them.
 
 ### Added
 
+- Add **38 additional clinical, specialty, safety, and statutory forms**
+  (Wave 2, bringing the fleet from 422 to **460** forms, with all **457 of
+  457** scored forms at >=99.0% HTML and Svelte engine line coverage — 99.9%
+  fleet average):
+  - **Critical care, airway, perioperative & acute cardiology/electrolytes
+    (10):** `richmond-agitation-sedation-scale` (RASS),
+    `revised-cardiac-risk-index` (Lee RCRI),
+    `stop-bang-sleep-apnoea-screening`, `modified-aldrete-recovery-score`,
+    `difficult-airway-lemon-assessment`, `charlson-comorbidity-index`,
+    `orbit-bleeding-risk-score` (ORBIT-AF), `qtc-interval-calculator`,
+    `corrected-sodium-and-serum-osmolality-calculator`, and
+    `modified-rankin-scale` (mRS).
+  - **Infectious disease, hepatology, mental health & geriatrics (10):**
+    `feverpain-score-for-acute-sore-throat`,
+    `lrinec-score-for-necrotizing-fasciitis`,
+    `maddrey-discriminant-function-for-alcoholic-hepatitis`,
+    `duke-criteria-for-infective-endocarditis` (2023 Duke-ISCVID),
+    `phq-9-depression-scale`, `gad-7-anxiety-scale`,
+    `audit-alcohol-use-disorders-identification-test` (10-item WHO AUDIT),
+    `asrs-v1-1-adult-adhd-screener` (WHO ASRS v1.1),
+    `geriatric-depression-scale-15` (GDS-15), and
+    `prisma-7-frailty-screening`.
+  - **Paediatrics, rheumatology, urology, dermatology & inpatient safety (9):**
+    `westley-croup-score`, `clinical-dehydration-scale-for-children` (CDS),
+    `das28-rheumatoid-arthritis-activity-score` (DAS28-ESR),
+    `basdai-ankylosing-spondylitis-index`,
+    `international-prostate-symptom-score` (IPSS),
+    `pasi-psoriasis-area-and-severity-index` (PASI), `gout-diagnostic-rule`
+    (Janssens), `morse-fall-scale`, and `nhs-vte-risk-assessment` (NICE NG89).
+  - **Inpatient safety & US/UK statutory forms (9):**
+    `medication-administration-record` (MAR),
+    `pressure-ulcer-staging-and-push-tool` (NPIAP/EPUAP + PUSH 3.0),
+    `surgical-site-infection-surveillance` (CDC NHSN / UKHSA),
+    `united-states-fmla-family-care-certification-wh-380-f`,
+    `united-states-vaers-vaccine-adverse-event-report`,
+    `united-kingdom-deprivation-of-liberty-safeguards-request` (DoLS Form 1),
+    `united-kingdom-driver-and-vehicle-licensing-agency-fep1-form`,
+    `united-kingdom-notifiable-infectious-disease-report` (UKHSA NOIDS), and
+    `united-kingdom-blue-badge-mobility-assessment`.
 - Add **39 new forms** (bringing the fleet from 383 to **422** forms, with all
   **419 of 419** scored forms at >=99.0% HTML and Svelte engine line coverage):
   - **Test-result pair completion (2):** `endoscopy-test-result` and

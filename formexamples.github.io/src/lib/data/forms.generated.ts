@@ -172,6 +172,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "asrs-v1-1-adult-adhd-screener",
+    "title": "WHO Adult ADHD Self-Report Scale (ASRS v1.1)",
+    "description": "Public-domain implementation of the WHO Adult ADHD Self-Report Scale v1.1 (Kessler et al., Psychol Med 2005) applying the exact Part A shaded-box cutoffs (Q1–Q3 >= Sometimes; Q4–Q6 >= Often).",
+    "app": true
+  },
+  {
     "slug": "asthma-annual-review",
     "title": "Asthma Annual Review",
     "description": "A UK NHS primary-care Asthma Annual Review aligned with BTS/NICE/SIGN NG245 (2024) and QOF asthma indicators — completing the primary-care chronic disease annual review suite.",
@@ -202,6 +208,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "audit-alcohol-use-disorders-identification-test",
+    "title": "WHO AUDIT — Alcohol Use Disorders Identification Test",
+    "description": "Public-domain implementation of the full 10-item WHO AUDIT (Saunders et al., Addiction 1993; Babor et al., WHO 2001) — extending the existing 3-item AUDIT-C and CAGE instruments.",
+    "app": true
+  },
+  {
     "slug": "autism-assessment",
     "title": "Autism Assessment",
     "description": "Autism spectrum screening using the AQ-10 questionnaire with sensory and developmental profiling.",
@@ -211,6 +223,12 @@ export const forms: Form[] = [
     "slug": "barthel-index-for-activities-of-daily-living",
     "title": "Barthel Index for Activities of Daily Living",
     "description": "Public-domain implementation of the original 10-item Barthel Index (Mahoney & Barthel, Md State Med J 1965) scored 0–100 in 5-point increments across feeding, bathing, grooming, dressing, bowels, bladder, toilet use,…",
+    "app": true
+  },
+  {
+    "slug": "basdai-ankylosing-spondylitis-index",
+    "title": "BASDAI — Bath Ankylosing Spondylitis Disease Activity Index",
+    "description": "Public-domain implementation of the Bath Ankylosing Spondylitis Disease Activity Index (Garrett et al., J Rheumatol 1994).",
     "app": true
   },
   {
@@ -424,6 +442,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "charlson-comorbidity-index",
+    "title": "Charlson Comorbidity Index (Age-Adjusted CCI)",
+    "description": "Public-domain implementation of the Age-Adjusted Charlson Comorbidity Index (Charlson et al., J Chronic Dis 1987 & J Clin Epidemiol 1994) using mutually exclusive severity tiers to prevent double-counting.",
+    "app": true
+  },
+  {
     "slug": "child-psychiatry-waiting-list-card",
     "title": "Child Psychiatry Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a child psychiatry waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -469,6 +493,12 @@ export const forms: Form[] = [
     "slug": "clinical-chemistry-waiting-list-card",
     "title": "Clinical Chemistry Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a clinical chemistry waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
+    "app": true
+  },
+  {
+    "slug": "clinical-dehydration-scale-for-children",
+    "title": "Clinical Dehydration Scale (CDS) for Children",
+    "description": "Public-domain implementation of the Clinical Dehydration Scale (Friedman et al., J Pediatr 2004; Goldman et al., Pediatrics 2008) guiding paediatric oral vs intravenous rehydration.",
     "app": true
   },
   {
@@ -556,6 +586,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "corrected-sodium-and-serum-osmolality-calculator",
+    "title": "Corrected Sodium & Serum Osmolality Calculator",
+    "description": "Open inpatient electrolyte calculator implementing Katz (NEJM 1973) hyperglycaemia-corrected sodium and SI calculated serum osmolality / osmolar gap — completing the acid-base & electrolyte trio alongside Anion Gap and…",
+    "app": true
+  },
+  {
     "slug": "craniofacial-surgery-waiting-list-card",
     "title": "Craniofacial Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a craniofacial surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming…",
@@ -607,6 +643,12 @@ export const forms: Form[] = [
     "slug": "cytology-test-result",
     "title": "Cytology Test Result",
     "description": "A UK NHS–aligned cytology test result (report) that a reporting clinician completes after a cytology specimen has been examined microscopically.",
+    "app": true
+  },
+  {
+    "slug": "das28-rheumatoid-arthritis-activity-score",
+    "title": "DAS28-ESR Rheumatoid Arthritis Disease Activity Score",
+    "description": "Public-domain implementation of the DAS28-ESR formula (Prevoo et al., Arthritis Rheum 1995; EULAR/NICE NG100 treat-to-target guidelines) — companion to Rheumatology Assessment.",
     "app": true
   },
   {
@@ -667,6 +709,18 @@ export const forms: Form[] = [
     "slug": "dietic-assessment",
     "title": "Dietetic Assessment",
     "description": "A UK-aligned, dietitian-driven dietetic assessment: a comprehensive evaluation of a patient's nutritional status, eating patterns, medical history, and food environment, conducted by a registered dietitian.",
+    "app": true
+  },
+  {
+    "slug": "difficult-airway-lemon-assessment",
+    "title": "LEMON & Mallampati Difficult Airway Assessment",
+    "description": "Public-domain implementation of the LEMON airway assessment method (Reed et al., Emerg Med J 2005; Walls Manual of Emergency Airway Management; DAS guidelines).",
+    "app": true
+  },
+  {
+    "slug": "duke-criteria-for-infective-endocarditis",
+    "title": "2023 Duke-ISCVID Criteria for Infective Endocarditis",
+    "description": "Public-domain implementation of the 2023 Duke-ISCVID Criteria (Fowler et al., Clin Infect Dis 2023) incorporating modern cardiac CT, FDG-PET/CT, CIED, and expanded microbiologic criteria.",
     "app": true
   },
   {
@@ -844,6 +898,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "feverpain-score-for-acute-sore-throat",
+    "title": "FeverPAIN Score for Acute Sore Throat",
+    "description": "Public-domain implementation of the FeverPAIN clinical score (Little et al., BMJ 2013; NICE Guideline NG84 / NHS Pharmacy First) — UK counterpart to Centor Score.",
+    "app": true
+  },
+  {
     "slug": "fib-4-index-for-liver-fibrosis",
     "title": "FIB-4 Index for Liver Fibrosis",
     "description": "Point-of-care calculator implementing the published FIB-4 Index (Sterling et al., Hepatology 2006; EASL/BSG/AASLD MASLD pathways) — companion to Child-Pugh and MELD scores.",
@@ -910,6 +970,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "gad-7-anxiety-scale",
+    "title": "GAD-7 Generalized Anxiety Disorder Scale",
+    "description": "Standalone implementation of the GAD-7 (Spitzer, Kroenke, Williams & Löwe, Arch Intern Med 2006; developed with Pfizer grant, explicitly free to reproduce without permission).",
+    "app": true
+  },
+  {
     "slug": "gastroenterologic-surgery-waiting-list-card",
     "title": "Gastroenterologic Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a gastroenterologic surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming…",
@@ -970,6 +1036,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "geriatric-depression-scale-15",
+    "title": "Geriatric Depression Scale — Short Form (GDS-15)",
+    "description": "Public-domain implementation of the 15-item Geriatric Depression Scale (Yesavage & Sheikh, Clin Gerontol 1986) — pairing with Barthel Index, Lawton IADL, 4AT, and Gerontology Assessment.",
+    "app": true
+  },
+  {
     "slug": "geriatrics-waiting-list-card",
     "title": "Geriatrics Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a geriatrics waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -991,6 +1063,12 @@ export const forms: Form[] = [
     "slug": "glasgow-coma-scale",
     "title": "Glasgow Coma Scale",
     "description": "A structured, clinician-driven assessment of impaired consciousness. The observer scores three independent responses — Eye opening (E, 1–4), Verbal response (V, 1–5), and Motor response (M, 1–6) — and the engine…",
+    "app": true
+  },
+  {
+    "slug": "gout-diagnostic-rule",
+    "title": "Acute Gout Clinical Diagnostic Rule (Janssens)",
+    "description": "Public-domain implementation of the Janssens Acute Gout Diagnostic Rule (Janssens et al., Arch Intern Med 2010; NICE NG219 gout diagnosis guideline).",
     "app": true
   },
   {
@@ -1186,6 +1264,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "international-prostate-symptom-score",
+    "title": "International Prostate Symptom Score (IPSS)",
+    "description": "Public-domain implementation of the AUA/WHO International Prostate Symptom Score (Barry et al., J Urol 1992; NICE CG97) — companion to Urology Assessment.",
+    "app": true
+  },
+  {
     "slug": "issue-tracker",
     "title": "Issue tracker",
     "description": "A general-purpose issue tracker that borrows the structure of a clinical SOAP-style assessment and applies it to any reportable problem — software defects, operational incidents, safety events, project blockers,…",
@@ -1246,6 +1330,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "lrinec-score-for-necrotizing-fasciitis",
+    "title": "LRINEC Score for Necrotizing Fasciitis",
+    "description": "Public-domain implementation of the LRINEC Score (Wong et al., Crit Care Med 2004) with mandatory safety guard emphasizing that clinical suspicion overrides a low LRINEC score.",
+    "app": true
+  },
+  {
     "slug": "lumbar-puncture-test-request",
     "title": "Lumbar Puncture Test Request",
     "description": "A UK NHS–aligned lumbar puncture (LP) request (referral) that a clinician completes to request cerebrospinal fluid (CSF) sampling and/or manometry (opening-pressure measurement) for a patient.",
@@ -1261,6 +1351,12 @@ export const forms: Form[] = [
     "slug": "m-chat-rf-autism-screening",
     "title": "M-CHAT-R/F Toddler Autism Screening",
     "description": "Implementation of the published M-CHAT-R/F two-stage toddler developmental screening questionnaire (Robins et al., Pediatrics 2014) for children aged 16 to 30 months — paediatric counterpart to the adult AQ-10 autism…",
+    "app": true
+  },
+  {
+    "slug": "maddrey-discriminant-function-for-alcoholic-hepatitis",
+    "title": "Maddrey's Discriminant Function for Alcoholic Hepatitis",
+    "description": "Public-domain implementation of Maddrey's Discriminant Function (Maddrey et al., Gastroenterology 1978; EASL/AASLD alcoholic hepatitis guidelines) — completing the hepatology suite alongside Child-Pugh, MELD, and FIB-4.",
     "app": true
   },
   {
@@ -1366,6 +1462,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "medication-administration-record",
+    "title": "Inpatient Medication Administration Record (MAR) Safety Check",
+    "description": "Inpatient nursing medication-safety record implementing ISMP High-Alert Medications and NHS Patient Safety Alert (NPSA/2010/RRR009) omitted-critical-medicine guardrails — pairing with Medication Reconciliation and…",
+    "app": true
+  },
+  {
     "slug": "medication-reconciliation",
     "title": "Medication Reconciliation",
     "description": "A structured medicines-safety document that reconciles a patient's medicines at a transition of care — admission, internal transfer, or discharge.",
@@ -1426,6 +1528,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "modified-aldrete-recovery-score",
+    "title": "Modified Aldrete Post-Anaesthesia Recovery Score",
+    "description": "Public-domain implementation of the Modified Aldrete Score (Aldrete, J Clin Anesth 1995) — direct physiological discharge gate companion to Post-Anaesthesia Care Unit Record.",
+    "app": true
+  },
+  {
     "slug": "modified-early-obstetric-warning-score",
     "title": "Modified Early Obstetric Warning Score (MEOWS)",
     "description": "A UK NHS-aligned Modified Early Obstetric Warning Score (MEOWS) chart for pregnant and postnatal women (up to 42 days postpartum). Completes the Early Warning Score trilogy alongside NEWS2 and PEWS.",
@@ -1435,6 +1543,18 @@ export const forms: Form[] = [
     "slug": "modified-early-warning-score",
     "title": "Modified Early Warning Score (MEWS)",
     "description": "A bedside aggregate track-and-trigger score for adult inpatients. It records five routine physiological observations — systolic blood pressure, heart rate, respiratory rate, temperature, and level of consciousness…",
+    "app": true
+  },
+  {
+    "slug": "modified-rankin-scale",
+    "title": "Modified Rankin Scale (mRS) for Neurologic Disability",
+    "description": "Public-domain implementation of the Modified Rankin Scale (van Swieten et al., Stroke 1988) — pairing directly with Stroke Assessment (NIHSS), ROSIER, and ABCD2.",
+    "app": true
+  },
+  {
+    "slug": "morse-fall-scale",
+    "title": "Morse Fall Scale (Inpatient Fall Risk)",
+    "description": "Public-domain implementation of the Morse Fall Scale (Morse, Morse & Tylko, Can J Aging 1989; AHRQ Preventing Falls in Hospitals Toolkit) — companion to Fall Risk Assessment.",
     "app": true
   },
   {
@@ -1528,6 +1648,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "nhs-vte-risk-assessment",
+    "title": "NHS National VTE Risk Assessment (NICE NG89)",
+    "description": "Open-government NHS England / NICE NG89 National VTE Risk Assessment implementation — distinct from Caprini and Padua by explicitly balancing thrombosis predictors against bleeding contraindications.",
+    "app": true
+  },
+  {
     "slug": "nuclear-medicine-test-request",
     "title": "Nuclear Medicine Test Request",
     "description": "A UK NHS–aligned nuclear medicine (radionuclide imaging) request (referral) that a clinician completes to request a radionuclide study — for example a bone scan, myocardial perfusion scan, V/Q lung scan, thyroid uptake,…",
@@ -1615,6 +1741,12 @@ export const forms: Form[] = [
     "slug": "oral-and-maxillofacial-surgery-waiting-list-card",
     "title": "Oral and Maxillofacial Surgery Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a oral and maxillofacial surgery waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming…",
+    "app": true
+  },
+  {
+    "slug": "orbit-bleeding-risk-score",
+    "title": "ORBIT-AF Bleeding Risk Score",
+    "description": "Public-domain implementation of the ORBIT-AF Bleeding Risk Score (O'Brien et al., Eur Heart J 2015; NICE NG196 recommended over HAS-BLED) — companion to CHA2DS2-VASc and HAS-BLED.",
     "app": true
   },
   {
@@ -1708,6 +1840,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "pasi-psoriasis-area-and-severity-index",
+    "title": "PASI — Psoriasis Area and Severity Index",
+    "description": "Public-domain implementation of the Psoriasis Area and Severity Index (Fredriksson & Pettersson, Dermatologica 1978; NICE CG153) — companion to Dermatology Assessment.",
+    "app": true
+  },
+  {
     "slug": "pathology-waiting-list-card",
     "title": "Pathology Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a pathology waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -1771,6 +1909,12 @@ export const forms: Form[] = [
     "slug": "pharmacology-waiting-list-card",
     "title": "Pharmacology Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a pharmacology waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
+    "app": true
+  },
+  {
+    "slug": "phq-9-depression-scale",
+    "title": "PHQ-9 Patient Health Questionnaire (Depression Severity)",
+    "description": "Standalone implementation of the PHQ-9 (Kroenke, Spitzer & Williams, J Gen Intern Med 2001; developed with Pfizer grant, explicitly free to reproduce, display, and distribute without permission).",
     "app": true
   },
   {
@@ -1864,9 +2008,21 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "pressure-ulcer-staging-and-push-tool",
+    "title": "Pressure Ulcer Staging (NPIAP/EPUAP) & PUSH 3.0 Tool",
+    "description": "Public-domain implementation of the NPIAP/EPUAP Pressure Injury Staging system and Pressure Ulcer Scale for Healing (PUSH Tool 3.0, Stotts et al., J Gerontol 2001) — companion to Waterlow Pressure Ulcer Risk Assessment.",
+    "app": true
+  },
+  {
     "slug": "preventive-medicine-waiting-list-card",
     "title": "Preventive Medicine Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a preventive medicine waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming…",
+    "app": true
+  },
+  {
+    "slug": "prisma-7-frailty-screening",
+    "title": "PRISMA-7 Frailty Screening Tool",
+    "description": "Public-domain implementation of the PRISMA-7 Frailty Questionnaire (Raîche et al., Arch Gerontol Geriatr 2008; recommended by NICE NG56 and BGS Fit for Frailty).",
     "app": true
   },
   {
@@ -1930,6 +2086,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "qtc-interval-calculator",
+    "title": "QTc Interval Calculator (Fridericia & Bazett)",
+    "description": "Open mathematical ECG safety calculator implementing Fridericia (QT / RR^(1/3)) and Bazett (QT / RR^(1/2)) rate-correction formulas per AHA/ACCF/HRS and FDA cardiac safety guidance.",
+    "app": true
+  },
+  {
     "slug": "quick-sequential-organ-failure-assessment",
     "title": "Quick Sequential Organ Failure Assessment (qSOFA)",
     "description": "A bedside sepsis-risk screen for adults with suspected or confirmed infection. It records three objective clinical criteria — respiratory rate, mentation, and systolic blood pressure — scores each as 0 or 1, sums a…",
@@ -1990,6 +2152,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "revised-cardiac-risk-index",
+    "title": "Revised Cardiac Risk Index (Lee RCRI)",
+    "description": "Public-domain implementation of the Lee Revised Cardiac Risk Index (Lee et al., Circulation 1999; CCS 2017 & ESC 2022 perioperative guidelines) — companion to Pre-Operative Assessment and Perioperative Optimization.",
+    "app": true
+  },
+  {
     "slug": "rheumatology-assessment",
     "title": "Rheumatology Assessment",
     "description": "Rheumatological evaluation using the DAS28 (Disease Activity Score in 28 joints) with joint assessment, laboratory results, and extra-articular features.",
@@ -1999,6 +2167,12 @@ export const forms: Form[] = [
     "slug": "rheumatology-waiting-list-card",
     "title": "Rheumatology Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a rheumatology waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
+    "app": true
+  },
+  {
+    "slug": "richmond-agitation-sedation-scale",
+    "title": "Richmond Agitation-Sedation Scale (RASS)",
+    "description": "Public-domain implementation of the Richmond Agitation-Sedation Scale (Sessler et al., Am J Respir Crit Care Med 2002) for titrating ICU sedation, identifying acute agitation, and gating delirium screening.",
     "app": true
   },
   {
@@ -2086,6 +2260,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "stop-bang-sleep-apnoea-screening",
+    "title": "STOP-BANG Sleep Apnoea Screening Questionnaire",
+    "description": "Public-domain implementation of the STOP-BANG questionnaire (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.",
+    "app": true
+  },
+  {
     "slug": "stroke-assessment",
     "title": "Stroke Assessment",
     "description": "Acute stroke evaluation using the NIHSS (National Institutes of Health Stroke Scale) with symptom onset timing, consciousness, motor/sensory examination, and risk factors.",
@@ -2107,6 +2287,12 @@ export const forms: Form[] = [
     "slug": "sundowner-syndrome-assessment",
     "title": "Sundowner Syndrome Assessment",
     "description": "Sundowner syndrome (sundowning) evaluation using Cohen-Mansfield Agitation Inventory (CMAI) scoring and Neuropsychiatric Inventory (NPI) for behavioural symptoms in elderly patients, particularly those with dementia.",
+    "app": true
+  },
+  {
+    "slug": "surgical-site-infection-surveillance",
+    "title": "Surgical Site Infection (SSI) Surveillance Form",
+    "description": "Public-domain implementation of CDC NHSN / UKHSA Surgical Site Infection surveillance criteria — pairing with Post-Operative Report and WHO Surgical Safety Checklist.",
     "app": true
   },
   {
@@ -2182,6 +2368,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "united-kingdom-blue-badge-mobility-assessment",
+    "title": "UK Blue Badge Mobility & Hidden-Disability Assessment",
+    "description": "Public-domain UK statutory accessibility assessment aligned with Department for Transport Blue Badge Local Authority Guidance (England) — pairing with UK PIP Assessment and Mobility Assessment.",
+    "app": true
+  },
+  {
     "slug": "united-kingdom-council-tax-discount-application",
     "title": "United Kingdom Council Tax Discount Application",
     "description": "A single-page, step-by-step application to a local council in England for a Council Tax discount, exemption, disregard or reduction.",
@@ -2191,6 +2383,12 @@ export const forms: Form[] = [
     "slug": "united-kingdom-death-registration",
     "title": "United Kingdom death registration (England and Wales)",
     "description": "Registering a death in England and Wales after a doctor has completed the medical certificate of cause of death (MCCD): the 5-day deadline, the qualified informant, medical examiner confirmation, coroner involvement,…",
+    "app": true
+  },
+  {
+    "slug": "united-kingdom-deprivation-of-liberty-safeguards-request",
+    "title": "UK Deprivation of Liberty Safeguards (DoLS Form 1) Request",
+    "description": "Public-domain UK statutory form modeled on ADASS DoLS Form 1 (Mental Capacity Act 2005 Schedule A1 & Cheshire West [2014] UKSC 19) — direct companion to Mental Capacity Assessment.",
     "app": true
   },
   {
@@ -2215,6 +2413,12 @@ export const forms: Form[] = [
     "slug": "united-kingdom-driver-and-vehicle-licensing-agency-diab1-form",
     "title": "UK DVLA DIAB1 Form — Diabetes Medical Fitness to Drive",
     "description": "Structured UK Driver and Vehicle Licensing Agency (DVLA) DIAB1 diabetes medical questionnaire aligned with Assessing fitness to drive: a guide for medical professionals — extending the existing DVLA B1/M1/V1 suite.",
+    "app": true
+  },
+  {
+    "slug": "united-kingdom-driver-and-vehicle-licensing-agency-fep1-form",
+    "title": "UK DVLA FEP1 Form — Epilepsy & Seizure Fitness to Drive",
+    "description": "Structured UK DVLA FEP1 epilepsy/seizure notification aligned with Assessing Fitness to Drive — pairing with Epilepsy Review and completing the DVLA suite (B1, D4, DIAB1, FEP1, M1, V1).",
     "app": true
   },
   {
@@ -2266,6 +2470,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "united-kingdom-notifiable-infectious-disease-report",
+    "title": "UK Notifiable Infectious Disease Report (UKHSA NOIDS)",
+    "description": "Public-domain UK statutory public-health form aligned with UKHSA Notification of Infectious Diseases (NOIDS) — enforcing urgent telephone notification on clinical suspicion without waiting for lab confirmation.",
+    "app": true
+  },
+  {
     "slug": "united-kingdom-personal-independence-payment-assessment",
     "title": "United Kingdom Personal Independence Payment (PIP2) Assessment",
     "description": "Structured implementation of the UK Personal Independence Payment (PIP2 — How your disability affects you) functional descriptor framework under the Social Security (Personal Independence Payment) Regulations 2013.",
@@ -2311,6 +2521,12 @@ export const forms: Form[] = [
     "slug": "united-states-durable-financial-power-of-attorney",
     "title": "United States Durable Financial Power of Attorney",
     "description": "A United States execution-readiness checker for a durable power of attorney for property and finances.",
+    "app": true
+  },
+  {
+    "slug": "united-states-fmla-family-care-certification-wh-380-f",
+    "title": "US FMLA Medical Certification — Family Member (Form WH-380-F)",
+    "description": "Public-domain US federal statutory healthcare form modeled on DOL Form WH-380-F (29 CFR Part 825) — direct statutory sibling to WH-380-E (employee's own serious health condition).",
     "app": true
   },
   {
@@ -2365,6 +2581,12 @@ export const forms: Form[] = [
     "slug": "united-states-standard-certificate-of-death",
     "title": "US Standard Certificate of Death (NCHS 2003 revision)",
     "description": "A documentation-support and validity-classification form for the U.S. Standard Certificate of Death as completed by the funeral director and the medical certifier.",
+    "app": true
+  },
+  {
+    "slug": "united-states-vaers-vaccine-adverse-event-report",
+    "title": "US CDC/FDA VAERS Vaccine Adverse Event Report",
+    "description": "Public-domain US CDC/FDA VAERS clinical safety form — pairing directly with Vaccinations Assessment, Vaccinations Checklist, and Adverse Drug Reaction Report.",
     "app": true
   },
   {
@@ -2449,6 +2671,12 @@ export const forms: Form[] = [
     "slug": "wells-score-for-pulmonary-embolism",
     "title": "Wells Score for Pulmonary Embolism",
     "description": "A clinical prediction rule that estimates the pre-test probability of acute pulmonary embolism (PE) in adults presenting with suspected PE.",
+    "app": true
+  },
+  {
+    "slug": "westley-croup-score",
+    "title": "Westley Croup Severity Score",
+    "description": "Public-domain implementation of the Westley Croup Score (Westley et al., Am J Dis Child 1978) — pairing with Paediatric Early Warning Score (PEWS) and FLACC.",
     "app": true
   },
   {

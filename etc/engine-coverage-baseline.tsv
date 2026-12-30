@@ -29,13 +29,16 @@ apfel-score-for-postoperative-nausea-and-vomiting	100.0	100.0
 apgar-score	100.0	100.0
 arc42	100.0	100.0
 architecture-decision-record	-	-
+asrs-v1-1-adult-adhd-screener	100.0	100.0
 asthma-annual-review	100.0	100.0
 asthma-assessment	100.0	100.0
 attention-deficit-assessment	99.5	99.5
 audio-vestibular-assessment	100.0	100.0
 audiology-assessment	99.3	99.6
+audit-alcohol-use-disorders-identification-test	100.0	100.0
 autism-assessment	100.0	100.0
 barthel-index-for-activities-of-daily-living	100.0	100.0
+basdai-ankylosing-spondylitis-index	100.0	100.0
 bhutani-bilirubin-nomogram	99.6	99.6
 biopsy-test-request	100.0	100.0
 biopsy-test-result	99.7	99.7
@@ -71,6 +74,7 @@ cataract-diagnostic-evaluation	100.0	100.0
 centor-score-for-streptococcal-pharyngitis	99.4	99.4
 cervical-screening	100.0	100.0
 cha2ds2-vasc-score-for-atrial-fibrillation-stroke-risk	99.5	99.5
+charlson-comorbidity-index	100.0	100.0
 child-psychiatry-waiting-list-card	100.0	100.0
 child-pugh-score	99.6	99.7
 child-safeguarding-referral	99.5	99.5
@@ -79,6 +83,7 @@ chronic-obstructive-pulmonary-disease-review	99.6	99.7
 ciwa-ar-alcohol-withdrawal-scale	100.0	100.0
 clinical-biology-waiting-list-card	100.0	100.0
 clinical-chemistry-waiting-list-card	100.0	100.0
+clinical-dehydration-scale-for-children	100.0	100.0
 clinical-microbiology-waiting-list-card	100.0	100.0
 clinical-neurophysiology-waiting-list-card	100.0	100.0
 clinical-opiate-withdrawal-scale	100.0	100.0
@@ -93,6 +98,7 @@ confusion-assessment-method	99.4	99.5
 consent-to-treatment	100.0	100.0
 contraception-assessment	100.0	100.0
 corrected-calcium-calculator	99.3	99.3
+corrected-sodium-and-serum-osmolality-calculator	100.0	100.0
 craniofacial-surgery-waiting-list-card	100.0	100.0
 critical-care-pain-observation-tool	100.0	100.0
 ct-scan-test-request	100.0	100.0
@@ -102,6 +108,7 @@ cystoscopy-test-request	100.0	100.0
 cystoscopy-test-result	99.7	99.7
 cytology-test-request	100.0	100.0
 cytology-test-result	100.0	100.0
+das28-rheumatoid-arthritis-activity-score	100.0	100.0
 dental-assessment	99.5	99.5
 dermatology-assessment	100.0	100.0
 dermatology-waiting-list-card	100.0	100.0
@@ -112,6 +119,8 @@ diabetes-assessment	99.6	99.6
 diabetes-eye-screening	99.5	99.5
 diabetes-podiatry-assessment	99.6	99.6
 dietic-assessment	99.5	99.8
+difficult-airway-lemon-assessment	100.0	100.0
+duke-criteria-for-infective-endocarditis	100.0	100.0
 dyslexia-assessment	99.5	99.6
 echocardiogram-test-request	100.0	100.0
 echocardiogram-test-result	100.0	100.0
@@ -141,6 +150,7 @@ eye-vision-test-result	100.0	100.0
 fall-risk-assessment	100.0	99.5
 family-and-general-medicine-waiting-list-card	100.0	100.0
 fertility-assessment	99.8	99.8
+feverpain-score-for-acute-sore-throat	100.0	100.0
 fib-4-index-for-liver-fibrosis	100.0	100.0
 findrisc-type-2-diabetes-risk-score	100.0	100.0
 first-aid-training-checklist	99.5	99.5
@@ -152,6 +162,7 @@ fluoroscopy-test-result	99.7	99.7
 four-a-test-for-delirium	99.4	99.4
 four-ts-score-for-heparin-induced-thrombocytopenia	100.0	100.0
 framingham-risk-score-for-hard-coronary-heart-disease	100.0	100.0
+gad-7-anxiety-scale	100.0	100.0
 gastroenterologic-surgery-waiting-list-card	100.0	100.0
 gastroenterology-assessment	99.6	99.4
 gastroenterology-waiting-list-card	100.0	100.0
@@ -162,10 +173,12 @@ genetic-assessment	100.0	100.0
 genetic-test-request	100.0	99.1
 genetic-test-result	100.0	100.0
 genetics-assessment	100.0	100.0
+geriatric-depression-scale-15	100.0	100.0
 geriatrics-waiting-list-card	100.0	100.0
 gerontology-assessment	100.0	100.0
 glasgow-blatchford-bleeding-score	99.6	99.7
 glasgow-coma-scale	99.5	100.0
+gout-diagnostic-rule	100.0	100.0
 grace-score-for-acute-coronary-syndrome	99.1	100.0
 gynecology-assessment	100.0	100.0
 has-bled-score-for-major-bleeding-risk	99.5	99.5
@@ -198,6 +211,7 @@ integumentary-assessment	99.6	99.6
 internal-medicine-waiting-list-card	100.0	100.0
 international-certificate-of-vaccination-or-prophylaxis	100.0	100.0
 international-patient-summary	99.6	99.6
+international-prostate-symptom-score	100.0	100.0
 issue-tracker	100.0	100.0
 kidney-failure-risk-equation	100.0	100.0
 kinesiology-assessment	100.0	100.0
@@ -208,9 +222,11 @@ learning-disability-annual-health-check	100.0	100.0
 learning-disability-assessment	99.6	99.6
 legal-requirements-privacy-notice	-	-
 lifeguard-certification-checklist	99.6	99.6
+lrinec-score-for-necrotizing-fasciitis	100.0	100.0
 lumbar-puncture-test-request	100.0	100.0
 lumbar-puncture-test-result	100.0	100.0
 m-chat-rf-autism-screening	100.0	100.0
+maddrey-discriminant-function-for-alcoholic-hepatitis	100.0	100.0
 mammography-test-request	100.0	100.0
 mammography-test-result	99.7	99.8
 mast-cell-activation-syndrome-assessment	100.0	100.0
@@ -228,6 +244,7 @@ medical-records-release-permission	100.0	100.0
 medical-renal-living-donor-request	99.5	99.7
 medical-renal-transplant-recipient-request	100.0	100.0
 medical-waiting-list-card	100.0	100.0
+medication-administration-record	100.0	100.0
 medication-reconciliation	99.4	99.5
 meeting	100.0	100.0
 mental-capacity-assessment	100.0	100.0
@@ -238,8 +255,11 @@ microbiology-culture-test-request	100.0	100.0
 microbiology-culture-test-result	100.0	100.0
 mobility-assessment	100.0	100.0
 model-for-end-stage-liver-disease-score	100.0	100.0
+modified-aldrete-recovery-score	100.0	100.0
 modified-early-obstetric-warning-score	100.0	100.0
 modified-early-warning-score	100.0	100.0
+modified-rankin-scale	100.0	100.0
+morse-fall-scale	100.0	100.0
 mri-scan-test-request	100.0	100.0
 mri-scan-test-result	99.7	99.7
 national-early-warning-score-2	100.0	100.0
@@ -255,6 +275,7 @@ neuropsychiatry-waiting-list-card	100.0	100.0
 neurosurgery-waiting-list-card	100.0	100.0
 newborn-and-infant-physical-examination	100.0	100.0
 newborn-blood-spot-screening	100.0	100.0
+nhs-vte-risk-assessment	100.0	100.0
 nuclear-medicine-test-request	100.0	100.0
 nuclear-medicine-test-result	99.7	99.7
 nuclear-medicine-waiting-list-card	100.0	100.0
@@ -270,6 +291,7 @@ oncology-waiting-list-card	100.0	100.0
 ophthalmology-assessment	99.7	99.7
 ophthalmology-waiting-list-card	100.0	100.0
 oral-and-maxillofacial-surgery-waiting-list-card	100.0	100.0
+orbit-bleeding-risk-score	100.0	100.0
 organ-donation-assessment	99.8	99.8
 orthopaedics-waiting-list-card	100.0	100.0
 orthopedic-assessment	100.0	100.0
@@ -285,6 +307,7 @@ paediatrics-waiting-list-card	100.0	100.0
 palliative-assessment	99.0	99.1
 parkland-formula-for-burns	99.6	99.6
 partogram	100.0	100.0
+pasi-psoriasis-area-and-severity-index	100.0	100.0
 pathology-waiting-list-card	100.0	100.0
 patient-intake	99.2	99.2
 patient-reported-outcome-measures	100.0	100.0
@@ -296,6 +319,7 @@ perioperative-optimization	99.2	99.0
 pet-scan-test-request	100.0	100.0
 pet-scan-test-result	100.0	100.0
 pharmacology-waiting-list-card	100.0	100.0
+phq-9-depression-scale	100.0	100.0
 physical-medicine-and-rehabilitation-waiting-list-card	100.0	100.0
 plastic-surgery-assessment	100.0	100.0
 plastic-surgery-waiting-list-card	100.0	100.0
@@ -311,7 +335,9 @@ pregnancy-ultrasound-test-request	100.0	100.0
 pregnancy-ultrasound-test-result	100.0	100.0
 prenatal-assessment	100.0	100.0
 prescription-request	100.0	100.0
+pressure-ulcer-staging-and-push-tool	100.0	100.0
 preventive-medicine-waiting-list-card	100.0	100.0
+prisma-7-frailty-screening	100.0	100.0
 provider-transfer-request	99.2	99.4
 psychiatry-assessment	99.7	99.6
 psychiatry-waiting-list-card	100.0	100.0
@@ -322,6 +348,7 @@ pulmonary-function-test-request	100.0	99.2
 pulmonary-function-test-result	99.7	99.7
 pulmonology-assessment	100.0	100.0
 qrisk3-cardiovascular-disease-risk-score	100.0	100.0
+qtc-interval-calculator	100.0	100.0
 quick-sequential-organ-failure-assessment	99.2	99.2
 radiation-oncology-waiting-list-card	100.0	100.0
 radiology-waiting-list-card	100.0	100.0
@@ -332,8 +359,10 @@ research-and-planning-privacy-notice	100.0	100.0
 respiratory-medicine-waiting-list-card	100.0	100.0
 respirology-assessment	100.0	100.0
 return-to-work	100.0	100.0
+revised-cardiac-risk-index	100.0	100.0
 rheumatology-assessment	99.6	99.6
 rheumatology-waiting-list-card	100.0	100.0
+richmond-agitation-sedation-scale	100.0	100.0
 rockall-score-for-upper-gastrointestinal-bleeding	99.2	99.2
 sbar-clinical-handover	100.0	100.0
 screening-program-privacy-notice	-	-
@@ -348,10 +377,12 @@ sleep-study-test-result	99.7	99.7
 soap-note	99.4	99.5
 sports-medicine-assessment	99.2	99.3
 stomatology-waiting-list-card	100.0	100.0
+stop-bang-sleep-apnoea-screening	100.0	100.0
 stroke-assessment	100.0	100.0
 structured-medication-review	100.0	100.0
 substance-abuse-assessment	99.7	99.7
 sundowner-syndrome-assessment	100.0	100.0
+surgical-site-infection-surveillance	100.0	100.0
 systematic-coronary-risk-evaluation-2-diabetes	99.7	99.8
 thoracic-surgery-waiting-list-card	100.0	100.0
 timi-risk-score-for-acute-coronary-syndrome	99.4	99.4
@@ -364,12 +395,15 @@ uk-nhs-digital-technology-assessment-criteria	100.0	100.0
 ultrasound-test-request	100.0	100.0
 ultrasound-test-result	99.7	99.7
 united-kingdom-birth-registration	100.0	100.0
+united-kingdom-blue-badge-mobility-assessment	100.0	100.0
 united-kingdom-council-tax-discount-application	100.0	100.0
 united-kingdom-death-registration	100.0	100.0
+united-kingdom-deprivation-of-liberty-safeguards-request	100.0	100.0
 united-kingdom-divorce-application	100.0	100.0
 united-kingdom-driver-and-vehicle-licensing-agency-b1-form	99.3	99.5
 united-kingdom-driver-and-vehicle-licensing-agency-d4-form	100.0	100.0
 united-kingdom-driver-and-vehicle-licensing-agency-diab1-form	100.0	100.0
+united-kingdom-driver-and-vehicle-licensing-agency-fep1-form	100.0	100.0
 united-kingdom-driver-and-vehicle-licensing-agency-m1-form	99.6	99.6
 united-kingdom-driver-and-vehicle-licensing-agency-v1-form	99.7	99.7
 united-kingdom-last-will-and-testament	100.0	100.0
@@ -378,6 +412,7 @@ united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions	100.0	100
 united-kingdom-marriage-certificate-application	100.0	100.0
 united-kingdom-maternity-certificate-mat-b1	99.0	99.6
 united-kingdom-nhs-england-medical-exemption-certificate	99.7	99.7
+united-kingdom-notifiable-infectious-disease-report	100.0	100.0
 united-kingdom-personal-independence-payment-assessment	100.0	100.0
 united-kingdom-statement-of-fitness-for-work	99.1	99.3
 united-kingdom-vehicle-bill-of-sale	99.4	99.6
@@ -386,6 +421,7 @@ united-states-ada-workplace-accommodation-request	100.0	100.0
 united-states-birth-certificate-application	99.5	99.7
 united-states-divorce-petition	100.0	100.0
 united-states-durable-financial-power-of-attorney	99.6	99.6
+united-states-fmla-family-care-certification-wh-380-f	100.0	100.0
 united-states-fmla-medical-certification-wh-380-e	100.0	100.0
 united-states-health-care-power-of-attorney	100.0	99.8
 united-states-hipaa-authorization-form	100.0	99.6
@@ -395,6 +431,7 @@ united-states-polst-portable-medical-orders	100.0	100.0
 united-states-property-tax-exemption-application	100.0	100.0
 united-states-social-security-card-application	100.0	100.0
 united-states-standard-certificate-of-death	100.0	100.0
+united-states-vaers-vaccine-adverse-event-report	100.0	100.0
 united-states-vehicle-bill-of-sale	100.0	100.0
 united-states-vehicle-title-and-registration-application	99.7	99.8
 urinalysis-test-request	100.0	100.0
@@ -409,6 +446,7 @@ ward-round-note	99.5	99.6
 waterlow-pressure-ulcer-risk-assessment	100.0	100.0
 wells-score-for-deep-vein-thrombosis	99.5	99.5
 wells-score-for-pulmonary-embolism	99.4	99.4
+westley-croup-score	100.0	100.0
 who-5-well-being-index	100.0	100.0
 who-acute-referral-form	99.4	99.4
 who-counter-referral-form	99.4	99.4
