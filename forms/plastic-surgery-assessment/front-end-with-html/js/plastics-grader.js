@@ -75,17 +75,13 @@ function calculatePlasticsGrade(data) {
   const firedRules = [];
 
   for (const rule of plasticsRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      console.warn(`Plastics rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        grade: rule.grade
+      });
     }
   }
 

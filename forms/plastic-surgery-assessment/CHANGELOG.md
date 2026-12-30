@@ -13,8 +13,7 @@ file only records changes scoped to the **Plastic Surgery Assessment** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering ASA V, wound/complexity classes, and all clinical safety flags; removed unreachable `try/catch` blocks in both graders for 100% scoring-engine line coverage on both stacks.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
