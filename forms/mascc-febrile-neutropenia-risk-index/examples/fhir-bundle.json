@@ -1,0 +1,373 @@
+{
+  "resourceType": "Bundle",
+  "id": "062dac40-98a5-5b03-89cf-5702691e4bed",
+  "type": "collection",
+  "timestamp": "2026-04-09T10:00:00+00:00",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Bundle"
+    ],
+    "tag": [
+      {
+        "system": "https://github.com/joelparkerhenderson/form-examples",
+        "code": "example",
+        "display": "MASCC Risk Index for Febrile Neutropenia example bundle"
+      }
+    ]
+  },
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:57964f02-5f97-516d-90d0-7a4af08ea0e7",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "57964f02-5f97-516d-90d0-7a4af08ea0e7",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Observation"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+              "code": "clinician",
+              "display": "Clinician"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:871fb421-6263-543c-b4c2-645058e47dc9"
+        },
+        "encounter": {
+          "reference": "urn:uuid:057385d5-55c7-5e5c-bc14-8a55684c70ce"
+        },
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "name",
+                  "display": "Name"
+                }
+              ]
+            },
+            "valueString": "Example"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "email",
+                  "display": "Email"
+                }
+              ]
+            },
+            "valueString": "jane.doe@example.com"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "phone",
+                  "display": "Phone"
+                }
+              ]
+            },
+            "valueString": "07700900000"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "postal_address_as_full_text",
+                  "display": "Postal Address As Full Text"
+                }
+              ]
+            },
+            "valueString": "Example text."
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "country_as_iso_3166_1_alpha_2",
+                  "display": "Country As Iso 3166 1 Alpha 2"
+                }
+              ]
+            },
+            "valueString": "Example Country As Iso 3166 1 Alpha 2"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "postcode",
+                  "display": "Postcode"
+                }
+              ]
+            },
+            "valueString": "SW1A 1AA"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "role",
+                  "display": "Role"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index:role",
+                  "code": "doctor",
+                  "display": "Doctor"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "registration_body",
+                  "display": "Registration Body"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index:registration_body",
+                  "code": "GMC",
+                  "display": "Gmc"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                  "code": "registration_number",
+                  "display": "Registration Number"
+                }
+              ]
+            },
+            "valueString": "Example Registration Number"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:057385d5-55c7-5e5c-bc14-8a55684c70ce",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "057385d5-55c7-5e5c-bc14-8a55684c70ce",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Encounter"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "planned",
+        "class": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB",
+                "display": "ambulatory"
+              }
+            ]
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "185349003",
+                "display": "Encounter for check up"
+              }
+            ],
+            "text": "Mascc Febrile Neutropenia Risk Index"
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:871fb421-6263-543c-b4c2-645058e47dc9"
+        },
+        "actualPeriod": {
+          "start": "2026-04-09T10:00:00+00:00"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:466c714b-e0a1-59c3-9a07-7e3c67a742e7",
+      "resource": {
+        "resourceType": "ClinicalImpression",
+        "id": "466c714b-e0a1-59c3-9a07-7e3c67a742e7",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "completed",
+        "subject": {
+          "reference": "urn:uuid:871fb421-6263-543c-b4c2-645058e47dc9"
+        },
+        "encounter": {
+          "reference": "urn:uuid:057385d5-55c7-5e5c-bc14-8a55684c70ce"
+        },
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+        "date": "2026-04-09T10:00:00+00:00",
+        "description": "Mascc Febrile Neutropenia Risk Index grading result",
+        "summary": "Score: 5; Risk Band: low-risk-outpatient-eligible; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0d489bf9-eb02-5a94-865a-dc4c1a7c02c7",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "0d489bf9-eb02-5a94-865a-dc4c1a7c02c7",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                "code": "grading-additional-flag",
+                "display": "inpatient-iv-sepsis-mandatory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index:flags",
+              "code": "FLAG-001",
+              "display": "Safety flag"
+            }
+          ]
+        },
+        "severity": "low",
+        "subject": {
+          "reference": "urn:uuid:871fb421-6263-543c-b4c2-645058e47dc9"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Clinical flag detected."
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ebac9caf-ad2b-561d-b194-93235b7d7bf5",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "ebac9caf-ad2b-561d-b194-93235b7d7bf5",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+                "code": "grading-fired-rule",
+                "display": "General"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index:rules",
+              "code": "RULE-001",
+              "display": "Example grading rule"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:871fb421-6263-543c-b4c2-645058e47dc9"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Example text."
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:871fb421-6263-543c-b4c2-645058e47dc9",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "871fb421-6263-543c-b4c2-645058e47dc9",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "name": [
+          {
+            "use": "official",
+            "family": "Doe",
+            "given": [
+              "Jane"
+            ]
+          }
+        ],
+        "birthDate": "1965-06-15",
+        "gender": "female",
+        "telecom": [
+          {
+            "system": "email",
+            "value": "jane.doe@example.com"
+          },
+          {
+            "system": "phone",
+            "value": "07700900000"
+          }
+        ],
+        "address": [
+          {
+            "postalCode": "SW1A 1AA"
+          }
+        ]
+      }
+    }
+  ]
+}

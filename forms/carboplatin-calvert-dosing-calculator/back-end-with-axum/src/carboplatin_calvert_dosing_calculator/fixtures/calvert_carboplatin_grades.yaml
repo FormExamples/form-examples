@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e3a0eefd-21a9-5556-b76b-f97592936f15"
+  deletedAt: null
+  score: 525
+  riskBand: "standard-calvert-dose"
+  recommendedAction: "Prescribe 525 mg after SACT check."
+  gradedAt: "2026-01-01T00:00:00Z"
+  calvertCarboplatinId: "0d9a2ae3-46e1-5ac3-91f6-53652d236243"
+  provisional: false
+  missingItems: []

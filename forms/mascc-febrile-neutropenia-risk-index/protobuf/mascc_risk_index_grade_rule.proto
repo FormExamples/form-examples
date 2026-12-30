@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mascc_risk_index_grade_rule
+
+syntax = "proto3";
+
+package form_examples.mascc_febrile_neutropenia_risk_index;
+
+enum MasccRiskIndexGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_MASCC_INDEX = 1;  // mascc-index
+}
+
+enum MasccRiskIndexGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_LOW_RISK_OUTPATIENT_ELIGIBLE = 1;  // low-risk-outpatient-eligible
+  BAND_HIGH_RISK_INPATIENT_IV_THERAPY = 2;  // high-risk-inpatient-iv-therapy
+  BAND_VERY_HIGH_RISK_CRITICAL_CARE = 3;  // very-high-risk-critical-care
+}
+
+message MasccRiskIndexGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string mascc_risk_index_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  MasccRiskIndexGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  MasccRiskIndexGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

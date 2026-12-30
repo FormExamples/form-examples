@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2fe3af8c-d66e-556a-a7a9-0d2e94def50c"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "hepatology"
+  inr: 1.1
+  creatinineUmolL: 70.0
+  bilirubinUmolL: 18.0
+  sodiumMmolL: 140.0
+  clinicalNotes: "Compensated."
+  patientId: "2a39c736-2608-5dd5-9b8d-5b953256a6fb"
+  clinicianId: null

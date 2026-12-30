@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preterm_corr_age_grade_rule SYSTEM "preterm_corr_age_grade_rule.dtd">
+<preterm_corr_age_grade_rule xmlns="https://formexamples.github.io/corrected-gestational-age-preterm-calculator/xml">
+<id>1b2800ae-b3f5-5624-bb23-5fdc969832bf</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<preterm_corr_age_grade_id>99185296-9158-5d8b-bfa1-004c2b9cf517</preterm_corr_age_grade_id>
+<rule_id>d6c309fc-f166-5434-8b39-037f621d88cc</rule_id>
+<instrument>preterm-corrected-age</instrument>
+<points>1</points>
+<band>term-no-adjustment-needed</band>
+<category>General</category>
+<description>Example text.</description>
+</preterm_corr_age_grade_rule>

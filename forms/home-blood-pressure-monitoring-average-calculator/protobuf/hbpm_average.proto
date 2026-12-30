@@ -1,0 +1,43 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: hbpm_average
+
+syntax = "proto3";
+
+package form_examples.home_blood_pressure_monitoring_average_calculator;
+
+enum HbpmAverageStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum HbpmAverageCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_SELF_ASSESSMENT = 2;  // self-assessment
+  CARESETTING_CARDIOLOGY = 3;  // cardiology
+}
+
+message HbpmAverage {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  HbpmAverageStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  HbpmAverageCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 day2_sbp = 11;  // INTEGER
+  int32 day2_dbp = 12;  // INTEGER
+  int32 day3_sbp = 13;  // INTEGER
+  int32 day3_dbp = 14;  // INTEGER
+  int32 day4_sbp = 15;  // INTEGER
+  int32 day4_dbp = 16;  // INTEGER
+  int32 day5_sbp = 17;  // INTEGER
+  int32 day5_dbp = 18;  // INTEGER
+  string clinical_notes = 19;  // TEXT
+}

@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: ca_po4_ckd_mbd_grade_rule
+
+syntax = "proto3";
+
+package form_examples.calcium_phosphate_product_and_ckd_mbd_calculator;
+
+enum CaPo4CkdMbdGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_CKD_MBD_CA_PO4 = 1;  // ckd-mbd-ca-po4
+}
+
+enum CaPo4CkdMbdGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_WITHIN_CKD_MBD_TARGETS = 1;  // within-ckd-mbd-targets
+  BAND_INDIVIDUAL_MINERAL_ABNORMALITY = 2;  // individual-mineral-abnormality
+  BAND_HIGH_VASCULAR_CALCIFICATION_RISK = 3;  // high-vascular-calcification-risk
+}
+
+message CaPo4CkdMbdGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string ca_po4_ckd_mbd_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  CaPo4CkdMbdGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  CaPo4CkdMbdGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

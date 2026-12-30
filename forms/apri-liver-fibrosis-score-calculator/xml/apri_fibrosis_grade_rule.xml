@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE apri_fibrosis_grade_rule SYSTEM "apri_fibrosis_grade_rule.dtd">
+<apri_fibrosis_grade_rule xmlns="https://formexamples.github.io/apri-liver-fibrosis-score-calculator/xml">
+<id>97aa2fe3-5f30-5945-8bd7-f395034b8238</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<apri_fibrosis_grade_id>77a23578-5057-539a-85d0-cbfe4e0ad6f7</apri_fibrosis_grade_id>
+<rule_id>4603d514-ca3c-5b6a-9175-6b69f3a733f2</rule_id>
+<instrument>who-apri</instrument>
+<points>1</points>
+<band>low-probability-fibrosis</band>
+<category>General</category>
+<description>Example text.</description>
+</apri_fibrosis_grade_rule>

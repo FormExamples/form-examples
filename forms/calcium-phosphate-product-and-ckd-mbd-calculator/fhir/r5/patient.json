@@ -1,0 +1,36 @@
+{
+  "resourceType": "Patient",
+  "id": "fd259b51-135e-5f5a-9bf6-097511dc79f3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Patient"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "name": [
+    {
+      "use": "official",
+      "family": "Doe",
+      "given": [
+        "Jane"
+      ]
+    }
+  ],
+  "birthDate": "1965-06-15",
+  "gender": "female",
+  "telecom": [
+    {
+      "system": "email",
+      "value": "jane.doe@example.com"
+    },
+    {
+      "system": "phone",
+      "value": "07700900000"
+    }
+  ],
+  "address": [
+    {
+      "postalCode": "SW1A 1AA"
+    }
+  ]
+}

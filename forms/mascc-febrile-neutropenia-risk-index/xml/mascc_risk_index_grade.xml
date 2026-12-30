@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mascc_risk_index_grade SYSTEM "mascc_risk_index_grade.dtd">
+<mascc_risk_index_grade xmlns="https://formexamples.github.io/mascc-febrile-neutropenia-risk-index/xml">
+<id>466c714b-e0a1-59c3-9a07-7e3c67a742e7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mascc_risk_index_id>057385d5-55c7-5e5c-bc14-8a55684c70ce</mascc_risk_index_id>
+<score>5</score>
+<risk_band>low-risk-outpatient-eligible</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</mascc_risk_index_grade>

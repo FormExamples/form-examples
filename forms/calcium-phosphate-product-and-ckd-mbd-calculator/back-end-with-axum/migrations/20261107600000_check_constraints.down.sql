@@ -1,0 +1,12 @@
+ALTER TABLE "ca_po4_ckd_mbd_grade_flags" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbd_grade_flags_priority_check";
+ALTER TABLE "ca_po4_ckd_mbd_grade_flags" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbd_grade_flags_category_check";
+ALTER TABLE "ca_po4_ckd_mbd_grade_rules" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbd_grade_rules_band_check";
+ALTER TABLE "ca_po4_ckd_mbd_grade_rules" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbd_grade_rules_instrument_check";
+ALTER TABLE "ca_po4_ckd_mbd_grades" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbd_grades_risk_band_check";
+ALTER TABLE "ca_po4_ckd_mbds" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbds_serum_phosphate_mmol_l_check";
+ALTER TABLE "ca_po4_ckd_mbds" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbds_corrected_calcium_mmol_l_check";
+ALTER TABLE "ca_po4_ckd_mbds" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbds_care_setting_check";
+ALTER TABLE "ca_po4_ckd_mbds" DROP CONSTRAINT IF EXISTS "ca_po4_ckd_mbds_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

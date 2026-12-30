@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3e41ee2f-67f1-56dd-b980-cca3c15b4e52"
+  deletedAt: null
+  score: 26
+  riskBand: "low-risk-outpatient-eligible"
+  recommendedAction: "Low risk \u2014 consider oral pathway."
+  gradedAt: "2026-01-01T00:00:00Z"
+  masccRiskIndexId: "7408a6e7-defc-5b48-8bec-b266a95b6b57"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,15 @@
+<!ELEMENT preterm_corr_age (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,chronological_age_weeks,gestation_at_birth_weeks,clinical_notes)>
+<!ATTLIST preterm_corr_age xmlns CDATA #FIXED "https://formexamples.github.io/corrected-gestational-age-preterm-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT chronological_age_weeks (#PCDATA)>
+<!ELEMENT gestation_at_birth_weeks (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

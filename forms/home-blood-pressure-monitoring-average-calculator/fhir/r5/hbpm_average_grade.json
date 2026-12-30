@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "4def9d64-308f-57bd-b3af-349e6386dca9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/5a178675-3e26-57e7-8e5f-4519b86aa89a"
+  },
+  "encounter": {
+    "reference": "Encounter/479f96c3-6768-5671-802a-e5f033dbb55a"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Home Blood Pressure Monitoring Average Calculator grading result",
+  "summary": "Score: 5; Risk Band: normotensive-hbpm; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

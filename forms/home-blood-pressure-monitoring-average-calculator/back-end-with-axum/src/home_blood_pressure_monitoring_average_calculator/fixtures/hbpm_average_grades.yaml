@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c327fe29-f09b-5232-ad76-76202dcac638"
+  deletedAt: null
+  score: 124
+  riskBand: "normotensive-hbpm"
+  recommendedAction: "Normotensive."
+  gradedAt: "2026-01-01T00:00:00Z"
+  hbpmAverageId: "e25b8561-3b57-5195-9a22-45f9889369eb"
+  provisional: false
+  missingItems: []

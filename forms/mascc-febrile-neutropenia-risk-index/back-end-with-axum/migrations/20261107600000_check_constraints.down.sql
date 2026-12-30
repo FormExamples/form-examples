@@ -1,0 +1,17 @@
+ALTER TABLE "mascc_risk_index_grade_flags" DROP CONSTRAINT IF EXISTS "mascc_risk_index_grade_flags_priority_check";
+ALTER TABLE "mascc_risk_index_grade_flags" DROP CONSTRAINT IF EXISTS "mascc_risk_index_grade_flags_category_check";
+ALTER TABLE "mascc_risk_index_grade_rules" DROP CONSTRAINT IF EXISTS "mascc_risk_index_grade_rules_band_check";
+ALTER TABLE "mascc_risk_index_grade_rules" DROP CONSTRAINT IF EXISTS "mascc_risk_index_grade_rules_instrument_check";
+ALTER TABLE "mascc_risk_index_grades" DROP CONSTRAINT IF EXISTS "mascc_risk_index_grades_risk_band_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_age_under_60_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_outpatient_status_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_no_dehydration_iv_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_solid_tumour_or_no_fungal_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_no_copd_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_no_hypotension_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_burden_of_illness_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_care_setting_check";
+ALTER TABLE "mascc_risk_indices" DROP CONSTRAINT IF EXISTS "mascc_risk_indices_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

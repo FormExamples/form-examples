@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "82d1b66a-8a97-5dda-8d1e-4f081bfb41aa"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "preterm-corrected-age"
+  points: 1
+  band: "term-no-adjustment-needed"
+  category: "criterion"
+  description: "Sample grading rule"
+  pretermCorrAgeGradeId: "a6bd6a2c-4eeb-51a2-8a8c-3ce2b2957e21"

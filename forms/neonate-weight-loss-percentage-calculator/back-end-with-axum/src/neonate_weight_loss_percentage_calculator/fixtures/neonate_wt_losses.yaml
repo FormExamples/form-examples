@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "25bb6ec7-a224-5089-b95b-4a8938665e2a"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "postnatal-ward"
+  birthWeightGrams: 3400
+  currentWeightGrams: 3250
+  postnatalAgeDays: 4
+  clinicalNotes: "4.4% loss."
+  patientId: "468d6a57-d1dc-56c4-8720-f8a69fd085cd"
+  clinicianId: null

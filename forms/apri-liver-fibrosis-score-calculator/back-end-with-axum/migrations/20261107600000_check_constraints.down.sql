@@ -1,0 +1,13 @@
+ALTER TABLE "apri_fibrosis_grade_flags" DROP CONSTRAINT IF EXISTS "apri_fibrosis_grade_flags_priority_check";
+ALTER TABLE "apri_fibrosis_grade_flags" DROP CONSTRAINT IF EXISTS "apri_fibrosis_grade_flags_category_check";
+ALTER TABLE "apri_fibrosis_grade_rules" DROP CONSTRAINT IF EXISTS "apri_fibrosis_grade_rules_band_check";
+ALTER TABLE "apri_fibrosis_grade_rules" DROP CONSTRAINT IF EXISTS "apri_fibrosis_grade_rules_instrument_check";
+ALTER TABLE "apri_fibrosis_grades" DROP CONSTRAINT IF EXISTS "apri_fibrosis_grades_risk_band_check";
+ALTER TABLE "apri_fibroses" DROP CONSTRAINT IF EXISTS "apri_fibroses_platelets_10e9_l_check";
+ALTER TABLE "apri_fibroses" DROP CONSTRAINT IF EXISTS "apri_fibroses_ast_upper_limit_normal_u_l_check";
+ALTER TABLE "apri_fibroses" DROP CONSTRAINT IF EXISTS "apri_fibroses_ast_u_l_check";
+ALTER TABLE "apri_fibroses" DROP CONSTRAINT IF EXISTS "apri_fibroses_care_setting_check";
+ALTER TABLE "apri_fibroses" DROP CONSTRAINT IF EXISTS "apri_fibroses_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

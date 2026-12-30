@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE neonate_wt_loss SYSTEM "neonate_wt_loss.dtd">
+<neonate_wt_loss xmlns="https://formexamples.github.io/neonate-weight-loss-percentage-calculator/xml">
+<id>d42e636e-4981-5efb-8921-244024a9dfbb</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>70f80a51-390f-52ba-8a63-abe7dca54330</patient_id>
+<clinician_id>b3e65406-28cf-5483-849e-734bcf8a8017</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>postnatal-ward</care_setting>
+<birth_weight_grams>1</birth_weight_grams>
+<current_weight_grams>1</current_weight_grams>
+<postnatal_age_days>45</postnatal_age_days>
+<clinical_notes>Example text.</clinical_notes>
+</neonate_wt_loss>

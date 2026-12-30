@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "dcb2a871-e53f-5c02-b804-751df395d0ca"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "hepatology"
+  astUL: 24.0
+  astUpperLimitNormalUL: 40.0
+  platelets10e9L: 240.0
+  clinicalNotes: "Low risk."
+  patientId: "9d535b3f-c91a-5189-872d-d4428d698248"
+  clinicianId: null

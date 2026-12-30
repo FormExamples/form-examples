@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ukeld_liver_score SYSTEM "ukeld_liver_score.dtd">
+<ukeld_liver_score xmlns="https://formexamples.github.io/ukeld-liver-transplant-score-calculator/xml">
+<id>27a404c5-fe25-5879-b0ed-0d2353e850ea</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>9772113b-679a-57e5-b526-e20b40b07fef</patient_id>
+<clinician_id>f0155eaa-2774-5064-8562-3f91ff251eea</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>hepatology</care_setting>
+<inr>0.0</inr>
+<creatinine_umol_l>0.0</creatinine_umol_l>
+<bilirubin_umol_l>0.0</bilirubin_umol_l>
+<sodium_mmol_l>0.0</sodium_mmol_l>
+<clinical_notes>Example text.</clinical_notes>
+</ukeld_liver_score>

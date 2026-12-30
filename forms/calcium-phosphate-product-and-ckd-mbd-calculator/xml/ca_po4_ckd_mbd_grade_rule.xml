@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ca_po4_ckd_mbd_grade_rule SYSTEM "ca_po4_ckd_mbd_grade_rule.dtd">
+<ca_po4_ckd_mbd_grade_rule xmlns="https://formexamples.github.io/calcium-phosphate-product-and-ckd-mbd-calculator/xml">
+<id>d4b6357d-f42e-5166-809b-e790a8943dc0</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ca_po4_ckd_mbd_grade_id>1d2d7993-bd79-50e5-bf77-df91ef700bcc</ca_po4_ckd_mbd_grade_id>
+<rule_id>215b9faf-1279-533f-8ad8-b6ea0f7be563</rule_id>
+<instrument>ckd-mbd-ca-po4</instrument>
+<points>1</points>
+<band>within-ckd-mbd-targets</band>
+<category>General</category>
+<description>Example text.</description>
+</ca_po4_ckd_mbd_grade_rule>

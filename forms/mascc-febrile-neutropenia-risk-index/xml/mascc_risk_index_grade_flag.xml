@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mascc_risk_index_grade_flag SYSTEM "mascc_risk_index_grade_flag.dtd">
+<mascc_risk_index_grade_flag xmlns="https://formexamples.github.io/mascc-febrile-neutropenia-risk-index/xml">
+<id>0d489bf9-eb02-5a94-865a-dc4c1a7c02c7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mascc_risk_index_grade_id>466c714b-e0a1-59c3-9a07-7e3c67a742e7</mascc_risk_index_grade_id>
+<flag_id>fd1a1d9d-e20d-53b4-9002-898c8d397bc4</flag_id>
+<category>inpatient-iv-sepsis-mandatory</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</mascc_risk_index_grade_flag>

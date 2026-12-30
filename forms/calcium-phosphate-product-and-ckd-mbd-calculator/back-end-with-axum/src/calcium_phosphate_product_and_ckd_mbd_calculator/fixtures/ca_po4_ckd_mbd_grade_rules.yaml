@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f99c690f-c815-5288-812e-6e6c1370b9ca"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "ckd-mbd-ca-po4"
+  points: 1
+  band: "within-ckd-mbd-targets"
+  category: "criterion"
+  description: "Sample grading rule"
+  caPo4CkdMbdGradeId: "2562028b-9fd2-5c99-808e-4079d76d7f14"

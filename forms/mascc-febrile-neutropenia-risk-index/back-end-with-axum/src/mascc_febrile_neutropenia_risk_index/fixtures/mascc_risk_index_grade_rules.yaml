@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "be3eb13d-aa72-502b-a900-9ce9ec9f3b22"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "mascc-index"
+  points: 1
+  band: "low-risk-outpatient-eligible"
+  category: "criterion"
+  description: "Sample grading rule"
+  masccRiskIndexGradeId: "3e41ee2f-67f1-56dd-b980-cca3c15b4e52"

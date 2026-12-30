@@ -1,0 +1,17 @@
+<!ELEMENT ukeld_liver_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,inr,creatinine_umol_l,bilirubin_umol_l,sodium_mmol_l,clinical_notes)>
+<!ATTLIST ukeld_liver_score xmlns CDATA #FIXED "https://formexamples.github.io/ukeld-liver-transplant-score-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT inr (#PCDATA)>
+<!ELEMENT creatinine_umol_l (#PCDATA)>
+<!ELEMENT bilirubin_umol_l (#PCDATA)>
+<!ELEMENT sodium_mmol_l (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

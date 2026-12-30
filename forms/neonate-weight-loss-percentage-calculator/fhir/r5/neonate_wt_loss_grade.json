@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "f69f2e94-847d-52e1-a275-5b4604d76bb7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/70f80a51-390f-52ba-8a63-abe7dca54330"
+  },
+  "encounter": {
+    "reference": "Encounter/d42e636e-4981-5efb-8921-244024a9dfbb"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Neonate Weight Loss Percentage Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: expected-physiological-range; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

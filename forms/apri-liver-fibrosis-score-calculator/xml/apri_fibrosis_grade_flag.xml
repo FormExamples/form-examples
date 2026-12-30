@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE apri_fibrosis_grade_flag SYSTEM "apri_fibrosis_grade_flag.dtd">
+<apri_fibrosis_grade_flag xmlns="https://formexamples.github.io/apri-liver-fibrosis-score-calculator/xml">
+<id>a1b98369-601c-5931-8524-61eda32cf38d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<apri_fibrosis_grade_id>77a23578-5057-539a-85d0-cbfe4e0ad6f7</apri_fibrosis_grade_id>
+<flag_id>b71d5aab-bf60-5385-a525-0265c358f9cc</flag_id>
+<category>advanced-fibrosis-cirrhosis-alert</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</apri_fibrosis_grade_flag>

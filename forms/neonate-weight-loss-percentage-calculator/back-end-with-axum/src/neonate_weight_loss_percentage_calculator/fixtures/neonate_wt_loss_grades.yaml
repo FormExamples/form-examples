@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d82c8b59-695c-505f-95ad-6a87b6b347b6"
+  deletedAt: null
+  score: 4.4
+  riskBand: "expected-physiological-range"
+  recommendedAction: "Routine follow-up."
+  gradedAt: "2026-01-01T00:00:00Z"
+  neonateWtLossId: "25bb6ec7-a224-5089-b95b-4a8938665e2a"
+  provisional: false
+  missingItems: []

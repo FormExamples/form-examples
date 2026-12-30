@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mascc_risk_index SYSTEM "mascc_risk_index.dtd">
+<mascc_risk_index xmlns="https://formexamples.github.io/mascc-febrile-neutropenia-risk-index/xml">
+<id>057385d5-55c7-5e5c-bc14-8a55684c70ce</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>871fb421-6263-543c-b4c2-645058e47dc9</patient_id>
+<clinician_id>57964f02-5f97-516d-90d0-7a4af08ea0e7</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>acute-oncology</care_setting>
+<burden_of_illness>no-or-mild</burden_of_illness>
+<no_hypotension>yes</no_hypotension>
+<no_copd>yes</no_copd>
+<solid_tumour_or_no_fungal>yes</solid_tumour_or_no_fungal>
+<no_dehydration_iv>yes</no_dehydration_iv>
+<outpatient_status>yes</outpatient_status>
+<age_under_60>yes</age_under_60>
+<clinical_notes>Example text.</clinical_notes>
+</mascc_risk_index>

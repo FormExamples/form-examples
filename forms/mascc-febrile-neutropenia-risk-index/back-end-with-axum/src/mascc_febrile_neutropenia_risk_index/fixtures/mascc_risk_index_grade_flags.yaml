@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e48c678f-5f84-5f2f-abba-9dc7374ec1f9"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "inpatient-iv-sepsis-mandatory"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  masccRiskIndexGradeId: "3e41ee2f-67f1-56dd-b980-cca3c15b4e52"

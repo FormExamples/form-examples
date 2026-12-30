@@ -1,0 +1,16 @@
+#[allow(unused_imports)]
+use crate::{db, seed};
+use axa_test::prelude::*;
+use serial_test::serial;
+use corrected_gestational_age_preterm_calculator::app::App;
+
+#[tokio::test]
+#[serial]
+async fn can_get_preterm_corr_ages() {
+    request::<App, _, _>(|request, _ctx| async move {
+        let res = request.get("/api/corrected-gestational-age-preterm-calculator/preterm_corr_ages").await;
+        assert_eq!(res.status_code(), 200);
+        let content_type = res.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or("");
+        assert!(content_type.contains("json"), "expected JSON, got {content_type:?}");
+    }).await;
+}

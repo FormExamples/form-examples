@@ -1,0 +1,502 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: anc_neutrophil
+openapi: 3.1.0
+info:
+  title: Absolute Neutrophil Count Calculator — AncNeutrophil
+  version: 1.0.0
+  description: Absolute Neutrophil Count (ANC) calculation record.
+x-namespace:
+  form: absolute-neutrophil-count-calculator
+  apiPrefix: /api/absolute-neutrophil-count-calculator/
+  sqlSchema: absolute_neutrophil_count_calculator
+  xmlNamespace: https://formexamples.github.io/absolute-neutrophil-count-calculator/xml
+tags:
+  - name: absolute-neutrophil-count-calculator
+    description: Absolute Neutrophil Count Calculator form
+paths:
+  /api/absolute-neutrophil-count-calculator/anc_neutrophils:
+    get:
+      summary: List AncNeutrophil records
+      tags: [absolute-neutrophil-count-calculator]
+      operationId: listAncNeutrophil
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of AncNeutrophil records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AncNeutrophil"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new AncNeutrophil
+      tags: [absolute-neutrophil-count-calculator]
+      operationId: createAncNeutrophil
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AncNeutrophilCreate"
+      responses:
+        "200":
+          description: The newly created AncNeutrophil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AncNeutrophil"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/absolute-neutrophil-count-calculator/anc_neutrophils/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one AncNeutrophil by id
+      tags: [absolute-neutrophil-count-calculator]
+      operationId: getAncNeutrophil
+      responses:
+        "200":
+          description: The requested AncNeutrophil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AncNeutrophil"
+        "404":
+          description: AncNeutrophil not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing AncNeutrophil
+      tags: [absolute-neutrophil-count-calculator]
+      operationId: updateAncNeutrophil
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AncNeutrophilPatch"
+      responses:
+        "200":
+          description: The updated AncNeutrophil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AncNeutrophil"
+        "404":
+          description: AncNeutrophil not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing AncNeutrophil
+      tags: [absolute-neutrophil-count-calculator]
+      operationId: replaceAncNeutrophil
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AncNeutrophilCreate"
+      responses:
+        "200":
+          description: The updated AncNeutrophil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AncNeutrophil"
+        "404":
+          description: AncNeutrophil not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a AncNeutrophil
+      tags: [absolute-neutrophil-count-calculator]
+      operationId: deleteAncNeutrophil
+      responses:
+        "200":
+          description: AncNeutrophil deleted
+        "404":
+          description: AncNeutrophil not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    AncNeutrophil:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - oncology
+            - haematology
+            - emergency
+            - ""
+          description: Care setting where assessment occurred.
+        wbc_10e9_l:
+          type: [number, 'null']
+          format: double
+          description: Total WBC (10^9/L).
+        segmented_neutrophils_pct:
+          type: [number, 'null']
+          format: double
+          description: Segmented neutrophils (%).
+        bands_pct:
+          type: [number, 'null']
+          format: double
+          description: Band neutrophils (%).
+        febrile_or_unwell:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Fever or sepsis signs present.
+        clinical_notes:
+          type: string
+          description: Haematology/oncology notes.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - febrile_or_unwell
+        - clinical_notes
+      description: Absolute Neutrophil Count (ANC) calculation record.
+    AncNeutrophilCreate:
+      type: object
+      description: Writable fields to create or replace a AncNeutrophil (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - oncology
+            - haematology
+            - emergency
+            - ""
+          description: Care setting where assessment occurred.
+        wbc_10e9_l:
+          type: [number, 'null']
+          format: double
+          description: Total WBC (10^9/L).
+        segmented_neutrophils_pct:
+          type: [number, 'null']
+          format: double
+          description: Segmented neutrophils (%).
+        bands_pct:
+          type: [number, 'null']
+          format: double
+          description: Band neutrophils (%).
+        febrile_or_unwell:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Fever or sepsis signs present.
+        clinical_notes:
+          type: string
+          description: Haematology/oncology notes.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - febrile_or_unwell
+        - clinical_notes
+    AncNeutrophilPatch:
+      type: object
+      description: Partial merge-patch fields for a AncNeutrophil (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - oncology
+            - haematology
+            - emergency
+            - ""
+          description: Care setting where assessment occurred.
+        wbc_10e9_l:
+          type: [number, 'null']
+          format: double
+          description: Total WBC (10^9/L).
+        segmented_neutrophils_pct:
+          type: [number, 'null']
+          format: double
+          description: Segmented neutrophils (%).
+        bands_pct:
+          type: [number, 'null']
+          format: double
+          description: Band neutrophils (%).
+        febrile_or_unwell:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Fever or sepsis signs present.
+        clinical_notes:
+          type: string
+          description: Haematology/oncology notes.

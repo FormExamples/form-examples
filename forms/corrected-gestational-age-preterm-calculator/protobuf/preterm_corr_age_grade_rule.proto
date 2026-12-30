@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: preterm_corr_age_grade_rule
+
+syntax = "proto3";
+
+package form_examples.corrected_gestational_age_preterm_calculator;
+
+enum PretermCorrAgeGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_PRETERM_CORRECTED_AGE = 1;  // preterm-corrected-age
+}
+
+enum PretermCorrAgeGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_TERM_NO_ADJUSTMENT_NEEDED = 1;  // term-no-adjustment-needed
+  BAND_MODERATE_LATE_PRETERM_ADJUST_TO_1Y = 2;  // moderate-late-preterm-adjust-to-1y
+  BAND_VERY_OR_EXTREMELY_PRETERM_ADJUST_TO_2Y = 3;  // very-or-extremely-preterm-adjust-to-2y
+}
+
+message PretermCorrAgeGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string preterm_corr_age_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  PretermCorrAgeGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  PretermCorrAgeGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

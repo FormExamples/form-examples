@@ -1,0 +1,38 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: neonate_wt_loss
+
+syntax = "proto3";
+
+package form_examples.neonate_weight_loss_percentage_calculator;
+
+enum NeonateWtLossStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum NeonateWtLossCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_POSTNATAL_WARD = 1;  // postnatal-ward
+  CARESETTING_PAEDIATRIC_ED = 2;  // paediatric-ed
+  CARESETTING_NICU = 3;  // nicu
+}
+
+message NeonateWtLoss {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  NeonateWtLossStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  NeonateWtLossCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 birth_weight_grams = 11;  // INTEGER
+  int32 current_weight_grams = 12;  // INTEGER
+  int32 postnatal_age_days = 13;  // INTEGER
+  string clinical_notes = 14;  // TEXT
+}

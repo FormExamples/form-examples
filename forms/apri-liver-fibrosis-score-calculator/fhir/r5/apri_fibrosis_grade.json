@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "77a23578-5057-539a-85d0-cbfe4e0ad6f7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/1e1a5d42-b5b2-5e0d-a1e0-9597a7640fa2"
+  },
+  "encounter": {
+    "reference": "Encounter/07833d78-3cb3-5e17-86a9-71b1b1131b89"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Apri Liver Fibrosis Score Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: low-probability-fibrosis; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

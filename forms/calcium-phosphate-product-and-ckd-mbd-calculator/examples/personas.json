@@ -1,0 +1,181 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for CKD-MBD Calcium-Phosphate Product (Ca × PO₄) Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "within-targets",
+      "description": "Ca 2.3, PO4 1.2 -> product 2.76 mmol2/L2 (within targets).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "MBD-1701"
+        },
+        "mbd": {
+          "correctedCalciumMmolL": 2.3,
+          "serumPhosphateMmolL": 1.2
+        },
+        "note": {
+          "clinicalNotes": "Monthly haemodialysis CKD-MBD bloods."
+        }
+      },
+      "expected": {
+        "score": 2.76,
+        "riskBand": "within-ckd-mbd-targets",
+        "recommendedAction": "Corrected calcium, phosphate, and Ca × PO4 product (2.76 mmol²/L²) are within KDIGO CKD-MBD targets — continue serial monitoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MBD-CAPO4",
+            "instrument": "ckd-mbd-ca-po4",
+            "points": 276,
+            "band": "",
+            "category": "mineral-bone-product",
+            "description": "Ca × PO4 product = 2.76 mmol²/L² (34.3 mg²/dL²; target <= 4.4 mmol²/L² / 55 mg²/dL²)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "hyperphosphataemia-only",
+      "description": "Ca 2.2, PO4 1.7 -> product 3.74 (individual PO4 elevated).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "MBD-1701"
+        },
+        "mbd": {
+          "correctedCalciumMmolL": 2.2,
+          "serumPhosphateMmolL": 1.7
+        },
+        "note": {
+          "clinicalNotes": "Monthly haemodialysis CKD-MBD bloods."
+        }
+      },
+      "expected": {
+        "score": 3.74,
+        "riskBand": "individual-mineral-abnormality",
+        "recommendedAction": "Ca × PO4 product (3.74 mmol²/L²) is <= 4.4, but individual calcium (2.2) or phosphate (1.7) is outside target — adjust CKD-MBD regimen per KDIGO 2017 trends.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MBD-CAPO4",
+            "instrument": "ckd-mbd-ca-po4",
+            "points": 374,
+            "band": "",
+            "category": "mineral-bone-product",
+            "description": "Ca × PO4 product = 3.74 mmol²/L² (46.4 mg²/dL²; target <= 4.4 mmol²/L² / 55 mg²/dL²)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-calcification-risk",
+      "description": "Ca 2.5, PO4 2.2 -> product 5.50 mmol2/L2 / 68.3 mg2/dL2 (high vascular calcification alert).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "MBD-1701"
+        },
+        "mbd": {
+          "correctedCalciumMmolL": 2.5,
+          "serumPhosphateMmolL": 2.2
+        },
+        "note": {
+          "clinicalNotes": "Monthly haemodialysis CKD-MBD bloods."
+        }
+      },
+      "expected": {
+        "score": 5.5,
+        "riskBand": "high-vascular-calcification-risk",
+        "recommendedAction": "Elevated Ca × PO4 product (5.5 > 4.4 mmol²/L²; 68.3 mg²/dL²) — prioritize phosphate lowering with non-calcium binders and review PTH/vitamin D therapy per KDIGO CKD-MBD.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MBD-CAPO4",
+            "instrument": "ckd-mbd-ca-po4",
+            "points": 550,
+            "band": "",
+            "category": "mineral-bone-product",
+            "description": "Ca × PO4 product = 5.5 mmol²/L² (68.3 mg²/dL²; target <= 4.4 mmol²/L² / 55 mg²/dL²)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MBD-CALC-001",
+            "category": "vascular-calcification-risk",
+            "priority": "high",
+            "description": "Elevated Ca × PO4 product (5.5 mmol²/L² / 68.3 mg²/dL² > 4.4 / 55) — high risk of metastatic vascular calcification and calciphylaxis.",
+            "suggestedAction": "Avoid calcium-based phosphate binders and high-dose active vitamin D; optimize dietary phosphate restriction, non-calcium binders, and dialysis adequacy."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank CKD-MBD labs — withheld target clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "MBD-1701"
+        },
+        "mbd": {
+          "correctedCalciumMmolL": null,
+          "serumPhosphateMmolL": null
+        },
+        "note": {
+          "clinicalNotes": "Monthly haemodialysis CKD-MBD bloods."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Corrected serum calcium (mmol/L)",
+          "Serum phosphate (mmol/L)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing CKD-MBD input(s) (2): Corrected serum calcium (mmol/L), Serum phosphate (mmol/L).",
+            "suggestedAction": "Provide corrected calcium (mmol/L) and serum phosphate (mmol/L)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a6bd6a2c-4eeb-51a2-8a8c-3ce2b2957e21"
+  deletedAt: null
+  score: 20.0
+  riskBand: "term-no-adjustment-needed"
+  recommendedAction: "Use chronological age."
+  gradedAt: "2026-01-01T00:00:00Z"
+  pretermCorrAgeId: "0dd2ff19-5824-594e-a6dd-305399a209b8"
+  provisional: false
+  missingItems: []

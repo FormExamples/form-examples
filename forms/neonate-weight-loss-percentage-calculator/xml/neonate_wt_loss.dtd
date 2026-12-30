@@ -1,0 +1,16 @@
+<!ELEMENT neonate_wt_loss (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,birth_weight_grams,current_weight_grams,postnatal_age_days,clinical_notes)>
+<!ATTLIST neonate_wt_loss xmlns CDATA #FIXED "https://formexamples.github.io/neonate-weight-loss-percentage-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT birth_weight_grams (#PCDATA)>
+<!ELEMENT current_weight_grams (#PCDATA)>
+<!ELEMENT postnatal_age_days (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

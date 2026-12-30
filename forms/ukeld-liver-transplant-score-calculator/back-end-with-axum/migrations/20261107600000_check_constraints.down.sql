@@ -1,0 +1,14 @@
+ALTER TABLE "ukeld_liver_score_grade_flags" DROP CONSTRAINT IF EXISTS "ukeld_liver_score_grade_flags_priority_check";
+ALTER TABLE "ukeld_liver_score_grade_flags" DROP CONSTRAINT IF EXISTS "ukeld_liver_score_grade_flags_category_check";
+ALTER TABLE "ukeld_liver_score_grade_rules" DROP CONSTRAINT IF EXISTS "ukeld_liver_score_grade_rules_band_check";
+ALTER TABLE "ukeld_liver_score_grade_rules" DROP CONSTRAINT IF EXISTS "ukeld_liver_score_grade_rules_instrument_check";
+ALTER TABLE "ukeld_liver_score_grades" DROP CONSTRAINT IF EXISTS "ukeld_liver_score_grades_risk_band_check";
+ALTER TABLE "ukeld_liver_scores" DROP CONSTRAINT IF EXISTS "ukeld_liver_scores_sodium_mmol_l_check";
+ALTER TABLE "ukeld_liver_scores" DROP CONSTRAINT IF EXISTS "ukeld_liver_scores_bilirubin_umol_l_check";
+ALTER TABLE "ukeld_liver_scores" DROP CONSTRAINT IF EXISTS "ukeld_liver_scores_creatinine_umol_l_check";
+ALTER TABLE "ukeld_liver_scores" DROP CONSTRAINT IF EXISTS "ukeld_liver_scores_inr_check";
+ALTER TABLE "ukeld_liver_scores" DROP CONSTRAINT IF EXISTS "ukeld_liver_scores_care_setting_check";
+ALTER TABLE "ukeld_liver_scores" DROP CONSTRAINT IF EXISTS "ukeld_liver_scores_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

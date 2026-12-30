@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preterm_corr_age SYSTEM "preterm_corr_age.dtd">
+<preterm_corr_age xmlns="https://formexamples.github.io/corrected-gestational-age-preterm-calculator/xml">
+<id>2ab6f763-1b0e-56d8-8fc7-1549dbeedfa2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>61b781a3-56e0-58d0-b10f-2df1937969d2</patient_id>
+<clinician_id>1aed6b8c-a817-5651-8f51-1f5c8d92d7ac</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>neonatal-follow-up</care_setting>
+<chronological_age_weeks>45</chronological_age_weeks>
+<gestation_at_birth_weeks>1</gestation_at_birth_weeks>
+<clinical_notes>Example text.</clinical_notes>
+</preterm_corr_age>

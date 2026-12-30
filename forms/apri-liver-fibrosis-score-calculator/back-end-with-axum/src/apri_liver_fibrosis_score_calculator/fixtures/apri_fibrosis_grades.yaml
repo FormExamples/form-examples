@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "de829838-c2c4-5eea-b7c9-beef0c938bfa"
+  deletedAt: null
+  score: 0.25
+  riskBand: "low-probability-fibrosis"
+  recommendedAction: "Routine follow-up."
+  gradedAt: "2026-01-01T00:00:00Z"
+  apriFibrosisId: "dcb2a871-e53f-5c02-b804-751df395d0ca"
+  provisional: false
+  missingItems: []

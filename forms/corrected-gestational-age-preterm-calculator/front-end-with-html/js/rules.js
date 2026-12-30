@@ -1,0 +1,28 @@
+export function evaluatePretermAge(data) {
+  const d = data || {};
+  const p = d.preterm || ({});
+  const firedRules = [];
+  const missingItems = [];
+
+  const chronoWks = typeof p.chronologicalAgeWeeks === 'number' && Number.isFinite(p.chronologicalAgeWeeks) && p.chronologicalAgeWeeks >= 0 ? p.chronologicalAgeWeeks : null;
+  const gaBirth = typeof p.gestationAtBirthWeeks === 'number' && Number.isFinite(p.gestationAtBirthWeeks) && p.gestationAtBirthWeeks >= 22 ? p.gestationAtBirthWeeks : null;
+
+  if (chronoWks === null) missingItems.push('Chronological age since birth (weeks)');
+  if (gaBirth === null) missingItems.push('Gestational age at birth (completed weeks)');
+
+  let pretermWeeks = null;
+  let correctedWeeks = null;
+  if (chronoWks !== null && gaBirth !== null) {
+    pretermWeeks = gaBirth < 37 ? Math.max(0, 40 - gaBirth) : 0;
+    correctedWeeks = Math.max(0, Math.round((chronoWks - pretermWeeks) * 10) / 10);
+    firedRules.push({
+      id: 'R-PRET-CORR',
+      instrument: 'preterm-corrected-age',
+      points: Math.round(correctedWeeks),
+      band: '',
+      category: 'corrected-age',
+      description: `Corrected age = ${correctedWeeks} weeks (~${(correctedWeeks / 4.345).toFixed(1)} months; chronological ${chronoWks}w minus ${pretermWeeks}w prematurity).`
+    });
+  }
+  return { correctedWeeks, pretermWeeks, chronoWeeks: chronoWks, gaAtBirth: gaBirth, firedRules, missingItems };
+}

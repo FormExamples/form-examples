@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE anc_neutrophil_grade_flag SYSTEM "anc_neutrophil_grade_flag.dtd">
+<anc_neutrophil_grade_flag xmlns="https://formexamples.github.io/absolute-neutrophil-count-calculator/xml">
+<id>3a9f70de-c4fa-590a-aa07-9c9640235cfb</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<anc_neutrophil_grade_id>874bdeba-7fd5-5129-b6ab-bcd2f1565da4</anc_neutrophil_grade_id>
+<flag_id>a34e429f-4ab6-596c-bc93-4ae6104de6af</flag_id>
+<category>neutropenic-sepsis-1hr-emergency</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</anc_neutrophil_grade_flag>

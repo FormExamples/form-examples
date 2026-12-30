@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2185af69-b987-54d5-b5a2-775a49c0cd04"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "nice-ng75-wt-loss"
+  points: 1
+  band: "expected-physiological-range"
+  category: "criterion"
+  description: "Sample grading rule"
+  neonateWtLossGradeId: "d82c8b59-695c-505f-95ad-6a87b6b347b6"

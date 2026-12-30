@@ -1,0 +1,85 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mascc_risk_index
+
+syntax = "proto3";
+
+package form_examples.mascc_febrile_neutropenia_risk_index;
+
+enum MasccRiskIndexStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MasccRiskIndexCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ACUTE_ONCOLOGY = 1;  // acute-oncology
+  CARESETTING_HAEMATOLOGY = 2;  // haematology
+  CARESETTING_INPATIENT = 3;  // inpatient
+}
+
+enum MasccRiskIndexBurdenOfIllnessEnum {
+  BURDENOFILLNESS_UNSPECIFIED = 0;
+  BURDENOFILLNESS_NO_OR_MILD = 1;  // no-or-mild
+  BURDENOFILLNESS_MODERATE = 2;  // moderate
+  BURDENOFILLNESS_SEVERE_OR_MORIBUND = 3;  // severe-or-moribund
+}
+
+enum MasccRiskIndexNoHypotensionEnum {
+  NOHYPOTENSION_UNSPECIFIED = 0;
+  NOHYPOTENSION_YES = 1;  // yes
+  NOHYPOTENSION_NO = 2;  // no
+}
+
+enum MasccRiskIndexNoCopdEnum {
+  NOCOPD_UNSPECIFIED = 0;
+  NOCOPD_YES = 1;  // yes
+  NOCOPD_NO = 2;  // no
+}
+
+enum MasccRiskIndexSolidTumourOrNoFungalEnum {
+  SOLIDTUMOURORNOFUNGAL_UNSPECIFIED = 0;
+  SOLIDTUMOURORNOFUNGAL_YES = 1;  // yes
+  SOLIDTUMOURORNOFUNGAL_NO = 2;  // no
+}
+
+enum MasccRiskIndexNoDehydrationIvEnum {
+  NODEHYDRATIONIV_UNSPECIFIED = 0;
+  NODEHYDRATIONIV_YES = 1;  // yes
+  NODEHYDRATIONIV_NO = 2;  // no
+}
+
+enum MasccRiskIndexOutpatientStatusEnum {
+  OUTPATIENTSTATUS_UNSPECIFIED = 0;
+  OUTPATIENTSTATUS_YES = 1;  // yes
+  OUTPATIENTSTATUS_NO = 2;  // no
+}
+
+enum MasccRiskIndexAgeUnder60Enum {
+  AGEUNDER60_UNSPECIFIED = 0;
+  AGEUNDER60_YES = 1;  // yes
+  AGEUNDER60_NO = 2;  // no
+}
+
+message MasccRiskIndex {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MasccRiskIndexStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MasccRiskIndexCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  MasccRiskIndexBurdenOfIllnessEnum burden_of_illness = 11;  // VARCHAR(20)
+  MasccRiskIndexNoHypotensionEnum no_hypotension = 12;  // VARCHAR(5)
+  MasccRiskIndexNoCopdEnum no_copd = 13;  // VARCHAR(5)
+  MasccRiskIndexSolidTumourOrNoFungalEnum solid_tumour_or_no_fungal = 14;  // VARCHAR(5)
+  MasccRiskIndexNoDehydrationIvEnum no_dehydration_iv = 15;  // VARCHAR(5)
+  MasccRiskIndexOutpatientStatusEnum outpatient_status = 16;  // VARCHAR(5)
+  MasccRiskIndexAgeUnder60Enum age_under_60 = 17;  // VARCHAR(5)
+  string clinical_notes = 18;  // TEXT
+}

@@ -1,0 +1,12 @@
+ALTER TABLE "preterm_corr_age_grade_flags" DROP CONSTRAINT IF EXISTS "preterm_corr_age_grade_flags_priority_check";
+ALTER TABLE "preterm_corr_age_grade_flags" DROP CONSTRAINT IF EXISTS "preterm_corr_age_grade_flags_category_check";
+ALTER TABLE "preterm_corr_age_grade_rules" DROP CONSTRAINT IF EXISTS "preterm_corr_age_grade_rules_band_check";
+ALTER TABLE "preterm_corr_age_grade_rules" DROP CONSTRAINT IF EXISTS "preterm_corr_age_grade_rules_instrument_check";
+ALTER TABLE "preterm_corr_age_grades" DROP CONSTRAINT IF EXISTS "preterm_corr_age_grades_risk_band_check";
+ALTER TABLE "preterm_corr_ages" DROP CONSTRAINT IF EXISTS "preterm_corr_ages_gestation_at_birth_weeks_check";
+ALTER TABLE "preterm_corr_ages" DROP CONSTRAINT IF EXISTS "preterm_corr_ages_chronological_age_weeks_check";
+ALTER TABLE "preterm_corr_ages" DROP CONSTRAINT IF EXISTS "preterm_corr_ages_care_setting_check";
+ALTER TABLE "preterm_corr_ages" DROP CONSTRAINT IF EXISTS "preterm_corr_ages_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

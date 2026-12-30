@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ukeld_liver_score_grade_flag SYSTEM "ukeld_liver_score_grade_flag.dtd">
+<ukeld_liver_score_grade_flag xmlns="https://formexamples.github.io/ukeld-liver-transplant-score-calculator/xml">
+<id>9a1513c8-3967-538a-81d8-4ece21370a2c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ukeld_liver_score_grade_id>52eeca2e-c5de-5329-903f-3443ef36c38d</ukeld_liver_score_grade_id>
+<flag_id>12001e31-d669-559b-98e5-b9a28902f5ad</flag_id>
+<category>transplant-listing-threshold</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</ukeld_liver_score_grade_flag>

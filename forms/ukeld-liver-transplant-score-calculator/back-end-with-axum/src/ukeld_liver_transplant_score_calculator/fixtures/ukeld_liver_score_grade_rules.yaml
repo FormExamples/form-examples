@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3de7c132-cc82-5776-b7ff-c7a6322316b7"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "nhsbt-ukeld"
+  points: 1
+  band: "below-listing-threshold"
+  category: "criterion"
+  description: "Sample grading rule"
+  ukeldLiverScoreGradeId: "be55a136-d85a-51dc-ab0e-5b6e0dcb79f3"

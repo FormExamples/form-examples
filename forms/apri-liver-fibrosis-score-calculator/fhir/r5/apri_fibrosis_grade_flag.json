@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "a1b98369-601c-5931-8524-61eda32cf38d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:apri-liver-fibrosis-score-calculator",
+          "code": "grading-additional-flag",
+          "display": "advanced-fibrosis-cirrhosis-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:apri-liver-fibrosis-score-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/1e1a5d42-b5b2-5e0d-a1e0-9597a7640fa2"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

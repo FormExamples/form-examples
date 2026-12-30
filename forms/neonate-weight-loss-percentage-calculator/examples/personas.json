@@ -1,0 +1,278 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Newborn Postnatal Weight-Loss Percentage Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "expected-4-4",
+      "description": "3400 g -> 3250 g on Day 4 (-4.4%, expected).",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NEO-9901"
+        },
+        "neonate": {
+          "birthWeightGrams": 3400,
+          "currentWeightGrams": 3250,
+          "postnatalAgeDays": 4
+        },
+        "note": {
+          "clinicalNotes": "Day 4 routine postnatal weigh; feeding well."
+        }
+      },
+      "expected": {
+        "score": 4.4,
+        "riskBand": "expected-physiological-range",
+        "recommendedAction": "Within expected physiological postnatal weight range (change: -4.4%) — continue routine midwifery follow-up (expect return to birth weight by 2–3 weeks).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NEO-WTL",
+            "instrument": "nice-ng75-wt-loss",
+            "points": 44,
+            "band": "",
+            "category": "weight-loss",
+            "description": "Postnatal weight change = -4.4% (150 g from birth weight 3400 g)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "gained-above-birth",
+      "description": "3400 g -> 3520 g on Day 14 (+3.5% gained).",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NEO-9901"
+        },
+        "neonate": {
+          "birthWeightGrams": 3400,
+          "currentWeightGrams": 3520,
+          "postnatalAgeDays": 14
+        },
+        "note": {
+          "clinicalNotes": "Day 4 routine postnatal weigh; feeding well."
+        }
+      },
+      "expected": {
+        "score": -3.5,
+        "riskBand": "expected-physiological-range",
+        "recommendedAction": "Within expected physiological postnatal weight range (change: +3.5%) — continue routine midwifery follow-up (expect return to birth weight by 2–3 weeks).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NEO-WTL",
+            "instrument": "nice-ng75-wt-loss",
+            "points": 0,
+            "band": "",
+            "category": "weight-loss",
+            "description": "Postnatal weight change = +3.5% (-120 g from birth weight 3400 g)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "borderline-8-2",
+      "description": "3400 g -> 3120 g on Day 5 (-8.2%, proactive feeding review).",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NEO-9901"
+        },
+        "neonate": {
+          "birthWeightGrams": 3400,
+          "currentWeightGrams": 3120,
+          "postnatalAgeDays": 5
+        },
+        "note": {
+          "clinicalNotes": "Day 4 routine postnatal weigh; feeding well."
+        }
+      },
+      "expected": {
+        "score": 8.2,
+        "riskBand": "borderline-feeding-review-7-to-9-9",
+        "recommendedAction": "Borderline weight loss (8.2%; 7.0–9.9%) — perform proactive observed breastfeeding/feeding assessment and schedule early repeat weigh.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NEO-WTL",
+            "instrument": "nice-ng75-wt-loss",
+            "points": 82,
+            "band": "",
+            "category": "weight-loss",
+            "description": "Postnatal weight change = -8.2% (280 g from birth weight 3400 g)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "significant-10-6",
+      "description": "3400 g -> 3040 g on Day 5 (-10.6%, NICE NG75 urgent alert).",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NEO-9901"
+        },
+        "neonate": {
+          "birthWeightGrams": 3400,
+          "currentWeightGrams": 3040,
+          "postnatalAgeDays": 5
+        },
+        "note": {
+          "clinicalNotes": "Day 4 routine postnatal weigh; feeding well."
+        }
+      },
+      "expected": {
+        "score": 10.6,
+        "riskBand": "significant-weight-loss-10-to-11-9",
+        "recommendedAction": "Significant weight loss (10.6%; >= 10% NICE NG75 threshold) — urgent clinical & feeding assessment, review wet/dirty nappies, and re-weigh in 24–48 hours.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NEO-WTL",
+            "instrument": "nice-ng75-wt-loss",
+            "points": 106,
+            "band": "",
+            "category": "weight-loss",
+            "description": "Postnatal weight change = -10.6% (360 g from birth weight 3400 g)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-NEO-HYP-001",
+            "category": "hypernatraemic-dehydration-risk",
+            "priority": "high",
+            "description": "Newborn weight loss 10.6% (>= 10% NICE NG75 threshold) — high risk of hypernatraemic dehydration, hypoglycaemia, and severe jaundice.",
+            "suggestedAction": "Arrange urgent paediatric clinical assessment, observed feeding support, and check serum Na+, glucose, and bilirubin (especially if >= 12% or lethargic)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "critical-13-5",
+      "description": "3400 g -> 2940 g on Day 6 (-13.5%, same-day admission).",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NEO-9901"
+        },
+        "neonate": {
+          "birthWeightGrams": 3400,
+          "currentWeightGrams": 2940,
+          "postnatalAgeDays": 6
+        },
+        "note": {
+          "clinicalNotes": "Day 4 routine postnatal weigh; feeding well."
+        }
+      },
+      "expected": {
+        "score": 13.5,
+        "riskBand": "critical-weight-loss-12-plus",
+        "recommendedAction": "CRITICAL newborn weight loss (13.5% >= 12%) — same-day paediatric admission/review, check Na+/glucose/bilirubin, and initiate supervised supplementation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NEO-WTL",
+            "instrument": "nice-ng75-wt-loss",
+            "points": 135,
+            "band": "",
+            "category": "weight-loss",
+            "description": "Postnatal weight change = -13.5% (460 g from birth weight 3400 g)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-NEO-HYP-001",
+            "category": "hypernatraemic-dehydration-risk",
+            "priority": "high",
+            "description": "Newborn weight loss 13.5% (>= 10% NICE NG75 threshold) — high risk of hypernatraemic dehydration, hypoglycaemia, and severe jaundice.",
+            "suggestedAction": "Arrange urgent paediatric clinical assessment, observed feeding support, and check serum Na+, glucose, and bilirubin (especially if >= 12% or lethargic)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank neonatal weights — withheld expected clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NEO-9901"
+        },
+        "neonate": {
+          "birthWeightGrams": null,
+          "currentWeightGrams": null,
+          "postnatalAgeDays": null
+        },
+        "note": {
+          "clinicalNotes": "Day 4 routine postnatal weigh; feeding well."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Birth weight (grams)",
+          "Current weight (grams)",
+          "Postnatal age (days)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing neonatal weight input(s) (3): Birth weight (grams), Current weight (grams), Postnatal age (days).",
+            "suggestedAction": "Provide birth weight (g), current weight (g), and postnatal age (days)."
+          }
+        ]
+      }
+    }
+  ]
+}

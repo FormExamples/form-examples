@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "52eeca2e-c5de-5329-903f-3443ef36c38d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/9772113b-679a-57e5-b526-e20b40b07fef"
+  },
+  "encounter": {
+    "reference": "Encounter/27a404c5-fe25-5879-b0ed-0d2353e850ea"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Ukeld Liver Transplant Score Calculator grading result",
+  "summary": "Score: 5; Risk Band: below-listing-threshold; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

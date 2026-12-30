@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "bbe8f35a-73a3-5c16-8903-698a6f650b51"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "calvert-carboplatin"
+  points: 1
+  band: "standard-calvert-dose"
+  category: "criterion"
+  description: "Sample grading rule"
+  calvertCarboplatinGradeId: "e3a0eefd-21a9-5556-b76b-f97592936f15"

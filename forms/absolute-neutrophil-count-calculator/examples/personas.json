@@ -1,0 +1,234 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Absolute Neutrophil Count (ANC) & Neutropenic Sepsis Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-3-6",
+      "description": "WBC 6.0, 58% segs + 2% bands -> ANC 3.60 (normal).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ANC-1301"
+        },
+        "cbc": {
+          "wbc10e9L": 6,
+          "segmentedNeutrophilsPct": 58,
+          "bandsPct": 2,
+          "febrileOrUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Pre-cycle chemotherapy bloods."
+        }
+      },
+      "expected": {
+        "score": 3.6,
+        "riskBand": "normal-anc",
+        "recommendedAction": "Normal Absolute Neutrophil Count (ANC 3.6 >= 1.5 ×10^9/L) — no neutropenia present.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ANC-CALC",
+            "instrument": "anc-calculator",
+            "points": 360,
+            "band": "",
+            "category": "neutrophil-count",
+            "description": "Absolute Neutrophil Count (ANC) = 3.6 ×10^9/L (3600 cells/µL; WBC 6 × (58% + 2%))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-1-2",
+      "description": "WBC 3.0, 40% segs -> ANC 1.20 (mild neutropenia).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ANC-1301"
+        },
+        "cbc": {
+          "wbc10e9L": 3,
+          "segmentedNeutrophilsPct": 40,
+          "bandsPct": 0,
+          "febrileOrUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Pre-cycle chemotherapy bloods."
+        }
+      },
+      "expected": {
+        "score": 1.2,
+        "riskBand": "mild-neutropenia",
+        "recommendedAction": "Mild neutropenia (ANC 1.2; 1.0–1.49 ×10^9/L) — repeat FBC and check drug/benign-ethnic/viral causes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ANC-CALC",
+            "instrument": "anc-calculator",
+            "points": 120,
+            "band": "",
+            "category": "neutrophil-count",
+            "description": "Absolute Neutrophil Count (ANC) = 1.2 ×10^9/L (1200 cells/µL; WBC 3 × (40% + 0%))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-0-72",
+      "description": "WBC 1.8, 40% segs -> ANC 0.72 (moderate neutropenia).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ANC-1301"
+        },
+        "cbc": {
+          "wbc10e9L": 1.8,
+          "segmentedNeutrophilsPct": 40,
+          "bandsPct": 0,
+          "febrileOrUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Pre-cycle chemotherapy bloods."
+        }
+      },
+      "expected": {
+        "score": 0.72,
+        "riskBand": "moderate-neutropenia",
+        "recommendedAction": "Moderate neutropenia (ANC 0.72; 0.5–0.99 ×10^9/L) — elevated infection risk; counsel on fever precautions and review chemotherapy/clozapine/carbimazole hold rules.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ANC-CALC",
+            "instrument": "anc-calculator",
+            "points": 72,
+            "band": "",
+            "category": "neutrophil-count",
+            "description": "Absolute Neutrophil Count (ANC) = 0.72 ×10^9/L (720 cells/µL; WBC 1.8 × (40% + 0%))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-febrile-sepsis",
+      "description": "WBC 0.8, 20% segs, fever 38.6 C -> ANC 0.16 (1-hour neutropenic sepsis emergency).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ANC-1301"
+        },
+        "cbc": {
+          "wbc10e9L": 0.8,
+          "segmentedNeutrophilsPct": 20,
+          "bandsPct": 0,
+          "febrileOrUnwell": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Pre-cycle chemotherapy bloods."
+        }
+      },
+      "expected": {
+        "score": 0.16,
+        "riskBand": "severe-neutropenia",
+        "recommendedAction": "Severe neutropenia (ANC 0.16 < 0.5 ×10^9/L) — if febrile or unwell, give IV antipseudomonal antibiotics within 1 hour (NICE CG151); hold myelosuppressive SACT and consider G-CSF.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ANC-CALC",
+            "instrument": "anc-calculator",
+            "points": 16,
+            "band": "",
+            "category": "neutrophil-count",
+            "description": "Absolute Neutrophil Count (ANC) = 0.16 ×10^9/L (160 cells/µL; WBC 0.8 × (20% + 0%))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ANC-NEUTSEP-001",
+            "category": "neutropenic-sepsis-1hr-emergency",
+            "priority": "high",
+            "description": "NEUTROPENIC SEPSIS EMERGENCY (ANC 0.16 < 0.5 ×10^9/L WITH fever/unwell) — NICE CG151 door-to-needle IV antibiotic target < 1 hour.",
+            "suggestedAction": "Administer empirical antipseudomonal IV beta-lactam (e.g. piperacillin-tazobactam) IMMEDIATELY, take peripheral + central blood cultures, and score MASCC."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank FBC — withheld normal ANC clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ANC-1301"
+        },
+        "cbc": {
+          "wbc10e9L": null,
+          "segmentedNeutrophilsPct": null,
+          "bandsPct": null,
+          "febrileOrUnwell": ""
+        },
+        "note": {
+          "clinicalNotes": "Pre-cycle chemotherapy bloods."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Total WBC (×10^9/L)",
+          "Segmented neutrophils (%)",
+          "Band neutrophils (%)",
+          "Fever (>= 38.0 C) or sepsis signs status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing ANC input(s) (4): Total WBC (×10^9/L), Segmented neutrophils (%), Band neutrophils (%), Fever (>= 38.0 C) or sepsis signs status.",
+            "suggestedAction": "Provide total WBC, % neutrophils, % bands, and fever/sepsis status."
+          }
+        ]
+      }
+    }
+  ]
+}

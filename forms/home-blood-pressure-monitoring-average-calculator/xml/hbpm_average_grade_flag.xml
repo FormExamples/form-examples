@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hbpm_average_grade_flag SYSTEM "hbpm_average_grade_flag.dtd">
+<hbpm_average_grade_flag xmlns="https://formexamples.github.io/home-blood-pressure-monitoring-average-calculator/xml">
+<id>70e17ffb-c2db-514f-a1ef-8645e505a835</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<hbpm_average_grade_id>4def9d64-308f-57bd-b3af-349e6386dca9</hbpm_average_grade_id>
+<flag_id>f2944ea2-0fdb-5b38-a69b-172685e258d8</flag_id>
+<category>severe-hypertension-emergency</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</hbpm_average_grade_flag>

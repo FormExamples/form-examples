@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "be55a136-d85a-51dc-ab0e-5b6e0dcb79f3"
+  deletedAt: null
+  score: 48
+  riskBand: "below-listing-threshold"
+  recommendedAction: "Optimize cirrhosis care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ukeldLiverScoreId: "2fe3af8c-d66e-556a-a7a9-0d2e94def50c"
+  provisional: false
+  missingItems: []

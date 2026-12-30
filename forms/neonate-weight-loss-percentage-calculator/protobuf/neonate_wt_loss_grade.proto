@@ -1,0 +1,28 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: neonate_wt_loss_grade
+
+syntax = "proto3";
+
+package form_examples.neonate_weight_loss_percentage_calculator;
+
+enum NeonateWtLossGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_EXPECTED_PHYSIOLOGICAL_RANGE = 1;  // expected-physiological-range
+  RISKBAND_BORDERLINE_FEEDING_REVIEW_7_TO_9_9 = 2;  // borderline-feeding-review-7-to-9-9
+  RISKBAND_SIGNIFICANT_WEIGHT_LOSS_10_TO_11_9 = 3;  // significant-weight-loss-10-to-11-9
+  RISKBAND_CRITICAL_WEIGHT_LOSS_12_PLUS = 4;  // critical-weight-loss-12-plus
+}
+
+message NeonateWtLossGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string neonate_wt_loss_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(5,1) — numeric(5,1)
+  NeonateWtLossGradeRiskBandEnum risk_band = 7;  // VARCHAR(40)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

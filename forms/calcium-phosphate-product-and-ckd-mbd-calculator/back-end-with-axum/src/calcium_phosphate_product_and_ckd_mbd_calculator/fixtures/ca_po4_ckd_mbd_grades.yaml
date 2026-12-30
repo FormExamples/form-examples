@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2562028b-9fd2-5c99-808e-4079d76d7f14"
+  deletedAt: null
+  score: 2.76
+  riskBand: "within-ckd-mbd-targets"
+  recommendedAction: "Continue monitoring."
+  gradedAt: "2026-01-01T00:00:00Z"
+  caPo4CkdMbdId: "6a1fce6b-45aa-52f4-8897-698603017004"
+  provisional: false
+  missingItems: []

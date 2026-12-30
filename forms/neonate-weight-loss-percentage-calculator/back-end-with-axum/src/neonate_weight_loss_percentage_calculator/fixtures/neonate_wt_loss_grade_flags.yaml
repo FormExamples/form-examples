@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4147a7ba-d823-53c9-9263-f7227a0ac435"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "hypernatraemic-dehydration-risk"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  neonateWtLossGradeId: "d82c8b59-695c-505f-95ad-6a87b6b347b6"

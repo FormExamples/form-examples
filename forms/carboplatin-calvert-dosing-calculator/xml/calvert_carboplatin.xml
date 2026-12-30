@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE calvert_carboplatin SYSTEM "calvert_carboplatin.dtd">
+<calvert_carboplatin xmlns="https://formexamples.github.io/carboplatin-calvert-dosing-calculator/xml">
+<id>1cfae0e9-3e2b-5512-a533-53f94cc7b8a5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>e2bbfbc3-f401-56ac-9dca-e5ee501b59ce</patient_id>
+<clinician_id>b9bc710c-6952-5c9f-85e9-e4e57b500808</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>oncology</care_setting>
+<target_auc>0.0</target_auc>
+<gfr_ml_min>0.0</gfr_ml_min>
+<clinical_notes>Example text.</clinical_notes>
+</calvert_carboplatin>

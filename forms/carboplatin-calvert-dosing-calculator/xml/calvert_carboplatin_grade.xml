@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE calvert_carboplatin_grade SYSTEM "calvert_carboplatin_grade.dtd">
+<calvert_carboplatin_grade xmlns="https://formexamples.github.io/carboplatin-calvert-dosing-calculator/xml">
+<id>a6dca08c-b7a3-5d54-a762-d071bd206a5c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<calvert_carboplatin_id>1cfae0e9-3e2b-5512-a533-53f94cc7b8a5</calvert_carboplatin_id>
+<score>5</score>
+<risk_band>standard-calvert-dose</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</calvert_carboplatin_grade>

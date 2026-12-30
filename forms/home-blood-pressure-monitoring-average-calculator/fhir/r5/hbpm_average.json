@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "479f96c3-6768-5671-802a-e5f033dbb55a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Home Blood Pressure Monitoring Average Calculator"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/5a178675-3e26-57e7-8e5f-4519b86aa89a"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

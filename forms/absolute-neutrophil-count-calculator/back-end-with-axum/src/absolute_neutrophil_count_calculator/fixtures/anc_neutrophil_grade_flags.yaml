@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "28b09bb7-7f3e-5e8b-9244-309bbba2ed1e"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "neutropenic-sepsis-1hr-emergency"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ancNeutrophilGradeId: "872a2933-64e5-5882-b9b2-eb0ca4d07ec1"

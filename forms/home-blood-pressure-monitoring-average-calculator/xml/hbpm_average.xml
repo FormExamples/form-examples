@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hbpm_average SYSTEM "hbpm_average.dtd">
+<hbpm_average xmlns="https://formexamples.github.io/home-blood-pressure-monitoring-average-calculator/xml">
+<id>479f96c3-6768-5671-802a-e5f033dbb55a</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>5a178675-3e26-57e7-8e5f-4519b86aa89a</patient_id>
+<clinician_id>5517ae0f-31b1-5566-9fdd-0769bfdcabfe</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<day2_sbp>1</day2_sbp>
+<day2_dbp>1</day2_dbp>
+<day3_sbp>1</day3_sbp>
+<day3_dbp>1</day3_dbp>
+<day4_sbp>1</day4_sbp>
+<day4_dbp>1</day4_dbp>
+<day5_sbp>1</day5_sbp>
+<day5_dbp>1</day5_dbp>
+<clinical_notes>Example text.</clinical_notes>
+</hbpm_average>

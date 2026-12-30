@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hbpm_average_grade SYSTEM "hbpm_average_grade.dtd">
+<hbpm_average_grade xmlns="https://formexamples.github.io/home-blood-pressure-monitoring-average-calculator/xml">
+<id>4def9d64-308f-57bd-b3af-349e6386dca9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<hbpm_average_id>479f96c3-6768-5671-802a-e5f033dbb55a</hbpm_average_id>
+<score>5</score>
+<risk_band>normotensive-hbpm</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</hbpm_average_grade>

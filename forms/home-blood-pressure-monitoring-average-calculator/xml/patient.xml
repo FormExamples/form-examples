@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE patient SYSTEM "patient.dtd">
+<patient xmlns="https://formexamples.github.io/home-blood-pressure-monitoring-average-calculator/xml">
+<id>5a178675-3e26-57e7-8e5f-4519b86aa89a</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<name>Example</name>
+<birth_date>2026-01-15</birth_date>
+<sex>female</sex>
+<email>jane.doe@example.com</email>
+<phone>07700900000</phone>
+<postal_address_as_full_text>Example text.</postal_address_as_full_text>
+<country_as_iso_3166_1_alpha_2></country_as_iso_3166_1_alpha_2>
+<postcode>SW1A 1AA</postcode>
+<united_kingdom_nhs_number>mg/dL</united_kingdom_nhs_number>
+<hospital_mrn>Example Hospital</hospital_mrn>
+<height_as_cm>170.0</height_as_cm>
+<weight_as_kg>70.0</weight_as_kg>
+<body_mass_index>0.0</body_mass_index>
+<allergies_summary>Example text.</allergies_summary>
+</patient>

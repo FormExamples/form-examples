@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hbpm_average_grade_rule SYSTEM "hbpm_average_grade_rule.dtd">
+<hbpm_average_grade_rule xmlns="https://formexamples.github.io/home-blood-pressure-monitoring-average-calculator/xml">
+<id>1c7ecefa-4fc3-56d1-9126-08381eea5c3e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<hbpm_average_grade_id>4def9d64-308f-57bd-b3af-349e6386dca9</hbpm_average_grade_id>
+<rule_id>f929212c-839e-50e0-8e99-d43cf7de3aee</rule_id>
+<instrument>nice-ng136-hbpm</instrument>
+<points>1</points>
+<band>normotensive-hbpm</band>
+<category>General</category>
+<description>Example text.</description>
+</hbpm_average_grade_rule>

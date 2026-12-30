@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6a1fce6b-45aa-52f4-8897-698603017004"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "nephrology"
+  correctedCalciumMmolL: 2.3
+  serumPhosphateMmolL: 1.2
+  clinicalNotes: "Within targets."
+  patientId: "c73572e5-741b-5ca0-9634-81f14c68004b"
+  clinicianId: null

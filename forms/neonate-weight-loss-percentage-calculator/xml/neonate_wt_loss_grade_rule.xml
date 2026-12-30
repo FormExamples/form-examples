@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE neonate_wt_loss_grade_rule SYSTEM "neonate_wt_loss_grade_rule.dtd">
+<neonate_wt_loss_grade_rule xmlns="https://formexamples.github.io/neonate-weight-loss-percentage-calculator/xml">
+<id>114272f4-4359-51b8-a8b2-8bf6222b445c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<neonate_wt_loss_grade_id>f69f2e94-847d-52e1-a275-5b4604d76bb7</neonate_wt_loss_grade_id>
+<rule_id>a09d5d1a-d353-5c3e-b54e-d1724de833c7</rule_id>
+<instrument>nice-ng75-wt-loss</instrument>
+<points>1</points>
+<band>expected-physiological-range</band>
+<category>General</category>
+<description>Example text.</description>
+</neonate_wt_loss_grade_rule>

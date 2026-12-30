@@ -1,0 +1,258 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Home Blood Pressure Monitoring (HBPM) Average Calculator (NICE NG136). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normotensive",
+      "description": "HBPM average 124/76 -> normotensive.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "HBP-1101"
+        },
+        "bp": {
+          "day2Sbp": 124,
+          "day2Dbp": 76,
+          "day3Sbp": 126,
+          "day3Dbp": 78,
+          "day4Sbp": 122,
+          "day4Dbp": 76,
+          "day5Sbp": 124,
+          "day5Dbp": 74
+        },
+        "note": {
+          "clinicalNotes": "Validated upper-arm cuff; Day 1 excluded per NICE NG136."
+        }
+      },
+      "expected": {
+        "score": 124,
+        "riskBand": "normotensive-hbpm",
+        "recommendedAction": "Normotensive Home BP average (124/76 < 135/85 mmHg) — continue routine preventive BP checks.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HBPM-AVG",
+            "instrument": "nice-ng136-hbpm",
+            "points": 124,
+            "band": "",
+            "category": "home-bp-average",
+            "description": "NICE NG136 HBPM average (Day 1 discarded; Days 2–5) = 124/76 mmHg (peak daily mean 126/78)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "stage-1",
+      "description": "HBPM average 142/88 -> Stage 1 hypertension.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "HBP-1101"
+        },
+        "bp": {
+          "day2Sbp": 144,
+          "day2Dbp": 88,
+          "day3Sbp": 140,
+          "day3Dbp": 86,
+          "day4Sbp": 142,
+          "day4Dbp": 90,
+          "day5Sbp": 142,
+          "day5Dbp": 88
+        },
+        "note": {
+          "clinicalNotes": "Validated upper-arm cuff; Day 1 excluded per NICE NG136."
+        }
+      },
+      "expected": {
+        "score": 142,
+        "riskBand": "stage-1-hypertension",
+        "recommendedAction": "Stage 1 Hypertension (HBPM 135/85–149/94 mmHg; avg 142/88) — discuss lifestyle modification and offer medication if 10-year CVD risk >= 10%, diabetes, CKD, or target-organ damage.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HBPM-AVG",
+            "instrument": "nice-ng136-hbpm",
+            "points": 142,
+            "band": "",
+            "category": "home-bp-average",
+            "description": "NICE NG136 HBPM average (Day 1 discarded; Days 2–5) = 142/88 mmHg (peak daily mean 144/90)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "stage-2",
+      "description": "HBPM average 158/98 -> Stage 2 hypertension.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "HBP-1101"
+        },
+        "bp": {
+          "day2Sbp": 160,
+          "day2Dbp": 98,
+          "day3Sbp": 156,
+          "day3Dbp": 96,
+          "day4Sbp": 158,
+          "day4Dbp": 100,
+          "day5Sbp": 158,
+          "day5Dbp": 98
+        },
+        "note": {
+          "clinicalNotes": "Validated upper-arm cuff; Day 1 excluded per NICE NG136."
+        }
+      },
+      "expected": {
+        "score": 158,
+        "riskBand": "stage-2-hypertension",
+        "recommendedAction": "Stage 2 Hypertension (HBPM >= 150/95 mmHg; avg 158/98) — offer antihypertensive drug therapy alongside lifestyle changes and target-organ screening (ECG, U&E, ACR, fundoscopy).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HBPM-AVG",
+            "instrument": "nice-ng136-hbpm",
+            "points": 158,
+            "band": "",
+            "category": "home-bp-average",
+            "description": "NICE NG136 HBPM average (Day 1 discarded; Days 2–5) = 158/98 mmHg (peak daily mean 160/100)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-crisis",
+      "description": "HBPM average 184/116 -> Severe hypertension same-day alert.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "HBP-1101"
+        },
+        "bp": {
+          "day2Sbp": 186,
+          "day2Dbp": 116,
+          "day3Sbp": 182,
+          "day3Dbp": 114,
+          "day4Sbp": 184,
+          "day4Dbp": 118,
+          "day5Sbp": 184,
+          "day5Dbp": 116
+        },
+        "note": {
+          "clinicalNotes": "Validated upper-arm cuff; Day 1 excluded per NICE NG136."
+        }
+      },
+      "expected": {
+        "score": 184,
+        "riskBand": "severe-hypertension-same-day-review",
+        "recommendedAction": "Severe hypertension (HBPM avg 184/116, peak 186/118 mmHg) — urgent same-day assessment for target-organ damage per NICE NG136.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HBPM-AVG",
+            "instrument": "nice-ng136-hbpm",
+            "points": 184,
+            "band": "",
+            "category": "home-bp-average",
+            "description": "NICE NG136 HBPM average (Day 1 discarded; Days 2–5) = 184/116 mmHg (peak daily mean 186/118)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HBPM-CRISIS-001",
+            "category": "severe-hypertension-emergency",
+            "priority": "high",
+            "description": "Severe hypertension detected (mean or peak >= 180/120 mmHg) — same-day clinical assessment for accelerated/malignant hypertension (NICE NG136).",
+            "suggestedAction": "Assess immediately for retinal haemorrhage/papilloedema, chest pain, neurology, heart failure, or AKI; refer same-day to hospital if end-organ symptoms present."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank HBPM diary — withheld normotensive clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "HBP-1101"
+        },
+        "bp": {
+          "day2Sbp": null,
+          "day2Dbp": null,
+          "day3Sbp": null,
+          "day3Dbp": null,
+          "day4Sbp": null,
+          "day4Dbp": null,
+          "day5Sbp": null,
+          "day5Dbp": null
+        },
+        "note": {
+          "clinicalNotes": "Validated upper-arm cuff; Day 1 excluded per NICE NG136."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Day 2 average systolic BP (mmHg)",
+          "Day 2 average diastolic BP (mmHg)",
+          "Day 3 average systolic BP (mmHg)",
+          "Day 3 average diastolic BP (mmHg)",
+          "Day 4 average systolic BP (mmHg)",
+          "Day 4 average diastolic BP (mmHg)",
+          "Day 5 average systolic BP (mmHg)",
+          "Day 5 average diastolic BP (mmHg)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing HBPM diary input(s) (8): Day 2 average systolic BP (mmHg), Day 2 average diastolic BP (mmHg), Day 3 average systolic BP (mmHg), Day 3 average diastolic BP (mmHg), Day 4 average systolic BP (mmHg), Day 4 average diastolic BP (mmHg), Day 5 average systolic BP (mmHg), Day 5 average diastolic BP (mmHg).",
+            "suggestedAction": "Complete at least Days 2–5 seated home BP readings (Day 1 automatically excluded per NICE NG136)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "0d489bf9-eb02-5a94-865a-dc4c1a7c02c7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index",
+          "code": "grading-additional-flag",
+          "display": "inpatient-iv-sepsis-mandatory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:mascc-febrile-neutropenia-risk-index:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/871fb421-6263-543c-b4c2-645058e47dc9"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

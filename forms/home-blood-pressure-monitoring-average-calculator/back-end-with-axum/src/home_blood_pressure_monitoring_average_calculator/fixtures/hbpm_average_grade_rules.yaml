@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "72dd96d7-6a0e-5d44-8849-8eaf78cabe61"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "nice-ng136-hbpm"
+  points: 1
+  band: "normotensive-hbpm"
+  category: "criterion"
+  description: "Sample grading rule"
+  hbpmAverageGradeId: "c327fe29-f09b-5232-ad76-76202dcac638"

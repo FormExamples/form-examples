@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "70e17ffb-c2db-514f-a1ef-8645e505a835",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:home-blood-pressure-monitoring-average-calculator",
+          "code": "grading-additional-flag",
+          "display": "severe-hypertension-emergency"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:home-blood-pressure-monitoring-average-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/5a178675-3e26-57e7-8e5f-4519b86aa89a"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

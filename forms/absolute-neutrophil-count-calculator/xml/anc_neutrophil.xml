@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE anc_neutrophil SYSTEM "anc_neutrophil.dtd">
+<anc_neutrophil xmlns="https://formexamples.github.io/absolute-neutrophil-count-calculator/xml">
+<id>9b69a0dd-9d45-572e-9f12-8f5d47251665</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>52166a3d-2a8b-5e55-8e55-df6dc36516a3</patient_id>
+<clinician_id>b195a32d-5052-551e-99de-851759c45bef</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>oncology</care_setting>
+<wbc_10e9_l>0.0</wbc_10e9_l>
+<segmented_neutrophils_pct>0.0</segmented_neutrophils_pct>
+<bands_pct>0.0</bands_pct>
+<febrile_or_unwell>yes</febrile_or_unwell>
+<clinical_notes>Example text.</clinical_notes>
+</anc_neutrophil>

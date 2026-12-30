@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "872a2933-64e5-5882-b9b2-eb0ca4d07ec1"
+  deletedAt: null
+  score: 3.6
+  riskBand: "normal-anc"
+  recommendedAction: "Normal ANC."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ancNeutrophilId: "7a655a31-6d3b-510b-8dd9-8e8120033efe"
+  provisional: false
+  missingItems: []

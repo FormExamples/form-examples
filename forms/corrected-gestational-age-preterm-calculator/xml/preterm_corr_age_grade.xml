@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preterm_corr_age_grade SYSTEM "preterm_corr_age_grade.dtd">
+<preterm_corr_age_grade xmlns="https://formexamples.github.io/corrected-gestational-age-preterm-calculator/xml">
+<id>99185296-9158-5d8b-bfa1-004c2b9cf517</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<preterm_corr_age_id>2ab6f763-1b0e-56d8-8fc7-1549dbeedfa2</preterm_corr_age_id>
+<score>5.0</score>
+<risk_band>term-no-adjustment-needed</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</preterm_corr_age_grade>

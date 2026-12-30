@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4e5d7494-2496-56b1-b02d-fd23be51ef78"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "anc-calculator"
+  points: 1
+  band: "normal-anc"
+  category: "criterion"
+  description: "Sample grading rule"
+  ancNeutrophilGradeId: "872a2933-64e5-5882-b9b2-eb0ca4d07ec1"

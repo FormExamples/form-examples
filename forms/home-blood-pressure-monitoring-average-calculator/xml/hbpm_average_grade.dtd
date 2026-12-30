@@ -1,0 +1,13 @@
+<!ELEMENT hbpm_average_grade (id,created_at,updated_at,deleted_at?,hbpm_average_id,score,risk_band,recommended_action,graded_at,provisional,missing_items)>
+<!ATTLIST hbpm_average_grade xmlns CDATA #FIXED "https://formexamples.github.io/home-blood-pressure-monitoring-average-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT hbpm_average_id (#PCDATA)>
+<!ELEMENT score (#PCDATA)>
+<!ELEMENT risk_band (#PCDATA)>
+<!ELEMENT recommended_action (#PCDATA)>
+<!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

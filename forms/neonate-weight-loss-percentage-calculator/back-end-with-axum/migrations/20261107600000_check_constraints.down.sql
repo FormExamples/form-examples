@@ -1,0 +1,13 @@
+ALTER TABLE "neonate_wt_loss_grade_flags" DROP CONSTRAINT IF EXISTS "neonate_wt_loss_grade_flags_priority_check";
+ALTER TABLE "neonate_wt_loss_grade_flags" DROP CONSTRAINT IF EXISTS "neonate_wt_loss_grade_flags_category_check";
+ALTER TABLE "neonate_wt_loss_grade_rules" DROP CONSTRAINT IF EXISTS "neonate_wt_loss_grade_rules_band_check";
+ALTER TABLE "neonate_wt_loss_grade_rules" DROP CONSTRAINT IF EXISTS "neonate_wt_loss_grade_rules_instrument_check";
+ALTER TABLE "neonate_wt_loss_grades" DROP CONSTRAINT IF EXISTS "neonate_wt_loss_grades_risk_band_check";
+ALTER TABLE "neonate_wt_losses" DROP CONSTRAINT IF EXISTS "neonate_wt_losses_postnatal_age_days_check";
+ALTER TABLE "neonate_wt_losses" DROP CONSTRAINT IF EXISTS "neonate_wt_losses_current_weight_grams_check";
+ALTER TABLE "neonate_wt_losses" DROP CONSTRAINT IF EXISTS "neonate_wt_losses_birth_weight_grams_check";
+ALTER TABLE "neonate_wt_losses" DROP CONSTRAINT IF EXISTS "neonate_wt_losses_care_setting_check";
+ALTER TABLE "neonate_wt_losses" DROP CONSTRAINT IF EXISTS "neonate_wt_losses_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

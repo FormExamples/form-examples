@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preterm_corr_age_grade_flag SYSTEM "preterm_corr_age_grade_flag.dtd">
+<preterm_corr_age_grade_flag xmlns="https://formexamples.github.io/corrected-gestational-age-preterm-calculator/xml">
+<id>e604627a-4468-5674-8a09-6144383b98e4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<preterm_corr_age_grade_id>99185296-9158-5d8b-bfa1-004c2b9cf517</preterm_corr_age_grade_id>
+<flag_id>3c9642ed-4470-5791-bab4-dcfab83bbe79</flag_id>
+<category>immunization-chronological-rule</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</preterm_corr_age_grade_flag>

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "54225eec-bb2c-594c-a36b-745aff39f06e"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "fda-gfr-125-cap-applied"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  calvertCarboplatinGradeId: "e3a0eefd-21a9-5556-b76b-f97592936f15"

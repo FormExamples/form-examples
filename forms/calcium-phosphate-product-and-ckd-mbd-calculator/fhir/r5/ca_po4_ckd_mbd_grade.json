@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "1d2d7993-bd79-50e5-bf77-df91ef700bcc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/fd259b51-135e-5f5a-9bf6-097511dc79f3"
+  },
+  "encounter": {
+    "reference": "Encounter/37278432-86b1-5e99-a79a-f38d7cdedf14"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Calcium Phosphate Product And Ckd Mbd Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: within-ckd-mbd-targets; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "09e7bbe8-fd85-51fc-8e9a-28131b1d89a8"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "vascular-calcification-risk"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  caPo4CkdMbdGradeId: "2562028b-9fd2-5c99-808e-4079d76d7f14"

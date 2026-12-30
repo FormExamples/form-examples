@@ -1,0 +1,17 @@
+<!ELEMENT anc_neutrophil (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,wbc_10e9_l,segmented_neutrophils_pct,bands_pct,febrile_or_unwell,clinical_notes)>
+<!ATTLIST anc_neutrophil xmlns CDATA #FIXED "https://formexamples.github.io/absolute-neutrophil-count-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT wbc_10e9_l (#PCDATA)>
+<!ELEMENT segmented_neutrophils_pct (#PCDATA)>
+<!ELEMENT bands_pct (#PCDATA)>
+<!ELEMENT febrile_or_unwell (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

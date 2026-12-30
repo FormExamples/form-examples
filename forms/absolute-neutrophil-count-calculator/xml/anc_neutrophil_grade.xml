@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE anc_neutrophil_grade SYSTEM "anc_neutrophil_grade.dtd">
+<anc_neutrophil_grade xmlns="https://formexamples.github.io/absolute-neutrophil-count-calculator/xml">
+<id>874bdeba-7fd5-5129-b6ab-bcd2f1565da4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<anc_neutrophil_id>9b69a0dd-9d45-572e-9f12-8f5d47251665</anc_neutrophil_id>
+<score>5.0</score>
+<risk_band>normal-anc</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</anc_neutrophil_grade>

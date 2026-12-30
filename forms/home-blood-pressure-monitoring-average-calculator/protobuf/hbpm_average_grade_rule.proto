@@ -1,0 +1,33 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: hbpm_average_grade_rule
+
+syntax = "proto3";
+
+package form_examples.home_blood_pressure_monitoring_average_calculator;
+
+enum HbpmAverageGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_NICE_NG136_HBPM = 1;  // nice-ng136-hbpm
+}
+
+enum HbpmAverageGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_NORMOTENSIVE_HBPM = 1;  // normotensive-hbpm
+  BAND_STAGE_1_HYPERTENSION = 2;  // stage-1-hypertension
+  BAND_STAGE_2_HYPERTENSION = 3;  // stage-2-hypertension
+  BAND_SEVERE_HYPERTENSION_SAME_DAY_REVIEW = 4;  // severe-hypertension-same-day-review
+}
+
+message HbpmAverageGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string hbpm_average_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  HbpmAverageGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  HbpmAverageGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

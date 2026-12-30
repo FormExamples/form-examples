@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE neonate_wt_loss_grade_flag SYSTEM "neonate_wt_loss_grade_flag.dtd">
+<neonate_wt_loss_grade_flag xmlns="https://formexamples.github.io/neonate-weight-loss-percentage-calculator/xml">
+<id>adb931a3-5e7f-555b-88f2-0e14e4de4db5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<neonate_wt_loss_grade_id>f69f2e94-847d-52e1-a275-5b4604d76bb7</neonate_wt_loss_grade_id>
+<flag_id>20452f7f-d7d3-5604-a048-a6fbfc103081</flag_id>
+<category>hypernatraemic-dehydration-risk</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</neonate_wt_loss_grade_flag>

@@ -1,0 +1,45 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: anc_neutrophil
+
+syntax = "proto3";
+
+package form_examples.absolute_neutrophil_count_calculator;
+
+enum AncNeutrophilStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum AncNeutrophilCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ONCOLOGY = 1;  // oncology
+  CARESETTING_HAEMATOLOGY = 2;  // haematology
+  CARESETTING_EMERGENCY = 3;  // emergency
+}
+
+enum AncNeutrophilFebrileOrUnwellEnum {
+  FEBRILEORUNWELL_UNSPECIFIED = 0;
+  FEBRILEORUNWELL_YES = 1;  // yes
+  FEBRILEORUNWELL_NO = 2;  // no
+}
+
+message AncNeutrophil {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  AncNeutrophilStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  AncNeutrophilCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  double wbc_10e9_l = 11;  // NUMERIC(5,2) — numeric(5,2)
+  double segmented_neutrophils_pct = 12;  // NUMERIC(5,1) — numeric(5,1)
+  double bands_pct = 13;  // NUMERIC(5,1) — numeric(5,1)
+  AncNeutrophilFebrileOrUnwellEnum febrile_or_unwell = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

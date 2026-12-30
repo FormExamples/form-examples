@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ca_po4_ckd_mbd_grade_flag SYSTEM "ca_po4_ckd_mbd_grade_flag.dtd">
+<ca_po4_ckd_mbd_grade_flag xmlns="https://formexamples.github.io/calcium-phosphate-product-and-ckd-mbd-calculator/xml">
+<id>8a045fdb-cf91-517d-9fb6-57a60adab6c5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ca_po4_ckd_mbd_grade_id>1d2d7993-bd79-50e5-bf77-df91ef700bcc</ca_po4_ckd_mbd_grade_id>
+<flag_id>85d348aa-cbba-58b1-8a3f-7854f71bdd35</flag_id>
+<category>vascular-calcification-risk</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</ca_po4_ckd_mbd_grade_flag>

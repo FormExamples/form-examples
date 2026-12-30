@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: calvert_carboplatin_grade_rule
+
+syntax = "proto3";
+
+package form_examples.carboplatin_calvert_dosing_calculator;
+
+enum CalvertCarboplatinGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_CALVERT_CARBOPLATIN = 1;  // calvert-carboplatin
+}
+
+enum CalvertCarboplatinGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_STANDARD_CALVERT_DOSE = 1;  // standard-calvert-dose
+  BAND_CAPPED_AT_GFR_125_LIMIT = 2;  // capped-at-gfr-125-limit
+  BAND_SEVERE_RENAL_HOLD_REVIEW = 3;  // severe-renal-hold-review
+}
+
+message CalvertCarboplatinGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string calvert_carboplatin_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  CalvertCarboplatinGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  CalvertCarboplatinGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

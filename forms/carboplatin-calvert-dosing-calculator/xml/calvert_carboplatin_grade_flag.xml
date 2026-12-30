@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE calvert_carboplatin_grade_flag SYSTEM "calvert_carboplatin_grade_flag.dtd">
+<calvert_carboplatin_grade_flag xmlns="https://formexamples.github.io/carboplatin-calvert-dosing-calculator/xml">
+<id>abae0b8c-04a6-5594-9479-6d20efc3d483</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<calvert_carboplatin_grade_id>a6dca08c-b7a3-5d54-a762-d071bd206a5c</calvert_carboplatin_grade_id>
+<flag_id>eb3f4fdc-a71e-540d-8d49-4ab77e48096d</flag_id>
+<category>fda-gfr-125-cap-applied</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</calvert_carboplatin_grade_flag>

@@ -1,0 +1,28 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: apri_fibrosis_grade
+
+syntax = "proto3";
+
+package form_examples.apri_liver_fibrosis_score_calculator;
+
+enum ApriFibrosisGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_LOW_PROBABILITY_FIBROSIS = 1;  // low-probability-fibrosis
+  RISKBAND_INDETERMINATE_FIBROSIS = 2;  // indeterminate-fibrosis
+  RISKBAND_SIGNIFICANT_FIBROSIS_LIKELY = 3;  // significant-fibrosis-likely
+  RISKBAND_HIGH_PROBABILITY_CIRRHOSIS = 4;  // high-probability-cirrhosis
+}
+
+message ApriFibrosisGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string apri_fibrosis_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(7,2) — numeric(7,2)
+  ApriFibrosisGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

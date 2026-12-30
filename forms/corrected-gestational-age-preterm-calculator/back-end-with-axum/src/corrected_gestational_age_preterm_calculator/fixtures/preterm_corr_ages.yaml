@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0dd2ff19-5824-594e-a6dd-305399a209b8"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "neonatal-follow-up"
+  chronologicalAgeWeeks: 20
+  gestationAtBirthWeeks: 39
+  clinicalNotes: "Term infant."
+  patientId: "55473f86-913a-5a01-b346-5cb756acfe05"
+  clinicianId: null

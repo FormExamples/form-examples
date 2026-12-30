@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "7408a6e7-defc-5b48-8bec-b266a95b6b57"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "acute-oncology"
+  burdenOfIllness: "no-or-mild"
+  noHypotension: "yes"
+  noCopd: "yes"
+  solidTumourOrNoFungal: "yes"
+  noDehydrationIv: "yes"
+  outpatientStatus: "yes"
+  ageUnder60: "yes"
+  clinicalNotes: "MASCC 26."
+  patientId: "bf736ce8-1589-5b6e-be56-805ecaf54301"
+  clinicianId: null

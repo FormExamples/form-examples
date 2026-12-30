@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0d9a2ae3-46e1-5ac3-91f6-53652d236243"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "oncology"
+  targetAuc: 5.0
+  gfrMlMin: 80.0
+  clinicalNotes: "525 mg."
+  patientId: "b288624d-f2e6-5339-9b4b-0b62c687fdb5"
+  clinicianId: null

@@ -1,0 +1,189 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Preterm Infant Corrected Gestational Age Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "term-infant",
+      "description": "20w chronological, born 39w -> 20w (no adjustment).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "neonatal-follow-up"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-1001"
+        },
+        "preterm": {
+          "chronologicalAgeWeeks": 20,
+          "gestationAtBirthWeeks": 39
+        },
+        "note": {
+          "clinicalNotes": "Born at 39 weeks term."
+        }
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "term-no-adjustment-needed",
+        "recommendedAction": "Born at term (>= 37 weeks) — no gestational age correction required; use chronological age (20w).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PRET-CORR",
+            "instrument": "preterm-corrected-age",
+            "points": 20,
+            "band": "",
+            "category": "corrected-age",
+            "description": "Corrected age = 20 weeks (~4.6 months; chronological 20w minus 0w prematurity)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "late-preterm-34w",
+      "description": "20w chronological, born 34w -> 14w corrected (immunization flag).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "neonatal-follow-up"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-1001"
+        },
+        "preterm": {
+          "chronologicalAgeWeeks": 20,
+          "gestationAtBirthWeeks": 34
+        },
+        "note": {
+          "clinicalNotes": "Born at 39 weeks term."
+        }
+      },
+      "expected": {
+        "score": 14,
+        "riskBand": "moderate-late-preterm-adjust-to-1y",
+        "recommendedAction": "Born 32–36 weeks (corrected age 14w) — adjust growth charts and milestones until 12 months corrected age; keep vaccinations on chronological schedule.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PRET-CORR",
+            "instrument": "preterm-corrected-age",
+            "points": 14,
+            "band": "",
+            "category": "corrected-age",
+            "description": "Corrected age = 14 weeks (~3.2 months; chronological 20w minus 6w prematurity)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PRET-VAX-001",
+            "category": "immunization-chronological-rule",
+            "priority": "medium",
+            "description": "Routine childhood immunizations MUST follow CHRONOLOGICAL age (not corrected age) per UK Green Book / CDC ACIP.",
+            "suggestedAction": "Schedule vaccinations by chronological date of birth while plotting growth and developmental milestones by corrected age up to 24 months (or 12 months if born 32–36w)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "very-preterm-28w",
+      "description": "20w chronological, born 28w -> 8w corrected (adjust to 2 years).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "neonatal-follow-up"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-1001"
+        },
+        "preterm": {
+          "chronologicalAgeWeeks": 20,
+          "gestationAtBirthWeeks": 28
+        },
+        "note": {
+          "clinicalNotes": "Born at 39 weeks term."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "very-or-extremely-preterm-adjust-to-2y",
+        "recommendedAction": "Born < 32 weeks (corrected age 8w) — adjust growth charts and developmental milestones until 24 months corrected age (RCPCH / AAP); keep vaccinations on chronological schedule.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PRET-CORR",
+            "instrument": "preterm-corrected-age",
+            "points": 8,
+            "band": "",
+            "category": "corrected-age",
+            "description": "Corrected age = 8 weeks (~1.8 months; chronological 20w minus 12w prematurity)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PRET-VAX-001",
+            "category": "immunization-chronological-rule",
+            "priority": "medium",
+            "description": "Routine childhood immunizations MUST follow CHRONOLOGICAL age (not corrected age) per UK Green Book / CDC ACIP.",
+            "suggestedAction": "Schedule vaccinations by chronological date of birth while plotting growth and developmental milestones by corrected age up to 24 months (or 12 months if born 32–36w)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank preterm inputs — withheld age calculation.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "neonatal-follow-up"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-1001"
+        },
+        "preterm": {
+          "chronologicalAgeWeeks": null,
+          "gestationAtBirthWeeks": null
+        },
+        "note": {
+          "clinicalNotes": "Born at 39 weeks term."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Chronological age since birth (weeks)",
+          "Gestational age at birth (completed weeks)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing preterm age input(s) (2): Chronological age since birth (weeks), Gestational age at birth (completed weeks).",
+            "suggestedAction": "Provide chronological age (weeks) and gestational age at birth (weeks)."
+          }
+        ]
+      }
+    }
+  ]
+}

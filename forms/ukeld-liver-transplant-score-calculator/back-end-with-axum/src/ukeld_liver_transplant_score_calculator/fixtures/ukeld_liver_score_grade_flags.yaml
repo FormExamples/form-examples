@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f2aa5c23-033e-513b-9a5d-595c41e8ae35"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "transplant-listing-threshold"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ukeldLiverScoreGradeId: "be55a136-d85a-51dc-ab0e-5b6e0dcb79f3"

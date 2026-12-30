@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a311bc90-5a6c-5b7a-95e2-e180d53d2aab"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "severe-hypertension-emergency"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  hbpmAverageGradeId: "c327fe29-f09b-5232-ad76-76202dcac638"

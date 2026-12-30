@@ -1,0 +1,189 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Carboplatin Calvert Formula AUC Dosing Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "standard-auc5-gfr80",
+      "description": "AUC 5, GFR 80 -> 525 mg standard Calvert dose.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm S. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ONC-1201"
+        },
+        "chemo": {
+          "targetAuc": 5,
+          "gfrMlMin": 80
+        },
+        "note": {
+          "clinicalNotes": "Carboplatin AUC 5 Cycle 1; measured Cr-51 EDTA GFR 80 mL/min."
+        }
+      },
+      "expected": {
+        "score": 525,
+        "riskBand": "standard-calvert-dose",
+        "recommendedAction": "Standard Calvert carboplatin dose = 525 mg — verify FBC (ANC/platelets), independent SACT double-check, and antiemetic protocol.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CALV-DOSE",
+            "instrument": "calvert-carboplatin",
+            "points": 525,
+            "band": "",
+            "category": "chemotherapy-dosing",
+            "description": "Calvert carboplatin dose = 525 mg (AUC 5 × (effective GFR 80 + 25); raw GFR 80 mL/min; FDA 125 cap applied: no)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "capped-auc6-gfr150",
+      "description": "AUC 6, GFR 150 -> capped at 125 mL/min = 900 mg (FDA cap flag).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm S. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ONC-1201"
+        },
+        "chemo": {
+          "targetAuc": 6,
+          "gfrMlMin": 150
+        },
+        "note": {
+          "clinicalNotes": "Carboplatin AUC 5 Cycle 1; measured Cr-51 EDTA GFR 80 mL/min."
+        }
+      },
+      "expected": {
+        "score": 900,
+        "riskBand": "capped-at-gfr-125-limit",
+        "recommendedAction": "FDA/GOG 125 mL/min GFR cap applied: prescribe 900 mg after independent SACT oncology pharmacist verification.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CALV-DOSE",
+            "instrument": "calvert-carboplatin",
+            "points": 900,
+            "band": "",
+            "category": "chemotherapy-dosing",
+            "description": "Calvert carboplatin dose = 900 mg (AUC 6 × (effective GFR 125 + 25); raw GFR 150 mL/min; FDA 125 cap applied: YES)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CALV-CAP-001",
+            "category": "fda-gfr-125-cap-applied",
+            "priority": "high",
+            "description": "Entered GFR (150 mL/min) exceeds 125 mL/min — mandatory FDA/GOG GFR ceiling of 125 mL/min applied to prevent life-threatening myelosuppression.",
+            "suggestedAction": "Confirm max Calvert dose (e.g. AUC 5 <= 750 mg, AUC 6 <= 900 mg) with oncology pharmacist."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-renal-gfr15",
+      "description": "AUC 5, GFR 15 -> 200 mg with severe renal SACT hold flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm S. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ONC-1201"
+        },
+        "chemo": {
+          "targetAuc": 5,
+          "gfrMlMin": 15
+        },
+        "note": {
+          "clinicalNotes": "Carboplatin AUC 5 Cycle 1; measured Cr-51 EDTA GFR 80 mL/min."
+        }
+      },
+      "expected": {
+        "score": 200,
+        "riskBand": "severe-renal-hold-review",
+        "recommendedAction": "GFR < 20 mL/min (calculated 200 mg) — HOLD carboplatin pending consultant oncologist & oncology pharmacist review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CALV-DOSE",
+            "instrument": "calvert-carboplatin",
+            "points": 200,
+            "band": "",
+            "category": "chemotherapy-dosing",
+            "description": "Calvert carboplatin dose = 200 mg (AUC 5 × (effective GFR 15 + 25); raw GFR 15 mL/min; FDA 125 cap applied: no)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CALV-REN-001",
+            "category": "severe-renal-sact-hold",
+            "priority": "high",
+            "description": "Very low GFR (15 < 20 mL/min) — carboplatin is generally contraindicated or requires specialist nuclear-medicine EDTA/Cr-51 GFR and consultant review.",
+            "suggestedAction": "Hold SACT and escalate immediately to consultant medical oncologist."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank Calvert inputs — withheld dose.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm S. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ONC-1201"
+        },
+        "chemo": {
+          "targetAuc": null,
+          "gfrMlMin": null
+        },
+        "note": {
+          "clinicalNotes": "Carboplatin AUC 5 Cycle 1; measured Cr-51 EDTA GFR 80 mL/min."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Target AUC (mg·min/mL; typically 2–7)",
+          "Measured or estimated GFR (mL/min)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Calvert input(s) (2): Target AUC (mg·min/mL; typically 2–7), Measured or estimated GFR (mL/min).",
+            "suggestedAction": "Provide target AUC and measured/estimated GFR (mL/min)."
+          }
+        ]
+      }
+    }
+  ]
+}

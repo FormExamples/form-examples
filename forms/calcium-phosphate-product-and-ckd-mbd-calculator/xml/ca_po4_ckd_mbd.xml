@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ca_po4_ckd_mbd SYSTEM "ca_po4_ckd_mbd.dtd">
+<ca_po4_ckd_mbd xmlns="https://formexamples.github.io/calcium-phosphate-product-and-ckd-mbd-calculator/xml">
+<id>37278432-86b1-5e99-a79a-f38d7cdedf14</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>fd259b51-135e-5f5a-9bf6-097511dc79f3</patient_id>
+<clinician_id>bb39cbec-3658-53f2-9949-a7e0ae7e1d69</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>nephrology</care_setting>
+<corrected_calcium_mmol_l>0.0</corrected_calcium_mmol_l>
+<serum_phosphate_mmol_l>0.0</serum_phosphate_mmol_l>
+<clinical_notes>Example text.</clinical_notes>
+</ca_po4_ckd_mbd>
