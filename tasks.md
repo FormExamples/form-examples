@@ -365,7 +365,10 @@ still open stay in Phase 15 and are only named here.
 - [x] **A2** Build `bin/test-flag-priority` per
   [`spec/flag-priority/`](spec/flag-priority/index.md) and add it to CI.
 - [ ] **A6** List the forms named after a published instrument, and check each against
-  a published reference case.
+  a published reference case. Catalogue published in
+  [`docs/instruments.md`](docs/instruments.md) (46 forms with reuse/licensing notes;
+  remaining reference-case checks tracked there and in
+  [`docs/clinical-review.md`](docs/clinical-review.md)).
 
 ### S3 — Raise coverage
 
@@ -432,7 +435,10 @@ still open stay in Phase 15 and are only named here.
 - [ ] **A20** Maintainer: DNS, TLS and the custom domain for the public site.
 - [ ] Store `provisional` and the missing items with a saved grade: no column holds them,
   so a reader of the database sees only the flag.
-- [ ] Stop writing `deleted_at` into the generated XML samples.
+- [x] Stop writing `deleted_at` into the generated XML samples. Updated
+  `bin/xml-representations/generate-xml-representations.py` (omits `<deleted_at>`
+  from samples and emits `deleted_at?` in DTDs), regenerated all 383 forms, and
+  validated all 2,537 XML files with `xmllint --valid --noout` (`02d205fae1`).
 
 ## Phase 15 — Audit backlog (2026-12-10), priority order
 
@@ -525,20 +531,30 @@ works. P1-06 now tests both failure paths.
 
 ### P2 — kept from mistral-medium-3-5-high
 
-- [ ] Validate every emitted artefact with its real tool in CI: `xmllint`
+- [x] Validate every emitted artefact with its real tool in CI: `xmllint`
   over `xml/`, `protoc` over `protobuf/`, an OpenAPI 3.1 validator over
-  `openapi/` (its 2.56, 2.58, 2.59; FHIR is already validated).
-- [ ] Foreign keys: list `*_id` columns with no `REFERENCES` across
-  `forms/*/sql/` and decide per form (its 2.60).
+  `openapi/` (its 2.56, 2.58, 2.59; FHIR is already validated). Verified active
+  in `.github/workflows/ci.yml` (`xmllint --valid --noout`, `protoc`,
+  `openapi-spec-validator`) and locally across all 2,537 XML and 2,487 `.proto` files.
+- [x] Foreign keys: list `*_id` columns with no `REFERENCES` across
+  `forms/*/sql/` and decide per form (its 2.60). Audited all 383 schemas in
+  [`docs/audits/foreign-keys.md`](docs/audits/foreign-keys.md): zero unreferenced
+  relational UUID foreign keys remain (1 intentional polymorphic `signer_id`
+  column, 729 non-UUID code identifiers) (`b7b0ffa340`).
 - [ ] Property-based tests for scoring engines, starting with the forms whose
   mutation score is lowest in `etc/mutation-baseline.tsv` (its 2.15).
-- [ ] Remove the stray `migrate`, `package` and `sv` runtime dependencies
+- [x] Remove the stray `migrate`, `package` and `sv` runtime dependencies
   from the 37 `*-test-result` Svelte front ends (found 2026-12-10, not in either
-  audit).
-- [ ] A clinical glossary and an instrument catalogue with each instrument's
+  audit). Removed from all 362 affected Svelte front-ends and relocked
+  (`2e4cbfd631`).
+- [x] A clinical glossary and an instrument catalogue with each instrument's
   reuse terms (its 1.10, 1.22); the terms column feeds the per-form release
-  decision the gpt audit asks for.
-- [ ] Open Graph tags on formexamples.github.io (its 1.13).
+  decision the gpt audit asks for. Published [`docs/glossary.md`](docs/glossary.md)
+  and [`docs/instruments.md`](docs/instruments.md), linked from
+  [`docs/index.md`](docs/index.md) (`b7b0ffa340`).
+- [x] Open Graph tags on formexamples.github.io (its 1.13). Added Open Graph
+  and Twitter Card metadata in `formexamples.github.io/src/routes/+layout.svelte`
+  (`04348efd63`).
 
 ### Post-quantum cryptography follow-ups (2026-12-10)
 
@@ -566,8 +582,10 @@ works. P1-06 now tests both failure paths.
   green on 2026-12-20 via `gh run list` (scheduled runs `50267...` and `50469...`).
 - [x] Enforce `--locked` in the Rust shards so a missing lockfile update
   fails CI.
-- [ ] Not run locally on 2026-12-10 or 2026-12-17: `bin/generate-export-samples --check`,
-  `bin/verify-personas`.
+- [x] Not run locally on 2026-12-10 or 2026-12-17: `bin/generate-export-samples --check`,
+  `bin/verify-personas`. `bin/verify-personas` ran across all 292 eligible forms
+  on 2026-12-28 (plus every modified B10 batch), and `bin/generate-export-samples --check`
+  passed locally on 2026-12-30 (0 pending, 292 up to date, 91 skipped).
 
 ### Lily picker upgrades (2026-12-10)
 
@@ -581,10 +599,11 @@ works. P1-06 now tests both failure paths.
   0.4 → 0.6. The fleet's 383 Svelte front ends pin the same 0.7 / 0.4 through
   `bin/svelte-lily-picker-bar-0-7` and `bin/svelte-lily-theme-picker-0-4`, so
   move the site and the fleet together with a new rollout tool, not the site alone.
-- [ ] `bin/svelte-lily-theme-picker-0-4` reported "0 lock failures" but left the
+- [x] `bin/svelte-lily-theme-picker-0-4` reported "0 lock failures" but left the
   36 `*-test-result` lockfiles without the override (fixed by hand
   2026-12-10); its `--check` should also compare `pnpm-lock.yaml`'s
-  `overrides:`.
+  `overrides:`. Added `lock_overrides_match()` in `bin/svelte-lily-theme-picker-0-4`
+  and verified all 383 Svelte front-ends (`69c342b748`).
 
 Not taken: items already gated (its 2.1–2.14, 2.25, 2.30–2.44, 2.54–2.55),
 items without a defined outcome (press kit, bingo card, pitch deck, blog

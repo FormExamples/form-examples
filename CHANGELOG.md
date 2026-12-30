@@ -16,6 +16,29 @@ for them.
 
 ## [Unreleased]
 
+### Added
+
+- Publish [`docs/glossary.md`](docs/glossary.md),
+  [`docs/instruments.md`](docs/instruments.md) (46 published clinical
+  instruments with reference-case status and reuse/licensing notes), and
+  [`docs/audits/foreign-keys.md`](docs/audits/foreign-keys.md) (fleet-wide audit
+  of every `*_id` column across 383 SQL schemas), linked from
+  [`docs/index.md`](docs/index.md).
+- Add Open Graph (`og:*`) and Twitter Card (`twitter:*`) metadata tags to
+  `formexamples.github.io/src/routes/+layout.svelte`.
+- Check `pnpm-lock.yaml`'s `overrides:` block against `package.json` in
+  `bin/svelte-lily-theme-picker-0-4 --check`.
+
+### Changed
+
+- Omit `<deleted_at>` from generated XML sample files and emit optional
+  `deleted_at?` in generated DTDs via
+  `bin/xml-representations/generate-xml-representations.py`; regenerate all 383
+  forms (5,074 files) and validate all 2,537 XML files with `xmllint`.
+- Remove unused `migrate`, `package`, and `sv` runtime dependencies from all 362
+  affected Svelte front-end `package.json` files and update their
+  `pnpm-lock.yaml` lockfiles.
+
 ### Fixed
 
 - Complete the remaining four B10 single-answer audit candidates (48 of 48 done):
