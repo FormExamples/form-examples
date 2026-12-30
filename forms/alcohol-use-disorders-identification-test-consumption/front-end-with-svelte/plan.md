@@ -14,7 +14,7 @@ Complete. Greenfield SvelteKit front-end mirroring the gold
 - [x] Six wizard step components (three item steps use numeric `bind:group`
       radios) + live per-item point pills and running total
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green
 

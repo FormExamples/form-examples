@@ -15,7 +15,7 @@ engine from this form's `front-end-with-html/js/`.
 - [x] Six wizard step components (items rendered via `EpdsItemField`) with live
       symptom-score pills and a running total
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green
 

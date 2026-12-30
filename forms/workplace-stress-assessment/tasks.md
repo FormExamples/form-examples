@@ -10,7 +10,7 @@
 - [ ] Implement HSE indicator-tool scoring engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [ ] Implement occupational health dashboard with SVAR DataGrid
+- [ ] Implement occupational health dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

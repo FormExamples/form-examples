@@ -19,7 +19,7 @@ editor), with the progress engine ported from the HTML front-end
   add/remove observation-series editor, and the summary / progress step.
 - Sample data: 4 records with populated observation arrays spanning normal,
   alert-line-crossed, and action-line-crossed progress; engine-derived rows.
-- Routes under `src/routes/partograms/`: SVAR dashboard (`ssr = false`), wizard,
+- Routes under `src/routes/partograms/`: dashboard, wizard,
   report, and PDF endpoint. Welcome page + themed layout.
 - PDF report via `pdfmake`.
 

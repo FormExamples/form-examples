@@ -11,7 +11,7 @@
 - [ ] Implement composite grading engine (ASA + Mallampati + RCRI + STOP-BANG)
 - [ ] Implement flagged issues detection (difficult airway, cardiac risk, OSA, anticoagulation)
 - [x] Implement PDF report generation
-- [ ] Implement anaesthetist dashboard with SVAR DataGrid
+- [ ] Implement anaesthetist dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

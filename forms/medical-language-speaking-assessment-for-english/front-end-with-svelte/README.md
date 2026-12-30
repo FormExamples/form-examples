@@ -1,7 +1,7 @@
 # Medical Language Speaking Assessment for English — consolidated front-end (SvelteKit)
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily Design System. Vitest for
-unit tests; SVAR DataGrid for the dashboard.
+unit tests; Lily DataGrid for the dashboard.
 
 A single continuous wizard captures candidate details, two role-played patient
 scenarios, four linguistic criteria (0-6), and five clinical-communication

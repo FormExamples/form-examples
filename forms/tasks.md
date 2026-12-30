@@ -420,7 +420,7 @@ commit per form with `git commit --only forms/<slug>/`.
   shell, validation pattern, and accessibility commitments.
 - [x] **5.3  Link the Svelte contract** from top-level `AGENTS.md`,
   `index.md`, `spec.md`, `forms/AGENTS.md`, and the per-stack
-  `AGENTS/front-end-with-sveltekit-tailwind-svar.md`.
+  `forms/AGENTS-front-end-svelte.md`.
 - [x] **5.4  Pilot-refactor canonical Svelte form** (`6fd8a437`).
   `pre-operative-assessment-by-clinician/front-end-form-with-svelte/`:
   22 Lily-shape UI components added under `src/lib/components/ui/`

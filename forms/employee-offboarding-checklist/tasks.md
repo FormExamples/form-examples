@@ -10,7 +10,7 @@
 - [x] Implement completeness validation engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [ ] Implement HR dashboard with SVAR DataGrid
+- [ ] Implement HR dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for validation logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

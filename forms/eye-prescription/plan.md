@@ -99,7 +99,7 @@ medium / high), a human-readable description, and a suggested action
         form-specific content (so each is implementation-ready).
 11. [ ] Build SvelteKit front-end form (single-page 11-step wizard).
 12. [ ] Build HTML front-end form (static, Alpine.js).
-13. [ ] Build SvelteKit dashboard (SVAR DataGrid).
+13. [ ] Build SvelteKit dashboard (Lily DataGrid).
 14. [ ] Build HTML dashboard (static review table).
 15. [ ] Build Rust full-stack with axum / axa JSON API.
 16. [ ] Unit-test classification engine (Vitest).

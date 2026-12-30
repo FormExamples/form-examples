@@ -19,7 +19,7 @@ GRACE engine from the HTML front-end.
       running GRACE total
 - [x] Welcome page, wizard, report, and PDF endpoint routes under
       `/grace-scores-for-acute-coronary-syndrome/`
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows spanning the
+- [x] Lily DataGrid dashboard, engine-derived rows spanning the
       low / intermediate / high mortality bands
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green

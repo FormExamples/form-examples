@@ -31,7 +31,7 @@
 ## Front-end dashboard
 
 - [ ] HTML review table with sample data
-- [ ] SvelteKit SVAR DataGrid dashboard
+- [ ] SvelteKit Lily DataGrid dashboard
 
 ## Full-stack backend
 

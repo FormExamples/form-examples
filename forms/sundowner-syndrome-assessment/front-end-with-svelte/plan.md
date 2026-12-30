@@ -11,7 +11,7 @@ engine, steps, and content ported from `../front-end-with-html/`.
 - Id-keyed reactive store in `src/lib/stores/assessment.svelte.ts`.
 - RESTful routes: `/`, `/sundowner-syndrome-assessments`,
   `/sundowner-syndrome-assessments/[id]`, `[id]/report`, `[id]/report/pdf`.
-- SVAR DataGrid dashboard with engine-derived sample rows.
+- Lily DataGrid dashboard with engine-derived sample rows.
 - 45 Lily themes + ThemeSelect.
 
 ## Future work

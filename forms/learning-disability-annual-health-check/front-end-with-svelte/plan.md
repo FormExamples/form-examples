@@ -30,7 +30,7 @@ porting the engine from `front-end-with-html/js/{types,rules,grader,flags}.js`.
   managed STOMP, STOMP flag, and dysphagia / no-HAP; engine-derived rows.
 - Ten step components (`StepNName.svelte`), the conditional STOMP block in
   Step 6, and a live completeness + Health Action Plan readout in Step 10.
-- Routes under `src/routes/learning-disability-annual-health-checks/`: SVAR
+- Routes under `src/routes/learning-disability-annual-health-checks/`: Lily
   dashboard (`ssr = false`), `[id]` wizard, report, and PDF endpoint. Welcome
   page + themed layout.
 - `report/pdf-builder.ts` — `pdfmake` document (completeness + Health Action

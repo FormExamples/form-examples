@@ -71,7 +71,7 @@ Safety / operational flags fire independently and surface as
        `bin/back-end-with-axum/generate-back-end-with-axum-setup.py`.
 9. [ ] Build SvelteKit practitioner form (single-page wizard).
 10. [ ] Build static HTML practitioner form (Alpine.js).
-11. [ ] Build SvelteKit dashboard (SVAR DataGrid).
+11. [ ] Build SvelteKit dashboard (Lily DataGrid).
 12. [ ] Build static HTML dashboard (sortable table).
 13. [ ] Build Rust full-stack with axum / axa JSON API.
 14. [ ] Unit-test composite grader (Vitest).

@@ -11,7 +11,7 @@
 - [ ] Implement FHIR R5 IPS bundle export endpoint
 - [ ] Implement flagged issues detection (incl. terminology binding)
 - [x] Implement PDF report generation
-- [ ] Implement cross-border care dashboard with SVAR DataGrid
+- [ ] Implement cross-border care dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for validation logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

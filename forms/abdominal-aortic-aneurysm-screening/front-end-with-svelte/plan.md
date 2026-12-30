@@ -14,7 +14,7 @@ Complete. Greenfield SvelteKit consolidation, mirroring the completed
       (`abdominal-aortic-aneurysm-screening.front-end-with-svelte.<id>.v1`)
 - [x] Six wizard step components + live classification readout
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows (5 samples
+- [x] Lily DataGrid dashboard, engine-derived rows (5 samples
       spanning normal / small / medium+growth / large-symptomatic / non-visualized)
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` (0/0) / `pnpm build` / `vitest run` green

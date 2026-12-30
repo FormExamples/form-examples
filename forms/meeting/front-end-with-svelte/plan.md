@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. The gold consolidated `front-end-with-svelte/` is built: id-keyed
-store, validation engine + Vitest tests, ten step components, SVAR dashboard,
+store, validation engine + Vitest tests, ten step components, dashboard,
 wizard, report view, and PDF endpoint. `pnpm check`, `pnpm build`, and
 `vitest run` are all green; the Lily palette grep is empty.
 

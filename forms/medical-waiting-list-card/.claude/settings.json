@@ -151,7 +151,6 @@
       "WebFetch(domain:github.com)",
       "WebFetch(domain:gitlab.com)",
       "WebFetch(domain:raw.githubusercontent.com)",
-      "WebFetch(domain:svar.dev)",
       "WebFetch(domain:www.npmjs.com)"
     ]
   }

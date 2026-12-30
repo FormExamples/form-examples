@@ -10,7 +10,7 @@
 - [ ] Implement Manchester/Bethesda/Tyrer-Cuzick grading engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [ ] Implement genetics clinic dashboard with SVAR DataGrid
+- [ ] Implement genetics clinic dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

@@ -14,7 +14,7 @@ Complete. Greenfield SvelteKit consolidation, mirroring the completed
 - [x] Eight wizard step components + live 10-year risk / heart age
 - [x] Welcome page, wizard, report (with weighted-contribution audit), and PDF
       endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] Representative-model disclaimer surfaced on the welcome page and report
 - [x] `pnpm check` / `pnpm build` / `vitest run` green

@@ -2,7 +2,7 @@
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests.
 
-Single-page offboarding checklist wizard plus an SVAR DataGrid HR dashboard, on
+Single-page offboarding checklist wizard plus a Lily DataGrid HR dashboard, on
 RESTful routes `/employee-offboarding-checklists/` (list) and
 `/employee-offboarding-checklists/[id]` (form). The shared Offboarding
 Completeness Validation engine returns a Complete / Partial / Incomplete outcome

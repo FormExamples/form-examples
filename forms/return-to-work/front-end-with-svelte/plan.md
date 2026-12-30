@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. Single consolidated `front-end-with-svelte/` built from the gold
-template: 12-step wizard, SVAR dashboard, report, and PDF endpoint.
+template: 12-step wizard, dashboard, report, and PDF endpoint.
 
 - Engine in `src/lib/engine/` (`rtw-grader.ts`, `restriction-rules.ts`,
   `flagged-issues.ts`, `types.ts`, `utils.ts`) with Vitest coverage.

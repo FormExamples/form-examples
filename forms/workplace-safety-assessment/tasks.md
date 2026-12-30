@@ -10,7 +10,7 @@
 - [ ] Implement HSE audit scoring engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [ ] Implement safety officer dashboard with SVAR DataGrid
+- [ ] Implement safety officer dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

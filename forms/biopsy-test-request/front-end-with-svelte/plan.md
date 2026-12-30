@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. Single consolidated `front-end-with-svelte/`: welcome page, themed
-layout (45 Lily themes), eight-section wizard, SVAR DataGrid vetting dashboard,
+layout (45 Lily themes), eight-section wizard, Lily DataGrid vetting dashboard,
 id-based report + server-rendered PDF, and a pure four-axis grading engine ported
 from the HTML reference engine with Vitest coverage.
 
@@ -22,6 +22,6 @@ from the HTML reference engine with Vitest coverage.
 ```sh
 pnpm install --prefer-offline
 pnpm run check     # 0 errors, 0 warnings
-pnpm run build     # succeeds (SVAR SSR-safe via ssr = false)
+pnpm run build     # succeeds
 pnpm exec vitest run
 ```

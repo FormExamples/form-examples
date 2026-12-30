@@ -9,7 +9,7 @@ Implemented. Consolidated gold-standard `front-end-with-svelte/`:
 - Class-based reactive store `src/lib/stores/assessment.svelte.ts` (id-keyed,
   localStorage-persisted, in-place `deepAssign`).
 - RESTful routes under `src/routes/provider-transfer-requests/`: dashboard
-  (SVAR DataGrid, `ssr = false`), wizard `[id]`, report, and PDF endpoint.
+  (Lily DataGrid, `ssr = false`), wizard `[id]`, report, and PDF endpoint.
 - Welcome page and themed layout (45 Lily themes + ThemeSelect).
 
 ## Future work

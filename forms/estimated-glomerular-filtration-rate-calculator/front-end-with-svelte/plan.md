@@ -16,7 +16,7 @@ Complete. Greenfield SvelteKit consolidation, mirroring the completed
       (`estimated-glomerular-filtration-rate-calculator.front-end-with-svelte.<id>.v1`)
 - [x] Four wizard step components + live eGFR readout
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows spanning
+- [x] Lily DataGrid dashboard, engine-derived rows spanning
       G1–G5
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green

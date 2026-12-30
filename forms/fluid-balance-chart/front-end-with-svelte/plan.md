@@ -3,7 +3,7 @@
 ## Goal
 
 A consolidated gold-standard `front-end-with-svelte/` for the Fluid Balance
-Chart: one continuous single-page wizard + a SVAR dashboard, Lily Design System
+Chart: one continuous single-page wizard + a dashboard, Lily Design System
 Svelte headless, a pure reconciliation engine, and a `pdfmake` report — with
 `pnpm run check`, `pnpm run build`, and `pnpm exec vitest run` all green.
 

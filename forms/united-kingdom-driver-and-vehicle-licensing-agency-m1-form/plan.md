@@ -6,7 +6,7 @@ SvelteKit patient front-end implemented. DVLA M1 confidential medical informatio
 
 Remaining work:
 
-- Build front-end-with-svelte (SVAR DataGrid)
+- Build front-end-with-svelte (Lily DataGrid)
 - Build back-end-with-axum Rust backend (axum + axa +
   Loco JSON API)
 - PDF report generation via SvelteKit server endpoint

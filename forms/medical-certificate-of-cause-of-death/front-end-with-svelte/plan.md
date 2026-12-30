@@ -28,7 +28,7 @@ front-end (`../front-end-with-html/js/{types,rules,grader,flags}.js`).
       refer-to-coroner, with engine-derived dashboard rows.
 - [x] Step components: `Step1Certification`, `Step2Deceased`, `Step3Death`,
       `Step4PartI`, `Step5PartII`, `Step6Referral` (live validity status).
-- [x] Routes: welcome, layout, dashboard (SVAR + `ssr = false`), `[id]` wizard,
+- [x] Routes: welcome, layout, dashboard, `[id]` wizard,
       `[id]/report`, `[id]/report/pdf` server endpoint.
 - [x] `report/pdf-builder.ts` — `pdfmake` document (validity report, not score).
 - [x] `pnpm check` / `pnpm build` / `vitest run` all green.

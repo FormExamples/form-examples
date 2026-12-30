@@ -49,7 +49,7 @@
       11-step wizard, typed engine, browser + Vitest tests passing.
 - [x] `front-end-with-html/` — single-page 11-step wizard, vanilla JS
       with browser smoke test passing (all flags + complexity verified).
-- [x] `front-end-with-svelte/` — SVAR DataGrid review.
+- [x] `front-end-with-svelte/` — Lily DataGrid review.
 - [x] `front-end-with-html/` — sortable / filterable review
       table with sample data, browser smoke test passing.
 

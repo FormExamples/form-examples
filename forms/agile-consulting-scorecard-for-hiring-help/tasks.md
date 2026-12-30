@@ -48,7 +48,7 @@
 
 ## Front-end (SvelteKit dashboard)
 
-- [x] SVAR DataGrid (Willow theme) with 11 columns and dropdown filters
+- [x] Lily DataGrid with 11 columns and dropdown filters
       (band / sector / size) + free-text search
 - [x] Same-origin SvelteKit endpoints
       (`/api/dashboard/scorecards`, `/api/scorecards/[id]`) so the

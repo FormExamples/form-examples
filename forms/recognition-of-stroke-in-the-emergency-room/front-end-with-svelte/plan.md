@@ -15,7 +15,7 @@ greenfield Svelte recipe) and the gold `cardiology-assessment` front-end.
       (`recognition-of-stroke-in-the-emergency-room.front-end-with-svelte.<id>.v1`)
 - [x] Six wizard step components + live per-criterion signed point pills
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green
 

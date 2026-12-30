@@ -2,7 +2,7 @@
 
 ## Current status
 
-Implemented. Consolidated gold front-end with a single-page wizard, SVAR
+Implemented. Consolidated gold front-end with a single-page wizard, Lily
 clinician dashboard, completeness validation engine, report view, and PDF
 export.
 

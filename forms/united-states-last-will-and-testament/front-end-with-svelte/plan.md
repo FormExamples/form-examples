@@ -21,7 +21,7 @@ ported from this form's HTML front-end
 - [x] `config/steps.ts` (6 steps), `config/themes.ts`.
 - [x] `data/sample-reports.ts`: one sample per persona, with engine-derived rows.
 - [x] Step components `Step1Testator` to `Step6SelfProving` (live validity status).
-- [x] Routes: welcome, layout, dashboard (SVAR, `ssr = false`), `[id]` wizard,
+- [x] Routes: welcome, layout, dashboard, `[id]` wizard,
       `[id]/report`, `[id]/report/pdf` server endpoint.
 - [x] `report/pdf-builder.ts`: `pdfmake` document (validity report, not a score).
 - [x] `pnpm run check`, `pnpm exec vitest run`, `pnpm run lint` and

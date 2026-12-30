@@ -91,7 +91,7 @@ rule → `needs-correction`; otherwise `ready-to-register`.
 8. [ ] Build SvelteKit single-page wizard (front-end-with-svelte).
 9. [ ] Build static HTML wizard (front-end-with-html) with
        Alpine.js.
-10. [ ] Build SvelteKit + SVAR Grid review dashboard
+10. [ ] Build SvelteKit + Lily DataGrid review dashboard
         (front-end-with-svelte).
 11. [ ] Build HTML review table (front-end-with-html).
 12. [ ] Run `cargo loco generate scaffold` via

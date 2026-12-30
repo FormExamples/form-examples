@@ -26,7 +26,7 @@ file only records changes scoped to the **Pre-operative Assessment** form.
 ### Changed
 - Rewrote `index.md` (correct "by Patient" title, scope/intended-users section,
   current directory structure) and corrected stale directory/architecture
-  references throughout `AGENTS.md` and docs (`./db`→`./sql`, old split/SVAR/
+  references throughout `AGENTS.md` and docs (`./db`→`./sql`, old split/old-grid/
   JSONB descriptions → current consolidated layout + relational schema).
 - Renamed the HTML front-end localStorage key to the canonical
   `pre-operative-assessment-by-patient.front-end-with-html.v1`.

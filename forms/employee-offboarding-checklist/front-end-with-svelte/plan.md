@@ -3,7 +3,7 @@
 ## Current status
 
 Implemented. Consolidated `front-end-with-svelte/` with a single-page checklist
-wizard, an SVAR DataGrid HR dashboard, an id-based completeness report, and a
+wizard, a Lily DataGrid HR dashboard, an id-based completeness report, and a
 PDF endpoint.
 
 ## Structure

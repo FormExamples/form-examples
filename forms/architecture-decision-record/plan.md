@@ -40,7 +40,7 @@ to commit.
 6. [ ] Front-end form (HTML + Alpine.js)
 7. [ ] Front-end form (SvelteKit + Svelte 5 + Tailwind 4)
 8. [ ] Front-end dashboard (HTML, decision register table)
-9. [ ] Front-end dashboard (SvelteKit + SVAR DataGrid)
+9. [ ] Front-end dashboard (SvelteKit + Lily DataGrid)
 10. [ ] Full-stack (Rust + Loco JSON API)
 11. [ ] `bin/test-form architecture-decision-record` passes
 

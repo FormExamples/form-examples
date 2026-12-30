@@ -1,7 +1,7 @@
 # SOFA SvelteKit front-end — plan and status
 
 Consolidated `front-end-with-svelte/` for the Sequential Organ Failure
-Assessment (SOFA) score: a single-page wizard, a SVAR clinician dashboard, and a
+Assessment (SOFA) score: a single-page wizard, a clinician dashboard, and a
 shared pure scoring engine.
 
 ## Status: complete
@@ -17,7 +17,7 @@ shared pure scoring engine.
 - [x] Nine wizard step components (context, baseline, respiration, coagulation,
       liver, cardiovascular, CNS, renal, summary), each showing the live
       per-system sub-score.
-- [x] RESTful routes under `sequential-organ-failure-assessments/`: SVAR
+- [x] RESTful routes under `sequential-organ-failure-assessments/`: Lily
       dashboard (`ssr = false`), `[id]` wizard, `[id]/report`, and the
       `[id]/report/pdf` server endpoint.
 - [x] Welcome page and themed layout (Lily light default; swappable themes).

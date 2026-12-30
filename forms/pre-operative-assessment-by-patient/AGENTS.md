@@ -97,7 +97,7 @@ Dashboard application:
 - SvelteKit with TypeScript
 - Svelte 5 runes ($state, $derived, $props)
 - Tailwind CSS 4 styling
-- Lily DataGrid (@svar-ui/svelte-grid) for patient list
+- Lily DataGrid (@lilydesignsystem/svelte-data-grid) for patient list
 - Column sorting (click headers, Ctrl+click for multi-sort)
 - Text search across NHS number, patient name, procedure
 - Dropdown filters for ASA grade, allergy flag, adverse incident flag

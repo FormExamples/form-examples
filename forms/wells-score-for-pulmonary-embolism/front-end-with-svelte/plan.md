@@ -3,7 +3,7 @@
 ## Status: built
 
 Greenfield SvelteKit front-end for the Wells Score for PE, mirroring the
-consolidated gold-standard pattern (form wizard + SVAR dashboard + PDF report)
+consolidated gold-standard pattern (form wizard + dashboard + PDF report)
 and its sibling `wells-score-for-deep-vein-thrombosis/front-end-with-svelte/`.
 
 ## Done

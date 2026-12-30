@@ -5,7 +5,7 @@
 - [x] Implement prescription form frontend with SvelteKit/Tailwind
 - [x] Implement priority classification scoring engine
 - [x] Implement flagged issues detection
-- [x] Implement clinician dashboard with SvelteKit/SVAR DataGrid
+- [x] Implement clinician dashboard with SvelteKit/Lily DataGrid
 - [x] Create PostgreSQL schema migrations
 - [x] Generate XML representations and DTDs
 - [x] Generate FHIR R5 JSON resources

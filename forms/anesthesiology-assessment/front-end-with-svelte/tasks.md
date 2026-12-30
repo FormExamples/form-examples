@@ -5,7 +5,7 @@
 - [x] Scoring engine (ASA, Mallampati, RCRI, STOP-BANG) + composite grader
 - [x] Vitest engine tests
 - [x] Ten-step wizard + id-keyed store + localStorage persistence
-- [x] SVAR anaesthetist dashboard (engine-derived rows)
+- [x] anaesthetist dashboard (engine-derived rows)
 - [x] Report view + PDF endpoint
 - [x] Lily token migration (no hardcoded palette colours)
 

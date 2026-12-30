@@ -6,7 +6,7 @@
 - [x] Implement CMAI + NPI scoring engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [x] Implement clinician dashboard with SVAR DataGrid
+- [x] Implement clinician dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create project documentation (index.md, AGENTS.md, plan.md, tasks.md)
 - [x] Create SQL migrations (16 files)

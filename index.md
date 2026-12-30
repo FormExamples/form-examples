@@ -86,7 +86,6 @@ Update the spec before changing code. See `spec.md` §10 for the workflow.
 ├── AGENTS.md                       # Cross-cutting agent instructions
 ├── AGENTS/                         # Per-stack agent documentation
 │   ├── fhir-r5.md
-│   ├── front-end-with-sveltekit-tailwind-svar.md
 │   ├── back-end-with-axum.md
 │   ├── back-end-with-axum-setup.md
 │   ├── openapi.md
@@ -168,7 +167,6 @@ See the per-stack agent docs:
 
 - [Front-end with HTML / Lily Design System headless](forms/AGENTS-front-end-html.md)
 - [Front-end with SvelteKit / Lily Design System Svelte headless](forms/AGENTS-front-end-svelte.md)
-- [Front-end with SvelteKit / Tailwind / SVAR](AGENTS/front-end-with-sveltekit-tailwind-svar.md)
 - [Back-end with Rust / axum / Axum (JSON API)](AGENTS/back-end-with-axum.md)
 - [Back-end scaffold generator (setup script)](AGENTS/back-end-with-axum-setup.md)
 - [SQL migrations](AGENTS/sql.md)

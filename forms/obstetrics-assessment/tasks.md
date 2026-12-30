@@ -10,7 +10,7 @@
 - [ ] Implement NICE NG201 risk-stratification engine
 - [ ] Implement flagged issues detection (incl. perinatal mental health)
 - [x] Implement PDF report generation
-- [ ] Implement maternity team dashboard with SVAR DataGrid
+- [ ] Implement maternity team dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

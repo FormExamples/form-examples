@@ -2,7 +2,7 @@
 
 ## Current status
 
-Built. Single-page NG201 antenatal wizard, maternity-team SVAR dashboard,
+Built. Single-page NG201 antenatal wizard, maternity-team dashboard,
 graded report, and PDF export. Pure scoring engine with Vitest tests.
 
 ## Structure

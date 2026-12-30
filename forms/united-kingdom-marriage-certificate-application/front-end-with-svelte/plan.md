@@ -25,7 +25,7 @@ front-end (`../front-end-with-html/js/{types,rules,grader,flags}.js`).
       needs-evidence / ineligible, with engine-derived dashboard rows.
 - [x] Step components: `Step1Notice`, `Step2Ceremony`, `Step3PartyOne`,
       `Step4PartyTwo`, `Step5Relationship`, `Step6Certificate`.
-- [x] Routes: welcome, layout, dashboard (SVAR + `ssr = false`), `[id]` wizard,
+- [x] Routes: welcome, layout, dashboard, `[id]` wizard,
       `[id]/report`, `[id]/report/pdf` server endpoint.
 - [x] `report/pdf-builder.ts` — `pdfmake` document (validity report, not score).
 - [x] `pnpm check` / `pnpm build` / `vitest run` all green.

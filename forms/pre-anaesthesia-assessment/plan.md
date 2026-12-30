@@ -114,7 +114,7 @@ client-side and merely stored by the back-end).
   verify what the front-ends actually implement, then close the gaps in both,
   with round-trip tests (export → import → deep-equal).
 - **Dashboard upgrades**: filter by ASA grade / composite risk / urgency in
-  both dashboards (SVAR dropdown filters already exist in Svelte — verify),
+  both dashboards (dropdown filters already exist in Svelte — verify),
   add CSV/TSV export of the visible rows, add a side-by-side view linking a
   clinician assessment to its patient self-report sibling when IDs match.
 - Acceptance: manual walkthrough of both front-ends per the Phase 5 tutorial;

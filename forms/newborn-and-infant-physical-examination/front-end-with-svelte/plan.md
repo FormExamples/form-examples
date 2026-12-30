@@ -24,7 +24,7 @@ and porting the NIPE classification engine from the HTML front-end.
   testes, systematic, summary) with live per-component and overall readouts;
   the testes step collapses when sex is not male.
 - RESTful routes under `src/routes/newborn-and-infant-physical-examinations/`:
-  SVAR dashboard (`ssr = false`), `[id]` wizard, `[id]/report`,
+  dashboard, `[id]` wizard, `[id]/report`,
   `[id]/report/pdf`; plus welcome page and themed layout.
 - `sample-reports.ts` — four sample records spanning satisfactory / refer /
   incomplete, with engine-derived dashboard rows.

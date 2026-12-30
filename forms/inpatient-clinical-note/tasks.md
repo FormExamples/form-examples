@@ -18,7 +18,7 @@ Task tracking. See [`plan.md`](plan.md) for the phased roadmap.
 - Built the HTML front-end: 12-step wizard, dashboard, and both engines in
   plain ES modules. Drove it end-to-end in a real browser.
 - Built the SvelteKit front-end: 12 step components, the report with both
-  gradings and the acuity rule trace, the SVAR dashboard, and the engines in
+  gradings and the acuity rule trace, the dashboard, and the engines in
   TypeScript with 29 Vitest cases.
 - Built the Loco crate: ten migrations, entities, models, and controllers, plus
   both engines in Rust with 16 tests. Whole crate green against Postgres.

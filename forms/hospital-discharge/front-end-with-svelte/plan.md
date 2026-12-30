@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. Consolidated `front-end-with-svelte/` built to the gold standard:
-single-page discharge-summary wizard, SVAR DataGrid dashboard, completeness
+single-page discharge-summary wizard, Lily DataGrid dashboard, completeness
 report, and server-rendered PDF.
 
 ## Implemented

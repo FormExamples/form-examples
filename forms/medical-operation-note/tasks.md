@@ -50,7 +50,7 @@
 - `front-end-with-svelte/` — SvelteKit op-note wizard with Lily
   Svelte components.
 - `front-end-with-html/` — review table.
-- `front-end-with-svelte/` — SVAR DataGrid review dashboard.
+- `front-end-with-svelte/` — Lily DataGrid review dashboard.
 
 ### Backend
 

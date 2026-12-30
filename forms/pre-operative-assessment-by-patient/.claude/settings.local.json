@@ -22,8 +22,6 @@
       "Bash(python3:*)",
       "mcp__svelte__svelte-autofixer",
       "Bash(cargo test:*)",
-      "WebFetch(domain:svar.dev)",
-      "WebFetch(domain:docs.svar.dev)",
       "WebFetch(domain:www.npmjs.com)",
       "Bash(bin/test-form pre-operative-assessment-by-patient *)"
     ]

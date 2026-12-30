@@ -5,7 +5,7 @@
 - [x] Implement patient form frontend with HTML/CSS/JS (10 steps)
 - [x] Implement patient form frontend with SvelteKit/Tailwind (10 steps)
 - [x] Implement clinician dashboard with HTML/CSS/JS
-- [x] Implement clinician dashboard with SvelteKit/SVAR DataGrid
+- [x] Implement clinician dashboard with SvelteKit/Lily DataGrid
 - [x] Implement QRISK3-based risk scoring engine
 - [x] Implement heart age calculation
 - [x] Implement 20 HHC risk rules

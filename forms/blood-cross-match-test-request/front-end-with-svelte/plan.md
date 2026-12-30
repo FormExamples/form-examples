@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. Consolidated gold-standard `front-end-with-svelte/`: seven-step
-clinician wizard, four-axis grading engine, vetting report + PDF, and an SVAR
+clinician wizard, four-axis grading engine, vetting report + PDF, and a Lily
 DataGrid vetting dashboard.
 
 ## Structure

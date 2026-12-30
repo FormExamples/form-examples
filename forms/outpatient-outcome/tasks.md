@@ -10,7 +10,7 @@
 - [x] Scaffold HTML patient form
 - [x] Scaffold HTML dashboard
 - [x] Build SvelteKit patient form (OOCG engine + 11 step components + 50 Vitest tests)
-- [x] Build SvelteKit dashboard (SVAR DataGrid + 20 sample rows + filters)
+- [x] Build SvelteKit dashboard (Lily DataGrid + 20 sample rows + filters)
 - [x] Build Rust full-stack crate (axum + Loco JSON API with stub controllers/views)
 - [x] Run `bin/test-form outpatient-outcome-report`
 - [ ] Add PROMIS official T-score calibration tables

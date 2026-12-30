@@ -26,7 +26,7 @@ completeness engine from the HTML front-end.
 - Twelve wizard step components (context, patient, diagnosis, clinic BP, home
   BP, medication, CV risk, bloods, urine ACR, lifestyle, complications,
   summary).
-- RESTful routes under `src/routes/hypertension-reviews/`: SVAR dashboard
+- RESTful routes under `src/routes/hypertension-reviews/`: dashboard
   (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`; plus welcome
   page and themed layout.
 - `sample-reports.ts` — four sample records spanning severe-uncontrolled,

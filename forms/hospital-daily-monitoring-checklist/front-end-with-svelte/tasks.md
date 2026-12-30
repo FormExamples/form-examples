@@ -27,7 +27,7 @@
       StepComponent, i (i)}` auto-wrapped step rendering, Lily
       Progress/StepList/ErrorSummary, localStorage-backed store
       (`assessment.svelte.ts`)
-- [x] `hospital-daily-monitoring-checklists/` dashboard (SVAR DataGrid) with
+- [x] `hospital-daily-monitoring-checklists/` dashboard (Lily DataGrid) with
       hospital and needs-attention filters, 4 sample inspection rounds
 - [x] `[id]/report/+page.svelte` — needs-attention tally banner, inspection
       details, needs-attention table, overall notes/action plan, full

@@ -11,5 +11,5 @@ the current living spec.
 | 2 | front-end-with-html (vanilla wizard) | complete |
 | 3 | front-end-with-svelte (SvelteKit wizard) | complete |
 | 4 | front-end-with-html (dashboard) | complete |
-| 5 | front-end-with-svelte (SVAR Grid dashboard) | complete |
+| 5 | front-end-with-svelte (Lily DataGrid dashboard) | complete |
 | 6 | back-end-with-axum | scaffold (path 2) — compiles, no live DB |

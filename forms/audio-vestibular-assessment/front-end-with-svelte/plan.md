@@ -9,7 +9,7 @@ source of truth.
 - Nine step components in `src/lib/components/steps/`.
 - Id-keyed reactive store (`src/lib/stores/assessment.svelte.ts`) with
   in-place `deepAssign` merge and localStorage persistence.
-- RESTful routes: `/audio-vestibular-assessments` (SVAR dashboard, `ssr = false`)
+- RESTful routes: `/audio-vestibular-assessments` (dashboard, `ssr = false`)
   and `/audio-vestibular-assessments/[id]` (wizard) + `[id]/report` + report PDF.
 - 45 Lily themes + `ThemeSelect`; welcome page; themed layout.
 - Lily token utilities only (no hardcoded palette).

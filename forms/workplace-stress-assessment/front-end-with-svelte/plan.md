@@ -11,7 +11,7 @@ Complete. Single consolidated `front-end-with-svelte/`:
   domains + comments), domain steps sharing `ui/LikertDomain.svelte`.
 - Id-keyed reactive store `src/lib/stores/assessment.svelte.ts` with in-place
   `deepAssign` merge and localStorage persistence.
-- RESTful routes under `src/routes/workplace-stress-assessments/`: SVAR
+- RESTful routes under `src/routes/workplace-stress-assessments/`: Lily
   dashboard (`ssr = false`), wizard, report, and PDF endpoint.
 - Lily token theming: `src/app.css`, 45 themes, `ThemeSelect`.
 

@@ -2,7 +2,7 @@
 
 ## Current status
 
-Built. Consolidated gold front-end with a single-page wizard, a SVAR DataGrid
+Built. Consolidated gold front-end with a single-page wizard, a Lily DataGrid
 vetting dashboard, an id-keyed reactive store, a pure four-axis grading engine,
 a vetting report, and a server-side PDF endpoint.
 

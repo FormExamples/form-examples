@@ -20,7 +20,7 @@ urgency-classification engine from `front-end-with-html/js/`.
       progress
 - [x] Welcome page, wizard, report, and PDF endpoint routes under
       `/general-practitioner-referral-letters`
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows, urgency and
+- [x] Lily DataGrid dashboard, engine-derived rows, urgency and
       status filters
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green

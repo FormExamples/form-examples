@@ -17,7 +17,7 @@ early-warning pattern) and the gold `cardiology-assessment` front-end.
       per-parameter subscore pills
 - [x] Welcome page, wizard, report, and PDF endpoint routes under
       `/paediatric-early-warning-scores/`
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green
 

@@ -3,7 +3,7 @@
 ## Current status
 
 Complete consolidated gold front-end. Single continuous ten-step donor
-questionnaire, clinician dashboard (SVAR DataGrid), eligibility report, and
+questionnaire, clinician dashboard (Lily DataGrid), eligibility report, and
 PDF endpoint, all driven by the shared pure scoring engine.
 
 ## Structure

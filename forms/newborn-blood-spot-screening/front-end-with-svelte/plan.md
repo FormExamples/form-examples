@@ -25,7 +25,7 @@ spot classification engine from the HTML front-end.
 - Seven wizard step components (sample-taker, baby, consent, sample event,
   quality, conditions, summary) with a live overall-outcome readout; the
   conditions step offers `carrier` for SCD only.
-- RESTful routes under `src/routes/newborn-blood-spot-screenings/`: SVAR
+- RESTful routes under `src/routes/newborn-blood-spot-screenings/`: Lily
   dashboard (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`;
   plus welcome page and themed layout.
 - `sample-reports.ts` — four sample records spanning all-not-suspected /

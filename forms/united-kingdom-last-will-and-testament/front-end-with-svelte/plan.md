@@ -13,6 +13,6 @@ this form's HTML front-end (`../front-end-with-html/js/{types,rules,grader,flags
       `will-grader.ts`, `flagged-issues.ts`, ported from the HTML front-end.
 - [x] Validity classification: precedence `formality-risk` > `incomplete` > `valid`.
 - [x] Flagged issues: 25 flags across formalities, completeness, and awareness.
-- [x] Six wizard steps, dashboard (SVAR DataGrid), report page, PDF endpoint.
+- [x] Six wizard steps, dashboard (Lily DataGrid), report page, PDF endpoint.
 - [x] Vitest: class precedence, witness rules, shares, personas oracle.
 - [x] ESLint + Prettier clean; `svelte-check` clean.

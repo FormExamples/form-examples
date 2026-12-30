@@ -26,7 +26,7 @@ front-end and porting the COPD-review grading engine from the HTML front-end.
   exacerbations, smoking, inhaler, vaccinations, rehab & oxygen,
   self-management, summary).
 - RESTful routes under `src/routes/chronic-obstructive-pulmonary-disease-reviews/`:
-  SVAR dashboard (`ssr = false`), `[id]` wizard, `[id]/report`,
+  dashboard, `[id]` wizard, `[id]/report`,
   `[id]/report/pdf`; plus welcome page and themed layout.
 - `sample-reports.ts` — four sample records spanning the GOLD grade range (1–4
   and ungraded), every ABE group (A / B / E and unassigned), and every

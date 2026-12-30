@@ -25,7 +25,7 @@ classification form). The engine is ported from this form's HTML front-end
 - [x] `data/sample-reports.ts` — 6 samples built from personas, with
       engine-derived dashboard rows.
 - [x] Step components `Step1Application` to `Step7FeeAndDeclaration`.
-- [x] Routes: welcome, layout, dashboard (SVAR + `ssr = false`), `[id]` wizard,
+- [x] Routes: welcome, layout, dashboard, `[id]` wizard,
       `[id]/report`, `[id]/report/pdf` server endpoint.
 - [x] `report/pdf-builder.ts` — `pdfmake` document.
 - [x] `pnpm check`, `pnpm build`, `vitest run`, `pnpm lint`, and

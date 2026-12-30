@@ -17,6 +17,6 @@ form's HTML front-end (`../front-end-with-html/js/{types,rules,grader,flags}.js`
 - [x] `config/steps.ts` (7 steps), `config/states.ts`, `config/themes.ts`.
 - [x] `data/sample-reports.ts`: one sample per persona with engine-derived rows.
 - [x] Step components `Step1Transaction` to `Step7AfterSale`.
-- [x] Routes: welcome, layout, dashboard (SVAR + `ssr = false`), `[id]` wizard,
+- [x] Routes: welcome, layout, dashboard, `[id]` wizard,
       `[id]/report`, `[id]/report/pdf`.
 - [x] `pnpm check` / `pnpm build` / `vitest run` / lint / format:check green.

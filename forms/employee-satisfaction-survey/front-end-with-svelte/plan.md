@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. The consolidated gold front-end is built: welcome page, ten-step
-survey wizard, HR dashboard (SVAR DataGrid), graded report, and PDF export.
+survey wizard, HR dashboard (Lily DataGrid), graded report, and PDF export.
 
 ## Implementation
 

@@ -11,7 +11,7 @@
 - [ ] Implement medication reconciliation checks
 - [x] Implement flagged issues detection
 - [ ] Implement PDF discharge summary generation
-- [ ] Implement ward / GP liaison dashboard with SVAR DataGrid
+- [ ] Implement ward / GP liaison dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for validation logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

@@ -11,7 +11,7 @@
 - [ ] Implement per-axis endocrine grading engine
 - [ ] Implement flagged issues detection (incl. endocrine emergencies)
 - [x] Implement PDF report generation
-- [ ] Implement endocrinology clinic dashboard with SVAR DataGrid
+- [ ] Implement endocrinology clinic dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

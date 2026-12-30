@@ -6,7 +6,7 @@
 - [x] Implement GI Symptom Severity Score scoring engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [x] Implement clinician dashboard with SVAR DataGrid
+- [x] Implement clinician dashboard with Lily DataGrid
 - [x] Implement Rust backend with engine types
 - [x] Add Vitest unit tests for grading logic
 - [x] Create project documentation (index.md, AGENTS.md, plan.md, tasks.md)

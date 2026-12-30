@@ -30,7 +30,7 @@ ahead of printing and posting to NHSBSA Bridge House.
 - [x] `front-end-with-html/` — single-page HTML wizard.
 - [x] `front-end-with-svelte/` — SvelteKit wizard scaffold.
 - [x] `front-end-with-html/` — static HTML review table.
-- [x] `front-end-with-svelte/` — SVAR DataGrid dashboard scaffold.
+- [x] `front-end-with-svelte/` — Lily DataGrid dashboard scaffold.
 
 ## Phase 4 — Full stack
 

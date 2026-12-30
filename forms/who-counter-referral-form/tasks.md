@@ -13,7 +13,7 @@
 - [ ] Implement counter-referral form frontend with HTML/CSS/JS (7 steps)
 - [ ] Implement counter-referral form frontend with SvelteKit/Tailwind (7 steps)
 - [x] Implement dashboard with HTML/CSS/JS
-- [ ] Implement dashboard with SvelteKit/SVAR DataGrid
+- [ ] Implement dashboard with SvelteKit/Lily DataGrid
 - [x] Implement completeness validation engine
 - [ ] Implement status flag detection
 - [x] Implement PDF report generation

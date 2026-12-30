@@ -20,7 +20,7 @@ sibling. `pnpm check` / `pnpm build` / `vitest run` all green.
 - [x] Step config (7 steps) and 7 step components (context, patient, S, O, A, P, summary).
 - [x] Sample records (`SOAP-2026-0001..4`) spanning complete / partial / incomplete
       + engine-derived dashboard rows.
-- [x] RESTful routes under `/soap-notes/`: dashboard (SVAR, `ssr = false`),
+- [x] RESTful routes under `/soap-notes/`: dashboard,
       `[id]` wizard, report, and `report/pdf` server endpoint.
 - [x] Welcome page + themed layout; Lily token utilities throughout (no hardcoded palette).
 - [x] `pdf-builder.ts` (completeness report, not a score).

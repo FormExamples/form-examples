@@ -26,7 +26,7 @@
     StepComponent, i (i)}` auto-wrapped step rendering, Lily
       Progress/StepList/ErrorSummary, localStorage-backed store
       (`indicators.svelte.ts`)
-- [x] `hospital-performance-indicator-reports/` dashboard (SVAR DataGrid)
+- [x] `hospital-performance-indicator-reports/` dashboard (Lily DataGrid)
       with hospital and completeness filters, 4 sample reporting periods
 - [x] `[id]/report/+page.svelte` — indicators-recorded tally banner,
       reporting-period details, recorded-by-perspective table, overall

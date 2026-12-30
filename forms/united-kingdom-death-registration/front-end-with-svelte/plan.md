@@ -23,7 +23,7 @@ SvelteKit front-end whose engine is ported from this form's HTML front-end
 - [x] `data/sample-reports.ts` — 7 samples taken from the personas spanning all four classes, with engine-derived dashboard rows.
 - [x] Step components: `Step1Deceased`, `Step2Medical`, `Step3Coroner`,
       `Step4Informant`, `Step5Registration`, `Step6Aftercare`.
-- [x] Routes: welcome, layout, dashboard (SVAR + `ssr = false`), `[id]` wizard,
+- [x] Routes: welcome, layout, dashboard, `[id]` wizard,
       `[id]/report`, `[id]/report/pdf` server endpoint.
 - [x] `report/pdf-builder.ts` — `pdfmake` document (readiness report, not score).
 - [x] `pnpm check` / `pnpm build` / `vitest run` all green.

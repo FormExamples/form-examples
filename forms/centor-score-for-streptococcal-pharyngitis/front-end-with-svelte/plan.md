@@ -19,7 +19,7 @@ gold-standard qSOFA front-end. `pnpm run check`, `pnpm run build`, and
   `centor-score-for-streptococcal-pharyngitis.front-end-with-svelte.<id>.v1`.
 - Eight-step wizard: Context, Identification, Tonsillar exudate, Cervical
   lymphadenopathy, Fever, Cough, Red-flag review, Summary.
-- SVAR DataGrid dashboard (`ssr = false`) with care-setting and risk-band
+- Lily DataGrid dashboard with care-setting and risk-band
   filters; columns for Centor total, McIsaac score, risk band, and airway red flag.
 - Report view + `pdfmake` PDF endpoint.
 - Full Lily token styling; `Form.svelte` carries `novalidate`.

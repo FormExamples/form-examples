@@ -6,6 +6,6 @@
 - [x] Vitest engine tests (`ips-grader.test.ts`)
 - [x] id-keyed reactive store with localStorage persistence
 - [x] Ten step components (single-page wizard)
-- [x] SVAR DataGrid clinician dashboard (`ssr = false`)
+- [x] Lily DataGrid clinician dashboard
 - [x] Report view + server-side PDF export
 - [x] Lily token migration (no hardcoded palette colours)

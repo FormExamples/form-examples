@@ -25,7 +25,7 @@ from the HTML front-end.
 - Nine wizard step components (context, patient, eligibility, consent, symptoms,
   adequacy, hpv, cytology, note) with a live result readout; the cytology step
   collapses when the primary hrHPV result is not positive.
-- RESTful routes under `src/routes/cervical-screenings/`: SVAR dashboard
+- RESTful routes under `src/routes/cervical-screenings/`: dashboard
   (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`; plus welcome
   page and themed layout.
 - `sample-reports.ts` — four sample records spanning HPV-negative, HPV-positive
