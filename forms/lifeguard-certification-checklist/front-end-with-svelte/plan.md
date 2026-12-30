@@ -4,7 +4,7 @@
 
 Consolidated gold `front-end-with-svelte/`: single-page ten-section wizard,
 pure competency-grading engine with Vitest tests, id-keyed reactive store with
-localStorage persistence, SVAR DataGrid dashboard, report view, and PDF export.
+localStorage persistence, Lily DataGrid dashboard, report view, and PDF export.
 
 ## Structure
 

@@ -21,7 +21,7 @@ from the HTML front-end.
   `createDefaultAssessment()`.
 - Eight wizard step components (assessor, patient, feature 1-4, observations,
   result) with live classification readout; conditional RASS input for CAM-ICU.
-- RESTful routes under `src/routes/confusion-assessment-methods/`: SVAR
+- RESTful routes under `src/routes/confusion-assessment-methods/`: Lily
   dashboard (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`;
   plus welcome page and themed layout.
 - `sample-reports.ts` — four sample records spanning present / absent /

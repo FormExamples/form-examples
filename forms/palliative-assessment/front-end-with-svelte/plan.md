@@ -9,7 +9,7 @@ Built. Consolidated gold-standard `front-end-with-svelte/`:
   (`esas-grader.test.ts`).
 - Nine step components in `src/lib/components/steps/`.
 - Id-keyed reactive store in `src/lib/stores/assessment.svelte.ts`.
-- RESTful routes: `/palliative-assessments/` (SVAR dashboard),
+- RESTful routes: `/palliative-assessments/` (dashboard),
   `/palliative-assessments/[id]` (wizard), `[id]/report`, and
   `[id]/report/pdf`, plus a welcome page and themed layout.
 - 45 Lily themes + ThemeSelect.

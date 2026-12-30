@@ -3,7 +3,7 @@
 ## Status: complete
 
 Greenfield SvelteKit front-end mirroring the gold-standard consolidated pattern
-(single wizard + SVAR dashboard, one shared engine).
+(single wizard + dashboard, one shared engine).
 
 ## Done
 

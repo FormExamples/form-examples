@@ -25,7 +25,7 @@ the breast-screening classification engine from the HTML front-end.
   reading, assessment, summary) with a live outcome readout; the assessment
   modalities and imaging classification appear once the assessment clinic is
   attended.
-- RESTful routes under `src/routes/breast-screenings/`: SVAR dashboard
+- RESTful routes under `src/routes/breast-screenings/`: dashboard
   (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`; plus welcome
   page and themed layout.
 - `sample-reports.ts` — four sample records spanning routine / assessment /

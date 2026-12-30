@@ -7,7 +7,7 @@ Scorecard indicator values (Kaplan & Norton) across 4 strategic
 perspectives — Finance (9), Process (28), Learning and Growth (8),
 Customer (5) — each as a numeric value with an optional note, tallies
 indicators reported per perspective, and renders a printable report
-(PDF via `pdfmake`) plus an administrator review dashboard (SVAR
+(PDF via `pdfmake`) plus an administrator review dashboard (Lily
 DataGrid).
 
 ## Build order
@@ -34,7 +34,7 @@ DataGrid).
    breakdown, and per-indicator values.
 7. PDF export via `pdfmake`.
 8. LocalStorage autosave + draft recovery, keyed by report id.
-9. Administrator review dashboard (SVAR DataGrid) with hospital and
+9. Administrator review dashboard (Lily DataGrid) with hospital and
    completeness filters.
 
 ## Status

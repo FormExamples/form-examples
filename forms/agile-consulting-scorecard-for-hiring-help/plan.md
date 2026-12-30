@@ -34,7 +34,7 @@ medium- and low-priority adapters and compliance work.
 3. **Single-page wizard.** ✅ Six-step SvelteKit wizard with
    `StepNavigation`, `ProgressBar`, `ChecklistItem`, and the
    canonical class-based reactive store (`assessment.svelte.ts`).
-4. **Dashboard.** ✅ SVAR DataGrid with band, sector, and size filters,
+4. **Dashboard.** ✅ Lily DataGrid with band, sector, and size filters,
    free-text search, per-row report drilldown, and same-origin
    `+server.ts` endpoints so it works standalone.
 5. **Tests.** ✅ 33 + 13 + 14 = 60 cases. Vitest covers the engine,

@@ -13,6 +13,6 @@
 
 ## Pending
 
-- [ ] Implement clinician dashboard with SVAR DataGrid
+- [ ] Implement clinician dashboard with Lily DataGrid
 - [x] Implement Rust backend with engine types
 - [ ] Clinical safety case documentation

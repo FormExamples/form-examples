@@ -27,7 +27,7 @@
 - [x] Build `front-end-with-html/` static single-page wizard.
 - [x] Build `front-end-with-html/` static review table.
 - [x] Build `front-end-with-svelte/` SvelteKit single-page wizard.
-- [x] Build `front-end-with-svelte/` SVAR DataGrid dashboard.
+- [x] Build `front-end-with-svelte/` Lily DataGrid dashboard.
 - [x] Build `back-end-with-axum-setup` scaffold script.
 - [x] Build `back-end-with-axum/` Rust crate.
 - [x] Author `typespec/` TypeSpec API definitions.

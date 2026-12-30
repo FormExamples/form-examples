@@ -35,7 +35,7 @@ classification engine from the HTML front-end
   note) with a live per-foot and overall risk readout.
 - RESTful routes under
   `src/routes/diabetes-podiatry-assessment/diabetes-podiatry-assessments/`:
-  SVAR dashboard (`ssr = false`), `[id]` wizard, `[id]/report`,
+  dashboard, `[id]` wizard, `[id]/report`,
   `[id]/report/pdf`; plus welcome page and themed layout.
 - `sample-reports.ts` — five sample records spanning low risk (annual
   review), moderate (one factor), high with combined factors (no history, 3

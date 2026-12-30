@@ -2,7 +2,7 @@
 
 ## Current status
 
-Complete. Gold consolidated front-end: single-page wizard + SVAR dashboard +
+Complete. Gold consolidated front-end: single-page wizard + dashboard +
 graded report + PDF, all served from RESTful `/endocrinology-assessments`
 routes. `pnpm check`, `pnpm build`, and `pnpm exec vitest run` pass.
 

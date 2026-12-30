@@ -26,7 +26,7 @@ front-end and porting the H&P completeness engine from the HTML front-end.
 - Eight wizard step components (encounter, patient, presenting complaint, past
   history and allergies, social history and systems review, vitals, examination
   and investigations, then impression and plan).
-- RESTful routes under `src/routes/history-and-physical-examinations/`: SVAR
+- RESTful routes under `src/routes/history-and-physical-examinations/`: Lily
   dashboard (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`;
   plus welcome page and themed layout.
 - `sample-reports.ts` — four sample records spanning complete / partial /

@@ -10,7 +10,7 @@ Complete. Consolidated gold-standard `front-end-with-svelte/`:
 - Ten step components in `src/lib/components/steps/` (steps 8 & 9 are
   living-donor only).
 - id-keyed reactive store in `src/lib/stores/assessment.svelte.ts`.
-- RESTful routes: `/organ-donation-assessments` (SVAR dashboard),
+- RESTful routes: `/organ-donation-assessments` (dashboard),
   `/organ-donation-assessments/[id]` (wizard),
   `/organ-donation-assessments/[id]/report` (+ `report/pdf`), welcome page, and
   a themed layout with the 45 Lily themes.

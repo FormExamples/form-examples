@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. Consolidated gold front-end: ten-section single-page wizard,
-SVAR DataGrid clinician dashboard, graded report, and server-side PDF.
+Lily DataGrid clinician dashboard, graded report, and server-side PDF.
 
 ## Architecture
 

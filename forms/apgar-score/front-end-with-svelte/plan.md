@@ -14,7 +14,7 @@ greenfield Svelte recipe.
 - [x] Four wizard step components, including the repeating-timepoint editor
       with live per-timepoint totals and bands
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green
 

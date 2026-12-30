@@ -74,5 +74,5 @@
 - Auto-numbering of ADR slugs
 - Supersession traversal (linking superseded ADRs visually)
 - Playwright e2e for the SvelteKit wizard happy path
-- Replace plain table with SVAR DataGrid in the dashboard
+- Replace plain table with Lily DataGrid in the dashboard
 - `[slug]` Markdown viewer route in the SvelteKit dashboard

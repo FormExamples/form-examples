@@ -15,7 +15,7 @@ completeness engine and repeating-row editors from the HTML front-end.
 - [x] Twelve wizard step components, including add/remove repeating-row editors
       for drugs, timed observations, and events; live completeness readout
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` (0/0) / `pnpm build` / `vitest run` green
 

@@ -14,7 +14,7 @@
 - [ ] Implement patient form frontend with SvelteKit/Tailwind (13 steps)
 - [ ] Implement conditional logic (seizure/epilepsy branching)
 - [x] Implement clinician dashboard with HTML/CSS/JS
-- [ ] Implement clinician dashboard with SvelteKit/SVAR DataGrid
+- [ ] Implement clinician dashboard with SvelteKit/Lily DataGrid
 - [x] Implement completeness validation engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation

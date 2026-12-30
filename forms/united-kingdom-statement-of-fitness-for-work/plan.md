@@ -72,7 +72,7 @@ The recommendation is the worst-severity match across the fired flags, with
        `bin/protobuf/generate-protobuf-representations.py`.
 7. [ ] Build SvelteKit form (single-page ten-step wizard).
 8. [ ] Build HTML form (static single-page Alpine.js).
-9. [ ] Build dashboard SvelteKit (SVAR DataGrid).
+9. [ ] Build dashboard SvelteKit (Lily DataGrid).
 10. [ ] Build dashboard HTML (review table).
 11. [ ] Build Rust full-stack with axum/Loco JSON API.
 12. [ ] Unit-test grader (Vitest).

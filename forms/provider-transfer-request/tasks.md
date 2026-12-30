@@ -10,7 +10,7 @@
 - [ ] Implement SBAR-aligned completeness validation engine
 - [x] Implement flagged issues detection
 - [ ] Implement PDF handover generation
-- [ ] Implement receiving clinician dashboard with SVAR DataGrid
+- [ ] Implement receiving clinician dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for validation logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

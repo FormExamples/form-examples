@@ -21,7 +21,7 @@ RESTful layout, mirroring `forms/corrected-calcium-calculator/front-end-with-sve
 - [x] Welcome page, `+layout.svelte` nav, RESTful routes under
       `anion-gap-calculators/` (dashboard `ssr = false`, `[id]` wizard, report,
       report/pdf endpoint).
-- [x] SVAR DataGrid dashboard with care-setting and classification filters and
+- [x] Lily DataGrid dashboard with care-setting and classification filters and
       engine-derived rows.
 - [x] Server-side `pdfmake` report.
 - [x] Four sample assessments spanning normal / low / high / very-high.

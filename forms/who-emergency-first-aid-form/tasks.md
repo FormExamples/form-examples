@@ -14,7 +14,7 @@
 - [ ] Implement first aid form frontend with SvelteKit/Tailwind (12 steps)
 - [ ] Implement CABCDE assessment/intervention paired UI
 - [x] Implement dashboard with HTML/CSS/JS
-- [ ] Implement dashboard with SvelteKit/SVAR DataGrid
+- [ ] Implement dashboard with SvelteKit/Lily DataGrid
 - [x] Implement completeness validation engine
 - [ ] Implement precaution flag detection
 - [x] Implement PDF report generation

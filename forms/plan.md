@@ -229,7 +229,7 @@ ARIA + keyboard behaviour). Conventions live in
   pattern, and accessibility commitments.
 - F5.3  **[done]** Link the contract from top-level `AGENTS.md`,
   `index.md`, `spec.md`, `forms/AGENTS.md`, and the per-stack
-  `AGENTS/front-end-with-sveltekit-tailwind-svar.md`.
+  `forms/AGENTS-front-end-svelte.md`.
 - F5.4  Pilot-refactor a canonical Svelte form (target:
   `pre-operative-assessment-by-clinician/front-end-form-with-svelte/`).
   Lock the resulting layout as the template the batch refactor mirrors.

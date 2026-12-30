@@ -11,7 +11,7 @@
 - [ ] Implement SNOT-22 scoring + red-flag rules
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [ ] Implement ENT clinic dashboard with SVAR DataGrid
+- [ ] Implement ENT clinic dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

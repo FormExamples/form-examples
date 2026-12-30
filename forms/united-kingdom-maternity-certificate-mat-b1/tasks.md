@@ -13,7 +13,7 @@
 - [ ] Implement certificate form frontend with HTML/CSS/JS (4 steps)
 - [ ] Implement certificate form frontend with SvelteKit/Tailwind (4 steps)
 - [x] Implement dashboard with HTML/CSS/JS
-- [ ] Implement dashboard with SvelteKit/SVAR DataGrid
+- [ ] Implement dashboard with SvelteKit/Lily DataGrid
 - [x] Implement completeness validation engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF certificate generation

@@ -26,7 +26,7 @@ front-end.
 - Nine wizard step components (context, identification, professionals, mental
   disorder, risk, least-restrictive, treatment, nearest relative,
   recommendation) with a live validation-status readout on the final step.
-- RESTful routes under `src/routes/mental-health-act-assessments/`: SVAR
+- RESTful routes under `src/routes/mental-health-act-assessments/`: Lily
   dashboard (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`;
   plus welcome (`/`) and root layout with the Lily theme switcher.
 - Four sample assessments (valid s2, incomplete s3, s136 emergency, and a

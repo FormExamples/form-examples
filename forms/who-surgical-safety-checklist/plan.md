@@ -50,7 +50,7 @@ Implementation roadmap for the WHO Surgical Safety Checklist form.
 
 ## Phase 7 — SvelteKit dashboard (`front-end-with-svelte`)
 
-- [ ] SVAR DataGrid review dashboard with status / specialty / flag filters.
+- [ ] Lily DataGrid review dashboard with status / specialty / flag filters.
 
 ## Phase 8 — Full-stack Rust (`back-end-with-axum`)
 

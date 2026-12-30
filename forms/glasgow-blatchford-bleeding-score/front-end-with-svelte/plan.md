@@ -18,7 +18,7 @@ Complete. Greenfield SvelteKit consolidation, mirroring the completed
 - [x] Six wizard step components + live per-parameter points and score readout
 - [x] Welcome page, wizard, report, and PDF endpoint routes under
       `/glasgow-blatchford-bleeding-scores/`
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green
 

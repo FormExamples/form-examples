@@ -2,7 +2,7 @@
 
 ## Current status
 
-Complete. Single-page wizard (10 steps), SVAR DataGrid dashboard, graded
+Complete. Single-page wizard (10 steps), Lily DataGrid dashboard, graded
 report, and server-rendered PDF are all implemented and verified
 (`pnpm check`, `pnpm build`, `pnpm exec vitest run` all green).
 

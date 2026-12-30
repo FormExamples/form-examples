@@ -22,7 +22,7 @@ neutropenia, deranged coagulation).
 
 ## Future enhancements
 
-- Build front-end-with-svelte with SVAR DataGrid
+- Build front-end-with-svelte with Lily DataGrid
 - Build back-end-with-axum Rust backend
 - Add input validation with Zod schemas
 - Add accessibility audit (axe-core)

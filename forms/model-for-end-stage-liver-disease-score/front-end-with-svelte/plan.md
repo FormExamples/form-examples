@@ -16,7 +16,7 @@ Complete. Greenfield SvelteKit consolidation, mirroring the completed
 - [x] Eight wizard step components with conditional sodium/albumin visibility and
       a live MELD readout
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows spanning every
+- [x] Lily DataGrid dashboard, engine-derived rows spanning every
       mortality band plus a dialysis case
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green

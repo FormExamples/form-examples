@@ -10,7 +10,7 @@ template:
 - id-keyed reactive store in `src/lib/stores/assessment.svelte.ts`
 - RESTful routes: welcome `/`, dashboard `/integumentary-assessments`,
   wizard `/integumentary-assessments/[id]`, report `+ /report` and `/report/pdf`
-- SVAR DataGrid dashboard with engine-derived rows
+- Lily DataGrid dashboard with engine-derived rows
 - 45 Lily themes + ThemeSelect; Lily token utilities only (no raw palette)
 
 ## Future work

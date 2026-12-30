@@ -10,7 +10,7 @@
 - [ ] Implement first-aid pass/fail scoring engine with critical-skill rules
 - [x] Implement flagged issues detection
 - [x] Implement PDF certificate generation
-- [ ] Implement training coordinator dashboard with SVAR DataGrid
+- [ ] Implement training coordinator dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

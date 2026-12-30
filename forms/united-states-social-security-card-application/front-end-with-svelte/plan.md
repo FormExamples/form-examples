@@ -8,5 +8,5 @@ Status: built. The engine is ported from the HTML front-end and replays
 - [x] `ss5-grader.test.ts` covering each class, the replacement limits and
       exceptions, the age rules, and every persona.
 - [x] Step components `Step1Request` to `Step6Summary`.
-- [x] Dashboard with SVAR DataGrid, report page, and PDF export.
+- [x] Dashboard with Lily DataGrid, report page, and PDF export.
 - [x] Lint, format, check, and Vitest gates.

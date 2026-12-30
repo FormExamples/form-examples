@@ -14,7 +14,7 @@ Complete. Greenfield SvelteKit consolidation, mirroring the completed
 - [x] 9 wizard step components (visit details, SF-36v2 x4, NDI, mJOA,
       EQ-5D-3L, summary), sharing a `ScaleItemField.svelte` per-item renderer
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green
 

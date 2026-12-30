@@ -10,7 +10,7 @@
 - [ ] Implement PCL-5 scoring engine with DSM-5 cluster logic
 - [ ] Implement flagged issues detection (incl. suicidality)
 - [x] Implement PDF report generation
-- [ ] Implement clinician dashboard with SVAR DataGrid
+- [ ] Implement clinician dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

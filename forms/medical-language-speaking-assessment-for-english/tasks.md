@@ -10,7 +10,7 @@
 - [ ] Implement OET-style scoring engine
 - [x] Implement flagged issues detection
 - [ ] Implement PDF score report generation
-- [ ] Implement exam admin dashboard with SVAR DataGrid
+- [ ] Implement exam admin dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

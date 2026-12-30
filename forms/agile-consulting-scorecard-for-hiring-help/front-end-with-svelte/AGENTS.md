@@ -41,5 +41,5 @@ SvelteKit wizard, store, and PDF report still need to be authored.
 - `score-grader.test.ts` — Vitest coverage of bands, boundaries, fired
   rules, and every flag.
 
-See [`AGENTS/front-end-with-sveltekit-tailwind-svar.md`](../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md)
+See [`forms/AGENTS-front-end-svelte.md`](../../../forms/AGENTS-front-end-svelte.md)
 for the full conventions.

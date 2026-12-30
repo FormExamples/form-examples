@@ -10,7 +10,7 @@
 - [ ] Implement ESAS-r scoring engine
 - [ ] Implement flagged issues detection (incl. single-symptom ≥ 7)
 - [x] Implement PDF report generation
-- [ ] Implement palliative MDT dashboard with SVAR DataGrid
+- [ ] Implement palliative MDT dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

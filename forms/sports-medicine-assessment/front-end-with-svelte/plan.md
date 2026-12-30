@@ -13,5 +13,5 @@ gold standard, with the PPE engine ported to TypeScript.
   in-place `deepAssign` deep-merge and localStorage persistence.
 - RESTful routes: `/sports-medicine-assessments/` (dashboard) and
   `/sports-medicine-assessments/[id]` (+ `report`, `report/pdf`).
-- SVAR DataGrid dashboard with engine-derived sample rows.
+- Lily DataGrid dashboard with engine-derived sample rows.
 - 45 Lily themes + ThemeSelect; PDF report via `pdfmake`.

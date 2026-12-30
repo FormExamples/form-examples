@@ -9,7 +9,7 @@ Complete. Consolidated gold `front-end-with-svelte/`:
 - Ten step components in `src/lib/components/steps/` (Step1…Step10).
 - Id-keyed reactive store in `src/lib/stores/assessment.svelte.ts`
   (in-place `deepAssign`, localStorage persistence).
-- RESTful routes: `/learning-disability-assessments/` (SVAR dashboard),
+- RESTful routes: `/learning-disability-assessments/` (dashboard),
   `/learning-disability-assessments/[id]` (wizard),
   `[id]/report`, and `[id]/report/pdf`.
 - Welcome page, themed layout (45 Lily themes + ThemeSelect).

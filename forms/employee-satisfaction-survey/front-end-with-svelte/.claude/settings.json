@@ -55,7 +55,6 @@
       "Bash(pnpm run *)",
       "Bash(pnpm test *)",
       "Bash(pnpm vitest *)",
-      "WebFetch(domain:svar.dev)",
       "WebFetch(domain:svelte.dev)",
       "WebFetch(domain:www.npmjs.com)"
     ]

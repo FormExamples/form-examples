@@ -59,7 +59,7 @@ scope** for this clinician-operated form.
 7. [ ] Generate TypeSpec schemas.
 8. [ ] Build SvelteKit clinician-form (single-page wizard).
 9. [ ] Build HTML clinician-form (static single-page, Alpine.js).
-10. [ ] Build clinician-dashboard SvelteKit (SVAR DataGrid).
+10. [ ] Build clinician-dashboard SvelteKit (Lily DataGrid).
 11. [ ] Build clinician-dashboard HTML (static review table).
 12. [ ] Build Rust full-stack with axum/Loco JSON API.
 13. [ ] Unit-test composite grader (Vitest).

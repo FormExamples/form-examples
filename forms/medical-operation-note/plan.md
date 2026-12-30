@@ -42,7 +42,7 @@
 - [x] `front-end-with-svelte/` — SvelteKit single-page wizard,
       Lily Svelte headless.
 - [x] `front-end-with-html/` — HTML review table.
-- [x] `front-end-with-svelte/` — SvelteKit SVAR DataGrid.
+- [x] `front-end-with-svelte/` — SvelteKit Lily DataGrid.
 
 ## Phase 5 — Backend (deferred)
 

@@ -42,7 +42,7 @@
 - [x] Single-page Alpine.js wizard mirroring the SvelteKit version.
 
 ## SvelteKit dashboard (`front-end-with-svelte/`)
-- [x] SVAR DataGrid with sortable columns and dropdown filters on
+- [x] Lily DataGrid with sortable columns and dropdown filters on
       specialty, clinical priority, and Waiting Time Status.
 - [x] Backend API client with sample-data fallback.
 

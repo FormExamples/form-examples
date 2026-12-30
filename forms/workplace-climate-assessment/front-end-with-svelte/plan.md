@@ -2,7 +2,7 @@
 
 ## Current status
 
-Consolidated gold front-end built: anonymous questionnaire wizard + SVAR
+Consolidated gold front-end built: anonymous questionnaire wizard + Lily
 leadership dashboard + report + PDF, sharing one pure scoring engine. Replaces
 the legacy split `front-end-with-svelte`
 stubs.

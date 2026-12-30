@@ -2,7 +2,7 @@
 
 ## Current status
 
-Complete. Consolidated gold front-end: single-page examiner wizard, SVAR
+Complete. Consolidated gold front-end: single-page examiner wizard, Lily
 DataGrid dashboard, graded report + PDF, and a pure point-based grading engine
 with Vitest coverage.
 

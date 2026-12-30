@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. The consolidated front-end is implemented: a single continuous
-ten-step wizard, a SVAR DataGrid clinician dashboard, a graded report view,
+ten-step wizard, a Lily DataGrid clinician dashboard, a graded report view,
 and a server-rendered PDF endpoint.
 
 ## Implemented

@@ -12,7 +12,7 @@ family pattern).
 - [x] id-keyed Svelte 5 store with in-place `deepAssign` + localStorage
 - [x] Eight wizard step components + live per-section factor point pills
 - [x] Welcome page, wizard, report, and PDF endpoint routes
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows
+- [x] Lily DataGrid dashboard, engine-derived rows
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green
 

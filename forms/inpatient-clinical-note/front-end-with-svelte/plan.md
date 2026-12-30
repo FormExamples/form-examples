@@ -13,7 +13,7 @@
 - [x] Note-type-conditional fields on step 1 (consult, procedure, transfer).
 - [x] Live NEWS2 readout on step 4 and live grading on step 12.
 - [x] Routes: welcome, wizard, report (both gradings + acuity rule trace), PDF
-      endpoint, SVAR dashboard with completeness/acuity/ward filters.
+      endpoint, dashboard with completeness/acuity/ward filters.
 - [x] `pnpm check` clean (0 errors), production build green, all tests passing.
 
 ## Deferred

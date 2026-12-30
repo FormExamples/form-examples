@@ -10,7 +10,7 @@
 - [ ] Implement NREMT-style psychomotor scoring engine with critical-criteria overrides
 - [x] Implement flagged issues detection
 - [ ] Implement PDF score sheet generation
-- [ ] Implement training coordinator dashboard with SVAR DataGrid
+- [ ] Implement training coordinator dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

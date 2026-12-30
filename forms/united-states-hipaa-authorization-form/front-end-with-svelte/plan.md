@@ -2,7 +2,7 @@
 
 ## Current status
 
-Complete. Consolidated gold front-end: nine-step authorization wizard plus SVAR
+Complete. Consolidated gold front-end: nine-step authorization wizard plus Lily
 DataGrid dashboard, driven by the shared HIPAA validity engine. `pnpm check`,
 `pnpm build`, and `pnpm exec vitest run` all pass; the src tree uses Lily design
 tokens only.

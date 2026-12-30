@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. Consolidated gold-standard front-end: a single continuous KDIGO CKD
-assessment wizard plus an SVAR DataGrid clinician dashboard, sharing one pure
+assessment wizard plus a Lily DataGrid clinician dashboard, sharing one pure
 classification engine.
 
 ## Done

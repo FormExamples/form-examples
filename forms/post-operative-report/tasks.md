@@ -10,7 +10,7 @@
 - [ ] Implement Clavien-Dindo grading engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [ ] Implement clinician dashboard with SVAR DataGrid
+- [ ] Implement clinician dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

@@ -11,7 +11,7 @@
 - [x] Implement flagged issues detection
 - [ ] Implement easy-read patient-facing presentation
 - [ ] Implement PDF Health Action Plan generation
-- [ ] Implement LD team dashboard with SVAR DataGrid
+- [ ] Implement LD team dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

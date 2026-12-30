@@ -2,7 +2,7 @@
 
 ## Current status
 
-Implementation complete. SQL migrations, generated artifacts (XML, FHIR R5), SvelteKit form (with full OOCG scoring engine and 50 Vitest tests), SvelteKit dashboard (with SVAR DataGrid), HTML scaffolds, and Rust full-stack crate are all in place.
+Implementation complete. SQL migrations, generated artifacts (XML, FHIR R5), SvelteKit form (with full OOCG scoring engine and 50 Vitest tests), SvelteKit dashboard (with Lily DataGrid), HTML scaffolds, and Rust full-stack crate are all in place.
 
 ## Scoring engine
 

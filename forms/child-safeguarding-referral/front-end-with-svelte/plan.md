@@ -19,7 +19,7 @@ porting the completeness / risk-classification engine from
       completeness status and urgency on the summary step
 - [x] Welcome page, wizard, report, and PDF endpoint routes under
       `/child-safeguarding-referrals`
-- [x] SVAR DataGrid dashboard (`ssr = false`), engine-derived rows, urgency and
+- [x] Lily DataGrid dashboard, engine-derived rows, urgency and
       status filters
 - [x] Lily token theming; `static/themes/` vendored
 - [x] `pnpm check` / `pnpm build` / `vitest run` green

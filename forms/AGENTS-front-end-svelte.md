@@ -188,9 +188,8 @@ system** — do not hand-roll theme CSS.
 
 The collection dashboard (`/<slug>/<plural>/`) renders its table with the **Lily
 DataGrid** (`@lilydesignsystem/svelte-data-grid`), which composes Lily's
-`DataTable` and adds sorting, keyboard grid navigation and announcements. It
-replaced the SVAR grid fleet-wide (`bin/svelte-lily-data-grid`, which also has
-the `--check` CI gate). Per dashboard:
+`DataTable` and adds sorting, keyboard grid navigation and announcements. Its
+`--check` CI gate is `bin/svelte-lily-data-grid`. Per dashboard:
 
 - `columns: DataGridColumn[]` with `sortable: true`, and `format` for graded
   columns, through the shared engine label helpers. A template written for a

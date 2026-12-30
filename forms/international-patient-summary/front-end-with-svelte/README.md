@@ -1,6 +1,6 @@
 # International Patient Summary — front-end (SvelteKit)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + SVAR DataGrid. Vitest for unit tests.
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily DataGrid. Vitest for unit tests.
 
 Consolidated front-end for the International Patient Summary (IPS): a single
 continuous wizard at `/international-patient-summaries/[id]` and a clinician

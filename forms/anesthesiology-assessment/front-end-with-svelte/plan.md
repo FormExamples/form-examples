@@ -10,7 +10,7 @@ Complete. Consolidated gold `front-end-with-svelte/`:
 - Id-keyed reactive store in `src/lib/stores/assessment.svelte.ts` with
   in-place `deepAssign` merge and localStorage persistence.
 - RESTful routes under `src/routes/anesthesiology-assessments/`.
-- SVAR dashboard with engine-derived rows; report view + pdfmake endpoint.
+- dashboard with engine-derived rows; report view + pdfmake endpoint.
 - Lily token utilities throughout (no hardcoded palette colours).
 
 ## Future work

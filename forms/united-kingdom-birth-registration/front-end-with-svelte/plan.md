@@ -19,7 +19,7 @@ SvelteKit front-end whose engine is ported from this form's HTML front-end
       `Step5Certificate`.
 - [x] `data/sample-reports.ts`: eight samples drawn from the personas, covering
       all four readiness classes.
-- [x] Routes: welcome, layout, dashboard (SVAR + `ssr = false`), `[id]` wizard,
+- [x] Routes: welcome, layout, dashboard, `[id]` wizard,
       `[id]/report`, `[id]/report/pdf` server endpoint.
 - [x] `report/pdf-builder.ts`: `pdfmake` readiness report.
 - [x] `pnpm run check` / `vitest run` / `lint` / `format:check` green.

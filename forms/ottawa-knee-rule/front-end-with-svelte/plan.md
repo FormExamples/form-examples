@@ -3,7 +3,7 @@
 ## Status: built
 
 Greenfield SvelteKit front-end for the Ottawa Knee Rule, mirroring the
-consolidated gold-standard pattern (form wizard + SVAR dashboard + PDF report).
+consolidated gold-standard pattern (form wizard + dashboard + PDF report).
 
 ## Done
 

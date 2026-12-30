@@ -10,7 +10,7 @@
 - [x] Implement completeness validation engine
 - [x] Implement flagged issues detection
 - [ ] Implement PDF acknowledgement generation
-- [ ] Implement compliance dashboard with SVAR DataGrid
+- [ ] Implement compliance dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for validation logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

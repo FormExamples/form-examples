@@ -3,7 +3,7 @@
 ## Status: built
 
 Greenfield SvelteKit front-end for the Ottawa Ankle Rules (and Ottawa Foot
-Rules), mirroring the consolidated gold-standard pattern (form wizard + SVAR
+Rules), mirroring the consolidated gold-standard pattern (form wizard + Lily
 dashboard + PDF report).
 
 ## Done

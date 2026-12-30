@@ -11,7 +11,7 @@
 - [ ] Implement opt-out decision routing
 - [x] Implement flagged issues detection
 - [ ] Implement PDF acknowledgement generation
-- [ ] Implement information-governance dashboard with SVAR DataGrid
+- [ ] Implement information-governance dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for validation logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

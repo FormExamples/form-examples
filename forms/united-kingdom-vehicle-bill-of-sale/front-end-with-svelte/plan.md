@@ -23,7 +23,7 @@ structure. The engine is ported from this form's HTML front-end
 - [x] `data/sample-reports.ts` — 6 samples from the personas, with engine-derived
       dashboard rows.
 - [x] Step components `Step1Sale` to `Step9Signatures`.
-- [x] Routes: welcome, layout, dashboard (SVAR + `ssr = false`), `[id]` wizard,
+- [x] Routes: welcome, layout, dashboard, `[id]` wizard,
       `[id]/report`, `[id]/report/pdf` server endpoint.
 - [x] `report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - [x] `pnpm check` / `vitest run` / lint / format:check green.

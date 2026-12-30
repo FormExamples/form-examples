@@ -10,7 +10,7 @@
 - [ ] Implement Braden + wound TIME grading engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation
-- [ ] Implement tissue-viability dashboard with SVAR DataGrid
+- [ ] Implement tissue-viability dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

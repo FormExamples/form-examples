@@ -64,7 +64,7 @@ The composite grader runs a single pass over the 12 sections:
 ## Future enhancements
 
 - HTML form (static single-page, Alpine.js).
-- Dashboard SvelteKit (SVAR DataGrid).
+- Dashboard SvelteKit (Lily DataGrid).
 - Dashboard HTML (static review table).
 - Rust full-stack with axum/Loco JSON API.
 - Zod runtime validation on the SvelteKit client.

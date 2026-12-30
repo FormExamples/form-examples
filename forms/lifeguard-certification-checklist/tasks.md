@@ -10,7 +10,7 @@
 - [ ] Implement lifeguard pass/fail scoring engine with critical-competency rules
 - [x] Implement flagged issues detection
 - [ ] Implement PDF certificate generation (2-year validity)
-- [ ] Implement training coordinator dashboard with SVAR DataGrid
+- [ ] Implement training coordinator dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

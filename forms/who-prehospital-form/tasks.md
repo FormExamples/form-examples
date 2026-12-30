@@ -15,7 +15,7 @@
 - [ ] Implement multiple reassessment vital signs UI
 - [ ] Implement triage category selection (RED/YELLOW/GREEN)
 - [x] Implement dashboard with HTML/CSS/JS
-- [ ] Implement dashboard with SvelteKit/SVAR DataGrid
+- [ ] Implement dashboard with SvelteKit/Lily DataGrid
 - [x] Implement completeness validation engine
 - [ ] Implement high risk sign detection
 - [x] Implement PDF report generation

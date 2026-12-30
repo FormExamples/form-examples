@@ -97,7 +97,7 @@ and no high-priority flag is raised.
 8. [ ] Author TypeSpec models in `typespec/`.
 9. [ ] Build SvelteKit form (single-page authorization wizard).
 10. [ ] Build HTML form (static single-page, Alpine.js).
-11. [ ] Build SvelteKit dashboard (SVAR DataGrid).
+11. [ ] Build SvelteKit dashboard (Lily DataGrid).
 12. [ ] Build HTML dashboard (static review table).
 13. [ ] Build Rust full-stack (axum + axa + sqlx JSON API).
 14. [ ] Unit-test the validation engine (Vitest).

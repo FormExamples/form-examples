@@ -3,7 +3,7 @@
 ## Current status
 
 Complete. Consolidated `front-end-with-svelte` built to the gold standard:
-welcome page, SVAR DataGrid vetting dashboard, seven-step request wizard,
+welcome page, Lily DataGrid vetting dashboard, seven-step request wizard,
 vetting report, and server-rendered PDF. `pnpm check`, `pnpm build`, and the
 Vitest engine suite all pass; no hardcoded palette colours (Lily tokens only).
 

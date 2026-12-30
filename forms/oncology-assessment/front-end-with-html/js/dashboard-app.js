@@ -25,7 +25,7 @@ const sortState = {
 };
 
 // Column definitions — single source of truth for header rendering and the
-// row-cell renderer below. Mirrors the SVAR `columns` array in the SvelteKit
+// row-cell renderer below. Mirrors the `columns` array in the SvelteKit
 // dashboard so the two surfaces stay aligned.
 const columns = [
   { key: 'nhsNumber',       label: 'NHS Number' },

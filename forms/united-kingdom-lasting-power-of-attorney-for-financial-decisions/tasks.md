@@ -54,7 +54,7 @@
 ## Front-ends
 - [x] `front-end-with-svelte/` — SvelteKit 2 + Svelte 5 + Tailwind 4 + Vitest.
 - [x] `front-end-with-html/` — single-page static HTML + Alpine.js.
-- [x] `front-end-with-svelte/` — SVAR DataGrid review.
+- [x] `front-end-with-svelte/` — Lily DataGrid review.
 - [x] `front-end-with-html/` — HTML review table.
 
 ## Full-stack backend

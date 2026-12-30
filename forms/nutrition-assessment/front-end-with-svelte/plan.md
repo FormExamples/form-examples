@@ -9,7 +9,7 @@ template and the HTML reference implementation.
   `nutrition-grader.ts`, `flagged-issues.ts`, `utils.ts`) with Vitest tests.
 - Ten step components in `src/lib/components/steps/`.
 - Id-keyed reactive store in `src/lib/stores/assessment.svelte.ts`.
-- RESTful routes: `/nutrition-assessments/` (SVAR dashboard),
+- RESTful routes: `/nutrition-assessments/` (dashboard),
   `/nutrition-assessments/[id]` (wizard), `[id]/report`, `[id]/report/pdf`.
 - Welcome page and themed layout (45 Lily themes + ThemeSelect).
 

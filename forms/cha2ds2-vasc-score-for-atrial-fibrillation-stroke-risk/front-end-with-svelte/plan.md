@@ -20,7 +20,7 @@ Greenfield build mirroring the gold-standard qSOFA SvelteKit front-end.
 - [x] id-keyed reactive store with localStorage persistence + `deepAssign`.
 - [x] Six wizard step components (Context, Identification, CardiacHistory,
   MetabolicHistory, AgeCriterion, Summary) with live per-criterion readouts.
-- [x] RESTful routes under `/cha2ds2-vasc-assessments/`: dashboard (SVAR grid,
+- [x] RESTful routes under `/cha2ds2-vasc-assessments/`: dashboard (Lily DataGrid,
   `ssr = false`), wizard `[id]`, report, and PDF endpoint.
 - [x] Four sample assessments spanning low / intermediate / high plus the
   female-sex-threshold edge case; dashboard rows derived by the shared engine.

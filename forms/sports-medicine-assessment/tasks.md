@@ -10,7 +10,7 @@
 - [ ] Implement PPE grading engine
 - [x] Implement flagged issues detection
 - [ ] Implement PDF clearance certificate generation
-- [ ] Implement sports medicine dashboard with SVAR DataGrid
+- [ ] Implement sports medicine dashboard with Lily DataGrid
 - [x] Add Vitest unit tests for grading logic
 - [x] Create SQL migration files
 - [ ] Add Zod input validation schemas

@@ -109,7 +109,7 @@ Verify block below; `docs/tools.md` has every tool's generated header.
 
 - `bin/svelte-site-static [--check] [--no-lock] [--all|<slug>…]` — make every `front-end-with-svelte/` build statically for formexamples.github.io, which serves it at `/<slug>/`, per [`spec/monorepo-github-pages/`](spec/monorepo-github-pages/) "Forms on the site": `vite.config.ts` picks `@sveltejs/adapter-static` (assets under `/_app/<slug>/`, a `<slug>/200.html` fallback) when `VITE_FORM_EXAMPLES_SITE=1`, `src/routes/<slug>/+layout.ts` prerenders in that mode, `src/app.html` gets the `__spa` path-restore script, and the report's `report/pdf/+server.ts` becomes a browser-side `src/lib/report/pdf-client.ts`. `formexamples.github.io/scripts/build-forms.mjs` builds and assembles them; `--check` is the CI drift detector
 
-- `bin/svelte-lily-data-grid [--check] [--no-lock] [--all|<slug>…]` — move every Svelte dashboard from the SVAR grid to `@lilydesignsystem/svelte-data-grid`: typed `DataGridColumn[]` (`sortable`, `format` through a `fmt()` wrapper that keeps each template's types and leaves missing values to `emptyValue`), a bound initial `sort`, `onRowActivate` to open a record, no Willow/dark-mode code and no `ssr = false`, plus the grid's CSS in `src/app.css` and the package swap; `--check` is the CI drift detector
+- `bin/svelte-lily-data-grid [--check] [--no-lock] [--all|<slug>…]` — keep every Svelte dashboard current on `@lilydesignsystem/svelte-data-grid`: `messages=` rather than `labels=`, version 0.12 or later, the grid's CSS in `src/app.css`, and the lockfile; `--check` is the CI drift detector
 
 ### Svelte lint and format
 
@@ -187,7 +187,6 @@ See the per-stack agent docs:
 
 - [Front-end with HTML / Lily Design System headless](forms/AGENTS-front-end-html.md)
 - [Front-end with SvelteKit / Lily Design System Svelte headless](forms/AGENTS-front-end-svelte.md)
-- [Front-end with SvelteKit / Tailwind / SVAR](AGENTS/front-end-with-sveltekit-tailwind-svar.md)
 - [Back-end with Rust / axum / Axum (JSON API)](AGENTS/back-end-with-axum.md)
 - [Lily Design System fleet-wide tools](AGENTS/lily-tools.md)
 - [Back-end scaffold generator (setup script)](AGENTS/back-end-with-axum-setup.md)
@@ -252,7 +251,7 @@ bin/svelte-lily-scope-rename --check --all    # Svelte Lily unscoped -> @lilydes
 bin/svelte-lily-picker-defaults --check --all # Svelte Lily default theme-order/text-size-scale + DateTimePicker-retirement drift detector
 # bin/svelte-lily-picker-bar-0-6 --check --all # one-shot, superseded by svelte-lily-picker-bar-0-7 — expects ^0.6.0; do not run as a CI gate
 # bin/svelte-lily-picker-bar-0-7 --check --all # one-shot, superseded by svelte-lily-headless-0-11 — expects headless ^0.10.0; do not run as a CI gate (picker-bar ^0.7.0 is still current)
-bin/svelte-lily-data-grid --check --all # every Svelte dashboard on the Lily DataGrid, not SVAR
+bin/svelte-lily-data-grid --check --all # every Svelte dashboard current on the Lily DataGrid
 bin/svelte-site-static --check --all  # every Svelte front-end builds statically for formexamples.github.io (/<slug>/, browser-built PDF)
 bin/svelte-lily-headless-0-11 --check --all # Svelte Lily svelte-headless ^0.11.0 or later: package.json, release-age exclusion, pnpm-lock.yaml
 bin/svelte-lily-theme-picker-0-4 --check --all # Svelte Lily theme-picker ^0.4.0 or later: override, release-age exclusion, "Follow this device" option, no cookie

@@ -23,7 +23,7 @@ front-end.
   `createDefaultAssessment()`.
 - Ten wizard step components (context, patient, and the seven ASEPTIC domains,
   then a summary with a live completeness / risk readout).
-- RESTful routes under `src/routes/mental-state-examinations/`: SVAR dashboard
+- RESTful routes under `src/routes/mental-state-examinations/`: dashboard
   (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`; plus welcome
   page and themed layout.
 - `sample-reports.ts` — four sample records spanning high / moderate / low risk

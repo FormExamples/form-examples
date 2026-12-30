@@ -25,7 +25,7 @@ mirroring the gold-standard SvelteKit layout of a completeness sibling
       summary).
 - [x] Sample records (`WRN-2026-0001..4`) spanning complete / partial /
       incomplete + engine-derived dashboard rows.
-- [x] RESTful routes under `/ward-round-notes/`: dashboard (SVAR, `ssr = false`),
+- [x] RESTful routes under `/ward-round-notes/`: dashboard,
       `[id]` wizard, report, and `report/pdf` server endpoint.
 - [x] Welcome page + themed layout; Lily token utilities throughout (no hardcoded palette).
 - [x] `pdf-builder.ts` (completeness report, not a score).

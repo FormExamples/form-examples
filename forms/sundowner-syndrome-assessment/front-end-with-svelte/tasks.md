@@ -7,7 +7,7 @@
 - [x] Build ten step components (`src/lib/components/steps/`)
 - [x] Id-keyed reactive store with localStorage persistence
 - [x] RESTful routes: list, wizard, report, PDF; welcome page; themed layout
-- [x] SVAR DataGrid dashboard with engine-derived sample rows
+- [x] Lily DataGrid dashboard with engine-derived sample rows
 - [x] Vitest engine tests
 
 ## Pending

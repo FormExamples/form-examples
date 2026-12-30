@@ -4,4 +4,4 @@
 
 Engine ported from `../front-end-with-html/js/{types,rules,grader,flags}.js` with
 vitest coverage, six step components, the wizard, report (with PDF), welcome page,
-and the SVAR dashboard.
+and the dashboard.

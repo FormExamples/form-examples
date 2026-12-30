@@ -30,7 +30,7 @@
 - [x] `front-end-with-html/` — static 8-step wizard
 - [x] `front-end-with-svelte/` — SvelteKit 5 + Tailwind 4 wizard
 - [x] `front-end-with-html/` — static review table
-- [x] `front-end-with-svelte/` — SVAR DataGrid review dashboard
+- [x] `front-end-with-svelte/` — Lily DataGrid review dashboard
 
 ## Phase 5 — Full-stack backend
 

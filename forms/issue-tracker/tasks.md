@@ -71,7 +71,7 @@
 - [ ] Wire `buildReportDocDefinition` into a SvelteKit
       `/report/pdf/+server.ts` endpoint (pending the SvelteKit
       project bootstrap)
-- [ ] SVAR DataGrid review dashboard with composite, severity, harm,
+- [ ] Lily DataGrid review dashboard with composite, severity, harm,
       failure, frequency, environment filters
 - [x] Static HTML wizard mirror with native form elements (10-step
       single page) — verified end-to-end with Playwright

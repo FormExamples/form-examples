@@ -2919,33 +2919,20 @@ there are any.
 <h2 id="svelte-lily-data-grid"><code>bin/svelte-lily-data-grid</code></h2>
 
 ```text
-bin/svelte-lily-data-grid — replace each Svelte dashboard's SVAR grid with Lily's DataGrid.
+bin/svelte-lily-data-grid — keep every Svelte dashboard current on Lily's DataGrid.
 
-Every form's Svelte dashboard (`src/routes/<slug>/<plural>/+page.svelte`) drew its
-table with `@svar-ui/svelte-grid`. This tool moves it to
-`@lilydesignsystem/svelte-data-grid`, as piloted on
-pre-operative-assessment-by-clinician:
+Every form's Svelte dashboard (`src/routes/<slug>/<plural>/+page.svelte`) draws
+its table with `@lilydesignsystem/svelte-data-grid`. This tool checks, and
+repairs:
 
-  import          Grid/Willow/WillowDark/IApi -> DataGrid, DataGridColumn, DataGridRow
-  dark mode       the Willow/WillowDark observer goes: the Lily themes style the grid
-  columns         typed DataGridColumn[]; `sort: true` -> `sortable: true`; `width` and
-                  `flexgrow` go (the table sizes itself); `template: f` -> `format: fmt(f)`,
-                  where fmt() keeps the template's own parameter types and gives a
-                  missing value (null, undefined or '') to the grid's emptyValue
-  init()          `api.exec('sort-rows', ...)` -> a bound `sort` state;
-                  `api.on('select-row', ...)` -> `onRowActivate`, so a click or Enter
-                  on a cell opens the record
-  markup          the Willow-wrapped <Grid> -> <DataGrid label=... emptyValue="—" ...>
-  +page.ts        `export const ssr = false` goes: the grid renders on the server, so
-                  the dashboard prerenders with its rows
+  markup          <DataGrid messages=...>, not the labels= prop 0.12 removed
   src/app.css     hide the grid's live region (.data-grid-status), and let its cells
                   wrap only between words (the Lily themes' overflow-wrap: anywhere on
                   th/td breaks headers mid-word in an auto-sized table)
-  package.json    + @lilydesignsystem/svelte-data-grid, - @svar-ui/svelte-grid
+  package.json    @lilydesignsystem/svelte-data-grid, 0.12 or later
   pnpm-lock.yaml  `pnpm install --lockfile-only`; unless --no-lock
 
-A page that does not match the fleet's usual shape is reported and left alone.
-Run Prettier on the files it writes. Idempotent.
+Idempotent.
 
 Usage:
   bin/svelte-lily-data-grid [--no-lock] --all|<slug>...

@@ -28,7 +28,7 @@ front-end (`front-end-with-html/js/{types,rules,grader,flags}.js`).
 - Five wizard step components (grading context, patient identification, right
   eye grading, left eye grading, summary + note) with a live worst-eye outcome
   readout.
-- RESTful routes under `src/routes/diabetes-eye-screenings/`: SVAR dashboard
+- RESTful routes under `src/routes/diabetes-eye-screenings/`: dashboard
   (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`; plus welcome
   page and themed layout.
 - `sample-reports.ts` — four sample records spanning urgent proliferative (R3A +

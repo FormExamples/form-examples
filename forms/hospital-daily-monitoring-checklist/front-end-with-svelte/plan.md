@@ -6,7 +6,7 @@ A 24-step single-page SvelteKit wizard that collects 97 checkpoint
 answers (satisfactory / needs-attention / not-applicable, plus optional
 remarks) across 22 hospital areas, tallies checkpoints answered and
 needs-attention checkpoints by area, and renders a printable report
-(PDF via `pdfmake`) plus a review dashboard (SVAR DataGrid).
+(PDF via `pdfmake`) plus a review dashboard (Lily DataGrid).
 
 ## Build order
 
@@ -28,7 +28,7 @@ needs-attention checkpoints by area, and renders a printable report
    per-checkpoint answers.
 7. PDF export via `pdfmake`.
 8. LocalStorage autosave + draft recovery, keyed by round id.
-9. Administrator review dashboard (SVAR DataGrid) with hospital and
+9. Administrator review dashboard (Lily DataGrid) with hospital and
    needs-attention filters.
 
 ## Status

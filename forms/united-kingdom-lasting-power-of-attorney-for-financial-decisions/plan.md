@@ -89,7 +89,7 @@ into a single registration-readiness band.
 10. [ ] Write TypeSpec schemas.
 11. [ ] Build SvelteKit front-end-form (single-page wizard with validator).
 12. [ ] Build HTML front-end-form (static single-page, Alpine.js).
-13. [ ] Build SvelteKit dashboard (SVAR DataGrid).
+13. [ ] Build SvelteKit dashboard (Lily DataGrid).
 14. [ ] Build HTML dashboard (static review table).
 15. [ ] Write `back-end-with-axum-setup` shell script.
 16. [ ] Build Rust full-stack with axum/Loco JSON API.

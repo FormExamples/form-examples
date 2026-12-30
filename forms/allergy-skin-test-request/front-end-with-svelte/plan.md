@@ -9,7 +9,7 @@ Complete. Gold-standard consolidated `front-end-with-svelte/`:
 - Id-keyed reactive store `src/lib/stores/request.svelte.ts` (in-place
   `deepAssign`, localStorage key `allergy-skin-test-request.front-end-with-svelte.<id>.v1`).
 - Seven step components in `src/lib/components/steps/`.
-- RESTful routes: `/allergy-skin-test-requests` (SVAR dashboard, `ssr = false`),
+- RESTful routes: `/allergy-skin-test-requests` (dashboard, `ssr = false`),
   `/allergy-skin-test-requests/[id]` (wizard), `[id]/report`, `[id]/report/pdf`.
 - Welcome page, themed layout (45 Lily themes), Lily token utilities only.
 

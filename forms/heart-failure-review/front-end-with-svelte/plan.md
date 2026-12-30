@@ -28,7 +28,7 @@ HTML front-end.
 - Nine wizard step components (context, patient & diagnosis, functional status,
   fluid status, investigations, medication optimization with all four pillars,
   devices, vaccinations, and a summary with a live status readout).
-- RESTful routes under `src/routes/heart-failure-reviews/`: SVAR dashboard
+- RESTful routes under `src/routes/heart-failure-reviews/`: dashboard
   (`ssr = false`), `[id]` wizard, `[id]/report`, `[id]/report/pdf`; plus welcome
   page and themed layout.
 - `sample-reports.ts` — four sample records spanning NYHA status, optimization

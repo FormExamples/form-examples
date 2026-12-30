@@ -5,7 +5,7 @@
 - [x] Implement patient form frontend with HTML/CSS/JS (9 steps)
 - [x] Implement patient form frontend with SvelteKit/Tailwind (9 steps)
 - [x] Implement clinician dashboard with HTML/CSS/JS
-- [x] Implement clinician dashboard with SvelteKit/SVAR DataGrid
+- [x] Implement clinician dashboard with SvelteKit/Lily DataGrid
 - [x] Implement AHA PREVENT risk scoring engine
 - [x] Implement flagged issues detection
 - [x] Implement PDF report generation

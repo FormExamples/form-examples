@@ -4,7 +4,7 @@
 
 Implemented: consolidated `front-end-with-svelte/` with a single-page 10-step
 wizard, the Clavien-Dindo grading engine (ported to TypeScript from the HTML
-reference front-end), an SVAR DataGrid dashboard, id-keyed localStorage store,
+reference front-end), a Lily DataGrid dashboard, id-keyed localStorage store,
 report view, and server-side PDF generation.
 
 ## Structure

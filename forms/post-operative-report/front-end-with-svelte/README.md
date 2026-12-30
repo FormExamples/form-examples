@@ -8,7 +8,7 @@ team, intra-operative findings, anaesthesia, blood loss and fluids, specimens
 and implants, immediate post-op status, complications, and onward plan). The
 shared pure engine grades complications with the Clavien-Dindo classification
 and surfaces an overall (worst) grade plus safety flags. RESTful routes:
-`/post-operative-reports/` (SVAR dashboard) and
+`/post-operative-reports/` (dashboard) and
 `/post-operative-reports/[id]` (wizard) → `[id]/report` → `[id]/report/pdf`.
 
 See parent [`../index.md`](../index.md) for the full form specification.

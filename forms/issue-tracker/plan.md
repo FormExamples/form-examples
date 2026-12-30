@@ -29,7 +29,7 @@ domain logic still needs to be filled out.
    scores, the composite priority, fired rules, and safety flags.
 3. **Single-page wizard.** Ten-step Svelte wizard with `StepNavigation`,
    `ProgressBar`, and the canonical class-based reactive store.
-4. **Dashboard.** SVAR DataGrid with composite-priority filter, severity
+4. **Dashboard.** Lily DataGrid with composite-priority filter, severity
    filter, harm-grade filter, failure-condition filter, environment filter,
    and free-text search across CC/Sx/Dx.
 5. **Tests.** Vitest unit tests for every scoring rule and for the
