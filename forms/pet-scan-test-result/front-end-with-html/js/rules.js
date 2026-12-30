@@ -268,7 +268,7 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
+      abnormalitySeverity: '',
       reportingCategory: entered || 'indeterminate',
       firedRules
     };
@@ -511,6 +511,10 @@ function gradeFollowUp(r, classification, severity) {
  * list: a report without them is less complete, but its result still stands.
  */
 const conclusionItems = [
+  {
+    label: 'scan type',
+    recorded: (r) => r.scanType !== ''
+  },
   {
     label: 'examination adequacy',
     recorded: (r) => r.examinationAdequacy !== ''

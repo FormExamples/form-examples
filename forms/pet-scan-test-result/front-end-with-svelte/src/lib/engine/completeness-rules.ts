@@ -83,6 +83,10 @@ export function gradeCompleteness(r: PetScanResult): {
  */
 const conclusionItems: { label: string; recorded: (r: PetScanResult) => boolean }[] = [
   {
+    label: 'scan type',
+    recorded: (r) => r.scanType !== ''
+  },
+  {
     label: 'examination adequacy',
     recorded: (r) => r.examinationAdequacy !== ''
   },

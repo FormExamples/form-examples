@@ -100,7 +100,7 @@ export function gradeSeverity(
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
+      abnormalitySeverity: '',
       reportingCategory: entered || 'indeterminate',
       firedRules
     };

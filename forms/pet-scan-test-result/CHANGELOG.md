@@ -13,8 +13,7 @@ file only records changes scoped to the **PET Scan Test Result** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering non-diagnostic and limited examinations, incidental-only findings, moderate hypermetabolic lesions, high blood glucose, and missing-SUVmax flags for 100% scoring-engine line coverage on both stacks.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +26,7 @@ file only records changes scoped to the **PET Scan Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `scanType` before reporting a `normal` result, withhold `abnormalitySeverity` (`''`, `indeterminate`) on `inconclusive` reports, and remove the unreachable fallback branch in `deriveRecommendation` on both HTML and Svelte engines.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

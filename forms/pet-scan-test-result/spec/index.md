@@ -50,6 +50,7 @@ rule is the same in every `-test-result` form, and follows [incomplete
 assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
+- scan type
 - examination adequacy
 - findings narrative
 - impression
@@ -65,8 +66,9 @@ While any of these is missing:
 
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank: a limited examination with no impression is
-inconclusive only when no abnormality is recorded.
+outcome, not a synonym for blank: a non-diagnostic study, or a limited
+examination with no impression when no abnormality is recorded, is inconclusive
+and withholds `abnormalitySeverity` (`''`, `reportingCategory: 'indeterminate'`).
 
 `hasAnyAbnormalFinding` (Axis A's classification predicate) did not check `suvMax`, so a study with SUVmax >= 10 and no other structured finding classified `normal` on Axis A while Axis B graded it independently. Fixed by adding that condition to `hasAnyAbnormalFinding`, and separately widened `F-UNEXPECTED-FINDING-001` to add nodal uptake and a progressive treatment response — both in `js/rules.js`/`js/flags.js` and `src/lib/engine/utils.ts`/`flagged-issues.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
@@ -86,8 +88,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

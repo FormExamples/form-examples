@@ -92,8 +92,7 @@ function deriveRecommendation(classification, severity, urgency) {
   if (classification === 'inconclusive') return 'further-imaging';
   if (severity === 'moderate') return 'further-imaging';
   if (severity === 'minor') return 'routine-follow-up';
-  if (classification === 'normal') return 'no-action';
-  return 'routine-follow-up';
+  return 'no-action';
 }
 
 export { calculateGrade, deriveRecommendation };

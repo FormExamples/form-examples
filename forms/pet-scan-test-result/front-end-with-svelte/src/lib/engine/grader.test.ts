@@ -134,11 +134,14 @@ describe('PET scan four-axis grading engine', () => {
     expect(g.firedRules.some((rule) => rule.ruleId === 'R-SEV-MAJOR-02')).toBe(true);
   });
 
-  it('classifies a non-diagnostic study as inconclusive', () => {
+  it('classifies a non-diagnostic study as inconclusive and withholds severity', () => {
     const r = createNormalResult();
     r.examinationAdequacy = 'non-diagnostic';
+    r.reportingCategory = '';
     const g = calculateGrade(r);
     expect(g.resultClassification).toBe('inconclusive');
+    expect(g.abnormalitySeverity).toBe('');
+    expect(g.reportingCategory).toBe('indeterminate');
     expect(g.followUpUrgency).toBe('recommended');
     expect(g.recommendation).toBe('further-imaging');
   });
@@ -235,6 +238,7 @@ describe('while the report is incomplete', () => {
   });
 
   it.each<[string, Partial<PetScanResult>]>([
+    ['scan type', { scanType: '' }],
     ['examination adequacy', { examinationAdequacy: '' }],
     ['findings narrative', { findingsNarrative: '' }],
     ['impression', { impression: '' }]
