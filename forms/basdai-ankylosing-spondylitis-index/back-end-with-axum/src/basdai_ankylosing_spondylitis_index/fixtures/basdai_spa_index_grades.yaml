@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "868c28ea-9bbf-5c44-9b07-be80b27d70cd"
+  deletedAt: null
+  score: 1.6
+  riskBand: "low-disease-activity"
+  recommendedAction: "Continue physiotherapy."
+  gradedAt: "2026-01-01T00:00:00Z"
+  basdaiSpaIndexId: "c453dc70-86d1-510c-a72f-981866cc124a"
+  provisional: false
+  missingItems: []

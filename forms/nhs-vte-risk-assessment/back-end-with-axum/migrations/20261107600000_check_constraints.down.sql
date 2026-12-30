@@ -1,0 +1,15 @@
+ALTER TABLE "nhs_vte_assess_grade_flags" DROP CONSTRAINT IF EXISTS "nhs_vte_assess_grade_flags_priority_check";
+ALTER TABLE "nhs_vte_assess_grade_flags" DROP CONSTRAINT IF EXISTS "nhs_vte_assess_grade_flags_category_check";
+ALTER TABLE "nhs_vte_assess_grade_rules" DROP CONSTRAINT IF EXISTS "nhs_vte_assess_grade_rules_band_check";
+ALTER TABLE "nhs_vte_assess_grade_rules" DROP CONSTRAINT IF EXISTS "nhs_vte_assess_grade_rules_instrument_check";
+ALTER TABLE "nhs_vte_assess_grades" DROP CONSTRAINT IF EXISTS "nhs_vte_assess_grades_risk_band_check";
+ALTER TABLE "nhs_vte_assesses" DROP CONSTRAINT IF EXISTS "nhs_vte_assesses_neurosurgery_lumbar_or_stroke_check";
+ALTER TABLE "nhs_vte_assesses" DROP CONSTRAINT IF EXISTS "nhs_vte_assesses_active_bleeding_or_coagulopathy_check";
+ALTER TABLE "nhs_vte_assesses" DROP CONSTRAINT IF EXISTS "nhs_vte_assesses_patient_vte_risk_factors_check";
+ALTER TABLE "nhs_vte_assesses" DROP CONSTRAINT IF EXISTS "nhs_vte_assesses_major_surgery_or_trauma_check";
+ALTER TABLE "nhs_vte_assesses" DROP CONSTRAINT IF EXISTS "nhs_vte_assesses_reduced_mobility_check";
+ALTER TABLE "nhs_vte_assesses" DROP CONSTRAINT IF EXISTS "nhs_vte_assesses_care_setting_check";
+ALTER TABLE "nhs_vte_assesses" DROP CONSTRAINT IF EXISTS "nhs_vte_assesses_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

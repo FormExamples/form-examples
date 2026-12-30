@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "5a6688f9-0c82-5653-a2a5-47e1a1564f80",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/d065b9dd-e5d6-5ab6-aef8-71c41cdf37cd"
+  },
+  "encounter": {
+    "reference": "Encounter/aa2ac548-0490-58d7-ba91-20f9c56c6028"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Clinical Dehydration Scale For Children grading result",
+  "summary": "Score: 5; Risk Band: no-dehydration; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

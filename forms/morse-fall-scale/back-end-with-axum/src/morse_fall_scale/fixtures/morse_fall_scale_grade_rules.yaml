@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "971fa6f3-2045-55ea-92ee-d9b061bcfc8c"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "morse-fall-scale"
+  points: 1
+  band: "low-fall-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  morseFallScaleGradeId: "a84790b0-bbfb-5270-98aa-16efd16d1343"

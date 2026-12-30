@@ -1,0 +1,19 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "95cf014f-807f-541a-ae13-9fae15cd516d"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "dermatology"
+  headArea: 1
+  headSeveritySum: 3
+  upperArea: 1
+  upperSeveritySum: 3
+  trunkArea: 0
+  trunkSeveritySum: 0
+  lowerArea: 1
+  lowerSeveritySum: 3
+  clinicalNotes: "Mild plaque psoriasis."
+  patientId: "c5597892-9ab6-5257-94ff-3906fee1bf68"
+  clinicianId: null

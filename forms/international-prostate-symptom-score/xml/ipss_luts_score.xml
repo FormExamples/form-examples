@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ipss_luts_score SYSTEM "ipss_luts_score.dtd">
+<ipss_luts_score xmlns="https://formexamples.github.io/international-prostate-symptom-score/xml">
+<id>bd8ae5c5-6252-5ce0-bb21-3ca3d2c64bfe</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>9945465a-fb89-5220-b2fd-7458fece4835</patient_id>
+<clinician_id>232789f7-b36b-59c5-b354-b7317bbed8d3</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>urology</care_setting>
+<q1_incomplete_emptying>0</q1_incomplete_emptying>
+<q2_frequency>0</q2_frequency>
+<q3_intermittency>0</q3_intermittency>
+<q4_urgency>0</q4_urgency>
+<q5_weak_stream>0</q5_weak_stream>
+<q6_straining>0</q6_straining>
+<q7_nocturia>0</q7_nocturia>
+<q8_quality_of_life>0</q8_quality_of_life>
+<clinical_notes>Example text.</clinical_notes>
+</ipss_luts_score>

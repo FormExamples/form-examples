@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2632d93b-19ae-5b14-a657-d8bbbb0d68f3"
+  deletedAt: null
+  name: "Dr Jordan Patel"
+  email: "jordan.patel@example.com"
+  phone: "+441234567890"
+  postalAddressAsFullText: "10 Downing Street, London"
+  countryAsIso31661Alpha2: "GB"
+  postcode: "SW1A 2AA"
+  role: "doctor"
+  registrationBody: "GMC"
+  registrationNumber: "GMC-100001"

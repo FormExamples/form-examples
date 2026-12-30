@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "9694a76f-8b0c-5db4-9f46-a39bff2c1e87",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:basdai-ankylosing-spondylitis-index",
+          "code": "grading-fired-rule",
+          "display": "General"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:basdai-ankylosing-spondylitis-index:rules",
+        "code": "RULE-001",
+        "display": "Example grading rule"
+      }
+    ]
+  },
+  "severity": "moderate",
+  "subject": {
+    "reference": "Patient/8a58b2cc-317f-59e0-9d60-970c42c8d63f"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Example text."
+}

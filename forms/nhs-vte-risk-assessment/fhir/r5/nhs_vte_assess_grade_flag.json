@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "8ad7e2d0-3c88-5c71-8b92-f65b24a166cc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:nhs-vte-risk-assessment",
+          "code": "grading-additional-flag",
+          "display": "pharmacological-contraindication"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:nhs-vte-risk-assessment:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/83a3b95c-57aa-5e41-aba7-e1f3be9f3848"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

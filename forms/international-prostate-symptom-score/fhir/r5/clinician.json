@@ -1,0 +1,164 @@
+{
+  "resourceType": "Observation",
+  "id": "232789f7-b36b-59c5-b354-b7317bbed8d3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Observation"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:international-prostate-symptom-score",
+        "code": "clinician",
+        "display": "Clinician"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/9945465a-fb89-5220-b2fd-7458fece4835"
+  },
+  "encounter": {
+    "reference": "Encounter/bd8ae5c5-6252-5ce0-bb21-3ca3d2c64bfe"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "component": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "name",
+            "display": "Name"
+          }
+        ]
+      },
+      "valueString": "Example"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "email",
+            "display": "Email"
+          }
+        ]
+      },
+      "valueString": "jane.doe@example.com"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "phone",
+            "display": "Phone"
+          }
+        ]
+      },
+      "valueString": "07700900000"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "postal_address_as_full_text",
+            "display": "Postal Address As Full Text"
+          }
+        ]
+      },
+      "valueString": "Example text."
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "country_as_iso_3166_1_alpha_2",
+            "display": "Country As Iso 3166 1 Alpha 2"
+          }
+        ]
+      },
+      "valueString": "Example Country As Iso 3166 1 Alpha 2"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "postcode",
+            "display": "Postcode"
+          }
+        ]
+      },
+      "valueString": "SW1A 1AA"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "role",
+            "display": "Role"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score:role",
+            "code": "doctor",
+            "display": "Doctor"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "registration_body",
+            "display": "Registration Body"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score:registration_body",
+            "code": "GMC",
+            "display": "Gmc"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:international-prostate-symptom-score",
+            "code": "registration_number",
+            "display": "Registration Number"
+          }
+        ]
+      },
+      "valueString": "Example Registration Number"
+    }
+  ]
+}

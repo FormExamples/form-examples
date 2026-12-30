@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ipss_luts_score_grade_flag SYSTEM "ipss_luts_score_grade_flag.dtd">
+<ipss_luts_score_grade_flag xmlns="https://formexamples.github.io/international-prostate-symptom-score/xml">
+<id>04d7f164-54d8-549a-923b-364ded3084de</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ipss_luts_score_grade_id>45110539-3f80-57a7-8687-c99b549d5a82</ipss_luts_score_grade_id>
+<flag_id>eefe5241-cbf7-5eeb-821b-a536e5ac5dfd</flag_id>
+<category>high-symptom-bother</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</ipss_luts_score_grade_flag>

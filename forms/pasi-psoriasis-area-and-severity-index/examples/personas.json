@@ -1,0 +1,275 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for PASI — Psoriasis Area and Severity Index. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "mild-2-1",
+      "description": "PASI 2.1 — mild localized psoriasis.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "dermatology"
+        },
+        "identification": {
+          "patientIdentifier": "DRM-5601"
+        },
+        "pasi": {
+          "headArea": 1,
+          "headSeveritySum": 3,
+          "upperArea": 1,
+          "upperSeveritySum": 3,
+          "trunkArea": 0,
+          "trunkSeveritySum": 0,
+          "lowerArea": 1,
+          "lowerSeveritySum": 3
+        },
+        "note": {
+          "clinicalNotes": "Mild localized plaque psoriasis."
+        }
+      },
+      "expected": {
+        "score": 2.1,
+        "riskBand": "mild-psoriasis",
+        "recommendedAction": "Mild plaque psoriasis (PASI < 5.0) — manage with emollients and targeted topical corticosteroids/vitamin D analogues.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PASI-HEA",
+            "instrument": "pasi",
+            "points": 3,
+            "band": "",
+            "category": "region-score",
+            "description": "Head: 0.1 × area(1) × E+I+D(3) = 0.3."
+          },
+          {
+            "id": "R-PASI-UPP",
+            "instrument": "pasi",
+            "points": 6,
+            "band": "",
+            "category": "region-score",
+            "description": "Upper limbs: 0.2 × area(1) × E+I+D(3) = 0.6."
+          },
+          {
+            "id": "R-PASI-LOW",
+            "instrument": "pasi",
+            "points": 12,
+            "band": "",
+            "category": "region-score",
+            "description": "Lower limbs: 0.4 × area(1) × E+I+D(3) = 1.2."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-7-2",
+      "description": "PASI 7.2 — moderate plaque psoriasis.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "dermatology"
+        },
+        "identification": {
+          "patientIdentifier": "DRM-5601"
+        },
+        "pasi": {
+          "headArea": 1,
+          "headSeveritySum": 6,
+          "upperArea": 2,
+          "upperSeveritySum": 6,
+          "trunkArea": 1,
+          "trunkSeveritySum": 6,
+          "lowerArea": 1,
+          "lowerSeveritySum": 6
+        },
+        "note": {
+          "clinicalNotes": "Mild localized plaque psoriasis."
+        }
+      },
+      "expected": {
+        "score": 7.2,
+        "riskBand": "moderate-psoriasis",
+        "recommendedAction": "Moderate plaque psoriasis (PASI 5.0–9.9) — optimize potent topical therapy, review DLQI impact, and consider dermatology referral / phototherapy.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PASI-HEA",
+            "instrument": "pasi",
+            "points": 6,
+            "band": "",
+            "category": "region-score",
+            "description": "Head: 0.1 × area(1) × E+I+D(6) = 0.6."
+          },
+          {
+            "id": "R-PASI-UPP",
+            "instrument": "pasi",
+            "points": 24,
+            "band": "",
+            "category": "region-score",
+            "description": "Upper limbs: 0.2 × area(2) × E+I+D(6) = 2.4."
+          },
+          {
+            "id": "R-PASI-TRU",
+            "instrument": "pasi",
+            "points": 18,
+            "band": "",
+            "category": "region-score",
+            "description": "Trunk: 0.3 × area(1) × E+I+D(6) = 1.8."
+          },
+          {
+            "id": "R-PASI-LOW",
+            "instrument": "pasi",
+            "points": 24,
+            "band": "",
+            "category": "region-score",
+            "description": "Lower limbs: 0.4 × area(1) × E+I+D(6) = 2.4."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-24-0",
+      "description": "PASI 24.0 — severe extensive psoriasis meeting biologic threshold.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "dermatology"
+        },
+        "identification": {
+          "patientIdentifier": "DRM-5601"
+        },
+        "pasi": {
+          "headArea": 3,
+          "headSeveritySum": 8,
+          "upperArea": 3,
+          "upperSeveritySum": 8,
+          "trunkArea": 3,
+          "trunkSeveritySum": 8,
+          "lowerArea": 3,
+          "lowerSeveritySum": 8
+        },
+        "note": {
+          "clinicalNotes": "Mild localized plaque psoriasis."
+        }
+      },
+      "expected": {
+        "score": 24,
+        "riskBand": "severe-psoriasis",
+        "recommendedAction": "Severe plaque psoriasis (PASI >= 10.0) — refer to dermatology for phototherapy, systemic therapy, or biologic evaluation (combine with DLQI).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PASI-HEA",
+            "instrument": "pasi",
+            "points": 24,
+            "band": "",
+            "category": "region-score",
+            "description": "Head: 0.1 × area(3) × E+I+D(8) = 2.4."
+          },
+          {
+            "id": "R-PASI-UPP",
+            "instrument": "pasi",
+            "points": 48,
+            "band": "",
+            "category": "region-score",
+            "description": "Upper limbs: 0.2 × area(3) × E+I+D(8) = 4.8."
+          },
+          {
+            "id": "R-PASI-TRU",
+            "instrument": "pasi",
+            "points": 72,
+            "band": "",
+            "category": "region-score",
+            "description": "Trunk: 0.3 × area(3) × E+I+D(8) = 7.2."
+          },
+          {
+            "id": "R-PASI-LOW",
+            "instrument": "pasi",
+            "points": 96,
+            "band": "",
+            "category": "region-score",
+            "description": "Lower limbs: 0.4 × area(3) × E+I+D(8) = 9.6."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PASI-SYS-001",
+            "category": "systemic-biologic-threshold",
+            "priority": "high",
+            "description": "PASI 24 (>= 10.0) meets NICE CG153 severe-psoriasis threshold for systemic or biologic therapy evaluation.",
+            "suggestedAction": "Assess DLQI alongside PASI, screen for psoriatic arthritis (PEST), and evaluate systemic/biologic treatment eligibility."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank PASI — withheld mild clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "dermatology"
+        },
+        "identification": {
+          "patientIdentifier": "DRM-5601"
+        },
+        "pasi": {
+          "headArea": null,
+          "headSeveritySum": null,
+          "upperArea": null,
+          "upperSeveritySum": null,
+          "trunkArea": null,
+          "trunkSeveritySum": null,
+          "lowerArea": null,
+          "lowerSeveritySum": null
+        },
+        "note": {
+          "clinicalNotes": "Mild localized plaque psoriasis."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Head area (0–6)",
+          "Head severity sum E+I+D (0–12)",
+          "Upper limbs area (0–6)",
+          "Upper limbs severity sum E+I+D (0–12)",
+          "Trunk area (0–6)",
+          "Trunk severity sum E+I+D (0–12)",
+          "Lower limbs area (0–6)",
+          "Lower limbs severity sum E+I+D (0–12)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing PASI input(s) (8): Head area (0–6), Head severity sum E+I+D (0–12), Upper limbs area (0–6), Upper limbs severity sum E+I+D (0–12), Trunk area (0–6), Trunk severity sum E+I+D (0–12), Lower limbs area (0–6), Lower limbs severity sum E+I+D (0–12).",
+            "suggestedAction": "Provide area (0–6) and erythema+induration+desquamation sum (0–12) for all 4 body regions."
+          }
+        ]
+      }
+    }
+  ]
+}

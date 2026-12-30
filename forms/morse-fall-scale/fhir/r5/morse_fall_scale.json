@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "f12fba75-a981-5bd0-97fd-2a84804a5016",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Morse Fall Scale"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/3333458a-90ea-5f0b-8b0a-bb171605bc4c"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

@@ -1,0 +1,18 @@
+<!ELEMENT nhs_vte_assess (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,reduced_mobility,major_surgery_or_trauma,patient_vte_risk_factors,active_bleeding_or_coagulopathy,neurosurgery_lumbar_or_stroke,clinical_notes)>
+<!ATTLIST nhs_vte_assess xmlns CDATA #FIXED "https://formexamples.github.io/nhs-vte-risk-assessment/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT reduced_mobility (#PCDATA)>
+<!ELEMENT major_surgery_or_trauma (#PCDATA)>
+<!ELEMENT patient_vte_risk_factors (#PCDATA)>
+<!ELEMENT active_bleeding_or_coagulopathy (#PCDATA)>
+<!ELEMENT neurosurgery_lumbar_or_stroke (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

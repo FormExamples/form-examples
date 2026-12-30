@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "067a9026-21a4-5fc3-8b11-dd01b22e3e31"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "rheumatology"
+  tenderJointCount28: 0
+  swollenJointCount28: 0
+  esrMmHr: 10
+  patientGlobalVasMm: 10
+  clinicalNotes: "Remission."
+  patientId: "0f93f18c-888a-5cd3-89d0-8d003dea55c4"
+  clinicianId: null

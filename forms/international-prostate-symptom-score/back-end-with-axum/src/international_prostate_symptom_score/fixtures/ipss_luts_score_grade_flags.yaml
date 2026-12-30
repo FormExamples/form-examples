@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "79467d86-bb52-5314-abe2-768f6f3913e5"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "high-symptom-bother"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ipssLutsScoreGradeId: "92ccc1e4-d076-597a-a294-1536090a6093"

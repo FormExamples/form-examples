@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE basdai_spa_index_grade_flag SYSTEM "basdai_spa_index_grade_flag.dtd">
+<basdai_spa_index_grade_flag xmlns="https://formexamples.github.io/basdai-ankylosing-spondylitis-index/xml">
+<id>a5ef70e5-51cc-5c2a-8ae1-7b42be8e20e4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<basdai_spa_index_grade_id>db028ef0-c709-5442-8cdf-8b2fac5459f1</basdai_spa_index_grade_id>
+<flag_id>7cd930e1-3ef3-5df3-8af5-98dd22df7dd9</flag_id>
+<category>biologic-eligibility-threshold</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</basdai_spa_index_grade_flag>

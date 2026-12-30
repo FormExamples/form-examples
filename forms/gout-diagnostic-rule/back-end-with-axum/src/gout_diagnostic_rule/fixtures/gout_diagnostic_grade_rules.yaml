@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "70868920-f03b-5b27-a46a-1f473abe08ac"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "janssens-gout"
+  points: 1
+  band: "low-probability-gout"
+  category: "criterion"
+  description: "Sample grading rule"
+  goutDiagnosticGradeId: "e4781d88-eead-5fd1-8775-b4b8b7e0aad9"

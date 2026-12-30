@@ -1,0 +1,16 @@
+ALTER TABLE "basdai_spa_index_grade_flags" DROP CONSTRAINT IF EXISTS "basdai_spa_index_grade_flags_priority_check";
+ALTER TABLE "basdai_spa_index_grade_flags" DROP CONSTRAINT IF EXISTS "basdai_spa_index_grade_flags_category_check";
+ALTER TABLE "basdai_spa_index_grade_rules" DROP CONSTRAINT IF EXISTS "basdai_spa_index_grade_rules_band_check";
+ALTER TABLE "basdai_spa_index_grade_rules" DROP CONSTRAINT IF EXISTS "basdai_spa_index_grade_rules_instrument_check";
+ALTER TABLE "basdai_spa_index_grades" DROP CONSTRAINT IF EXISTS "basdai_spa_index_grades_risk_band_check";
+ALTER TABLE "basdai_spa_indices" DROP CONSTRAINT IF EXISTS "basdai_spa_indices_q6_stiffness_duration_check";
+ALTER TABLE "basdai_spa_indices" DROP CONSTRAINT IF EXISTS "basdai_spa_indices_q5_stiffness_severity_check";
+ALTER TABLE "basdai_spa_indices" DROP CONSTRAINT IF EXISTS "basdai_spa_indices_q4_enthesitis_check";
+ALTER TABLE "basdai_spa_indices" DROP CONSTRAINT IF EXISTS "basdai_spa_indices_q3_peripheral_pain_check";
+ALTER TABLE "basdai_spa_indices" DROP CONSTRAINT IF EXISTS "basdai_spa_indices_q2_spinal_pain_check";
+ALTER TABLE "basdai_spa_indices" DROP CONSTRAINT IF EXISTS "basdai_spa_indices_q1_fatigue_check";
+ALTER TABLE "basdai_spa_indices" DROP CONSTRAINT IF EXISTS "basdai_spa_indices_care_setting_check";
+ALTER TABLE "basdai_spa_indices" DROP CONSTRAINT IF EXISTS "basdai_spa_indices_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

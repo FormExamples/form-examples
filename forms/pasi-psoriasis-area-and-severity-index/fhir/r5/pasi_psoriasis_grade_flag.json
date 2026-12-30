@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "ff6785f0-070c-522e-bddb-c21b092fab61",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:pasi-psoriasis-area-and-severity-index",
+          "code": "grading-additional-flag",
+          "display": "systemic-biologic-threshold"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:pasi-psoriasis-area-and-severity-index:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/11d15b32-db0e-5971-a27d-8c585d083717"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

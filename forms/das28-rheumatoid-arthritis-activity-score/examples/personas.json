@@ -1,0 +1,234 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for DAS28-ESR Rheumatoid Arthritis Disease Activity Score. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "remission",
+      "description": "TJC 0, SJC 0, ESR 10, GH 10 -> DAS28-ESR 1.75 (remission).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "RHE-5301"
+        },
+        "ra": {
+          "tenderJointCount28": 0,
+          "swollenJointCount28": 0,
+          "esrMmHr": 10,
+          "patientGlobalVasMm": 10
+        },
+        "note": {
+          "clinicalNotes": "Sustained remission on methotrexate."
+        }
+      },
+      "expected": {
+        "score": 1.75,
+        "riskBand": "remission",
+        "recommendedAction": "Clinical remission (DAS28 < 2.6) — maintain current DMARD regimen and monitor every 3–6 months.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DAS28-ESR",
+            "instrument": "das28-esr",
+            "points": 18,
+            "band": "",
+            "category": "disease-activity",
+            "description": "DAS28-ESR = 1.75 (TJC28=0, SJC28=0, ESR=10 mm/hr, GH=10 mm)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "low-activity",
+      "description": "TJC 1, SJC 1, ESR 14, GH 20 -> DAS28-ESR 2.97 (low disease activity).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "RHE-5301"
+        },
+        "ra": {
+          "tenderJointCount28": 1,
+          "swollenJointCount28": 1,
+          "esrMmHr": 14,
+          "patientGlobalVasMm": 20
+        },
+        "note": {
+          "clinicalNotes": "Sustained remission on methotrexate."
+        }
+      },
+      "expected": {
+        "score": 2.97,
+        "riskBand": "low-disease-activity",
+        "recommendedAction": "Low disease activity (DAS28 2.6–3.2) — acceptable target in long-standing RA; maintain therapy and monitor quarterly.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DAS28-ESR",
+            "instrument": "das28-esr",
+            "points": 30,
+            "band": "",
+            "category": "disease-activity",
+            "description": "DAS28-ESR = 2.97 (TJC28=1, SJC28=1, ESR=14 mm/hr, GH=20 mm)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-activity",
+      "description": "TJC 4, SJC 3, ESR 24, GH 45 -> DAS28-ESR 4.46 (moderate activity).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "RHE-5301"
+        },
+        "ra": {
+          "tenderJointCount28": 4,
+          "swollenJointCount28": 3,
+          "esrMmHr": 24,
+          "patientGlobalVasMm": 45
+        },
+        "note": {
+          "clinicalNotes": "Sustained remission on methotrexate."
+        }
+      },
+      "expected": {
+        "score": 4.46,
+        "riskBand": "moderate-disease-activity",
+        "recommendedAction": "Moderate disease activity (DAS28 3.2–5.1) — optimize csDMARD dosing/combination or consider targeted therapy per EULAR/NICE NG100.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DAS28-ESR",
+            "instrument": "das28-esr",
+            "points": 45,
+            "band": "",
+            "category": "disease-activity",
+            "description": "DAS28-ESR = 4.46 (TJC28=4, SJC28=3, ESR=24 mm/hr, GH=45 mm)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-activity-biologic",
+      "description": "TJC 12, SJC 8, ESR 48, GH 75 -> DAS28-ESR 6.49 (high activity; biologic threshold).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "RHE-5301"
+        },
+        "ra": {
+          "tenderJointCount28": 12,
+          "swollenJointCount28": 8,
+          "esrMmHr": 48,
+          "patientGlobalVasMm": 75
+        },
+        "note": {
+          "clinicalNotes": "Sustained remission on methotrexate."
+        }
+      },
+      "expected": {
+        "score": 6.49,
+        "riskBand": "high-disease-activity",
+        "recommendedAction": "High disease activity (DAS28 > 5.1) — treat-to-target escalation required; evaluate biologic/tsDMARD eligibility and reassess in 1–3 months.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DAS28-ESR",
+            "instrument": "das28-esr",
+            "points": 65,
+            "band": "",
+            "category": "disease-activity",
+            "description": "DAS28-ESR = 6.49 (TJC28=12, SJC28=8, ESR=48 mm/hr, GH=75 mm)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DAS28-BIO-001",
+            "category": "biologic-escalation-threshold",
+            "priority": "high",
+            "description": "DAS28-ESR 6.49 (> 5.1) meets high rheumatoid arthritis disease activity threshold (NICE TA375 biologic eligibility criterion).",
+            "suggestedAction": "Escalate DMARD / biologic therapy per EULAR treat-to-target guidelines and consider bridging corticosteroid."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank DAS28 inputs — withheld remission band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "RHE-5301"
+        },
+        "ra": {
+          "tenderJointCount28": null,
+          "swollenJointCount28": null,
+          "esrMmHr": null,
+          "patientGlobalVasMm": null
+        },
+        "note": {
+          "clinicalNotes": "Sustained remission on methotrexate."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Tender joint count (0–28)",
+          "Swollen joint count (0–28)",
+          "ESR (mm/hr, > 0)",
+          "Patient Global Health VAS (0–100 mm)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing DAS28 input(s) (4): Tender joint count (0–28), Swollen joint count (0–28), ESR (mm/hr, > 0), Patient Global Health VAS (0–100 mm).",
+            "suggestedAction": "Provide TJC28, SJC28, ESR (>0), and Patient Global Health VAS."
+          }
+        ]
+      }
+    }
+  ]
+}

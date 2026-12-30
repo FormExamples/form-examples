@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pasi_psoriasis SYSTEM "pasi_psoriasis.dtd">
+<pasi_psoriasis xmlns="https://formexamples.github.io/pasi-psoriasis-area-and-severity-index/xml">
+<id>7c9bb1ec-c88c-5197-8639-8564cb1986d3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>11d15b32-db0e-5971-a27d-8c585d083717</patient_id>
+<clinician_id>15b9507b-2268-5784-b757-3929143eeb06</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>dermatology</care_setting>
+<head_area>1</head_area>
+<head_severity_sum>1</head_severity_sum>
+<upper_area>1</upper_area>
+<upper_severity_sum>1</upper_severity_sum>
+<trunk_area>1</trunk_area>
+<trunk_severity_sum>1</trunk_severity_sum>
+<lower_area>1</lower_area>
+<lower_severity_sum>1</lower_severity_sum>
+<clinical_notes>Example text.</clinical_notes>
+</pasi_psoriasis>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pasi_psoriasis_grade SYSTEM "pasi_psoriasis_grade.dtd">
+<pasi_psoriasis_grade xmlns="https://formexamples.github.io/pasi-psoriasis-area-and-severity-index/xml">
+<id>a86cb7ad-9cf3-5b1c-b217-4fa65d0ee631</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pasi_psoriasis_id>7c9bb1ec-c88c-5197-8639-8564cb1986d3</pasi_psoriasis_id>
+<score>5.0</score>
+<risk_band>mild-psoriasis</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</pasi_psoriasis_grade>

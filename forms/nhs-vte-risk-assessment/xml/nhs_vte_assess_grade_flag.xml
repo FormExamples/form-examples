@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nhs_vte_assess_grade_flag SYSTEM "nhs_vte_assess_grade_flag.dtd">
+<nhs_vte_assess_grade_flag xmlns="https://formexamples.github.io/nhs-vte-risk-assessment/xml">
+<id>8ad7e2d0-3c88-5c71-8b92-f65b24a166cc</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<nhs_vte_assess_grade_id>ee96bffd-291d-58d3-89fc-95af3fad928e</nhs_vte_assess_grade_id>
+<flag_id>b4cb6d26-37a2-5aa0-9ec1-3b465fdc593e</flag_id>
+<category>pharmacological-contraindication</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</nhs_vte_assess_grade_flag>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE westley_croup_grade_flag SYSTEM "westley_croup_grade_flag.dtd">
+<westley_croup_grade_flag xmlns="https://formexamples.github.io/westley-croup-score/xml">
+<id>f05688de-223d-59ae-a466-b5e51e1c9430</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<westley_croup_grade_id>1df028a1-203e-53b1-afe3-fb29dde158c8</westley_croup_grade_id>
+<flag_id>f900b9b9-5b2e-58a5-b3cb-afb5e4a59a03</flag_id>
+<category>critical-upper-airway</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</westley_croup_grade_flag>

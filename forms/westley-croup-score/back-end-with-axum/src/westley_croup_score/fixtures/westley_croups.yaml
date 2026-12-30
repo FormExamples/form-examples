@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2c6efc0e-84c4-56cc-8b61-736eabf72322"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "paediatric-ed"
+  stridor: "1"
+  retractions: "1"
+  airEntry: "0"
+  cyanosis: "0"
+  consciousness: "0"
+  clinicalNotes: "Mild croup."
+  patientId: "f2c48ece-e5a1-5fb0-a262-706685f8a9df"
+  clinicianId: null

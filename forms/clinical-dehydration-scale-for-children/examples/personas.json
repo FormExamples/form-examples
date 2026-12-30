@@ -1,0 +1,230 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Clinical Dehydration Scale (CDS) for Children. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "no-dehydration-0",
+      "description": "CDS 0 — well-hydrated child.",
+      "state": {
+        "context": {
+          "clinicianName": "RN C. Walsh",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5201"
+        },
+        "cds": {
+          "generalAppearance": "0",
+          "eyes": "0",
+          "mucousMembranes": "0",
+          "tears": "0"
+        },
+        "note": {
+          "clinicalNotes": "Tolerating oral fluids well."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "no-dehydration",
+        "recommendedAction": "No clinical dehydration (CDS 0; < 3% deficit) — continue usual feeds/fluids with oral rehydration solution after loose stools and parent safety-netting.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "some-dehydration-4",
+      "description": "CDS 4 — thirsty, slightly sunken eyes, sticky mucosa, decreased tears.",
+      "state": {
+        "context": {
+          "clinicianName": "RN C. Walsh",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5201"
+        },
+        "cds": {
+          "generalAppearance": "1",
+          "eyes": "1",
+          "mucousMembranes": "1",
+          "tears": "1"
+        },
+        "note": {
+          "clinicalNotes": "Tolerating oral fluids well."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "some-dehydration",
+        "recommendedAction": "Some dehydration (CDS 1–4; 3–6% fluid deficit) — initiate supervised oral rehydration therapy (ORT) in small frequent aliquots; consider ondansetron if persistent vomiting.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CDS-APP",
+            "instrument": "paediatric-cds",
+            "points": 1,
+            "band": "",
+            "category": "dehydration",
+            "description": "Thirsty, restless, or lethargic but irritable when touched (+1)."
+          },
+          {
+            "id": "R-CDS-EYE",
+            "instrument": "paediatric-cds",
+            "points": 1,
+            "band": "",
+            "category": "dehydration",
+            "description": "Slightly sunken eyes (+1)."
+          },
+          {
+            "id": "R-CDS-MUC",
+            "instrument": "paediatric-cds",
+            "points": 1,
+            "band": "",
+            "category": "dehydration",
+            "description": "Sticky mucous membranes (+1)."
+          },
+          {
+            "id": "R-CDS-TEA",
+            "instrument": "paediatric-cds",
+            "points": 1,
+            "band": "",
+            "category": "dehydration",
+            "description": "Decreased tears (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-dehydration-8",
+      "description": "CDS 8 — drowsy/limp, very sunken eyes, dry mucosa, absent tears.",
+      "state": {
+        "context": {
+          "clinicianName": "RN C. Walsh",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5201"
+        },
+        "cds": {
+          "generalAppearance": "2",
+          "eyes": "2",
+          "mucousMembranes": "2",
+          "tears": "2"
+        },
+        "note": {
+          "clinicalNotes": "Tolerating oral fluids well."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "moderate-to-severe-dehydration",
+        "recommendedAction": "Moderate-to-severe dehydration (CDS 5–8; >= 6% fluid deficit) — urgent senior paediatric review, check capillary refill/glucose/electrolytes, and start IV isotonic fluid resuscitation or NG rehydration.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CDS-APP",
+            "instrument": "paediatric-cds",
+            "points": 2,
+            "band": "",
+            "category": "dehydration",
+            "description": "Drowsy, limp, cold, sweaty, or comatose (+2)."
+          },
+          {
+            "id": "R-CDS-EYE",
+            "instrument": "paediatric-cds",
+            "points": 2,
+            "band": "",
+            "category": "dehydration",
+            "description": "Very sunken eyes (+2)."
+          },
+          {
+            "id": "R-CDS-MUC",
+            "instrument": "paediatric-cds",
+            "points": 2,
+            "band": "",
+            "category": "dehydration",
+            "description": "Dry mucous membranes (+2)."
+          },
+          {
+            "id": "R-CDS-TEA",
+            "instrument": "paediatric-cds",
+            "points": 2,
+            "band": "",
+            "category": "dehydration",
+            "description": "Absent tears (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CDS-SHOCK-001",
+            "category": "paediatric-rehydration-escalation",
+            "priority": "high",
+            "description": "Moderate-to-severe paediatric dehydration or drowsy/limp appearance — evaluate immediately for hypovolaemic shock and hypoglycaemia.",
+            "suggestedAction": "Obtain bedside blood glucose, assess perfusion/CRT, and initiate IV fluid therapy per NICE CG84 / PALS."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank CDS — withheld well-hydrated clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN C. Walsh",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5201"
+        },
+        "cds": {
+          "generalAppearance": "",
+          "eyes": "",
+          "mucousMembranes": "",
+          "tears": ""
+        },
+        "note": {
+          "clinicalNotes": "Tolerating oral fluids well."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "General appearance",
+          "Eyes",
+          "Mucous membranes (tongue)",
+          "Tears"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (4): General appearance, Eyes, Mucous membranes (tongue), Tears.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

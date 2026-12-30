@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE westley_croup_grade SYSTEM "westley_croup_grade.dtd">
+<westley_croup_grade xmlns="https://formexamples.github.io/westley-croup-score/xml">
+<id>1df028a1-203e-53b1-afe3-fb29dde158c8</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<westley_croup_id>a3c1733e-c933-5a0d-a4fa-cd9dd4d5ccc0</westley_croup_id>
+<score>5</score>
+<risk_band>mild-croup</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</westley_croup_grade>

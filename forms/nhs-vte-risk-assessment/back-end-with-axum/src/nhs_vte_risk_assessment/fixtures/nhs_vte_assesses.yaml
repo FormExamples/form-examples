@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "26f3b36b-e088-5111-98d7-65ed2c57986c"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "acute-admission"
+  reducedMobility: "no"
+  majorSurgeryOrTrauma: "no"
+  patientVteRiskFactors: "no"
+  activeBleedingOrCoagulopathy: "no"
+  neurosurgeryLumbarOrStroke: "no"
+  clinicalNotes: "Low risk."
+  patientId: "d2a7543b-941c-586e-98a3-1b5d406acc1e"
+  clinicianId: null

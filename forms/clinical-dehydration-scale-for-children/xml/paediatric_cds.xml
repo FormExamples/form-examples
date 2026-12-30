@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE paediatric_cds SYSTEM "paediatric_cds.dtd">
+<paediatric_cds xmlns="https://formexamples.github.io/clinical-dehydration-scale-for-children/xml">
+<id>aa2ac548-0490-58d7-ba91-20f9c56c6028</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>d065b9dd-e5d6-5ab6-aef8-71c41cdf37cd</patient_id>
+<clinician_id>6f990ef2-5fa1-5681-ad9a-245c45eb5d29</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>paediatric-ed</care_setting>
+<general_appearance>0</general_appearance>
+<eyes>0</eyes>
+<mucous_membranes>0</mucous_membranes>
+<tears>0</tears>
+<clinical_notes>Example text.</clinical_notes>
+</paediatric_cds>

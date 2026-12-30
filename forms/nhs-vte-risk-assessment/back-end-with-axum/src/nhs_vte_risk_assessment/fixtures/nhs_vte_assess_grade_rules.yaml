@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e44f56f2-f3de-5db2-9069-432ee64e8031"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "nhs-vte-ng89"
+  points: 1
+  band: "low-vte-risk-no-prophylaxis"
+  category: "criterion"
+  description: "Sample grading rule"
+  nhsVteAssessGradeId: "242b46a0-683c-5020-8314-7dfd930e4eae"

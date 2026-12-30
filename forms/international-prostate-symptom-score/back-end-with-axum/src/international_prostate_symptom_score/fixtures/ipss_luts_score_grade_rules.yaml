@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "59996d9d-f27a-59c3-b253-d06a8d91b6dd"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "ipss"
+  points: 1
+  band: "mild-luts"
+  category: "criterion"
+  description: "Sample grading rule"
+  ipssLutsScoreGradeId: "92ccc1e4-d076-597a-a294-1536090a6093"

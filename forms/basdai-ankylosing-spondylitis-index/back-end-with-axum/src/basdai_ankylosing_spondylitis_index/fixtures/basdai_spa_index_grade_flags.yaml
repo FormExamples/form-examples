@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f72a02c3-bd4b-5cc6-aa7c-0ca110a1586c"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "biologic-eligibility-threshold"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  basdaiSpaIndexGradeId: "868c28ea-9bbf-5c44-9b07-be80b27d70cd"

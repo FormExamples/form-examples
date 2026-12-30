@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: gout_diagnostic_grade_rule
+
+syntax = "proto3";
+
+package form_examples.gout_diagnostic_rule;
+
+enum GoutDiagnosticGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_JANSSENS_GOUT = 1;  // janssens-gout
+}
+
+enum GoutDiagnosticGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_LOW_PROBABILITY_GOUT = 1;  // low-probability-gout
+  BAND_INTERMEDIATE_CONSIDER_ASPIRATION = 2;  // intermediate-consider-aspiration
+  BAND_HIGH_PROBABILITY_GOUT = 3;  // high-probability-gout
+}
+
+message GoutDiagnosticGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string gout_diagnostic_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  GoutDiagnosticGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  GoutDiagnosticGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

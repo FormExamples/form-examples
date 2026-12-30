@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: nhs_vte_assess_grade_rule
+
+syntax = "proto3";
+
+package form_examples.nhs_vte_risk_assessment;
+
+enum NhsVteAssessGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_NHS_VTE_NG89 = 1;  // nhs-vte-ng89
+}
+
+enum NhsVteAssessGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_LOW_VTE_RISK_NO_PROPHYLAXIS = 1;  // low-vte-risk-no-prophylaxis
+  BAND_PHARMACOLOGICAL_PROPHYLAXIS_INDICATED = 2;  // pharmacological-prophylaxis-indicated
+  BAND_MECHANICAL_PROPHYLAXIS_BLEEDING_RISK = 3;  // mechanical-prophylaxis-bleeding-risk
+}
+
+message NhsVteAssessGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string nhs_vte_assess_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  NhsVteAssessGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  NhsVteAssessGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

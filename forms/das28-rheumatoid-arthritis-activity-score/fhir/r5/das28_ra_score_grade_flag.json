@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "17372110-de98-5bc6-b43a-7ac8ba298bf2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:das28-rheumatoid-arthritis-activity-score",
+          "code": "grading-additional-flag",
+          "display": "biologic-escalation-threshold"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:das28-rheumatoid-arthritis-activity-score:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/d3f4604b-2531-55bf-8cfd-91902bac6b01"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

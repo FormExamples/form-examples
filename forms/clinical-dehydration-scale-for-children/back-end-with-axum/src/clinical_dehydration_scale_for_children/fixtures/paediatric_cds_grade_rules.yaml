@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b012dbb8-2c6d-5efb-bff7-5b185bb94ca2"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "paediatric-cds"
+  points: 1
+  band: "no-dehydration"
+  category: "criterion"
+  description: "Sample grading rule"
+  paediatricCdsGradeId: "86dd2310-dcf6-5926-8cf8-9f4ab439207f"

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "22f0f5c4-341f-5f9a-b9d4-bb4ac77c8527"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "systemic-biologic-threshold"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  pasiPsoriasisGradeId: "04887832-ef03-5706-ae5e-ac3be7910b22"

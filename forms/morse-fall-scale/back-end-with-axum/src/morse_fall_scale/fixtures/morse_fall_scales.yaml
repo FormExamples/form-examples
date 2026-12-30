@@ -1,0 +1,17 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "cf5908b2-8550-504d-ae10-74d599d43bf6"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "inpatient-ward"
+  historyOfFalling: "0"
+  secondaryDiagnosis: "0"
+  ambulatoryAid: "0"
+  ivOrHeparinLock: "0"
+  gait: "0"
+  mentalStatus: "0"
+  clinicalNotes: "Low fall risk."
+  patientId: "2ee4991a-fc28-5f9b-b474-39e6b72d9d65"
+  clinicianId: null

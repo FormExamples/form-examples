@@ -1,0 +1,328 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Westley Croup Severity Score. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "mild-2",
+      "description": "Westley 2 — stridor on agitation + mild retractions.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T22:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5101"
+        },
+        "croup": {
+          "stridor": "1",
+          "retractions": "1",
+          "airEntry": "0",
+          "cyanosis": "0",
+          "consciousness": "0"
+        },
+        "note": {
+          "clinicalNotes": "Barking cough, stridor only when crying."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "mild-croup",
+        "recommendedAction": "Mild croup (Westley 0–2) — single-dose oral dexamethasone (0.15 mg/kg), parental safety-netting, and home care if tolerating fluids.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WC-STR",
+            "instrument": "westley-croup",
+            "points": 1,
+            "band": "",
+            "category": "airway",
+            "description": "Stridor when agitated (+1)."
+          },
+          {
+            "id": "R-WC-RET",
+            "instrument": "westley-croup",
+            "points": 1,
+            "band": "",
+            "category": "breathing",
+            "description": "Mild retractions (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-5",
+      "description": "Westley 5 — stridor at rest, moderate retractions, decreased air entry.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T22:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5101"
+        },
+        "croup": {
+          "stridor": "2",
+          "retractions": "2",
+          "airEntry": "1",
+          "cyanosis": "0",
+          "consciousness": "0"
+        },
+        "note": {
+          "clinicalNotes": "Barking cough, stridor only when crying."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "moderate-croup",
+        "recommendedAction": "Moderate croup (Westley 3–5) — give single-dose oral dexamethasone, keep child calm, and observe in ED for 2–4 hours to confirm resolution of stridor at rest.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WC-STR",
+            "instrument": "westley-croup",
+            "points": 2,
+            "band": "",
+            "category": "airway",
+            "description": "Stridor at rest (+2)."
+          },
+          {
+            "id": "R-WC-RET",
+            "instrument": "westley-croup",
+            "points": 2,
+            "band": "",
+            "category": "breathing",
+            "description": "Moderate retractions (+2)."
+          },
+          {
+            "id": "R-WC-AIR",
+            "instrument": "westley-croup",
+            "points": 1,
+            "band": "",
+            "category": "breathing",
+            "description": "Decreased air entry (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-10",
+      "description": "Westley 10 — stridor at rest, severe retractions, decreased air entry, cyanosis on agitation.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T22:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5101"
+        },
+        "croup": {
+          "stridor": "2",
+          "retractions": "3",
+          "airEntry": "1",
+          "cyanosis": "4",
+          "consciousness": "0"
+        },
+        "note": {
+          "clinicalNotes": "Barking cough, stridor only when crying."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "severe-croup",
+        "recommendedAction": "Severe croup (Westley 6–11) — administer nebulized adrenaline (epinephrine) + oral/IM dexamethasone 0.15–0.6 mg/kg, supplemental O2 if hypoxic, and admit/observe closely.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WC-STR",
+            "instrument": "westley-croup",
+            "points": 2,
+            "band": "",
+            "category": "airway",
+            "description": "Stridor at rest (+2)."
+          },
+          {
+            "id": "R-WC-RET",
+            "instrument": "westley-croup",
+            "points": 3,
+            "band": "",
+            "category": "breathing",
+            "description": "Severe retractions (+3)."
+          },
+          {
+            "id": "R-WC-AIR",
+            "instrument": "westley-croup",
+            "points": 1,
+            "band": "",
+            "category": "breathing",
+            "description": "Decreased air entry (+1)."
+          },
+          {
+            "id": "R-WC-CYA",
+            "instrument": "westley-croup",
+            "points": 4,
+            "band": "",
+            "category": "oxygenation",
+            "description": "Cyanosis with agitation (+4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WC-AIRWAY-001",
+            "category": "critical-upper-airway",
+            "priority": "high",
+            "description": "Severe croup, cyanosis, or altered consciousness — high risk of acute paediatric upper airway obstruction.",
+            "suggestedAction": "Minimize child distress (avoid throat examination), give nebulized adrenaline + dexamethasone, and summon senior paediatric/anaesthetic team immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "impending-failure-17",
+      "description": "Westley 17 — maximum severity with cyanosis at rest and disorientation.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T22:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5101"
+        },
+        "croup": {
+          "stridor": "2",
+          "retractions": "3",
+          "airEntry": "2",
+          "cyanosis": "5",
+          "consciousness": "5"
+        },
+        "note": {
+          "clinicalNotes": "Barking cough, stridor only when crying."
+        }
+      },
+      "expected": {
+        "score": 17,
+        "riskBand": "impending-respiratory-failure",
+        "recommendedAction": "Impending respiratory failure (Westley >= 12) — EMERGENCY paediatric airway call (anaesthetics/ENT/PICU), immediate nebulized adrenaline, oxygen, and IV/IM dexamethasone.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WC-STR",
+            "instrument": "westley-croup",
+            "points": 2,
+            "band": "",
+            "category": "airway",
+            "description": "Stridor at rest (+2)."
+          },
+          {
+            "id": "R-WC-RET",
+            "instrument": "westley-croup",
+            "points": 3,
+            "band": "",
+            "category": "breathing",
+            "description": "Severe retractions (+3)."
+          },
+          {
+            "id": "R-WC-AIR",
+            "instrument": "westley-croup",
+            "points": 2,
+            "band": "",
+            "category": "breathing",
+            "description": "Markedly decreased air entry (+2)."
+          },
+          {
+            "id": "R-WC-CYA",
+            "instrument": "westley-croup",
+            "points": 5,
+            "band": "",
+            "category": "oxygenation",
+            "description": "Cyanosis at rest (+5)."
+          },
+          {
+            "id": "R-WC-LOC",
+            "instrument": "westley-croup",
+            "points": 5,
+            "band": "",
+            "category": "neurologic",
+            "description": "Disoriented / altered consciousness (+5)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WC-AIRWAY-001",
+            "category": "critical-upper-airway",
+            "priority": "high",
+            "description": "Severe croup, cyanosis, or altered consciousness — high risk of acute paediatric upper airway obstruction.",
+            "suggestedAction": "Minimize child distress (avoid throat examination), give nebulized adrenaline + dexamethasone, and summon senior paediatric/anaesthetic team immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank croup score — withheld mild clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T22:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5101"
+        },
+        "croup": {
+          "stridor": "",
+          "retractions": "",
+          "airEntry": "",
+          "cyanosis": "",
+          "consciousness": ""
+        },
+        "note": {
+          "clinicalNotes": "Barking cough, stridor only when crying."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Inspiratory stridor",
+          "Chest wall retractions",
+          "Air entry on auscultation",
+          "Cyanosis",
+          "Level of consciousness"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (5): Inspiratory stridor, Chest wall retractions, Air entry on auscultation, Cyanosis, Level of consciousness.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<!ELEMENT basdai_spa_index (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,q1_fatigue,q2_spinal_pain,q3_peripheral_pain,q4_enthesitis,q5_stiffness_severity,q6_stiffness_duration,clinical_notes)>
+<!ATTLIST basdai_spa_index xmlns CDATA #FIXED "https://formexamples.github.io/basdai-ankylosing-spondylitis-index/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT q1_fatigue (#PCDATA)>
+<!ELEMENT q2_spinal_pain (#PCDATA)>
+<!ELEMENT q3_peripheral_pain (#PCDATA)>
+<!ELEMENT q4_enthesitis (#PCDATA)>
+<!ELEMENT q5_stiffness_severity (#PCDATA)>
+<!ELEMENT q6_stiffness_duration (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

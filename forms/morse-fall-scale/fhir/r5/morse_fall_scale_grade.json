@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "d5fd7e05-218a-5e7b-952a-a0202a32dd8a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/3333458a-90ea-5f0b-8b0a-bb171605bc4c"
+  },
+  "encounter": {
+    "reference": "Encounter/f12fba75-a981-5bd0-97fd-2a84804a5016"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Morse Fall Scale grading result",
+  "summary": "Score: 5; Risk Band: low-fall-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

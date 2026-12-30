@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "45110539-3f80-57a7-8687-c99b549d5a82",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/9945465a-fb89-5220-b2fd-7458fece4835"
+  },
+  "encounter": {
+    "reference": "Encounter/bd8ae5c5-6252-5ce0-bb21-3ca3d2c64bfe"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "International Prostate Symptom Score grading result",
+  "summary": "Score: 5; Risk Band: mild-luts; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nhs_vte_assess SYSTEM "nhs_vte_assess.dtd">
+<nhs_vte_assess xmlns="https://formexamples.github.io/nhs-vte-risk-assessment/xml">
+<id>07d170bd-3cac-5360-ba28-1cdd8dbd3d8d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>83a3b95c-57aa-5e41-aba7-e1f3be9f3848</patient_id>
+<clinician_id>c1b289d4-f3a5-5dd0-8af1-abba0579a761</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>acute-admission</care_setting>
+<reduced_mobility>yes</reduced_mobility>
+<major_surgery_or_trauma>yes</major_surgery_or_trauma>
+<patient_vte_risk_factors>yes</patient_vte_risk_factors>
+<active_bleeding_or_coagulopathy>yes</active_bleeding_or_coagulopathy>
+<neurosurgery_lumbar_or_stroke>yes</neurosurgery_lumbar_or_stroke>
+<clinical_notes>Example text.</clinical_notes>
+</nhs_vte_assess>

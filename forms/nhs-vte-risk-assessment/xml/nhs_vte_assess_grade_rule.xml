@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nhs_vte_assess_grade_rule SYSTEM "nhs_vte_assess_grade_rule.dtd">
+<nhs_vte_assess_grade_rule xmlns="https://formexamples.github.io/nhs-vte-risk-assessment/xml">
+<id>ad28aa2e-f8dd-518b-b41b-23188bbdb145</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<nhs_vte_assess_grade_id>ee96bffd-291d-58d3-89fc-95af3fad928e</nhs_vte_assess_grade_id>
+<rule_id>d147fb5a-ec2c-579f-ba07-9255287c9494</rule_id>
+<instrument>nhs-vte-ng89</instrument>
+<points>1</points>
+<band>low-vte-risk-no-prophylaxis</band>
+<category>General</category>
+<description>Example text.</description>
+</nhs_vte_assess_grade_rule>

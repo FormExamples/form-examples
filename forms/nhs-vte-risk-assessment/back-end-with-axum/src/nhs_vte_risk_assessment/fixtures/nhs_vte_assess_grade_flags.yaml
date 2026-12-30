@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "15e94036-69d7-54fc-a874-9fe22c90ed8f"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "pharmacological-contraindication"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  nhsVteAssessGradeId: "242b46a0-683c-5020-8314-7dfd930e4eae"

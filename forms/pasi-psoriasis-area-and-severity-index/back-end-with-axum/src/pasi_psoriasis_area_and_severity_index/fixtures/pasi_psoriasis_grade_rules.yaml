@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b1a36d8c-4cf0-5412-89c6-854b2915e80a"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "pasi"
+  points: 1
+  band: "mild-psoriasis"
+  category: "criterion"
+  description: "Sample grading rule"
+  pasiPsoriasisGradeId: "04887832-ef03-5706-ae5e-ac3be7910b22"

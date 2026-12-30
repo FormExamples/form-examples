@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "259342f4-b8e5-560f-a910-f1b6386766db"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "das28-esr"
+  points: 1
+  band: "remission"
+  category: "criterion"
+  description: "Sample grading rule"
+  das28RaScoreGradeId: "d2bc6d90-ef1e-5862-ae6f-3cd7f9682e48"

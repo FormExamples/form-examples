@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "a5ef70e5-51cc-5c2a-8ae1-7b42be8e20e4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:basdai-ankylosing-spondylitis-index",
+          "code": "grading-additional-flag",
+          "display": "biologic-eligibility-threshold"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:basdai-ankylosing-spondylitis-index:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/8a58b2cc-317f-59e0-9d60-970c42c8d63f"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

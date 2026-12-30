@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "c43b7db2-d161-5dd6-83a2-2e32699d70ac",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/3f0c2dee-5700-555d-8beb-05d88e9f5c36"
+  },
+  "encounter": {
+    "reference": "Encounter/4842f286-9ccf-5e34-bc13-d16178d4dd3f"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Gout Diagnostic Rule grading result",
+  "summary": "Score: 5.0; Risk Band: low-probability-gout; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e4781d88-eead-5fd1-8775-b4b8b7e0aad9"
+  deletedAt: null
+  score: 0.0
+  riskBand: "low-probability-gout"
+  recommendedAction: "Evaluate alternatives."
+  gradedAt: "2026-01-01T00:00:00Z"
+  goutDiagnosticId: "5492e088-504a-5ad9-80f0-5bfc680bc1ce"
+  provisional: false
+  missingItems: []

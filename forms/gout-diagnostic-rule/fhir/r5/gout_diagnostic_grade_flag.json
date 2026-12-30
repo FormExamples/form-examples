@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "69f59e53-c34b-5fae-8737-df655457545f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:gout-diagnostic-rule",
+          "code": "grading-additional-flag",
+          "display": "septic-arthritis-caveat"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:gout-diagnostic-rule:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/3f0c2dee-5700-555d-8beb-05d88e9f5c36"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

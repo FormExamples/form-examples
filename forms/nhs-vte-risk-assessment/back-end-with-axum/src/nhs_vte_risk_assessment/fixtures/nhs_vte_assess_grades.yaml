@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "242b46a0-683c-5020-8314-7dfd930e4eae"
+  deletedAt: null
+  score: 0
+  riskBand: "low-vte-risk-no-prophylaxis"
+  recommendedAction: "Early mobilization."
+  gradedAt: "2026-01-01T00:00:00Z"
+  nhsVteAssessId: "26f3b36b-e088-5111-98d7-65ed2c57986c"
+  provisional: false
+  missingItems: []

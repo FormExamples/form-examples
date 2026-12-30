@@ -1,0 +1,599 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for International Prostate Symptom Score (IPSS). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "mild-0",
+      "description": "IPSS 0, QoL 0 — minimal LUTS.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "urology"
+        },
+        "identification": {
+          "patientIdentifier": "URO-5501"
+        },
+        "ipss": {
+          "q1IncompleteEmptying": "0",
+          "q2Frequency": "0",
+          "q3Intermittency": "0",
+          "q4Urgency": "0",
+          "q5WeakStream": "0",
+          "q6Straining": "0",
+          "q7Nocturia": "0",
+          "q8QualityOfLife": "0"
+        },
+        "note": {
+          "clinicalNotes": "Minimal urinary symptoms."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "mild-luts",
+        "recommendedAction": "Mild LUTS (IPSS 0–7) — reassurance, conservative fluid/caffeine advice, and watchful waiting.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-1s",
+      "description": "IPSS 7, QoL 1 — mild LUTS (covers value 1 across all 7 items).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "urology"
+        },
+        "identification": {
+          "patientIdentifier": "URO-5501"
+        },
+        "ipss": {
+          "q1IncompleteEmptying": "1",
+          "q2Frequency": "1",
+          "q3Intermittency": "1",
+          "q4Urgency": "1",
+          "q5WeakStream": "1",
+          "q6Straining": "1",
+          "q7Nocturia": "1",
+          "q8QualityOfLife": "1"
+        },
+        "note": {
+          "clinicalNotes": "Minimal urinary symptoms."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "mild-luts",
+        "recommendedAction": "Mild LUTS (IPSS 0–7) — reassurance, conservative fluid/caffeine advice, and watchful waiting.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IPSS-Q1",
+            "instrument": "ipss",
+            "points": 1,
+            "band": "",
+            "category": "luts",
+            "description": "1. Incomplete emptying sensation: 1 — Less than 1 in 5 times (+1)."
+          },
+          {
+            "id": "R-IPSS-Q2",
+            "instrument": "ipss",
+            "points": 1,
+            "band": "",
+            "category": "luts",
+            "description": "2. Frequency (urinating again within 2 hours): 1 — Less than 1 in 5 times (+1)."
+          },
+          {
+            "id": "R-IPSS-Q3",
+            "instrument": "ipss",
+            "points": 1,
+            "band": "",
+            "category": "luts",
+            "description": "3. Intermittency (stopping and starting): 1 — Less than 1 in 5 times (+1)."
+          },
+          {
+            "id": "R-IPSS-Q4",
+            "instrument": "ipss",
+            "points": 1,
+            "band": "",
+            "category": "luts",
+            "description": "4. Urgency (difficulty postponing urination): 1 — Less than 1 in 5 times (+1)."
+          },
+          {
+            "id": "R-IPSS-Q5",
+            "instrument": "ipss",
+            "points": 1,
+            "band": "",
+            "category": "luts",
+            "description": "5. Weak urinary stream: 1 — Less than 1 in 5 times (+1)."
+          },
+          {
+            "id": "R-IPSS-Q6",
+            "instrument": "ipss",
+            "points": 1,
+            "band": "",
+            "category": "luts",
+            "description": "6. Straining to begin urination: 1 — Less than 1 in 5 times (+1)."
+          },
+          {
+            "id": "R-IPSS-Q7",
+            "instrument": "ipss",
+            "points": 1,
+            "band": "",
+            "category": "luts",
+            "description": "7. Nocturia (times up per night to urinate): 1 — 1 time (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-14",
+      "description": "IPSS 14, QoL 3 — moderate LUTS.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "urology"
+        },
+        "identification": {
+          "patientIdentifier": "URO-5501"
+        },
+        "ipss": {
+          "q1IncompleteEmptying": "2",
+          "q2Frequency": "2",
+          "q3Intermittency": "2",
+          "q4Urgency": "2",
+          "q5WeakStream": "2",
+          "q6Straining": "2",
+          "q7Nocturia": "2",
+          "q8QualityOfLife": "3"
+        },
+        "note": {
+          "clinicalNotes": "Minimal urinary symptoms."
+        }
+      },
+      "expected": {
+        "score": 14,
+        "riskBand": "moderate-luts",
+        "recommendedAction": "Moderate LUTS (IPSS 8–19) — lifestyle/bladder-training measures, urinalysis, and discuss first-line pharmacotherapy (e.g. alpha-blocker per NICE CG97).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IPSS-Q1",
+            "instrument": "ipss",
+            "points": 2,
+            "band": "",
+            "category": "luts",
+            "description": "1. Incomplete emptying sensation: 2 — Less than half the time (+2)."
+          },
+          {
+            "id": "R-IPSS-Q2",
+            "instrument": "ipss",
+            "points": 2,
+            "band": "",
+            "category": "luts",
+            "description": "2. Frequency (urinating again within 2 hours): 2 — Less than half the time (+2)."
+          },
+          {
+            "id": "R-IPSS-Q3",
+            "instrument": "ipss",
+            "points": 2,
+            "band": "",
+            "category": "luts",
+            "description": "3. Intermittency (stopping and starting): 2 — Less than half the time (+2)."
+          },
+          {
+            "id": "R-IPSS-Q4",
+            "instrument": "ipss",
+            "points": 2,
+            "band": "",
+            "category": "luts",
+            "description": "4. Urgency (difficulty postponing urination): 2 — Less than half the time (+2)."
+          },
+          {
+            "id": "R-IPSS-Q5",
+            "instrument": "ipss",
+            "points": 2,
+            "band": "",
+            "category": "luts",
+            "description": "5. Weak urinary stream: 2 — Less than half the time (+2)."
+          },
+          {
+            "id": "R-IPSS-Q6",
+            "instrument": "ipss",
+            "points": 2,
+            "band": "",
+            "category": "luts",
+            "description": "6. Straining to begin urination: 2 — Less than half the time (+2)."
+          },
+          {
+            "id": "R-IPSS-Q7",
+            "instrument": "ipss",
+            "points": 2,
+            "band": "",
+            "category": "luts",
+            "description": "7. Nocturia (times up per night to urinate): 2 — 2 times (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-21",
+      "description": "IPSS 21, QoL 4 — severe LUTS (covers value 3).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "urology"
+        },
+        "identification": {
+          "patientIdentifier": "URO-5501"
+        },
+        "ipss": {
+          "q1IncompleteEmptying": "3",
+          "q2Frequency": "3",
+          "q3Intermittency": "3",
+          "q4Urgency": "3",
+          "q5WeakStream": "3",
+          "q6Straining": "3",
+          "q7Nocturia": "3",
+          "q8QualityOfLife": "4"
+        },
+        "note": {
+          "clinicalNotes": "Minimal urinary symptoms."
+        }
+      },
+      "expected": {
+        "score": 21,
+        "riskBand": "severe-luts",
+        "recommendedAction": "Severe LUTS (IPSS 20–35) — assess post-void residual, renal function, DRE/PSA counselling, optimize alpha-blocker/5-ARI therapy, and refer to urology.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IPSS-Q1",
+            "instrument": "ipss",
+            "points": 3,
+            "band": "",
+            "category": "luts",
+            "description": "1. Incomplete emptying sensation: 3 — About half the time (+3)."
+          },
+          {
+            "id": "R-IPSS-Q2",
+            "instrument": "ipss",
+            "points": 3,
+            "band": "",
+            "category": "luts",
+            "description": "2. Frequency (urinating again within 2 hours): 3 — About half the time (+3)."
+          },
+          {
+            "id": "R-IPSS-Q3",
+            "instrument": "ipss",
+            "points": 3,
+            "band": "",
+            "category": "luts",
+            "description": "3. Intermittency (stopping and starting): 3 — About half the time (+3)."
+          },
+          {
+            "id": "R-IPSS-Q4",
+            "instrument": "ipss",
+            "points": 3,
+            "band": "",
+            "category": "luts",
+            "description": "4. Urgency (difficulty postponing urination): 3 — About half the time (+3)."
+          },
+          {
+            "id": "R-IPSS-Q5",
+            "instrument": "ipss",
+            "points": 3,
+            "band": "",
+            "category": "luts",
+            "description": "5. Weak urinary stream: 3 — About half the time (+3)."
+          },
+          {
+            "id": "R-IPSS-Q6",
+            "instrument": "ipss",
+            "points": 3,
+            "band": "",
+            "category": "luts",
+            "description": "6. Straining to begin urination: 3 — About half the time (+3)."
+          },
+          {
+            "id": "R-IPSS-Q7",
+            "instrument": "ipss",
+            "points": 3,
+            "band": "",
+            "category": "luts",
+            "description": "7. Nocturia (times up per night to urinate): 3 — 3 times (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-IPSS-QOL-001",
+            "category": "high-symptom-bother",
+            "priority": "medium",
+            "description": "High urinary symptom bother (IPSS QoL >= 4: mostly dissatisfied to terrible).",
+            "suggestedAction": "Prioritize active medical or surgical symptom-relief discussion regardless of absolute symptom total."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-28",
+      "description": "IPSS 28, QoL 5 — severe LUTS with high bother flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "urology"
+        },
+        "identification": {
+          "patientIdentifier": "URO-5501"
+        },
+        "ipss": {
+          "q1IncompleteEmptying": "4",
+          "q2Frequency": "4",
+          "q3Intermittency": "4",
+          "q4Urgency": "4",
+          "q5WeakStream": "4",
+          "q6Straining": "4",
+          "q7Nocturia": "4",
+          "q8QualityOfLife": "5"
+        },
+        "note": {
+          "clinicalNotes": "Minimal urinary symptoms."
+        }
+      },
+      "expected": {
+        "score": 28,
+        "riskBand": "severe-luts",
+        "recommendedAction": "Severe LUTS (IPSS 20–35) — assess post-void residual, renal function, DRE/PSA counselling, optimize alpha-blocker/5-ARI therapy, and refer to urology.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IPSS-Q1",
+            "instrument": "ipss",
+            "points": 4,
+            "band": "",
+            "category": "luts",
+            "description": "1. Incomplete emptying sensation: 4 — More than half the time (+4)."
+          },
+          {
+            "id": "R-IPSS-Q2",
+            "instrument": "ipss",
+            "points": 4,
+            "band": "",
+            "category": "luts",
+            "description": "2. Frequency (urinating again within 2 hours): 4 — More than half the time (+4)."
+          },
+          {
+            "id": "R-IPSS-Q3",
+            "instrument": "ipss",
+            "points": 4,
+            "band": "",
+            "category": "luts",
+            "description": "3. Intermittency (stopping and starting): 4 — More than half the time (+4)."
+          },
+          {
+            "id": "R-IPSS-Q4",
+            "instrument": "ipss",
+            "points": 4,
+            "band": "",
+            "category": "luts",
+            "description": "4. Urgency (difficulty postponing urination): 4 — More than half the time (+4)."
+          },
+          {
+            "id": "R-IPSS-Q5",
+            "instrument": "ipss",
+            "points": 4,
+            "band": "",
+            "category": "luts",
+            "description": "5. Weak urinary stream: 4 — More than half the time (+4)."
+          },
+          {
+            "id": "R-IPSS-Q6",
+            "instrument": "ipss",
+            "points": 4,
+            "band": "",
+            "category": "luts",
+            "description": "6. Straining to begin urination: 4 — More than half the time (+4)."
+          },
+          {
+            "id": "R-IPSS-Q7",
+            "instrument": "ipss",
+            "points": 4,
+            "band": "",
+            "category": "luts",
+            "description": "7. Nocturia (times up per night to urinate): 4 — 4 times (+4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-IPSS-QOL-001",
+            "category": "high-symptom-bother",
+            "priority": "medium",
+            "description": "High urinary symptom bother (IPSS QoL >= 4: mostly dissatisfied to terrible).",
+            "suggestedAction": "Prioritize active medical or surgical symptom-relief discussion regardless of absolute symptom total."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-35",
+      "description": "IPSS 35, QoL 6 — maximum LUTS severity (covers value 5).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "urology"
+        },
+        "identification": {
+          "patientIdentifier": "URO-5501"
+        },
+        "ipss": {
+          "q1IncompleteEmptying": "5",
+          "q2Frequency": "5",
+          "q3Intermittency": "5",
+          "q4Urgency": "5",
+          "q5WeakStream": "5",
+          "q6Straining": "5",
+          "q7Nocturia": "5",
+          "q8QualityOfLife": "6"
+        },
+        "note": {
+          "clinicalNotes": "Minimal urinary symptoms."
+        }
+      },
+      "expected": {
+        "score": 35,
+        "riskBand": "severe-luts",
+        "recommendedAction": "Severe LUTS (IPSS 20–35) — assess post-void residual, renal function, DRE/PSA counselling, optimize alpha-blocker/5-ARI therapy, and refer to urology.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IPSS-Q1",
+            "instrument": "ipss",
+            "points": 5,
+            "band": "",
+            "category": "luts",
+            "description": "1. Incomplete emptying sensation: 5 — Almost always (+5)."
+          },
+          {
+            "id": "R-IPSS-Q2",
+            "instrument": "ipss",
+            "points": 5,
+            "band": "",
+            "category": "luts",
+            "description": "2. Frequency (urinating again within 2 hours): 5 — Almost always (+5)."
+          },
+          {
+            "id": "R-IPSS-Q3",
+            "instrument": "ipss",
+            "points": 5,
+            "band": "",
+            "category": "luts",
+            "description": "3. Intermittency (stopping and starting): 5 — Almost always (+5)."
+          },
+          {
+            "id": "R-IPSS-Q4",
+            "instrument": "ipss",
+            "points": 5,
+            "band": "",
+            "category": "luts",
+            "description": "4. Urgency (difficulty postponing urination): 5 — Almost always (+5)."
+          },
+          {
+            "id": "R-IPSS-Q5",
+            "instrument": "ipss",
+            "points": 5,
+            "band": "",
+            "category": "luts",
+            "description": "5. Weak urinary stream: 5 — Almost always (+5)."
+          },
+          {
+            "id": "R-IPSS-Q6",
+            "instrument": "ipss",
+            "points": 5,
+            "band": "",
+            "category": "luts",
+            "description": "6. Straining to begin urination: 5 — Almost always (+5)."
+          },
+          {
+            "id": "R-IPSS-Q7",
+            "instrument": "ipss",
+            "points": 5,
+            "band": "",
+            "category": "luts",
+            "description": "7. Nocturia (times up per night to urinate): 5 — 5 or more times (+5)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-IPSS-QOL-001",
+            "category": "high-symptom-bother",
+            "priority": "medium",
+            "description": "High urinary symptom bother (IPSS QoL >= 4: mostly dissatisfied to terrible).",
+            "suggestedAction": "Prioritize active medical or surgical symptom-relief discussion regardless of absolute symptom total."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank IPSS — withheld mild clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "urology"
+        },
+        "identification": {
+          "patientIdentifier": "URO-5501"
+        },
+        "ipss": {
+          "q1IncompleteEmptying": "",
+          "q2Frequency": "",
+          "q3Intermittency": "",
+          "q4Urgency": "",
+          "q5WeakStream": "",
+          "q6Straining": "",
+          "q7Nocturia": "",
+          "q8QualityOfLife": ""
+        },
+        "note": {
+          "clinicalNotes": "Minimal urinary symptoms."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Incomplete emptying sensation",
+          "2. Frequency (urinating again within 2 hours)",
+          "3. Intermittency (stopping and starting)",
+          "4. Urgency (difficulty postponing urination)",
+          "5. Weak urinary stream",
+          "6. Straining to begin urination",
+          "7. Nocturia (times up per night to urinate)",
+          "8. Quality of life if urinary condition stayed the same (0–6)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (8): 1. Incomplete emptying sensation, 2. Frequency (urinating again within 2 hours), 3. Intermittency (stopping and starting), 4. Urgency (difficulty postponing urination), 5. Weak urinary stream, 6. Straining to begin urination, 7. Nocturia (times up per night to urinate), 8. Quality of life if urinary condition stayed the same (0–6).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

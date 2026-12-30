@@ -1,0 +1,13 @@
+<!ELEMENT westley_croup_grade (id,created_at,updated_at,deleted_at?,westley_croup_id,score,risk_band,recommended_action,graded_at,provisional,missing_items)>
+<!ATTLIST westley_croup_grade xmlns CDATA #FIXED "https://formexamples.github.io/westley-croup-score/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT westley_croup_id (#PCDATA)>
+<!ELEMENT score (#PCDATA)>
+<!ELEMENT risk_band (#PCDATA)>
+<!ELEMENT recommended_action (#PCDATA)>
+<!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

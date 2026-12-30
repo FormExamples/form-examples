@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "86dd2310-dcf6-5926-8cf8-9f4ab439207f"
+  deletedAt: null
+  score: 0
+  riskBand: "no-dehydration"
+  recommendedAction: "Home oral fluids."
+  gradedAt: "2026-01-01T00:00:00Z"
+  paediatricCdsId: "63cc27ef-3bcf-527b-bfd2-1a4267e3e56b"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5492e088-504a-5ad9-80f0-5bfc680bc1ce"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  maleSex: "no"
+  previousAttack: "no"
+  onsetWithin1Day: "no"
+  jointRedness: "no"
+  firstMtpJoint: "no"
+  hypertensionOrCvd: "no"
+  uricAcidHigh: "no"
+  clinicalNotes: "Low probability."
+  patientId: "25ea44d0-5e4b-54c8-8ad2-deea31c315a5"
+  clinicianId: null

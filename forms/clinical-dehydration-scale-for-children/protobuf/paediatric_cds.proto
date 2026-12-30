@@ -1,0 +1,67 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: paediatric_cds
+
+syntax = "proto3";
+
+package form_examples.clinical_dehydration_scale_for_children;
+
+enum PaediatricCdsStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum PaediatricCdsCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PAEDIATRIC_ED = 1;  // paediatric-ed
+  CARESETTING_PAEDIATRIC_WARD = 2;  // paediatric-ward
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+}
+
+enum PaediatricCdsGeneralAppearanceEnum {
+  GENERALAPPEARANCE_UNSPECIFIED = 0;
+  GENERALAPPEARANCE_V_0 = 1;  // 0
+  GENERALAPPEARANCE_V_1 = 2;  // 1
+  GENERALAPPEARANCE_V_2 = 3;  // 2
+}
+
+enum PaediatricCdsEyesEnum {
+  EYES_UNSPECIFIED = 0;
+  EYES_V_0 = 1;  // 0
+  EYES_V_1 = 2;  // 1
+  EYES_V_2 = 3;  // 2
+}
+
+enum PaediatricCdsMucousMembranesEnum {
+  MUCOUSMEMBRANES_UNSPECIFIED = 0;
+  MUCOUSMEMBRANES_V_0 = 1;  // 0
+  MUCOUSMEMBRANES_V_1 = 2;  // 1
+  MUCOUSMEMBRANES_V_2 = 3;  // 2
+}
+
+enum PaediatricCdsTearsEnum {
+  TEARS_UNSPECIFIED = 0;
+  TEARS_V_0 = 1;  // 0
+  TEARS_V_1 = 2;  // 1
+  TEARS_V_2 = 3;  // 2
+}
+
+message PaediatricCds {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  PaediatricCdsStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  PaediatricCdsCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  PaediatricCdsGeneralAppearanceEnum general_appearance = 11;  // VARCHAR(5)
+  PaediatricCdsEyesEnum eyes = 12;  // VARCHAR(5)
+  PaediatricCdsMucousMembranesEnum mucous_membranes = 13;  // VARCHAR(5)
+  PaediatricCdsTearsEnum tears = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

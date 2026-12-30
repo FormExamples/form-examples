@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5a259015-2833-5d99-b5c2-93674a20f0a1"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "biologic-escalation-threshold"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  das28RaScoreGradeId: "d2bc6d90-ef1e-5862-ae6f-3cd7f9682e48"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE das28_ra_score_grade_rule SYSTEM "das28_ra_score_grade_rule.dtd">
+<das28_ra_score_grade_rule xmlns="https://formexamples.github.io/das28-rheumatoid-arthritis-activity-score/xml">
+<id>d6202dc8-f212-5f2e-aeaa-15437ea85aae</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<das28_ra_score_grade_id>82d2295c-e17d-504c-a6ee-c2f3620e6b32</das28_ra_score_grade_id>
+<rule_id>ccef5c6d-0f0e-5b9d-b9b7-8197002b4b30</rule_id>
+<instrument>das28-esr</instrument>
+<points>1</points>
+<band>remission</band>
+<category>General</category>
+<description>Example text.</description>
+</das28_ra_score_grade_rule>

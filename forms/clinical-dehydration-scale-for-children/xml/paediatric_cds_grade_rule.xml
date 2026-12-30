@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE paediatric_cds_grade_rule SYSTEM "paediatric_cds_grade_rule.dtd">
+<paediatric_cds_grade_rule xmlns="https://formexamples.github.io/clinical-dehydration-scale-for-children/xml">
+<id>b0bf9740-b17c-52c4-9290-aeb5cc962298</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<paediatric_cds_grade_id>5a6688f9-0c82-5653-a2a5-47e1a1564f80</paediatric_cds_grade_id>
+<rule_id>39d71068-2830-501c-8a30-15289d7187a3</rule_id>
+<instrument>paediatric-cds</instrument>
+<points>1</points>
+<band>no-dehydration</band>
+<category>General</category>
+<description>Example text.</description>
+</paediatric_cds_grade_rule>

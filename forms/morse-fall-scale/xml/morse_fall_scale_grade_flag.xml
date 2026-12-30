@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE morse_fall_scale_grade_flag SYSTEM "morse_fall_scale_grade_flag.dtd">
+<morse_fall_scale_grade_flag xmlns="https://formexamples.github.io/morse-fall-scale/xml">
+<id>fbf7cd1b-a79f-5608-aa1a-ecd9f60bcc83</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<morse_fall_scale_grade_id>d5fd7e05-218a-5e7b-952a-a0202a32dd8a</morse_fall_scale_grade_id>
+<flag_id>a50586e0-b282-54ec-b4fb-d2a18b0cf192</flag_id>
+<category>high-fall-bundle-required</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</morse_fall_scale_grade_flag>

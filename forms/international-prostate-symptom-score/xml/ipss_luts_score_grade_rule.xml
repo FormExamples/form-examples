@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ipss_luts_score_grade_rule SYSTEM "ipss_luts_score_grade_rule.dtd">
+<ipss_luts_score_grade_rule xmlns="https://formexamples.github.io/international-prostate-symptom-score/xml">
+<id>8d42564d-bad7-5011-b131-6889b3faa04a</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ipss_luts_score_grade_id>45110539-3f80-57a7-8687-c99b549d5a82</ipss_luts_score_grade_id>
+<rule_id>5858bc35-3e95-5c60-a541-f8f75f6c23ac</rule_id>
+<instrument>ipss</instrument>
+<points>1</points>
+<band>mild-luts</band>
+<category>General</category>
+<description>Example text.</description>
+</ipss_luts_score_grade_rule>

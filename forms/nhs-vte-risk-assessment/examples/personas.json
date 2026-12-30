@@ -1,0 +1,235 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for NHS National VTE Risk Assessment (NICE NG89). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-mobile",
+      "description": "Mobile admission with no VTE or bleeding risk factors.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "acute-admission"
+        },
+        "identification": {
+          "patientIdentifier": "VTE-5901"
+        },
+        "vte": {
+          "reducedMobility": "no",
+          "majorSurgeryOrTrauma": "no",
+          "patientVteRiskFactors": "no",
+          "activeBleedingOrCoagulopathy": "no",
+          "neurosurgeryLumbarOrStroke": "no"
+        },
+        "note": {
+          "clinicalNotes": "Day-case ambulatory admission, mobile."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-vte-risk-no-prophylaxis",
+        "recommendedAction": "Low VTE risk — pharmacological prophylaxis not routinely required; encourage early mobilization, hydration, and reassess if clinical condition changes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "pharmacological-lmwh",
+      "description": "Reduced mobility + age >60, zero bleeding risks -> prescribe LMWH.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "acute-admission"
+        },
+        "identification": {
+          "patientIdentifier": "VTE-5901"
+        },
+        "vte": {
+          "reducedMobility": "yes",
+          "majorSurgeryOrTrauma": "no",
+          "patientVteRiskFactors": "yes",
+          "activeBleedingOrCoagulopathy": "no",
+          "neurosurgeryLumbarOrStroke": "no"
+        },
+        "note": {
+          "clinicalNotes": "Day-case ambulatory admission, mobile."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "pharmacological-prophylaxis-indicated",
+        "recommendedAction": "Thrombosis risk outweighs bleeding risk (NICE NG89) — prescribe pharmacological VTE prophylaxis (LMWH) within 14 hours of admission and reassess at 24 hours.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-VTE-MOB",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis-risk",
+            "description": "Significantly reduced mobility expected relative to normal state."
+          },
+          {
+            "id": "R-VTE-PAT",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis-risk",
+            "description": "Patient-related VTE risk factors (cancer, age >60, critical care, dehydration, BMI >30, prior VTE, thrombophilia)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-VTE-RX-001",
+            "category": "vte-prophylaxis-prescribe",
+            "priority": "medium",
+            "description": "Hospital-acquired thrombosis risk outweighs bleeding risk (NICE NG89) — prescribe VTE prophylaxis within 14 hours of admission.",
+            "suggestedAction": "Prescribe weight- and renal-adjusted LMWH (or fondaparinux/DOAC per specialty protocol) and reassess at 24 hours."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mechanical-bleeding-contraindication",
+      "description": "High VTE risk + active bleeding & acute stroke -> mechanical prophylaxis only.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "acute-admission"
+        },
+        "identification": {
+          "patientIdentifier": "VTE-5901"
+        },
+        "vte": {
+          "reducedMobility": "yes",
+          "majorSurgeryOrTrauma": "yes",
+          "patientVteRiskFactors": "yes",
+          "activeBleedingOrCoagulopathy": "yes",
+          "neurosurgeryLumbarOrStroke": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Day-case ambulatory admission, mobile."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "mechanical-prophylaxis-bleeding-risk",
+        "recommendedAction": "High VTE risk WITH bleeding contraindication — withhold pharmacological LMWH, use mechanical prophylaxis (IPC / anti-embolism stockings if safe), and review daily.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-VTE-MOB",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis-risk",
+            "description": "Significantly reduced mobility expected relative to normal state."
+          },
+          {
+            "id": "R-VTE-SURG",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis-risk",
+            "description": "Major surgical/trauma thrombosis risk present."
+          },
+          {
+            "id": "R-VTE-PAT",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis-risk",
+            "description": "Patient-related VTE risk factors (cancer, age >60, critical care, dehydration, BMI >30, prior VTE, thrombophilia)."
+          },
+          {
+            "id": "R-VTE-BLD1",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "bleeding-risk",
+            "description": "Active bleeding, bleeding disorder, platelets <75, or concurrent full anticoagulation."
+          },
+          {
+            "id": "R-VTE-BLD2",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "bleeding-risk",
+            "description": "High-risk bleeding procedure/condition (acute stroke, epidural/LP within 12h, neurosurgery/eye surgery)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-VTE-BLEED-001",
+            "category": "pharmacological-contraindication",
+            "priority": "high",
+            "description": "Thrombosis risk present alongside major bleeding risk — DO NOT prescribe pharmacological LMWH/fondaparinux without senior review.",
+            "suggestedAction": "Offer mechanical prophylaxis (intermittent pneumatic compression or anti-embolism stockings unless contraindicated) and reassess bleeding risk daily."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank NHS VTE screen — withheld low-risk clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "acute-admission"
+        },
+        "identification": {
+          "patientIdentifier": "VTE-5901"
+        },
+        "vte": {
+          "reducedMobility": "",
+          "majorSurgeryOrTrauma": "",
+          "patientVteRiskFactors": "",
+          "activeBleedingOrCoagulopathy": "",
+          "neurosurgeryLumbarOrStroke": ""
+        },
+        "note": {
+          "clinicalNotes": "Day-case ambulatory admission, mobile."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Significantly reduced mobility (>= 3 days)",
+          "Major surgery (> 90 min / pelvic / lower limb) or trauma",
+          "Patient-related thrombosis risk factors",
+          "Active bleeding, thrombocytopenia (<75), or anticoagulation",
+          "Acute stroke, lumbar puncture/epidural (<12h), or neuro/eye surgery"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing NHS VTE item(s) (5): Significantly reduced mobility (>= 3 days), Major surgery (> 90 min / pelvic / lower limb) or trauma, Patient-related thrombosis risk factors, Active bleeding, thrombocytopenia (<75), or anticoagulation, Acute stroke, lumbar puncture/epidural (<12h), or neuro/eye surgery.",
+            "suggestedAction": "Complete mobility, thrombosis, and bleeding risk sections within 14 hours of admission."
+          }
+        ]
+      }
+    }
+  ]
+}

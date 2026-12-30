@@ -1,0 +1,70 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: nhs_vte_assess
+
+syntax = "proto3";
+
+package form_examples.nhs_vte_risk_assessment;
+
+enum NhsVteAssessStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum NhsVteAssessCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ACUTE_ADMISSION = 1;  // acute-admission
+  CARESETTING_ORTHOPAEDICS = 2;  // orthopaedics
+  CARESETTING_MATERNITY = 3;  // maternity
+}
+
+enum NhsVteAssessReducedMobilityEnum {
+  REDUCEDMOBILITY_UNSPECIFIED = 0;
+  REDUCEDMOBILITY_YES = 1;  // yes
+  REDUCEDMOBILITY_NO = 2;  // no
+}
+
+enum NhsVteAssessMajorSurgeryOrTraumaEnum {
+  MAJORSURGERYORTRAUMA_UNSPECIFIED = 0;
+  MAJORSURGERYORTRAUMA_YES = 1;  // yes
+  MAJORSURGERYORTRAUMA_NO = 2;  // no
+}
+
+enum NhsVteAssessPatientVteRiskFactorsEnum {
+  PATIENTVTERISKFACTORS_UNSPECIFIED = 0;
+  PATIENTVTERISKFACTORS_YES = 1;  // yes
+  PATIENTVTERISKFACTORS_NO = 2;  // no
+}
+
+enum NhsVteAssessActiveBleedingOrCoagulopathyEnum {
+  ACTIVEBLEEDINGORCOAGULOPATHY_UNSPECIFIED = 0;
+  ACTIVEBLEEDINGORCOAGULOPATHY_YES = 1;  // yes
+  ACTIVEBLEEDINGORCOAGULOPATHY_NO = 2;  // no
+}
+
+enum NhsVteAssessNeurosurgeryLumbarOrStrokeEnum {
+  NEUROSURGERYLUMBARORSTROKE_UNSPECIFIED = 0;
+  NEUROSURGERYLUMBARORSTROKE_YES = 1;  // yes
+  NEUROSURGERYLUMBARORSTROKE_NO = 2;  // no
+}
+
+message NhsVteAssess {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  NhsVteAssessStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  NhsVteAssessCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  NhsVteAssessReducedMobilityEnum reduced_mobility = 11;  // VARCHAR(5)
+  NhsVteAssessMajorSurgeryOrTraumaEnum major_surgery_or_trauma = 12;  // VARCHAR(5)
+  NhsVteAssessPatientVteRiskFactorsEnum patient_vte_risk_factors = 13;  // VARCHAR(5)
+  NhsVteAssessActiveBleedingOrCoagulopathyEnum active_bleeding_or_coagulopathy = 14;  // VARCHAR(5)
+  NhsVteAssessNeurosurgeryLumbarOrStrokeEnum neurosurgery_lumbar_or_stroke = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

@@ -1,0 +1,21 @@
+<!ELEMENT ipss_luts_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,q1_incomplete_emptying,q2_frequency,q3_intermittency,q4_urgency,q5_weak_stream,q6_straining,q7_nocturia,q8_quality_of_life,clinical_notes)>
+<!ATTLIST ipss_luts_score xmlns CDATA #FIXED "https://formexamples.github.io/international-prostate-symptom-score/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT q1_incomplete_emptying (#PCDATA)>
+<!ELEMENT q2_frequency (#PCDATA)>
+<!ELEMENT q3_intermittency (#PCDATA)>
+<!ELEMENT q4_urgency (#PCDATA)>
+<!ELEMENT q5_weak_stream (#PCDATA)>
+<!ELEMENT q6_straining (#PCDATA)>
+<!ELEMENT q7_nocturia (#PCDATA)>
+<!ELEMENT q8_quality_of_life (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

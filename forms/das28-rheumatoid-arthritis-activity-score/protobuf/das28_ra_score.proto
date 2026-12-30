@@ -1,0 +1,39 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: das28_ra_score
+
+syntax = "proto3";
+
+package form_examples.das28_rheumatoid_arthritis_activity_score;
+
+enum Das28RaScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum Das28RaScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_RHEUMATOLOGY = 1;  // rheumatology
+  CARESETTING_EARLY_ARTHRITIS = 2;  // early-arthritis
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+}
+
+message Das28RaScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  Das28RaScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  Das28RaScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 tender_joint_count_28 = 11;  // INTEGER
+  int32 swollen_joint_count_28 = 12;  // INTEGER
+  int32 esr_mm_hr = 13;  // INTEGER
+  int32 patient_global_vas_mm = 14;  // INTEGER
+  string clinical_notes = 15;  // TEXT
+}

@@ -1,0 +1,21 @@
+<!ELEMENT pasi_psoriasis (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,head_area,head_severity_sum,upper_area,upper_severity_sum,trunk_area,trunk_severity_sum,lower_area,lower_severity_sum,clinical_notes)>
+<!ATTLIST pasi_psoriasis xmlns CDATA #FIXED "https://formexamples.github.io/pasi-psoriasis-area-and-severity-index/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT head_area (#PCDATA)>
+<!ELEMENT head_severity_sum (#PCDATA)>
+<!ELEMENT upper_area (#PCDATA)>
+<!ELEMENT upper_severity_sum (#PCDATA)>
+<!ELEMENT trunk_area (#PCDATA)>
+<!ELEMENT trunk_severity_sum (#PCDATA)>
+<!ELEMENT lower_area (#PCDATA)>
+<!ELEMENT lower_severity_sum (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

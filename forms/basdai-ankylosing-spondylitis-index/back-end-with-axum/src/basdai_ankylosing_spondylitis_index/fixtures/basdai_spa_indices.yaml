@@ -1,0 +1,17 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c453dc70-86d1-510c-a72f-981866cc124a"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "rheumatology"
+  q1Fatigue: 2.0
+  q2SpinalPain: 2.0
+  q3PeripheralPain: 1.0
+  q4Enthesitis: 1.0
+  q5StiffnessSeverity: 2.0
+  q6StiffnessDuration: 2.0
+  clinicalNotes: "Low activity."
+  patientId: "96a4e5f3-e9dc-5117-8663-ac5f85e8692b"
+  clinicianId: null

@@ -1,0 +1,17 @@
+<!ELEMENT paediatric_cds (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,general_appearance,eyes,mucous_membranes,tears,clinical_notes)>
+<!ATTLIST paediatric_cds xmlns CDATA #FIXED "https://formexamples.github.io/clinical-dehydration-scale-for-children/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT general_appearance (#PCDATA)>
+<!ELEMENT eyes (#PCDATA)>
+<!ELEMENT mucous_membranes (#PCDATA)>
+<!ELEMENT tears (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

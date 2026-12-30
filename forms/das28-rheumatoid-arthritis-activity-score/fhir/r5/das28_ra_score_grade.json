@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "82d2295c-e17d-504c-a6ee-c2f3620e6b32",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/d3f4604b-2531-55bf-8cfd-91902bac6b01"
+  },
+  "encounter": {
+    "reference": "Encounter/ce0d94e2-6f9e-5258-b804-4fc4f341b09f"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Das28 Rheumatoid Arthritis Activity Score grading result",
+  "summary": "Score: 5.0; Risk Band: remission; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

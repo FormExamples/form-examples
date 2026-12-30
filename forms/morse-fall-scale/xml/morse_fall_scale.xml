@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE morse_fall_scale SYSTEM "morse_fall_scale.dtd">
+<morse_fall_scale xmlns="https://formexamples.github.io/morse-fall-scale/xml">
+<id>f12fba75-a981-5bd0-97fd-2a84804a5016</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>3333458a-90ea-5f0b-8b0a-bb171605bc4c</patient_id>
+<clinician_id>bac777a3-6762-5e46-baa6-4afe2ab2538f</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>inpatient-ward</care_setting>
+<history_of_falling>0</history_of_falling>
+<secondary_diagnosis>0</secondary_diagnosis>
+<ambulatory_aid>0</ambulatory_aid>
+<iv_or_heparin_lock>0</iv_or_heparin_lock>
+<gait>0</gait>
+<mental_status>0</mental_status>
+<clinical_notes>Example text.</clinical_notes>
+</morse_fall_scale>

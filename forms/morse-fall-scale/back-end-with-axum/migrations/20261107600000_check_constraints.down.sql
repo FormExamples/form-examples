@@ -1,0 +1,16 @@
+ALTER TABLE "morse_fall_scale_grade_flags" DROP CONSTRAINT IF EXISTS "morse_fall_scale_grade_flags_priority_check";
+ALTER TABLE "morse_fall_scale_grade_flags" DROP CONSTRAINT IF EXISTS "morse_fall_scale_grade_flags_category_check";
+ALTER TABLE "morse_fall_scale_grade_rules" DROP CONSTRAINT IF EXISTS "morse_fall_scale_grade_rules_band_check";
+ALTER TABLE "morse_fall_scale_grade_rules" DROP CONSTRAINT IF EXISTS "morse_fall_scale_grade_rules_instrument_check";
+ALTER TABLE "morse_fall_scale_grades" DROP CONSTRAINT IF EXISTS "morse_fall_scale_grades_risk_band_check";
+ALTER TABLE "morse_fall_scales" DROP CONSTRAINT IF EXISTS "morse_fall_scales_mental_status_check";
+ALTER TABLE "morse_fall_scales" DROP CONSTRAINT IF EXISTS "morse_fall_scales_gait_check";
+ALTER TABLE "morse_fall_scales" DROP CONSTRAINT IF EXISTS "morse_fall_scales_iv_or_heparin_lock_check";
+ALTER TABLE "morse_fall_scales" DROP CONSTRAINT IF EXISTS "morse_fall_scales_ambulatory_aid_check";
+ALTER TABLE "morse_fall_scales" DROP CONSTRAINT IF EXISTS "morse_fall_scales_secondary_diagnosis_check";
+ALTER TABLE "morse_fall_scales" DROP CONSTRAINT IF EXISTS "morse_fall_scales_history_of_falling_check";
+ALTER TABLE "morse_fall_scales" DROP CONSTRAINT IF EXISTS "morse_fall_scales_care_setting_check";
+ALTER TABLE "morse_fall_scales" DROP CONSTRAINT IF EXISTS "morse_fall_scales_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

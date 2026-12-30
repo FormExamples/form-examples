@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "1df028a1-203e-53b1-afe3-fb29dde158c8",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/aa1213d2-7dc2-5de4-8e64-eb37e381e8cc"
+  },
+  "encounter": {
+    "reference": "Encounter/a3c1733e-c933-5a0d-a4fa-cd9dd4d5ccc0"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Westley Croup Score grading result",
+  "summary": "Score: 5; Risk Band: mild-croup; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

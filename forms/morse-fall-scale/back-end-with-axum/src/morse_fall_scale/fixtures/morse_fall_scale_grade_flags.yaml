@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "797c228a-6132-5d69-b4f3-37ae359a0991"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "high-fall-bundle-required"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  morseFallScaleGradeId: "a84790b0-bbfb-5270-98aa-16efd16d1343"

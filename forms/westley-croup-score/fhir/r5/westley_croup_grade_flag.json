@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "f05688de-223d-59ae-a466-b5e51e1c9430",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:westley-croup-score",
+          "code": "grading-additional-flag",
+          "display": "critical-upper-airway"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:westley-croup-score:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/aa1213d2-7dc2-5de4-8e64-eb37e381e8cc"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

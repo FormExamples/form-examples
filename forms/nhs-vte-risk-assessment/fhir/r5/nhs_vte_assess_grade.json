@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "ee96bffd-291d-58d3-89fc-95af3fad928e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/83a3b95c-57aa-5e41-aba7-e1f3be9f3848"
+  },
+  "encounter": {
+    "reference": "Encounter/07d170bd-3cac-5360-ba28-1cdd8dbd3d8d"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Nhs Vte Risk Assessment grading result",
+  "summary": "Score: 5; Risk Band: low-vte-risk-no-prophylaxis; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

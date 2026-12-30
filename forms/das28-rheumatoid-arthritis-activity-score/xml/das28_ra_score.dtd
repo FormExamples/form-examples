@@ -1,0 +1,17 @@
+<!ELEMENT das28_ra_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,tender_joint_count_28,swollen_joint_count_28,esr_mm_hr,patient_global_vas_mm,clinical_notes)>
+<!ATTLIST das28_ra_score xmlns CDATA #FIXED "https://formexamples.github.io/das28-rheumatoid-arthritis-activity-score/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT tender_joint_count_28 (#PCDATA)>
+<!ELEMENT swollen_joint_count_28 (#PCDATA)>
+<!ELEMENT esr_mm_hr (#PCDATA)>
+<!ELEMENT patient_global_vas_mm (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

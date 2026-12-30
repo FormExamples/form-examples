@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gout_diagnostic_grade_rule SYSTEM "gout_diagnostic_grade_rule.dtd">
+<gout_diagnostic_grade_rule xmlns="https://formexamples.github.io/gout-diagnostic-rule/xml">
+<id>06f23ee3-4068-51d6-a381-62605d256f89</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<gout_diagnostic_grade_id>c43b7db2-d161-5dd6-83a2-2e32699d70ac</gout_diagnostic_grade_id>
+<rule_id>092513cd-2766-5212-86bf-d5c6fe300f8e</rule_id>
+<instrument>janssens-gout</instrument>
+<points>1</points>
+<band>low-probability-gout</band>
+<category>General</category>
+<description>Example text.</description>
+</gout_diagnostic_grade_rule>

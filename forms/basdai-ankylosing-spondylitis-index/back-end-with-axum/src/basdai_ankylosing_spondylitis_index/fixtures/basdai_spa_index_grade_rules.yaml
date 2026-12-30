@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0a629d5c-890b-5051-9688-bae37d084c3c"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "basdai"
+  points: 1
+  band: "low-disease-activity"
+  category: "criterion"
+  description: "Sample grading rule"
+  basdaiSpaIndexGradeId: "868c28ea-9bbf-5c44-9b07-be80b27d70cd"

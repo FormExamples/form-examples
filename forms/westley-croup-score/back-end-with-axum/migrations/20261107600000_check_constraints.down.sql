@@ -1,0 +1,15 @@
+ALTER TABLE "westley_croup_grade_flags" DROP CONSTRAINT IF EXISTS "westley_croup_grade_flags_priority_check";
+ALTER TABLE "westley_croup_grade_flags" DROP CONSTRAINT IF EXISTS "westley_croup_grade_flags_category_check";
+ALTER TABLE "westley_croup_grade_rules" DROP CONSTRAINT IF EXISTS "westley_croup_grade_rules_band_check";
+ALTER TABLE "westley_croup_grade_rules" DROP CONSTRAINT IF EXISTS "westley_croup_grade_rules_instrument_check";
+ALTER TABLE "westley_croup_grades" DROP CONSTRAINT IF EXISTS "westley_croup_grades_risk_band_check";
+ALTER TABLE "westley_croups" DROP CONSTRAINT IF EXISTS "westley_croups_consciousness_check";
+ALTER TABLE "westley_croups" DROP CONSTRAINT IF EXISTS "westley_croups_cyanosis_check";
+ALTER TABLE "westley_croups" DROP CONSTRAINT IF EXISTS "westley_croups_air_entry_check";
+ALTER TABLE "westley_croups" DROP CONSTRAINT IF EXISTS "westley_croups_retractions_check";
+ALTER TABLE "westley_croups" DROP CONSTRAINT IF EXISTS "westley_croups_stridor_check";
+ALTER TABLE "westley_croups" DROP CONSTRAINT IF EXISTS "westley_croups_care_setting_check";
+ALTER TABLE "westley_croups" DROP CONSTRAINT IF EXISTS "westley_croups_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

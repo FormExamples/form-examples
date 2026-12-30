@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d0f52454-be43-5f85-a14a-a75d39a467f5"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "paediatric-rehydration-escalation"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  paediatricCdsGradeId: "86dd2310-dcf6-5926-8cf8-9f4ab439207f"

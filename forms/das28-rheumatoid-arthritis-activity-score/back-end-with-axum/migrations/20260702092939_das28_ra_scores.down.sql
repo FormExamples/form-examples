@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS "das28_ra_scores";

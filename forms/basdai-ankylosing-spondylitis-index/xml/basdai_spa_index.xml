@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE basdai_spa_index SYSTEM "basdai_spa_index.dtd">
+<basdai_spa_index xmlns="https://formexamples.github.io/basdai-ankylosing-spondylitis-index/xml">
+<id>cbf7df44-65c9-567d-aa3e-3e51415f9df5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>8a58b2cc-317f-59e0-9d60-970c42c8d63f</patient_id>
+<clinician_id>df34491f-0ce5-576a-a272-15cd2c185687</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>rheumatology</care_setting>
+<q1_fatigue>0.0</q1_fatigue>
+<q2_spinal_pain>0.0</q2_spinal_pain>
+<q3_peripheral_pain>0.0</q3_peripheral_pain>
+<q4_enthesitis>0.0</q4_enthesitis>
+<q5_stiffness_severity>0.0</q5_stiffness_severity>
+<q6_stiffness_duration>1.5</q6_stiffness_duration>
+<clinical_notes>Example text.</clinical_notes>
+</basdai_spa_index>

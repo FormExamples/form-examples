@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "fbf7cd1b-a79f-5608-aa1a-ecd9f60bcc83",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:morse-fall-scale",
+          "code": "grading-additional-flag",
+          "display": "high-fall-bundle-required"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:morse-fall-scale:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/3333458a-90ea-5f0b-8b0a-bb171605bc4c"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

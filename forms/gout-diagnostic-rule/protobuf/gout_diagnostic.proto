@@ -1,0 +1,84 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: gout_diagnostic
+
+syntax = "proto3";
+
+package form_examples.gout_diagnostic_rule;
+
+enum GoutDiagnosticStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum GoutDiagnosticCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_RHEUMATOLOGY = 2;  // rheumatology
+  CARESETTING_EMERGENCY = 3;  // emergency
+}
+
+enum GoutDiagnosticMaleSexEnum {
+  MALESEX_UNSPECIFIED = 0;
+  MALESEX_YES = 1;  // yes
+  MALESEX_NO = 2;  // no
+}
+
+enum GoutDiagnosticPreviousAttackEnum {
+  PREVIOUSATTACK_UNSPECIFIED = 0;
+  PREVIOUSATTACK_YES = 1;  // yes
+  PREVIOUSATTACK_NO = 2;  // no
+}
+
+enum GoutDiagnosticOnsetWithin1DayEnum {
+  ONSETWITHIN1DAY_UNSPECIFIED = 0;
+  ONSETWITHIN1DAY_YES = 1;  // yes
+  ONSETWITHIN1DAY_NO = 2;  // no
+}
+
+enum GoutDiagnosticJointRednessEnum {
+  JOINTREDNESS_UNSPECIFIED = 0;
+  JOINTREDNESS_YES = 1;  // yes
+  JOINTREDNESS_NO = 2;  // no
+}
+
+enum GoutDiagnosticFirstMtpJointEnum {
+  FIRSTMTPJOINT_UNSPECIFIED = 0;
+  FIRSTMTPJOINT_YES = 1;  // yes
+  FIRSTMTPJOINT_NO = 2;  // no
+}
+
+enum GoutDiagnosticHypertensionOrCvdEnum {
+  HYPERTENSIONORCVD_UNSPECIFIED = 0;
+  HYPERTENSIONORCVD_YES = 1;  // yes
+  HYPERTENSIONORCVD_NO = 2;  // no
+}
+
+enum GoutDiagnosticUricAcidHighEnum {
+  URICACIDHIGH_UNSPECIFIED = 0;
+  URICACIDHIGH_YES = 1;  // yes
+  URICACIDHIGH_NO = 2;  // no
+}
+
+message GoutDiagnostic {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  GoutDiagnosticStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  GoutDiagnosticCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  GoutDiagnosticMaleSexEnum male_sex = 11;  // VARCHAR(5)
+  GoutDiagnosticPreviousAttackEnum previous_attack = 12;  // VARCHAR(5)
+  GoutDiagnosticOnsetWithin1DayEnum onset_within_1_day = 13;  // VARCHAR(5)
+  GoutDiagnosticJointRednessEnum joint_redness = 14;  // VARCHAR(5)
+  GoutDiagnosticFirstMtpJointEnum first_mtp_joint = 15;  // VARCHAR(5)
+  GoutDiagnosticHypertensionOrCvdEnum hypertension_or_cvd = 16;  // VARCHAR(5)
+  GoutDiagnosticUricAcidHighEnum uric_acid_high = 17;  // VARCHAR(5)
+  string clinical_notes = 18;  // TEXT
+}

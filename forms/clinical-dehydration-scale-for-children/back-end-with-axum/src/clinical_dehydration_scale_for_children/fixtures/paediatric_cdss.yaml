@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "63cc27ef-3bcf-527b-bfd2-1a4267e3e56b"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "paediatric-ed"
+  generalAppearance: "0"
+  eyes: "0"
+  mucousMembranes: "0"
+  tears: "0"
+  clinicalNotes: "No dehydration."
+  patientId: "42edad73-e6aa-5719-98cc-704080718c08"
+  clinicianId: null

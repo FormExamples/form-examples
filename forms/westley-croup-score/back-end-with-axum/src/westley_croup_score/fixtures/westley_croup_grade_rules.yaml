@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "9235761a-cff2-5a83-b905-62bc4d990632"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "westley-croup"
+  points: 1
+  band: "mild-croup"
+  category: "criterion"
+  description: "Sample grading rule"
+  westleyCroupGradeId: "64dbefb1-163c-5e4c-99ed-fb3778d01bc7"

@@ -1,0 +1,17 @@
+ALTER TABLE "gout_diagnostic_grade_flags" DROP CONSTRAINT IF EXISTS "gout_diagnostic_grade_flags_priority_check";
+ALTER TABLE "gout_diagnostic_grade_flags" DROP CONSTRAINT IF EXISTS "gout_diagnostic_grade_flags_category_check";
+ALTER TABLE "gout_diagnostic_grade_rules" DROP CONSTRAINT IF EXISTS "gout_diagnostic_grade_rules_band_check";
+ALTER TABLE "gout_diagnostic_grade_rules" DROP CONSTRAINT IF EXISTS "gout_diagnostic_grade_rules_instrument_check";
+ALTER TABLE "gout_diagnostic_grades" DROP CONSTRAINT IF EXISTS "gout_diagnostic_grades_risk_band_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_uric_acid_high_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_hypertension_or_cvd_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_first_mtp_joint_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_joint_redness_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_onset_within_1_day_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_previous_attack_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_male_sex_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_care_setting_check";
+ALTER TABLE "gout_diagnostics" DROP CONSTRAINT IF EXISTS "gout_diagnostics_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

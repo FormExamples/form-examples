@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE basdai_spa_index_grade_rule SYSTEM "basdai_spa_index_grade_rule.dtd">
+<basdai_spa_index_grade_rule xmlns="https://formexamples.github.io/basdai-ankylosing-spondylitis-index/xml">
+<id>9694a76f-8b0c-5db4-9f46-a39bff2c1e87</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<basdai_spa_index_grade_id>db028ef0-c709-5442-8cdf-8b2fac5459f1</basdai_spa_index_grade_id>
+<rule_id>f64976d9-36f9-5674-b85b-e120ca93f2b8</rule_id>
+<instrument>basdai</instrument>
+<points>1</points>
+<band>low-disease-activity</band>
+<category>General</category>
+<description>Example text.</description>
+</basdai_spa_index_grade_rule>

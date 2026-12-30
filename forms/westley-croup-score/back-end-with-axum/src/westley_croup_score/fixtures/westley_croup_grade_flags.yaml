@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "84514874-9995-5151-b101-446ff25553bf"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "critical-upper-airway"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  westleyCroupGradeId: "64dbefb1-163c-5e4c-99ed-fb3778d01bc7"

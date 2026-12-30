@@ -1,0 +1,209 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for BASDAI — Bath Ankylosing Spondylitis Disease Activity Index. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-activity-1-6",
+      "description": "BASDAI 1.6 — low axial SpA activity.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "SPA-5401"
+        },
+        "basdai": {
+          "q1Fatigue": 2,
+          "q2SpinalPain": 2,
+          "q3PeripheralPain": 1,
+          "q4Enthesitis": 1,
+          "q5StiffnessSeverity": 2,
+          "q6StiffnessDuration": 2
+        },
+        "note": {
+          "clinicalNotes": "Well-controlled axial SpA with daily exercise."
+        }
+      },
+      "expected": {
+        "score": 1.6,
+        "riskBand": "low-disease-activity",
+        "recommendedAction": "Low axial SpA disease activity (BASDAI < 4.0) — continue structured spinal physiotherapy and routine monitoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BASDAI-CALC",
+            "instrument": "basdai",
+            "points": 16,
+            "band": "",
+            "category": "axial-spa-activity",
+            "description": "BASDAI = 1.6 / 10 (stiffness mean = 2.0)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "active-biologic-5-4",
+      "description": "BASDAI 5.4 — active disease meeting >=4.0 threshold.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "SPA-5401"
+        },
+        "basdai": {
+          "q1Fatigue": 6,
+          "q2SpinalPain": 6,
+          "q3PeripheralPain": 4,
+          "q4Enthesitis": 5,
+          "q5StiffnessSeverity": 6,
+          "q6StiffnessDuration": 6
+        },
+        "note": {
+          "clinicalNotes": "Well-controlled axial SpA with daily exercise."
+        }
+      },
+      "expected": {
+        "score": 5.4,
+        "riskBand": "active-disease-biologic-threshold",
+        "recommendedAction": "Active disease (BASDAI 4.0–6.9; meets NICE TA383 threshold >= 4.0) — review NSAID trial response, spinal pain VAS, and biologic eligibility.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BASDAI-CALC",
+            "instrument": "basdai",
+            "points": 54,
+            "band": "",
+            "category": "axial-spa-activity",
+            "description": "BASDAI = 5.4 / 10 (stiffness mean = 6.0)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BASDAI-BIO-001",
+            "category": "biologic-eligibility-threshold",
+            "priority": "high",
+            "description": "BASDAI 5.4 (>= 4.0) meets active axial spondyloarthritis threshold (NICE TA383 / ASAS-EULAR biologic review).",
+            "suggestedAction": "Confirm sustained BASDAI >= 4.0 on two occasions 12 weeks apart alongside spinal pain VAS >= 4 cm for TNF/IL-17/JAK inhibitor evaluation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-8-2",
+      "description": "BASDAI 8.2 — severe axial SpA flare.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "SPA-5401"
+        },
+        "basdai": {
+          "q1Fatigue": 8,
+          "q2SpinalPain": 9,
+          "q3PeripheralPain": 7,
+          "q4Enthesitis": 8,
+          "q5StiffnessSeverity": 9,
+          "q6StiffnessDuration": 9
+        },
+        "note": {
+          "clinicalNotes": "Well-controlled axial SpA with daily exercise."
+        }
+      },
+      "expected": {
+        "score": 8.2,
+        "riskBand": "severe-disease-activity",
+        "recommendedAction": "Severe axial SpA activity (BASDAI >= 7.0) — urgent rheumatology review, optimize NSAID/physiotherapy, and escalate to biologic/targeted synthetic DMARD.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BASDAI-CALC",
+            "instrument": "basdai",
+            "points": 82,
+            "band": "",
+            "category": "axial-spa-activity",
+            "description": "BASDAI = 8.2 / 10 (stiffness mean = 9.0)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BASDAI-BIO-001",
+            "category": "biologic-eligibility-threshold",
+            "priority": "high",
+            "description": "BASDAI 8.2 (>= 4.0) meets active axial spondyloarthritis threshold (NICE TA383 / ASAS-EULAR biologic review).",
+            "suggestedAction": "Confirm sustained BASDAI >= 4.0 on two occasions 12 weeks apart alongside spinal pain VAS >= 4 cm for TNF/IL-17/JAK inhibitor evaluation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank BASDAI items — withheld low-activity band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "SPA-5401"
+        },
+        "basdai": {
+          "q1Fatigue": null,
+          "q2SpinalPain": null,
+          "q3PeripheralPain": null,
+          "q4Enthesitis": null,
+          "q5StiffnessSeverity": null,
+          "q6StiffnessDuration": null
+        },
+        "note": {
+          "clinicalNotes": "Well-controlled axial SpA with daily exercise."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Q1 Fatigue",
+          "Q2 Neck/back/hip pain",
+          "Q3 Peripheral joint pain/swelling",
+          "Q4 Localized tenderness (enthesitis)",
+          "Q5 Morning stiffness severity",
+          "Q6 Morning stiffness duration"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing BASDAI item(s) (6): Q1 Fatigue, Q2 Neck/back/hip pain, Q3 Peripheral joint pain/swelling, Q4 Localized tenderness (enthesitis), Q5 Morning stiffness severity, Q6 Morning stiffness duration.",
+            "suggestedAction": "Complete all six 0–10 numerical rating scale items."
+          }
+        ]
+      }
+    }
+  ]
+}

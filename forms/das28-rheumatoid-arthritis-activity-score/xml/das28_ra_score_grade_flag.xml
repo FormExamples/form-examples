@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE das28_ra_score_grade_flag SYSTEM "das28_ra_score_grade_flag.dtd">
+<das28_ra_score_grade_flag xmlns="https://formexamples.github.io/das28-rheumatoid-arthritis-activity-score/xml">
+<id>17372110-de98-5bc6-b43a-7ac8ba298bf2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<das28_ra_score_grade_id>82d2295c-e17d-504c-a6ee-c2f3620e6b32</das28_ra_score_grade_id>
+<flag_id>75343aff-e9bb-5a53-be4a-06d2386851d3</flag_id>
+<category>biologic-escalation-threshold</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</das28_ra_score_grade_flag>

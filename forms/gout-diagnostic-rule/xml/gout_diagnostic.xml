@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gout_diagnostic SYSTEM "gout_diagnostic.dtd">
+<gout_diagnostic xmlns="https://formexamples.github.io/gout-diagnostic-rule/xml">
+<id>4842f286-9ccf-5e34-bc13-d16178d4dd3f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>3f0c2dee-5700-555d-8beb-05d88e9f5c36</patient_id>
+<clinician_id>caddb3ad-fa49-58c6-93e0-e60085e6c9bb</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<male_sex>yes</male_sex>
+<previous_attack>yes</previous_attack>
+<onset_within_1_day>yes</onset_within_1_day>
+<joint_redness>yes</joint_redness>
+<first_mtp_joint>yes</first_mtp_joint>
+<hypertension_or_cvd>yes</hypertension_or_cvd>
+<uric_acid_high>yes</uric_acid_high>
+<clinical_notes>Example text.</clinical_notes>
+</gout_diagnostic>

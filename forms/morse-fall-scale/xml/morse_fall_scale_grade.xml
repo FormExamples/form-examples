@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE morse_fall_scale_grade SYSTEM "morse_fall_scale_grade.dtd">
+<morse_fall_scale_grade xmlns="https://formexamples.github.io/morse-fall-scale/xml">
+<id>d5fd7e05-218a-5e7b-952a-a0202a32dd8a</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<morse_fall_scale_id>f12fba75-a981-5bd0-97fd-2a84804a5016</morse_fall_scale_id>
+<score>5</score>
+<risk_band>low-fall-risk</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</morse_fall_scale_grade>

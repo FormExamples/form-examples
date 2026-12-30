@@ -1,0 +1,124 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: ipss_luts_score
+
+syntax = "proto3";
+
+package form_examples.international_prostate_symptom_score;
+
+enum IpssLutsScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum IpssLutsScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_UROLOGY = 1;  // urology
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_SELF_ASSESSMENT = 3;  // self-assessment
+}
+
+enum IpssLutsScoreQ1IncompleteEmptyingEnum {
+  Q1INCOMPLETEEMPTYING_UNSPECIFIED = 0;
+  Q1INCOMPLETEEMPTYING_V_0 = 1;  // 0
+  Q1INCOMPLETEEMPTYING_V_1 = 2;  // 1
+  Q1INCOMPLETEEMPTYING_V_2 = 3;  // 2
+  Q1INCOMPLETEEMPTYING_V_3 = 4;  // 3
+  Q1INCOMPLETEEMPTYING_V_4 = 5;  // 4
+  Q1INCOMPLETEEMPTYING_V_5 = 6;  // 5
+}
+
+enum IpssLutsScoreQ2FrequencyEnum {
+  Q2FREQUENCY_UNSPECIFIED = 0;
+  Q2FREQUENCY_V_0 = 1;  // 0
+  Q2FREQUENCY_V_1 = 2;  // 1
+  Q2FREQUENCY_V_2 = 3;  // 2
+  Q2FREQUENCY_V_3 = 4;  // 3
+  Q2FREQUENCY_V_4 = 5;  // 4
+  Q2FREQUENCY_V_5 = 6;  // 5
+}
+
+enum IpssLutsScoreQ3IntermittencyEnum {
+  Q3INTERMITTENCY_UNSPECIFIED = 0;
+  Q3INTERMITTENCY_V_0 = 1;  // 0
+  Q3INTERMITTENCY_V_1 = 2;  // 1
+  Q3INTERMITTENCY_V_2 = 3;  // 2
+  Q3INTERMITTENCY_V_3 = 4;  // 3
+  Q3INTERMITTENCY_V_4 = 5;  // 4
+  Q3INTERMITTENCY_V_5 = 6;  // 5
+}
+
+enum IpssLutsScoreQ4UrgencyEnum {
+  Q4URGENCY_UNSPECIFIED = 0;
+  Q4URGENCY_V_0 = 1;  // 0
+  Q4URGENCY_V_1 = 2;  // 1
+  Q4URGENCY_V_2 = 3;  // 2
+  Q4URGENCY_V_3 = 4;  // 3
+  Q4URGENCY_V_4 = 5;  // 4
+  Q4URGENCY_V_5 = 6;  // 5
+}
+
+enum IpssLutsScoreQ5WeakStreamEnum {
+  Q5WEAKSTREAM_UNSPECIFIED = 0;
+  Q5WEAKSTREAM_V_0 = 1;  // 0
+  Q5WEAKSTREAM_V_1 = 2;  // 1
+  Q5WEAKSTREAM_V_2 = 3;  // 2
+  Q5WEAKSTREAM_V_3 = 4;  // 3
+  Q5WEAKSTREAM_V_4 = 5;  // 4
+  Q5WEAKSTREAM_V_5 = 6;  // 5
+}
+
+enum IpssLutsScoreQ6StrainingEnum {
+  Q6STRAINING_UNSPECIFIED = 0;
+  Q6STRAINING_V_0 = 1;  // 0
+  Q6STRAINING_V_1 = 2;  // 1
+  Q6STRAINING_V_2 = 3;  // 2
+  Q6STRAINING_V_3 = 4;  // 3
+  Q6STRAINING_V_4 = 5;  // 4
+  Q6STRAINING_V_5 = 6;  // 5
+}
+
+enum IpssLutsScoreQ7NocturiaEnum {
+  Q7NOCTURIA_UNSPECIFIED = 0;
+  Q7NOCTURIA_V_0 = 1;  // 0
+  Q7NOCTURIA_V_1 = 2;  // 1
+  Q7NOCTURIA_V_2 = 3;  // 2
+  Q7NOCTURIA_V_3 = 4;  // 3
+  Q7NOCTURIA_V_4 = 5;  // 4
+  Q7NOCTURIA_V_5 = 6;  // 5
+}
+
+enum IpssLutsScoreQ8QualityOfLifeEnum {
+  Q8QUALITYOFLIFE_UNSPECIFIED = 0;
+  Q8QUALITYOFLIFE_V_0 = 1;  // 0
+  Q8QUALITYOFLIFE_V_1 = 2;  // 1
+  Q8QUALITYOFLIFE_V_2 = 3;  // 2
+  Q8QUALITYOFLIFE_V_3 = 4;  // 3
+  Q8QUALITYOFLIFE_V_4 = 5;  // 4
+  Q8QUALITYOFLIFE_V_5 = 6;  // 5
+  Q8QUALITYOFLIFE_V_6 = 7;  // 6
+}
+
+message IpssLutsScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  IpssLutsScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  IpssLutsScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  IpssLutsScoreQ1IncompleteEmptyingEnum q1_incomplete_emptying = 11;  // VARCHAR(5)
+  IpssLutsScoreQ2FrequencyEnum q2_frequency = 12;  // VARCHAR(5)
+  IpssLutsScoreQ3IntermittencyEnum q3_intermittency = 13;  // VARCHAR(5)
+  IpssLutsScoreQ4UrgencyEnum q4_urgency = 14;  // VARCHAR(5)
+  IpssLutsScoreQ5WeakStreamEnum q5_weak_stream = 15;  // VARCHAR(5)
+  IpssLutsScoreQ6StrainingEnum q6_straining = 16;  // VARCHAR(5)
+  IpssLutsScoreQ7NocturiaEnum q7_nocturia = 17;  // VARCHAR(5)
+  IpssLutsScoreQ8QualityOfLifeEnum q8_quality_of_life = 18;  // VARCHAR(5)
+  string clinical_notes = 19;  // TEXT
+}

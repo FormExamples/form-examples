@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pasi_psoriasis_grade_flag SYSTEM "pasi_psoriasis_grade_flag.dtd">
+<pasi_psoriasis_grade_flag xmlns="https://formexamples.github.io/pasi-psoriasis-area-and-severity-index/xml">
+<id>ff6785f0-070c-522e-bddb-c21b092fab61</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pasi_psoriasis_grade_id>a86cb7ad-9cf3-5b1c-b217-4fa65d0ee631</pasi_psoriasis_grade_id>
+<flag_id>2b52ea15-abdb-5144-b137-b940185891bd</flag_id>
+<category>systemic-biologic-threshold</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</pasi_psoriasis_grade_flag>

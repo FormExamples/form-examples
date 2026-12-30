@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d2bc6d90-ef1e-5862-ae6f-3cd7f9682e48"
+  deletedAt: null
+  score: 1.75
+  riskBand: "remission"
+  recommendedAction: "Maintain therapy."
+  gradedAt: "2026-01-01T00:00:00Z"
+  das28RaScoreId: "067a9026-21a4-5fc3-8b11-dd01b22e3e31"
+  provisional: false
+  missingItems: []

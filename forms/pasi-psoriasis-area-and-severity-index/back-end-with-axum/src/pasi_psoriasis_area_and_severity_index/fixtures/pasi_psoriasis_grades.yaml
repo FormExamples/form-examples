@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "04887832-ef03-5706-ae5e-ac3be7910b22"
+  deletedAt: null
+  score: 2.1
+  riskBand: "mild-psoriasis"
+  recommendedAction: "Topical therapy."
+  gradedAt: "2026-01-01T00:00:00Z"
+  pasiPsoriasisId: "95cf014f-807f-541a-ae13-9fae15cd516d"
+  provisional: false
+  missingItems: []

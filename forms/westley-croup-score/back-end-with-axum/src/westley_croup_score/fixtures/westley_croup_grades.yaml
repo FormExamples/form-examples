@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "64dbefb1-163c-5e4c-99ed-fb3778d01bc7"
+  deletedAt: null
+  score: 2
+  riskBand: "mild-croup"
+  recommendedAction: "Oral dexamethasone."
+  gradedAt: "2026-01-01T00:00:00Z"
+  westleyCroupId: "2c6efc0e-84c4-56cc-8b61-736eabf72322"
+  provisional: false
+  missingItems: []

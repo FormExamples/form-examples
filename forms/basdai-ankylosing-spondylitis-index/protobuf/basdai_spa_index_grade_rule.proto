@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: basdai_spa_index_grade_rule
+
+syntax = "proto3";
+
+package form_examples.basdai_ankylosing_spondylitis_index;
+
+enum BasdaiSpaIndexGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_BASDAI = 1;  // basdai
+}
+
+enum BasdaiSpaIndexGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_LOW_DISEASE_ACTIVITY = 1;  // low-disease-activity
+  BAND_ACTIVE_DISEASE_BIOLOGIC_THRESHOLD = 2;  // active-disease-biologic-threshold
+  BAND_SEVERE_DISEASE_ACTIVITY = 3;  // severe-disease-activity
+}
+
+message BasdaiSpaIndexGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string basdai_spa_index_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  BasdaiSpaIndexGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  BasdaiSpaIndexGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

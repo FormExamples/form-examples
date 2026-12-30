@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a84790b0-bbfb-5270-98aa-16efd16d1343"
+  deletedAt: null
+  score: 0
+  riskBand: "low-fall-risk"
+  recommendedAction: "Universal precautions."
+  gradedAt: "2026-01-01T00:00:00Z"
+  morseFallScaleId: "cf5908b2-8550-504d-ae10-74d599d43bf6"
+  provisional: false
+  missingItems: []

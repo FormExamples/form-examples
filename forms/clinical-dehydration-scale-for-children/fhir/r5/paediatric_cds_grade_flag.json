@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "449bc93e-d618-566f-9670-456828beeaab",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:clinical-dehydration-scale-for-children",
+          "code": "grading-additional-flag",
+          "display": "paediatric-rehydration-escalation"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:clinical-dehydration-scale-for-children:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/d065b9dd-e5d6-5ab6-aef8-71c41cdf37cd"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

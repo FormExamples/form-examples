@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "db028ef0-c709-5442-8cdf-8b2fac5459f1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/8a58b2cc-317f-59e0-9d60-970c42c8d63f"
+  },
+  "encounter": {
+    "reference": "Encounter/cbf7df44-65c9-567d-aa3e-3e51415f9df5"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Basdai Ankylosing Spondylitis Index grading result",
+  "summary": "Score: 5.0; Risk Band: low-disease-activity; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

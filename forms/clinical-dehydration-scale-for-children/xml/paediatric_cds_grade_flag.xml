@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE paediatric_cds_grade_flag SYSTEM "paediatric_cds_grade_flag.dtd">
+<paediatric_cds_grade_flag xmlns="https://formexamples.github.io/clinical-dehydration-scale-for-children/xml">
+<id>449bc93e-d618-566f-9670-456828beeaab</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<paediatric_cds_grade_id>5a6688f9-0c82-5653-a2a5-47e1a1564f80</paediatric_cds_grade_id>
+<flag_id>184211aa-ad5c-51d3-b9e6-e81b84a97157</flag_id>
+<category>paediatric-rehydration-escalation</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</paediatric_cds_grade_flag>

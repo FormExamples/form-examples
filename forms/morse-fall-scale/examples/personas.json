@@ -1,0 +1,248 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Morse Fall Scale (Inpatient Fall Risk). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "Morse 0 — low fall risk.",
+      "state": {
+        "context": {
+          "clinicianName": "RN P. Adams",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "FAL-5801"
+        },
+        "mfs": {
+          "historyOfFalling": "0",
+          "secondaryDiagnosis": "0",
+          "ambulatoryAid": "0",
+          "ivOrHeparinLock": "0",
+          "gait": "0",
+          "mentalStatus": "0"
+        },
+        "note": {
+          "clinicalNotes": "Mobilizing independently, oriented."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-fall-risk",
+        "recommendedAction": "Low fall risk (Morse 0–24) — universal nursing safety care; reassess on transfer, medication change, or after any fall.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-risk-40",
+      "description": "Morse 40 — secondary dx (+15), walker (+15), weak gait (+10).",
+      "state": {
+        "context": {
+          "clinicianName": "RN P. Adams",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "FAL-5801"
+        },
+        "mfs": {
+          "historyOfFalling": "0",
+          "secondaryDiagnosis": "15",
+          "ambulatoryAid": "15",
+          "ivOrHeparinLock": "0",
+          "gait": "10",
+          "mentalStatus": "0"
+        },
+        "note": {
+          "clinicalNotes": "Mobilizing independently, oriented."
+        }
+      },
+      "expected": {
+        "score": 40,
+        "riskBand": "moderate-fall-risk",
+        "recommendedAction": "Moderate fall risk (Morse 25–44) — implement standard ward fall-prevention interventions (call bell in reach, low bed, clutter-free environment, mobility aid within reach).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MFS-DIAG",
+            "instrument": "morse-fall-scale",
+            "points": 15,
+            "band": "",
+            "category": "comorbidity",
+            "description": "Secondary medical diagnosis (+15)."
+          },
+          {
+            "id": "R-MFS-AID",
+            "instrument": "morse-fall-scale",
+            "points": 15,
+            "band": "",
+            "category": "mobility",
+            "description": "Uses crutches, cane, or walker (+15)."
+          },
+          {
+            "id": "R-MFS-GAIT",
+            "instrument": "morse-fall-scale",
+            "points": 10,
+            "band": "",
+            "category": "mobility",
+            "description": "Weak gait (+10)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-risk-125",
+      "description": "Morse 125 — maximum fall risk across all 6 items.",
+      "state": {
+        "context": {
+          "clinicianName": "RN P. Adams",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "FAL-5801"
+        },
+        "mfs": {
+          "historyOfFalling": "25",
+          "secondaryDiagnosis": "15",
+          "ambulatoryAid": "30",
+          "ivOrHeparinLock": "20",
+          "gait": "20",
+          "mentalStatus": "15"
+        },
+        "note": {
+          "clinicalNotes": "Mobilizing independently, oriented."
+        }
+      },
+      "expected": {
+        "score": 125,
+        "riskBand": "high-fall-risk",
+        "recommendedAction": "High inpatient fall risk (Morse >= 45) — implement high-risk multifactorial fall-prevention bundle (bed/chair alarm, high-visibility bay, non-slip footwear, assisted toileting, culprit-drug review, orthostatic BP).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MFS-HIST",
+            "instrument": "morse-fall-scale",
+            "points": 25,
+            "band": "",
+            "category": "falls",
+            "description": "History of falling within 3 months (+25)."
+          },
+          {
+            "id": "R-MFS-DIAG",
+            "instrument": "morse-fall-scale",
+            "points": 15,
+            "band": "",
+            "category": "comorbidity",
+            "description": "Secondary medical diagnosis (+15)."
+          },
+          {
+            "id": "R-MFS-AID",
+            "instrument": "morse-fall-scale",
+            "points": 30,
+            "band": "",
+            "category": "mobility",
+            "description": "Clutches furniture for support (+30)."
+          },
+          {
+            "id": "R-MFS-IV",
+            "instrument": "morse-fall-scale",
+            "points": 20,
+            "band": "",
+            "category": "lines",
+            "description": "IV therapy or heparin/saline lock (+20)."
+          },
+          {
+            "id": "R-MFS-GAIT",
+            "instrument": "morse-fall-scale",
+            "points": 20,
+            "band": "",
+            "category": "mobility",
+            "description": "Impaired gait (+20)."
+          },
+          {
+            "id": "R-MFS-MENT",
+            "instrument": "morse-fall-scale",
+            "points": 15,
+            "band": "",
+            "category": "cognition",
+            "description": "Overestimates or forgets own mobility limitations (+15)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MFS-HIGH-001",
+            "category": "high-fall-bundle-required",
+            "priority": "high",
+            "description": "Morse Fall Scale >= 45 — high risk of inpatient fall with injury.",
+            "suggestedAction": "Activate high-risk fall-prevention bundle immediately and review sedatives, antihypertensives, and delirium status."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank Morse Fall Scale — withheld low-risk clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN P. Adams",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "FAL-5801"
+        },
+        "mfs": {
+          "historyOfFalling": "",
+          "secondaryDiagnosis": "",
+          "ambulatoryAid": "",
+          "ivOrHeparinLock": "",
+          "gait": "",
+          "mentalStatus": ""
+        },
+        "note": {
+          "clinicalNotes": "Mobilizing independently, oriented."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. History of falling (immediate or within 3 months)",
+          "2. Secondary diagnosis (>= 2 medical diagnoses in chart)",
+          "3. Ambulatory aid",
+          "4. Intravenous therapy or heparin/saline lock",
+          "5. Gait",
+          "6. Mental status (awareness of own mobility limits)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (6): 1. History of falling (immediate or within 3 months), 2. Secondary diagnosis (>= 2 medical diagnoses in chart), 3. Ambulatory aid, 4. Intravenous therapy or heparin/saline lock, 5. Gait, 6. Mental status (awareness of own mobility limits).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+#![allow(clippy::missing_errors_doc)]
+#![allow(clippy::unnecessary_struct_initialization)]
+#![allow(clippy::unused_async)]
+use crate::support::prelude::*;
+use serde::{Deserialize, Serialize};
+
+use crate::models::ipss_luts_scores::Model;
+use crate::support::validation::{TEXT_MAX, unprocessable};
+
+#[derive(Clone, Debug, Serialize, Deserialize, Validate)]
+#[serde(rename_all = "camelCase")]
+pub struct Params {
+    pub status: String,
+    pub patient_identifier: String,
+    pub assessed_at: Option<DateTimeWithTimeZone>,
+    pub care_setting: String,
+    pub q1_incomplete_emptying: String,
+    pub q2_frequency: String,
+    pub q3_intermittency: String,
+    pub q4_urgency: String,
+    pub q5_weak_stream: String,
+    pub q6_straining: String,
+    pub q7_nocturia: String,
+    pub q8_quality_of_life: String,
+    #[validate(length(max = TEXT_MAX))]
+    pub clinical_notes: String,
+    pub patient_id: Uuid,
+    pub clinician_id: Option<Uuid>,
+}
+
+impl Params {
+    async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
+        sqlx::query_as(
+            "INSERT INTO ipss_luts_scores (status, patient_identifier, assessed_at, care_setting, q1_incomplete_emptying, q2_frequency, q3_intermittency, q4_urgency, q5_weak_stream, q6_straining, q7_nocturia, q8_quality_of_life, clinical_notes, patient_id, clinician_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING *",
+        )
+        .bind(&self.status)
+        .bind(&self.patient_identifier)
+        .bind(self.assessed_at)
+        .bind(&self.care_setting)
+        .bind(&self.q1_incomplete_emptying)
+        .bind(&self.q2_frequency)
+        .bind(&self.q3_intermittency)
+        .bind(&self.q4_urgency)
+        .bind(&self.q5_weak_stream)
+        .bind(&self.q6_straining)
+        .bind(&self.q7_nocturia)
+        .bind(&self.q8_quality_of_life)
+        .bind(&self.clinical_notes)
+        .bind(self.patient_id)
+        .bind(self.clinician_id)
+        .fetch_one(db)
+        .await
+    }
+
+    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+        sqlx::query_as(
+            "UPDATE ipss_luts_scores SET status = $2, patient_identifier = $3, assessed_at = $4, care_setting = $5, q1_incomplete_emptying = $6, q2_frequency = $7, q3_intermittency = $8, q4_urgency = $9, q5_weak_stream = $10, q6_straining = $11, q7_nocturia = $12, q8_quality_of_life = $13, clinical_notes = $14, patient_id = $15, clinician_id = $16, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+        )
+        .bind(id)
+        .bind(&self.status)
+        .bind(&self.patient_identifier)
+        .bind(self.assessed_at)
+        .bind(&self.care_setting)
+        .bind(&self.q1_incomplete_emptying)
+        .bind(&self.q2_frequency)
+        .bind(&self.q3_intermittency)
+        .bind(&self.q4_urgency)
+        .bind(&self.q5_weak_stream)
+        .bind(&self.q6_straining)
+        .bind(&self.q7_nocturia)
+        .bind(&self.q8_quality_of_life)
+        .bind(&self.clinical_notes)
+        .bind(self.patient_id)
+        .bind(self.clinician_id)
+        .fetch_optional(db)
+        .await
+    }
+}
+
+async fn load_item(ctx: &AppContext, id: Uuid) -> Result<Model> {
+    let item = Model::find_by_id(&db(ctx), id).await?;
+    item.ok_or_else(|| Error::NotFound)
+}
+
+#[debug_handler]
+pub async fn list(
+    State(ctx): State<AppContext>,
+    OriginalUri(uri): OriginalUri,
+) -> Result<Response> {
+    let page = cursor_page(&ctx, &uri)?;
+    let rows = Model::page(&db(&ctx), &page).await?;
+    Ok(page.respond(rows))
+}
+
+#[debug_handler]
+pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
+    let item = params.insert(&db(&ctx)).await?;
+    format::json(item)
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub q1_incomplete_emptying: PatchValue<String>,
+    #[serde(default)]
+    pub q2_frequency: PatchValue<String>,
+    #[serde(default)]
+    pub q3_intermittency: PatchValue<String>,
+    #[serde(default)]
+    pub q4_urgency: PatchValue<String>,
+    #[serde(default)]
+    pub q5_weak_stream: PatchValue<String>,
+    #[serde(default)]
+    pub q6_straining: PatchValue<String>,
+    #[serde(default)]
+    pub q7_nocturia: PatchValue<String>,
+    #[serde(default)]
+    pub q8_quality_of_life: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            q1_incomplete_emptying: self.q1_incomplete_emptying.apply(current.q1_incomplete_emptying),
+            q2_frequency: self.q2_frequency.apply(current.q2_frequency),
+            q3_intermittency: self.q3_intermittency.apply(current.q3_intermittency),
+            q4_urgency: self.q4_urgency.apply(current.q4_urgency),
+            q5_weak_stream: self.q5_weak_stream.apply(current.q5_weak_stream),
+            q6_straining: self.q6_straining.apply(current.q6_straining),
+            q7_nocturia: self.q7_nocturia.apply(current.q7_nocturia),
+            q8_quality_of_life: self.q8_quality_of_life.apply(current.q8_quality_of_life),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
+#[debug_handler]
+pub async fn update(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(params): Json<Params>,
+) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
+    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
+#[debug_handler]
+pub async fn remove(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<Response> {
+    load_item(&ctx, id).await?;
+    Model::delete(&db(&ctx), id).await?;
+    format::empty()
+}
+
+#[debug_handler]
+pub async fn get_one(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<Response> {
+    format::json(load_item(&ctx, id).await?)
+}
+
+pub fn routes() -> Routes {
+    Routes::new()
+        .prefix("api/international-prostate-symptom-score/ipss_luts_scores/")
+        .add("/", get(list))
+        .add("/", post(add))
+        .add("{id}", get(get_one))
+        .add("{id}", delete(remove))
+        .add("{id}", put(update))
+        .add("{id}", patch(merge_patch))
+}

@@ -1,0 +1,726 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: ipss_luts_score
+openapi: 3.1.0
+info:
+  title: International Prostate Symptom Score — IpssLutsScore
+  version: 1.0.0
+  description: International Prostate Symptom Score (IPSS) record.
+x-namespace:
+  form: international-prostate-symptom-score
+  apiPrefix: /api/international-prostate-symptom-score/
+  sqlSchema: international_prostate_symptom_score
+  xmlNamespace: https://formexamples.github.io/international-prostate-symptom-score/xml
+tags:
+  - name: international-prostate-symptom-score
+    description: International Prostate Symptom Score form
+paths:
+  /api/international-prostate-symptom-score/ipss_luts_scores:
+    get:
+      summary: List IpssLutsScore records
+      tags: [international-prostate-symptom-score]
+      operationId: listIpssLutsScore
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of IpssLutsScore records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/IpssLutsScore"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new IpssLutsScore
+      tags: [international-prostate-symptom-score]
+      operationId: createIpssLutsScore
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IpssLutsScoreCreate"
+      responses:
+        "200":
+          description: The newly created IpssLutsScore
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IpssLutsScore"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/international-prostate-symptom-score/ipss_luts_scores/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one IpssLutsScore by id
+      tags: [international-prostate-symptom-score]
+      operationId: getIpssLutsScore
+      responses:
+        "200":
+          description: The requested IpssLutsScore
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IpssLutsScore"
+        "404":
+          description: IpssLutsScore not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing IpssLutsScore
+      tags: [international-prostate-symptom-score]
+      operationId: updateIpssLutsScore
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IpssLutsScorePatch"
+      responses:
+        "200":
+          description: The updated IpssLutsScore
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IpssLutsScore"
+        "404":
+          description: IpssLutsScore not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing IpssLutsScore
+      tags: [international-prostate-symptom-score]
+      operationId: replaceIpssLutsScore
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IpssLutsScoreCreate"
+      responses:
+        "200":
+          description: The updated IpssLutsScore
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IpssLutsScore"
+        "404":
+          description: IpssLutsScore not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a IpssLutsScore
+      tags: [international-prostate-symptom-score]
+      operationId: deleteIpssLutsScore
+      responses:
+        "200":
+          description: IpssLutsScore deleted
+        "404":
+          description: IpssLutsScore not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    IpssLutsScore:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - urology
+            - primary-care
+            - self-assessment
+            - ""
+          description: Care setting where assessment occurred.
+        q1_incomplete_emptying:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 1. Incomplete emptying sensation
+        q2_frequency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 2. Frequency (urinating again within 2 hours)
+        q3_intermittency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 3. Intermittency (stopping and starting)
+        q4_urgency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 4. Urgency (difficulty postponing urination)
+        q5_weak_stream:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 5. Weak urinary stream
+        q6_straining:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 6. Straining to begin urination
+        q7_nocturia:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 7. Nocturia (times up per night to urinate)
+        q8_quality_of_life:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - "6"
+            - ""
+          description: IPSS Quality of Life score (0-6).
+        clinical_notes:
+          type: string
+          description: Urology notes.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - q1_incomplete_emptying
+        - q2_frequency
+        - q3_intermittency
+        - q4_urgency
+        - q5_weak_stream
+        - q6_straining
+        - q7_nocturia
+        - q8_quality_of_life
+        - clinical_notes
+      description: International Prostate Symptom Score (IPSS) record.
+    IpssLutsScoreCreate:
+      type: object
+      description: Writable fields to create or replace a IpssLutsScore (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - urology
+            - primary-care
+            - self-assessment
+            - ""
+          description: Care setting where assessment occurred.
+        q1_incomplete_emptying:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 1. Incomplete emptying sensation
+        q2_frequency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 2. Frequency (urinating again within 2 hours)
+        q3_intermittency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 3. Intermittency (stopping and starting)
+        q4_urgency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 4. Urgency (difficulty postponing urination)
+        q5_weak_stream:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 5. Weak urinary stream
+        q6_straining:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 6. Straining to begin urination
+        q7_nocturia:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 7. Nocturia (times up per night to urinate)
+        q8_quality_of_life:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - "6"
+            - ""
+          description: IPSS Quality of Life score (0-6).
+        clinical_notes:
+          type: string
+          description: Urology notes.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - q1_incomplete_emptying
+        - q2_frequency
+        - q3_intermittency
+        - q4_urgency
+        - q5_weak_stream
+        - q6_straining
+        - q7_nocturia
+        - q8_quality_of_life
+        - clinical_notes
+    IpssLutsScorePatch:
+      type: object
+      description: Partial merge-patch fields for a IpssLutsScore (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - urology
+            - primary-care
+            - self-assessment
+            - ""
+          description: Care setting where assessment occurred.
+        q1_incomplete_emptying:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 1. Incomplete emptying sensation
+        q2_frequency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 2. Frequency (urinating again within 2 hours)
+        q3_intermittency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 3. Intermittency (stopping and starting)
+        q4_urgency:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 4. Urgency (difficulty postponing urination)
+        q5_weak_stream:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 5. Weak urinary stream
+        q6_straining:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 6. Straining to begin urination
+        q7_nocturia:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - ""
+          description: 7. Nocturia (times up per night to urinate)
+        q8_quality_of_life:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - "6"
+            - ""
+          description: IPSS Quality of Life score (0-6).
+        clinical_notes:
+          type: string
+          description: Urology notes.

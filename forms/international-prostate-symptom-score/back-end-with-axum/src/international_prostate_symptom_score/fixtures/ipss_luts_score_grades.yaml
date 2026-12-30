@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "92ccc1e4-d076-597a-a294-1536090a6093"
+  deletedAt: null
+  score: 0
+  riskBand: "mild-luts"
+  recommendedAction: "Watchful waiting."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ipssLutsScoreId: "14faac2a-57ab-5836-9733-7486236f3e57"
+  provisional: false
+  missingItems: []

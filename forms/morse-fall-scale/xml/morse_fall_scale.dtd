@@ -1,0 +1,19 @@
+<!ELEMENT morse_fall_scale (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,history_of_falling,secondary_diagnosis,ambulatory_aid,iv_or_heparin_lock,gait,mental_status,clinical_notes)>
+<!ATTLIST morse_fall_scale xmlns CDATA #FIXED "https://formexamples.github.io/morse-fall-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT history_of_falling (#PCDATA)>
+<!ELEMENT secondary_diagnosis (#PCDATA)>
+<!ELEMENT ambulatory_aid (#PCDATA)>
+<!ELEMENT iv_or_heparin_lock (#PCDATA)>
+<!ELEMENT gait (#PCDATA)>
+<!ELEMENT mental_status (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

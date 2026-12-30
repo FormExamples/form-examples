@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a204fde8-5065-5fe0-999d-4c1008cce9c6"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "septic-arthritis-caveat"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  goutDiagnosticGradeId: "e4781d88-eead-5fd1-8775-b4b8b7e0aad9"

@@ -1,0 +1,33 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: westley_croup_grade_rule
+
+syntax = "proto3";
+
+package form_examples.westley_croup_score;
+
+enum WestleyCroupGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_WESTLEY_CROUP = 1;  // westley-croup
+}
+
+enum WestleyCroupGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_MILD_CROUP = 1;  // mild-croup
+  BAND_MODERATE_CROUP = 2;  // moderate-croup
+  BAND_SEVERE_CROUP = 3;  // severe-croup
+  BAND_IMPENDING_RESPIRATORY_FAILURE = 4;  // impending-respiratory-failure
+}
+
+message WestleyCroupGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string westley_croup_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  WestleyCroupGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  WestleyCroupGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

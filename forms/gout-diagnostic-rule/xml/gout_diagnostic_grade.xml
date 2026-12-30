@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gout_diagnostic_grade SYSTEM "gout_diagnostic_grade.dtd">
+<gout_diagnostic_grade xmlns="https://formexamples.github.io/gout-diagnostic-rule/xml">
+<id>c43b7db2-d161-5dd6-83a2-2e32699d70ac</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<gout_diagnostic_id>4842f286-9ccf-5e34-bc13-d16178d4dd3f</gout_diagnostic_id>
+<score>5.0</score>
+<risk_band>low-probability-gout</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</gout_diagnostic_grade>

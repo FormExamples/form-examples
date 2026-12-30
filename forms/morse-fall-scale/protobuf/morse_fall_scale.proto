@@ -1,0 +1,79 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: morse_fall_scale
+
+syntax = "proto3";
+
+package form_examples.morse_fall_scale;
+
+enum MorseFallScaleStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MorseFallScaleCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INPATIENT_WARD = 1;  // inpatient-ward
+  CARESETTING_GERIATRICS = 2;  // geriatrics
+  CARESETTING_EMERGENCY = 3;  // emergency
+}
+
+enum MorseFallScaleHistoryOfFallingEnum {
+  HISTORYOFFALLING_UNSPECIFIED = 0;
+  HISTORYOFFALLING_V_0 = 1;  // 0
+  HISTORYOFFALLING_V_25 = 2;  // 25
+}
+
+enum MorseFallScaleSecondaryDiagnosisEnum {
+  SECONDARYDIAGNOSIS_UNSPECIFIED = 0;
+  SECONDARYDIAGNOSIS_V_0 = 1;  // 0
+  SECONDARYDIAGNOSIS_V_15 = 2;  // 15
+}
+
+enum MorseFallScaleAmbulatoryAidEnum {
+  AMBULATORYAID_UNSPECIFIED = 0;
+  AMBULATORYAID_V_0 = 1;  // 0
+  AMBULATORYAID_V_15 = 2;  // 15
+  AMBULATORYAID_V_30 = 3;  // 30
+}
+
+enum MorseFallScaleIvOrHeparinLockEnum {
+  IVORHEPARINLOCK_UNSPECIFIED = 0;
+  IVORHEPARINLOCK_V_0 = 1;  // 0
+  IVORHEPARINLOCK_V_20 = 2;  // 20
+}
+
+enum MorseFallScaleGaitEnum {
+  GAIT_UNSPECIFIED = 0;
+  GAIT_V_0 = 1;  // 0
+  GAIT_V_10 = 2;  // 10
+  GAIT_V_20 = 3;  // 20
+}
+
+enum MorseFallScaleMentalStatusEnum {
+  MENTALSTATUS_UNSPECIFIED = 0;
+  MENTALSTATUS_V_0 = 1;  // 0
+  MENTALSTATUS_V_15 = 2;  // 15
+}
+
+message MorseFallScale {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MorseFallScaleStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MorseFallScaleCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  MorseFallScaleHistoryOfFallingEnum history_of_falling = 11;  // VARCHAR(5)
+  MorseFallScaleSecondaryDiagnosisEnum secondary_diagnosis = 12;  // VARCHAR(5)
+  MorseFallScaleAmbulatoryAidEnum ambulatory_aid = 13;  // VARCHAR(5)
+  MorseFallScaleIvOrHeparinLockEnum iv_or_heparin_lock = 14;  // VARCHAR(5)
+  MorseFallScaleGaitEnum gait = 15;  // VARCHAR(5)
+  MorseFallScaleMentalStatusEnum mental_status = 16;  // VARCHAR(5)
+  string clinical_notes = 17;  // TEXT
+}
