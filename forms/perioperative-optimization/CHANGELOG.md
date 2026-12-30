@@ -13,6 +13,10 @@ file only records changes scoped to the **Perioperative Optimization** form.
 ## [Unreleased]
 
 ### Added
+- `examples/engine-checks.cjs` covering all remaining domain trigger rules,
+  ungated surgery-date handling, and pregnancy / paediatric / undiagnosed-diabetes
+  / malignant-hyperthermia flags (>= 99% scoring-engine line coverage on both
+  stacks); removed the unused `rule` helper in HTML `domain-rules.js`.
 - Initial form: a perioperative optimization and prehabilitation intake across a 16-step
   single-page wizard, answering *what is still fixable before surgery, and is there time to
   fix it?* rather than the ASA-grading question its three sibling pre-operative forms answer.

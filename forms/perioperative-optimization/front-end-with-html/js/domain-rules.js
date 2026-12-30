@@ -19,11 +19,6 @@ function round1(n) {
   return Math.round(n * 10) / 10;
 }
 
-/** Build a fired-rule record. */
-function rule(ruleId, domain, description) {
-  return { ruleId, domain, description };
-}
-
 /** The domain keys, in the order they are reported. */
 const DOMAIN_ORDER = [
   'anaemia',
@@ -535,6 +530,5 @@ export {
   computeFriedPhenotypeScore,
   mustRisk,
   num,
-  round1,
-  rule
+  round1
 };
