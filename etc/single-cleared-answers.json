@@ -902,5 +902,36 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["specimenType", "specimenSite", "specimenAdequacy", "microscopicDescription", "diagnosis", "impression"]}
     }
+  ],
+  "holter-monitor-test-result": [
+    {
+      "persona": "normal-24-hour-holter-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["monitorType", "analysedPercent", "predominantRhythm", "meanHeartRateBpm", "findingsNarrative", "impression"]}
+    }
+  ],
+  "inpatient-clinical-note": [
+    {
+      "persona": "stable-complete-progress-note",
+      "before": {"acuityBand": "stable", "computedAcuityBand": "stable"},
+      "after": {"acuityBand": "", "computedAcuityBand": ""},
+      "flag": "F-ACUITY-INCOMPLETE-001",
+      "required": {
+        "observations": ["news2Trend"],
+        "assessment": ["newOxygenRequirement", "newConfusion", "sepsisScreen", "arrestCall", "criticalCareReferral", "newOrganSupport"]
+      }
+    },
+    {
+      "persona": "stable-complete-progress-note",
+      "set": {"observations": {"news2Total": null}},
+      "before": {"acuityBand": "stable", "computedAcuityBand": "stable"},
+      "after": {"acuityBand": "", "computedAcuityBand": ""},
+      "flag": "F-ACUITY-INCOMPLETE-001",
+      "required": {
+        "observations": ["respiratoryRate", "oxygenSaturation", "oxygenDelivery", "systolicBloodPressure", "pulseRate", "acvpu", "temperatureCelsius"]
+      }
+    }
   ]
 }

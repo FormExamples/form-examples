@@ -18,6 +18,15 @@ for them.
 
 ### Fixed
 
+- Preserve abnormal findings over `analysedPercent < 50` in
+  `holter-monitor-test-result`, withhold `abnormalitySeverity` on `inconclusive`
+  studies, include `predominantRhythm === 'atrial-fibrillation'` and
+  `symptomRhythmCorrelation` in `hasAnyAbnormalFinding`, require `monitorType`
+  and valid `analysedPercent` / `meanHeartRateBpm` bounds before reporting
+  `normal`, remove unreachable branches in `gradeFollowUp` and
+  `deriveRecommendation`, add 20 single-cleared-answer omission checks, and
+  cover `holter-monitor-test-result` and `inpatient-clinical-note` to 100.0% on
+  both stacks.
 - Preserve confirmed malignancy and abnormal findings over `inadequate`
   specimens in `histopathology-test-result`, withhold `abnormalitySeverity` on
   `inconclusive` studies, require `specimenType` and `specimenSite` before

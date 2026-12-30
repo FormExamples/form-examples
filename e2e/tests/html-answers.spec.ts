@@ -5,6 +5,55 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['holter-monitor-test-result', 'inpatient-clinical-note']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const holter = slug === 'holter-monitor-test-result';
+      const name = holter ? 'normal-24-hour-holter-complete' : 'stable-complete-progress-note';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      if (!holter) {
+        await page.selectOption('#header-authorGrade', { label: 'Specialty registrar 4 (ST4)' });
+      }
+      await submit.click();
+      if (holter) {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.fill('#analysedPercent', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('percentage of recording analysed');
+        await page.fill('#analysedPercent', '35');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.check('#ventricularTachycardia');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+      } else {
+        const acuity = report.locator('.risk-banner-value').nth(1);
+        await expect(acuity).toHaveText('Stable');
+        await page.selectOption('#observations-news2Trend', '');
+        await submit.click();
+        await expect(acuity).toHaveText('Incomplete');
+        await expect(report).toContainText('NEWS2 trend');
+        await page.selectOption('#assessment-sepsisScreen', 'positive');
+        await submit.click();
+        await expect(acuity).toContainText('Escalate');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['hematology-assessment', 'histopathology-test-result']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

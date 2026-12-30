@@ -137,6 +137,13 @@ record the decision in that form's spec.
   for cylinder `axisDegrees` whenever a non-zero cylinder is prescribed, and for
   patient `birthDate`, `issueDate`, and `expiryDate` before reporting `simple`
   prescription complexity.
+- Review [Holter monitor results](../forms/holter-monitor-test-result/spec/index.md)
+  precedence preserving abnormal findings over `analysedPercent < 50`,
+  withholding `abnormalitySeverity` on `inconclusive` studies, requiring
+  `monitorType` and valid `analysedPercent` (`0..100`) and `meanHeartRateBpm`
+  (`1..400`) bounds before reporting `normal`, and treating
+  `predominantRhythm === 'atrial-fibrillation'` and `symptomRhythmCorrelation`
+  as abnormal on Axis A.
 - Review [histopathology test results](../forms/histopathology-test-result/spec/index.md)
   precedence preserving confirmed malignancy and other abnormal findings over
   `specimenAdequacy === 'inadequate'`, withholding `abnormalitySeverity` on
