@@ -133,11 +133,13 @@ describe('Microbiology culture four-axis grading engine', () => {
     expect(g.firedRules.some((rule) => rule.ruleId === 'R-SEV-MAJOR-02')).toBe(true);
   });
 
-  it('classifies an insufficient specimen as inconclusive', () => {
+  it('classifies an insufficient specimen as inconclusive and withholds severity', () => {
     const r = createNormalResult();
     r.specimenCondition = 'insufficient';
     const g = calculateGrade(r);
     expect(g.resultClassification).toBe('inconclusive');
+    expect(g.abnormalitySeverity).toBe('');
+    expect(g.reportingCategory).toBe('indeterminate');
     expect(g.followUpUrgency).toBe('recommended');
     expect(g.recommendation).toBe('further-testing');
   });
@@ -251,8 +253,10 @@ describe('while the report is incomplete', () => {
   });
 
   it.each<[string, Partial<MicrobiologyCultureResult>]>([
+    ['specimen type', { specimenType: '' }],
     ['specimen condition', { specimenCondition: '' }],
     ['culture result', { cultureResult: '' }],
+    ['findings narrative', { findingsNarrative: '' }],
     ['impression', { impression: '' }]
   ])('withholds a normal result without: %s', (item, change) => {
     const r = { ...createNormalResult(), ...change };

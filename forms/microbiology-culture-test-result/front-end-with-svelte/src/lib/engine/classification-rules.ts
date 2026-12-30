@@ -3,8 +3,7 @@ import {
   hasCriticalOrganism,
   hasAnyAbnormalFinding,
   isPositiveCulture,
-  hasResistanceMarker,
-  hasPositiveSpecialisedTest
+  hasResistanceMarker
 } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
@@ -72,9 +71,7 @@ export function classifyResult(r: MicrobiologyCultureResult): {
       ? 'significant-growth'
       : hasResistanceMarker(r)
         ? 'resistance-marker'
-        : hasPositiveSpecialisedTest(r)
-          ? 'positive-specialised-test'
-          : 'abnormal-finding';
+        : 'positive-specialised-test';
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
       axis: 'classification',

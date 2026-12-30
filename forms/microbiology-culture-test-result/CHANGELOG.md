@@ -13,8 +13,7 @@ file only records changes scoped to the **Microbiology Culture Test Result** for
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering insufficient/contaminated specimens, positive specialised tests, isolated resistance markers, and mixed growth for 100% scoring-engine line coverage on both stacks.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +26,7 @@ file only records changes scoped to the **Microbiology Culture Test Result** for
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `specimenType` and `findingsNarrative` before reporting a `normal` result, withhold `abnormalitySeverity` (`''`, `indeterminate`) on `inconclusive` reports, and remove unreachable fallback branches in `classifyResult` and `deriveRecommendation` on both HTML and Svelte engines.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

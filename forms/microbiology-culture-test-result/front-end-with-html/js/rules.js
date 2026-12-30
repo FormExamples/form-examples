@@ -144,9 +144,7 @@ function classifyResult(r) {
       ? 'significant-growth'
       : hasResistanceMarker(r)
         ? 'resistance-marker'
-        : hasPositiveSpecialisedTest(r)
-          ? 'positive-specialised-test'
-          : 'abnormal-finding';
+        : 'positive-specialised-test';
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
       axis: 'classification',
@@ -250,7 +248,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive result; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -498,12 +496,20 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'specimen type',
+    recorded: (r) => r.specimenType !== ''
+  },
+  {
     label: 'specimen condition',
     recorded: (r) => r.specimenCondition !== ''
   },
   {
     label: 'culture result',
     recorded: (r) => r.cultureResult !== ''
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
   },
   {
     label: 'impression',

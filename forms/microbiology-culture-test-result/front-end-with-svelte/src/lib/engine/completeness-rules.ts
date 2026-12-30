@@ -85,12 +85,20 @@ export function gradeCompleteness(r: MicrobiologyCultureResult): {
  */
 const conclusionItems: { label: string; recorded: (r: MicrobiologyCultureResult) => boolean }[] = [
   {
+    label: 'specimen type',
+    recorded: (r) => r.specimenType !== ''
+  },
+  {
     label: 'specimen condition',
     recorded: (r) => r.specimenCondition !== ''
   },
   {
     label: 'culture result',
     recorded: (r) => r.cultureResult !== ''
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
   },
   {
     label: 'impression',
