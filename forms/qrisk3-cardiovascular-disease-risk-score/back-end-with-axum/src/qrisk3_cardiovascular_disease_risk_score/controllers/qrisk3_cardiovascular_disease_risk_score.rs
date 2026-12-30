@@ -4,7 +4,10 @@
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
+use axum::Extension;
+
 use crate::models::qrisk3_cardiovascular_disease_risk_scores::Model;
+use crate::support::auth::{AuthPrincipal, forbidden, principal_from_ext};
 use crate::support::validation::{TEXT_MAX, unprocessable};
 
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
@@ -169,9 +172,24 @@ async fn load_item(ctx: &AppContext, id: Uuid) -> Result<Model> {
 pub async fn list(
     State(ctx): State<AppContext>,
     OriginalUri(uri): OriginalUri,
+    principal: Option<Extension<AuthPrincipal>>,
 ) -> Result<Response> {
+    let principal = principal_from_ext(principal);
     let page = cursor_page(&ctx, &uri)?;
-    let rows = Model::page(&db(&ctx), &page).await?;
+    let rows: Vec<Model> = if let Some(pid) = principal.patient_scope() {
+        let (limit, offset) = page.bounds();
+        sqlx::query_as(
+            "SELECT * FROM qrisk3_cardiovascular_disease_risk_scores \
+             WHERE deleted_at IS NULL AND patient_id = $1 ORDER BY id LIMIT $2 OFFSET $3",
+        )
+        .bind(pid)
+        .bind(limit)
+        .bind(offset)
+        .fetch_all(&db(&ctx))
+        .await?
+    } else {
+        Model::page(&db(&ctx), &page).await?
+    };
     Ok(page.respond(rows))
 }
 
@@ -344,8 +362,17 @@ pub async fn remove(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Resu
 }
 
 #[debug_handler]
-pub async fn get_one(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<Response> {
-    format::json(load_item(&ctx, id).await?)
+pub async fn get_one(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    principal: Option<Extension<AuthPrincipal>>,
+) -> Result<Response> {
+    let principal = principal_from_ext(principal);
+    let item = load_item(&ctx, id).await?;
+    if !principal.can_read_patient(item.patient_id) {
+        return Err(forbidden("Not authorized to access another patient's assessment"));
+    }
+    format::json(item)
 }
 
 pub fn routes() -> Routes {

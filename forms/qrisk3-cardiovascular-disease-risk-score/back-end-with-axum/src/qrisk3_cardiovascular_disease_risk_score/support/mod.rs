@@ -2,6 +2,8 @@
 //! database pool, list paging, model errors, and seeding. Every form's back-end
 //! carries an identical copy of this module.
 
+pub mod audit;
+pub mod auth;
 pub mod model;
 pub mod patch;
 pub mod prelude;

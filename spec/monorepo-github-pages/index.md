@@ -78,10 +78,15 @@ all its routes, for example
   `app.html` puts the path back before the router starts, so the app renders
   that page. Any other missing path shows "Page not found".
 - **No back end.** The site is static, so each form runs in the browser alone.
-  Drafts and records stay in the visitor's `localStorage`, under the form's own
-  keys (see [`spec/form-namespacing/`](../form-namespacing/)), the dashboards show
-  the form's sample data, and the PDF report is built in the browser with
-  pdfmake rather than by a server endpoint.
+  To protect visitors on shared machines, Svelte assessment drafts default to
+  **in-memory storage only** when built with `VITE_FORM_EXAMPLES_SITE=1` (no
+  assessment data is persisted to `localStorage`; only display preferences such
+  as theme, locale, and text size use browser storage under the form's own keys
+  per [`spec/form-namespacing/`](../form-namespacing/)). See
+  [`docs/privacy-and-access.md`](../../docs/privacy-and-access.md) for how to
+  delete any older drafts. The dashboards show the form's sample data, and the
+  PDF report is built in the browser with pdfmake rather than by a server
+  endpoint.
 
 ### PDF asset loading
 

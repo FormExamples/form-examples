@@ -40,7 +40,7 @@ class QuestionnaireStore {
 
     if (browser) {
       try {
-        const raw = localStorage.getItem(storageKey(this.id));
+        const raw = readDemoStorage(storageKey(this.id));
         if (raw) {
           const parsed = JSON.parse(raw) as Partial<HealthScreeningQuestionnaire>;
           // Merge stored values over a fresh shape so fields added in a later
@@ -75,7 +75,7 @@ class QuestionnaireStore {
   save(): void {
     if (!browser) return;
     try {
-      localStorage.setItem(storageKey(this.id), JSON.stringify(this.data));
+      writeDraft(storageKey(this.id), JSON.stringify(this.data));
     } catch {
       // Storage full or blocked; the in-memory draft is still usable.
     }
@@ -87,7 +87,7 @@ class QuestionnaireStore {
     this.submitted = false;
     if (!browser) return;
     try {
-      localStorage.removeItem(storageKey(this.id));
+      clearDraft(storageKey(this.id));
     } catch {
       // Nothing to do.
     }
@@ -97,3 +97,28 @@ class QuestionnaireStore {
 export const questionnaireStore = new QuestionnaireStore();
 
 export { createDefaultQuestionnaire };
+
+// Shared draft writer (bin/svelte-demo-in-memory).
+// Keep public demo drafts (VITE_FORM_EXAMPLES_SITE=1) in memory only.
+const demoMemoryDrafts: Record<string, string> = Object.create(null);
+function readDemoStorage(key: string): string | null {
+  if (!browser) return null;
+  return import.meta.env.VITE_FORM_EXAMPLES_SITE === '1'
+    ? (demoMemoryDrafts[key] ?? null)
+    : localStorage.getItem(key);
+}
+
+function writeDraft(key: string, snapshot: string) {
+  if (!browser) return;
+  if (import.meta.env.VITE_FORM_EXAMPLES_SITE === '1') {
+    demoMemoryDrafts[key] = snapshot;
+  } else {
+    localStorage.setItem(key, snapshot);
+  }
+}
+
+function clearDraft(key: string) {
+  if (!browser) return;
+  delete demoMemoryDrafts[key];
+  localStorage.removeItem(key);
+}

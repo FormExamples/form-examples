@@ -4,7 +4,10 @@
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
+use axum::Extension;
+
 use crate::models::patients::Model;
+use crate::support::auth::{AuthPrincipal, forbidden, principal_from_ext};
 use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
@@ -102,9 +105,15 @@ async fn load_item(ctx: &AppContext, id: Uuid) -> Result<Model> {
 pub async fn list(
     State(ctx): State<AppContext>,
     OriginalUri(uri): OriginalUri,
+    principal: Option<Extension<AuthPrincipal>>,
 ) -> Result<Response> {
+    let principal = principal_from_ext(principal);
     let page = cursor_page(&ctx, &uri)?;
-    let rows = Model::page(&db(&ctx), &page).await?;
+    let rows = if let Some(pid) = principal.patient_scope() {
+        Model::find_by_id(&db(&ctx), pid).await?.into_iter().collect()
+    } else {
+        Model::page(&db(&ctx), &page).await?
+    };
     Ok(page.respond(rows))
 }
 
@@ -208,7 +217,15 @@ pub async fn remove(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Resu
 }
 
 #[debug_handler]
-pub async fn get_one(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<Response> {
+pub async fn get_one(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    principal: Option<Extension<AuthPrincipal>>,
+) -> Result<Response> {
+    let principal = principal_from_ext(principal);
+    if !principal.can_read_patient(id) {
+        return Err(forbidden("Not authorized to access another patient's record"));
+    }
     format::json(load_item(&ctx, id).await?)
 }
 

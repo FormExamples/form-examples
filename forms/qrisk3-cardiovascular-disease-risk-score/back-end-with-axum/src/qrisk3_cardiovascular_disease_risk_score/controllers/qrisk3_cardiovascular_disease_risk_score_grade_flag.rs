@@ -4,7 +4,10 @@
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
+use axum::Extension;
+
 use crate::models::qrisk3_cardiovascular_disease_risk_score_grade_flags::Model;
+use crate::support::auth::{AuthPrincipal, forbidden, principal_from_ext};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -65,7 +68,11 @@ async fn load_item(ctx: &AppContext, id: Uuid) -> Result<Model> {
 pub async fn list(
     State(ctx): State<AppContext>,
     OriginalUri(uri): OriginalUri,
+    principal: Option<Extension<AuthPrincipal>>,
 ) -> Result<Response> {
+    if !principal_from_ext(principal).can_write() {
+        return Err(forbidden("Not authorized to list grade flag records"));
+    }
     let page = cursor_page(&ctx, &uri)?;
     let rows = Model::page(&db(&ctx), &page).await?;
     Ok(page.respond(rows))
@@ -139,7 +146,14 @@ pub async fn remove(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Resu
 }
 
 #[debug_handler]
-pub async fn get_one(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<Response> {
+pub async fn get_one(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    principal: Option<Extension<AuthPrincipal>>,
+) -> Result<Response> {
+    if !principal_from_ext(principal).can_write() {
+        return Err(forbidden("Not authorized to access grade flag records"));
+    }
     format::json(load_item(&ctx, id).await?)
 }
 

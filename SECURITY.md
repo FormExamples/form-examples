@@ -41,6 +41,10 @@ vulnerable".
   These are committed so a reader can run the thing in one command. They are
   not a vulnerability in this repository; deploying them unchanged is a
   vulnerability in *your* deployment, and [`INSTALL.md`](INSTALL.md) says so.
+  See [`docs/privacy-and-access.md`](docs/privacy-and-access.md) for the
+  connected QRISK3 pilot's bearer-token authentication, record-level
+  authorization, metadata-only audit trail, and public-demo in-memory storage
+  defaults.
 - **Clinical correctness.** A wrong threshold or a mis-implemented score is a
   serious defect and this project wants the report — but it is a defect, filed
   as an issue, not a security report.

@@ -128,6 +128,8 @@ impl App {
         let pool = axa::db::connect(&config.database).await?;
         let mut ctx = AppContext::new(environment, pool, config);
         ctx.shared_store.insert(support::cursor_key(&ctx.environment)?);
+        ctx.shared_store
+            .insert(support::auth::AuthConfig::from_env(&ctx.environment)?);
         if ctx.config.workers == WorkerMode::BackgroundQueue {
             let mut queue =
                 Queue::connect(&ctx.config.database.uri, QueueOptions::default()).await?;
@@ -151,7 +153,14 @@ impl App {
             support::RATE_LIMIT_WINDOW_SECONDS,
         );
         let limit = axum::middleware::from_fn_with_state(limiter, axa::ratelimit::by_client);
-        let routes = Self::routes(ctx).into_router(ctx.clone()).layer(limit);
+        let auth_audit = axum::middleware::from_fn_with_state(
+            ctx.clone(),
+            support::auth::auth_and_audit_middleware,
+        );
+        let routes = Self::routes(ctx)
+            .into_router(ctx.clone())
+            .layer(auth_audit)
+            .layer(limit);
         axa::middleware::apply(routes, &ctx.config.http)
     }
 

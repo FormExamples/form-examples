@@ -337,6 +337,8 @@ jobs:
           bin/svelte-locale-select-refactor --check
           bin/svelte-vitest-app-env-alias-fix --check --all
           bin/svelte-autosave-restore-fix --check
+          bin/svelte-demo-in-memory --check --all
+          bin/test-clinical-promotion --check
           bin/form-export-import-refactor --check
           bin/form-restore-banner-refactor --check
           bin/html-error-message-contrast-fix --check

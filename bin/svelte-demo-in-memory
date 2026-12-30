@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""bin/svelte-demo-in-memory — keep public demo Svelte drafts in memory only.
+
+Per Phase 15 P1-05 (`docs/privacy-and-access.md`), when a Svelte front-end is
+built for the public static site (`VITE_FORM_EXAMPLES_SITE=1`), assessment
+drafts must stay in memory and never be written to persistent browser storage
+(`localStorage`). In standalone/local builds (`VITE_FORM_EXAMPLES_SITE !== '1'`),
+localStorage persistence continues to work as before.
+
+For every Svelte store (`src/lib/stores/*.svelte.ts` and `src/lib/state.svelte.ts`)
+that uses `localStorage`:
+  - routes `localStorage.setItem(k, v)` through `writeDraft(k, v)`
+  - routes `localStorage.removeItem(k)` through `clearDraft(k)`
+  - for the 7 stores without `readDraft`, routes `localStorage.getItem(k)`
+    through `readDemoStorage(k)`
+  - appends the Prettier-formatted `writeDraft`/`clearDraft` helper block.
+
+Usage:
+  bin/svelte-demo-in-memory [--check] [--all|<slug>...]
+  bin/svelte-demo-in-memory --help
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FORMS_DIR = REPO_ROOT / "forms"
+
+WRITER_MARKER = "// Shared draft writer (bin/svelte-demo-in-memory)."
+
+WRITER_WITH_READ_DRAFT = """
+// Shared draft writer (bin/svelte-demo-in-memory).
+// Keep public demo drafts (VITE_FORM_EXAMPLES_SITE=1) in memory only.
+function writeDraft(key: string, snapshot: string) {
+  if (!browser) return;
+  if (import.meta.env.VITE_FORM_EXAMPLES_SITE === '1') {
+    demoMemoryDrafts[key] = snapshot;
+  } else {
+    localStorage.setItem(key, snapshot);
+  }
+}
+
+function clearDraft(key: string) {
+  if (!browser) return;
+  delete demoMemoryDrafts[key];
+  localStorage.removeItem(key);
+}
+"""
+
+WRITER_STANDALONE = """
+// Shared draft writer (bin/svelte-demo-in-memory).
+// Keep public demo drafts (VITE_FORM_EXAMPLES_SITE=1) in memory only.
+const demoMemoryDrafts: Record<string, string> = Object.create(null);
+function readDemoStorage(key: string): string | null {
+  if (!browser) return null;
+  return import.meta.env.VITE_FORM_EXAMPLES_SITE === '1'
+    ? (demoMemoryDrafts[key] ?? null)
+    : localStorage.getItem(key);
+}
+
+function writeDraft(key: string, snapshot: string) {
+  if (!browser) return;
+  if (import.meta.env.VITE_FORM_EXAMPLES_SITE === '1') {
+    demoMemoryDrafts[key] = snapshot;
+  } else {
+    localStorage.setItem(key, snapshot);
+  }
+}
+
+function clearDraft(key: string) {
+  if (!browser) return;
+  delete demoMemoryDrafts[key];
+  localStorage.removeItem(key);
+}
+"""
+
+WRITER_BLOCK_RE = re.compile(
+    r"\n// Shared draft writer \(bin/svelte-demo-in-memory\)\..*?\nfunction clearDraft\([^\n]*\)\s*\{.*?\n\}\n?",
+    re.DOTALL,
+)
+SET_ITEM_RE = re.compile(r"\blocalStorage\.setItem\(")
+REMOVE_ITEM_RE = re.compile(r"\blocalStorage\.removeItem\(")
+GET_ITEM_RE = re.compile(r"\blocalStorage\.getItem\(")
+
+
+def store_files(slug: str) -> list[Path]:
+    lib = FORMS_DIR / slug / "front-end-with-svelte/src/lib"
+    if not lib.is_dir():
+        return []
+    return sorted([*lib.glob("stores/*.svelte.ts"), *lib.glob("state.svelte.ts")])
+
+
+def transform(text: str) -> str:
+    if "localStorage." not in text and WRITER_MARKER not in text:
+        return text
+
+    has_read_draft = "// Shared draft reader (bin/svelte-autosave-restore-fix)." in text
+    helper = WRITER_WITH_READ_DRAFT if has_read_draft else WRITER_STANDALONE
+
+    # Strip existing writer block so rewriting calls outside helpers is clean & idempotent.
+    body = WRITER_BLOCK_RE.sub("", text).rstrip() + "\n"
+
+    # Protect readDraft's own localStorage.getItem if present.
+    reader_re = re.compile(r"(^// Shared draft reader .*?^})", re.M | re.S)
+    saved_reader: list[str] = []
+
+    def hide_reader(m: re.Match[str]) -> str:
+        saved_reader.append(m.group(1))
+        return f"__READER_PLACEHOLDER_{len(saved_reader) - 1}__"
+
+    work = reader_re.sub(hide_reader, body)
+    work = SET_ITEM_RE.sub("writeDraft(", work)
+    work = REMOVE_ITEM_RE.sub("clearDraft(", work)
+    if not has_read_draft:
+        work = GET_ITEM_RE.sub("readDemoStorage(", work)
+
+    for idx, original in enumerate(saved_reader):
+        work = work.replace(f"__READER_PLACEHOLDER_{idx}__", original)
+
+    # Ensure `browser` is imported in standalone stores if needed.
+    if not has_read_draft and "browser" not in work.split("\n", 5)[0] and "import { browser }" not in work:
+        work = "import { browser } from '$app/env';\n" + work
+
+    return work.rstrip() + "\n" + helper
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+
+    slugs = (
+        sorted(p.name for p in FORMS_DIR.iterdir() if p.is_dir() and (p / "front-end-with-svelte").is_dir())
+        if (args.all or not args.slugs)
+        else args.slugs
+    )
+
+    changed: list[str] = []
+    for slug in slugs:
+        for path in store_files(slug):
+            before = path.read_text(encoding="utf-8")
+            after = transform(before)
+            if after != before:
+                changed.append(str(path.relative_to(REPO_ROOT)))
+                if not args.check:
+                    path.write_text(after, encoding="utf-8")
+
+    if args.check:
+        if changed:
+            print(f"svelte-demo-in-memory: {len(changed)} store(s) out of date:", file=sys.stderr)
+            for item in changed[:20]:
+                print(f"  {item}", file=sys.stderr)
+            return 1
+        print(f"svelte-demo-in-memory: {len(slugs)} form(s) clean")
+        return 0
+
+    print(f"svelte-demo-in-memory: updated {len(changed)} store(s) across {len(slugs)} form(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -28,6 +28,9 @@ the repo.
 - [Lily Design System](lily.md) — the headless HTML and Svelte UI contracts and
   the sync/refactor/status tooling.
 - [Back end](back-end.md) — the Rust + axum + axa + sqlx JSON API, one crate per form.
+- [Privacy, browser storage, and access control](privacy-and-access.md) —
+  in-memory public demo drafts, draft deletion, and connected back-end
+  authentication, authorization, and audit logging.
 - [Verification](verification.md) — every gate and what it proves.
 - [Post-quantum cryptography](post-quantum-cryptography.md) — the crates'
   cryptographic inventory, the hybrid TLS key exchange to PostgreSQL, and what a

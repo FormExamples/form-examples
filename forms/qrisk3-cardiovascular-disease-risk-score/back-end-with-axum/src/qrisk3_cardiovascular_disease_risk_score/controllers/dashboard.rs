@@ -5,11 +5,13 @@
 //! grade flag counts so the clinician dashboard can render live records without
 //! calculating a licensed QRISK3 score or silently substituting sample rows.
 
+use axum::Extension;
 use axum::http::{HeaderValue, header};
 use axum::response::IntoResponse;
 use serde::Serialize;
 
 use crate::models::qrisk3_cardiovascular_disease_risk_scores::Model as ScoreModel;
+use crate::support::auth::{AuthPrincipal, principal_from_ext};
 use crate::support::prelude::*;
 
 /// One row displayed in the QRISK3 clinician dashboard.
@@ -99,14 +101,19 @@ fn compute_input_status(s: &ScoreModel) -> &'static str {
 pub async fn assessments(
     State(ctx): State<AppContext>,
     OriginalUri(uri): OriginalUri,
+    principal: Option<Extension<AuthPrincipal>>,
 ) -> Result<Response> {
+    let principal = principal_from_ext(principal);
     let page = cursor_page(&ctx, &uri)?;
     let (limit, offset) = page.bounds();
     let pool = db(&ctx);
+    let scope_patient_id = principal.patient_scope();
 
     let total: i64 = sqlx::query_scalar(
-        "SELECT count(*) FROM qrisk3_cardiovascular_disease_risk_scores WHERE deleted_at IS NULL",
+        "SELECT count(*) FROM qrisk3_cardiovascular_disease_risk_scores \
+         WHERE deleted_at IS NULL AND ($1::uuid IS NULL OR patient_id = $1)",
     )
+    .bind(scope_patient_id)
     .fetch_one(&pool)
     .await?;
 
@@ -123,12 +130,13 @@ pub async fn assessments(
             ), 0) AS flag_count \
         FROM qrisk3_cardiovascular_disease_risk_scores s \
         LEFT JOIN patients p ON p.id = s.patient_id AND p.deleted_at IS NULL \
-        WHERE s.deleted_at IS NULL \
+        WHERE s.deleted_at IS NULL AND ($3::uuid IS NULL OR s.patient_id = $3) \
         ORDER BY COALESCE(s.assessed_at, s.created_at) DESC, s.id \
         LIMIT $1 OFFSET $2",
     )
     .bind(limit)
     .bind(offset)
+    .bind(scope_patient_id)
     .fetch_all(&pool)
     .await?;
 

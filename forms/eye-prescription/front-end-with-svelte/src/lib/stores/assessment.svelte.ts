@@ -58,7 +58,7 @@ class PrescriptionStore {
           const key = storageKey(this.id);
           const snapshot = JSON.stringify(this.data);
           if (!this.#loaded) return;
-          localStorage.setItem(key, snapshot);
+          writeDraft(key, snapshot);
         });
       });
     }
@@ -88,7 +88,7 @@ class PrescriptionStore {
     this.hadDraftAtLoad = false;
     replaceRecord(this.data, createDefaultAssessment());
     if (browser) {
-      localStorage.removeItem(storageKey(this.id));
+      clearDraft(storageKey(this.id));
     }
   }
 
@@ -104,11 +104,16 @@ class PrescriptionStore {
 }
 
 // Shared draft reader (bin/svelte-autosave-restore-fix).
+// In the public demo (VITE_FORM_EXAMPLES_SITE=1), drafts stay in memory only.
 // null means no saved record. undefined blocks autosave until explicit reset.
+const demoMemoryDrafts: Record<string, string> = Object.create(null);
 function readDraft(key: string): Record<string, unknown> | null | undefined {
   if (!browser) return null;
   try {
-    const raw = localStorage.getItem(key);
+    const raw =
+      import.meta.env.VITE_FORM_EXAMPLES_SITE === '1'
+        ? (demoMemoryDrafts[key] ?? null)
+        : localStorage.getItem(key);
     if (raw === null) return null;
     const value = JSON.parse(raw);
     if (value && typeof value === 'object' && !Array.isArray(value)) return value;
@@ -155,3 +160,20 @@ function deepAssign(target: object, source: object, replace = true) {
 }
 
 export const assessment = new PrescriptionStore();
+
+// Shared draft writer (bin/svelte-demo-in-memory).
+// Keep public demo drafts (VITE_FORM_EXAMPLES_SITE=1) in memory only.
+function writeDraft(key: string, snapshot: string) {
+  if (!browser) return;
+  if (import.meta.env.VITE_FORM_EXAMPLES_SITE === '1') {
+    demoMemoryDrafts[key] = snapshot;
+  } else {
+    localStorage.setItem(key, snapshot);
+  }
+}
+
+function clearDraft(key: string) {
+  if (!browser) return;
+  delete demoMemoryDrafts[key];
+  localStorage.removeItem(key);
+}

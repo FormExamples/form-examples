@@ -1,3 +1,4 @@
+mod access_control;
 mod db_commands;
 mod pagination;
 mod patch;

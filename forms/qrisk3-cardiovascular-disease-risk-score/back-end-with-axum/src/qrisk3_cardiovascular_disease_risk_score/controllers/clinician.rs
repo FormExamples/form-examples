@@ -4,7 +4,10 @@
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
+use axum::Extension;
+
 use crate::models::clinicians::Model;
+use crate::support::auth::{AuthPrincipal, forbidden, principal_from_ext};
 use crate::support::validation::{TEXT_MAX, unprocessable};
 
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
@@ -80,7 +83,11 @@ async fn load_item(ctx: &AppContext, id: Uuid) -> Result<Model> {
 pub async fn list(
     State(ctx): State<AppContext>,
     OriginalUri(uri): OriginalUri,
+    principal: Option<Extension<AuthPrincipal>>,
 ) -> Result<Response> {
+    if !principal_from_ext(principal).can_write() {
+        return Err(forbidden("Not authorized to access clinician directory"));
+    }
     let page = cursor_page(&ctx, &uri)?;
     let rows = Model::page(&db(&ctx), &page).await?;
     Ok(page.respond(rows))
@@ -168,7 +175,14 @@ pub async fn remove(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Resu
 }
 
 #[debug_handler]
-pub async fn get_one(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<Response> {
+pub async fn get_one(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    principal: Option<Extension<AuthPrincipal>>,
+) -> Result<Response> {
+    if !principal_from_ext(principal).can_write() {
+        return Err(forbidden("Not authorized to access clinician directory"));
+    }
     format::json(load_item(&ctx, id).await?)
 }
 
