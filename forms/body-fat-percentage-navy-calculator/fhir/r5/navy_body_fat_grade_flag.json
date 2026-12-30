@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "1b6604da-9aed-5106-b271-ed3055383026",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:body-fat-percentage-navy-calculator",
+          "code": "grading-additional-flag",
+          "display": "low-essential-fat-warning"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:body-fat-percentage-navy-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/bdfdae41-6b62-5a85-b3a4-97c156cd57c4"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

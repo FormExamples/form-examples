@@ -1,0 +1,55 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: bmr_mifflin_tdee
+
+syntax = "proto3";
+
+package form_examples.basal_metabolic_rate_mifflin_st_jeor_calculator;
+
+enum BmrMifflinTdeeStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum BmrMifflinTdeeCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_DIETETICS = 1;  // dietetics
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_SPORTS_MEDICINE = 3;  // sports-medicine
+}
+
+enum BmrMifflinTdeeSexEnum {
+  SEX_UNSPECIFIED = 0;
+  SEX_MALE = 1;  // male
+  SEX_FEMALE = 2;  // female
+}
+
+enum BmrMifflinTdeeActivityLevelEnum {
+  ACTIVITYLEVEL_UNSPECIFIED = 0;
+  ACTIVITYLEVEL_SEDENTARY = 1;  // sedentary
+  ACTIVITYLEVEL_LIGHTLY_ACTIVE = 2;  // lightly-active
+  ACTIVITYLEVEL_MODERATELY_ACTIVE = 3;  // moderately-active
+  ACTIVITYLEVEL_VERY_ACTIVE = 4;  // very-active
+  ACTIVITYLEVEL_EXTRA_ACTIVE = 5;  // extra-active
+}
+
+message BmrMifflinTdee {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  BmrMifflinTdeeStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  BmrMifflinTdeeCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 age_years = 11;  // INTEGER
+  double weight_kg = 12;  // NUMERIC(5,1) — numeric(5,1)
+  double height_cm = 13;  // NUMERIC(5,1) — numeric(5,1)
+  BmrMifflinTdeeSexEnum sex = 14;  // VARCHAR(10)
+  BmrMifflinTdeeActivityLevelEnum activity_level = 15;  // VARCHAR(20)
+  string clinical_notes = 16;  // TEXT
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE whtr_whr_calc_grade SYSTEM "whtr_whr_calc_grade.dtd">
+<whtr_whr_calc_grade xmlns="https://formexamples.github.io/waist-to-height-and-waist-to-hip-ratio-calculator/xml">
+<id>30e6847f-6bc1-5418-a001-470bb6b7be0e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<whtr_whr_calc_id>b71559aa-96a5-527b-afd5-b85ed08ebf57</whtr_whr_calc_id>
+<score>5.0</score>
+<risk_band>healthy-central-adiposity</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</whtr_whr_calc_grade>

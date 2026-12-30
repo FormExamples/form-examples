@@ -1,0 +1,45 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: whtr_whr_calc
+
+syntax = "proto3";
+
+package form_examples.waist_to_height_and_waist_to_hip_ratio_calculator;
+
+enum WhtrWhrCalcStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum WhtrWhrCalcCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_CARDIOLOGY = 2;  // cardiology
+  CARESETTING_SELF_ASSESSMENT = 3;  // self-assessment
+}
+
+enum WhtrWhrCalcSexEnum {
+  SEX_UNSPECIFIED = 0;
+  SEX_MALE = 1;  // male
+  SEX_FEMALE = 2;  // female
+}
+
+message WhtrWhrCalc {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  WhtrWhrCalcStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  WhtrWhrCalcCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  double waist_cm = 11;  // NUMERIC(5,1) — numeric(5,1)
+  double hip_cm = 12;  // NUMERIC(5,1) — numeric(5,1)
+  double height_cm = 13;  // NUMERIC(5,1) — numeric(5,1)
+  WhtrWhrCalcSexEnum sex = 14;  // VARCHAR(10)
+  string clinical_notes = 15;  // TEXT
+}

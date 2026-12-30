@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "57bd9513-2285-5155-b67c-f82626c10edf"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "us-navy-body-fat"
+  points: 1
+  band: "below-essential-fat-floor"
+  category: "criterion"
+  description: "Sample grading rule"
+  navyBodyFatGradeId: "19f4bc6b-06b9-5dee-8f00-8abbfac07dd3"

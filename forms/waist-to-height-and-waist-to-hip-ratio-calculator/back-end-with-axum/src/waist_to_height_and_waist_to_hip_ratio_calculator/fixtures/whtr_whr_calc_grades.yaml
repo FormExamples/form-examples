@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "7e715b94-537f-50f5-975c-bf1539dcb635"
+  deletedAt: null
+  score: 0.45
+  riskBand: "healthy-central-adiposity"
+  recommendedAction: "Maintain healthy habits."
+  gradedAt: "2026-01-01T00:00:00Z"
+  whtrWhrCalcId: "6dabe845-292c-5faa-91a2-299570578d39"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE karvonen_hr_zone_grade SYSTEM "karvonen_hr_zone_grade.dtd">
+<karvonen_hr_zone_grade xmlns="https://formexamples.github.io/target-heart-rate-and-karvonen-zone-calculator/xml">
+<id>0031d89b-14d6-5f72-96a3-1b9e52ae1517</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<karvonen_hr_zone_id>08dd3f32-e4a2-59f2-ae45-1298276507e5</karvonen_hr_zone_id>
+<score>5</score>
+<risk_band>light-recovery-rehab-zone</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</karvonen_hr_zone_grade>

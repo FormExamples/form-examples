@@ -1,0 +1,45 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: karvonen_hr_zone
+
+syntax = "proto3";
+
+package form_examples.target_heart_rate_and_karvonen_zone_calculator;
+
+enum KarvonenHrZoneStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum KarvonenHrZoneCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_CARDIAC_REHAB = 1;  // cardiac-rehab
+  CARESETTING_SPORTS_MEDICINE = 2;  // sports-medicine
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+}
+
+enum KarvonenHrZoneOnBetaBlockerEnum {
+  ONBETABLOCKER_UNSPECIFIED = 0;
+  ONBETABLOCKER_YES = 1;  // yes
+  ONBETABLOCKER_NO = 2;  // no
+}
+
+message KarvonenHrZone {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  KarvonenHrZoneStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  KarvonenHrZoneCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 age_years = 11;  // INTEGER
+  int32 resting_heart_rate_bpm = 12;  // INTEGER
+  int32 target_intensity_pct = 13;  // INTEGER
+  KarvonenHrZoneOnBetaBlockerEnum on_beta_blocker = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

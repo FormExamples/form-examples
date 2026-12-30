@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "0c652dc6-93b0-559d-8c76-0fac2e9f8cda",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/75635f21-775b-55e8-a3a1-ec0f1f54ae82"
+  },
+  "encounter": {
+    "reference": "Encounter/9f30bd23-7ba4-5a64-9532-b38ca90928f8"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Ideal And Adjusted Body Weight Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: aligned-with-ibw; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

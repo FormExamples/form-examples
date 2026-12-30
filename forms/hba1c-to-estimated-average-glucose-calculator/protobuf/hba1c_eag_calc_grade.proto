@@ -1,0 +1,28 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: hba1c_eag_calc_grade
+
+syntax = "proto3";
+
+package form_examples.hba1c_to_estimated_average_glucose_calculator;
+
+enum Hba1cEagCalcGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_NORMAL_GLYCAEMIA = 1;  // normal-glycaemia
+  RISKBAND_NON_DIABETIC_HYPERGLYCAEMIA = 2;  // non-diabetic-hyperglycaemia
+  RISKBAND_DIABETES_RANGE = 3;  // diabetes-range
+  RISKBAND_MARKEDLY_ELEVATED_DIABETES = 4;  // markedly-elevated-diabetes
+}
+
+message Hba1cEagCalcGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string hba1c_eag_calc_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(5,1) — numeric(5,1)
+  Hba1cEagCalcGradeRiskBandEnum risk_band = 7;  // VARCHAR(35)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

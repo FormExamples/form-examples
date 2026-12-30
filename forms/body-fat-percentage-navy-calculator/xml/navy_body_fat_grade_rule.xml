@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE navy_body_fat_grade_rule SYSTEM "navy_body_fat_grade_rule.dtd">
+<navy_body_fat_grade_rule xmlns="https://formexamples.github.io/body-fat-percentage-navy-calculator/xml">
+<id>d3267bcc-da76-53b8-96f9-4ef4f347c761</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<navy_body_fat_grade_id>72b80bcb-833c-578d-9a07-2066de028eb2</navy_body_fat_grade_id>
+<rule_id>133112b4-3cb2-5fef-beb6-f7c2c0eb94e2</rule_id>
+<instrument>us-navy-body-fat</instrument>
+<points>1</points>
+<band>below-essential-fat-floor</band>
+<category>General</category>
+<description>Example text.</description>
+</navy_body_fat_grade_rule>

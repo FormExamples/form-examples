@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pack_years_lung SYSTEM "pack_years_lung.dtd">
+<pack_years_lung xmlns="https://formexamples.github.io/pack-years-smoking-and-lung-screening-calculator/xml">
+<id>fb02cf96-c2b2-5f16-b563-85e3fdf7eb9d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>514f4e79-2c3b-56da-8cc1-3bf36046ea09</patient_id>
+<clinician_id>c58003bf-fd86-54a4-946f-2f76c62a48f8</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<age_years>45</age_years>
+<cigarettes_per_day>1</cigarettes_per_day>
+<years_smoked>2026</years_smoked>
+<years_since_quit>2026</years_since_quit>
+<smoking_status>never</smoking_status>
+<clinical_notes>Example text.</clinical_notes>
+</pack_years_lung>

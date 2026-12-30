@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "406d062d-9eec-5936-b27e-87170b00be01"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  ageYears: 45
+  cigarettesPerDay: 0
+  yearsSmoked: 0
+  yearsSinceQuit: 0
+  smokingStatus: "never"
+  clinicalNotes: "Never smoked."
+  patientId: "2c5bbf34-c01a-56da-9fb7-92293c85f606"
+  clinicianId: null

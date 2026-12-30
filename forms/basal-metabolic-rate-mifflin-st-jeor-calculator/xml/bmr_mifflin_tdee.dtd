@@ -1,0 +1,18 @@
+<!ELEMENT bmr_mifflin_tdee (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_years,weight_kg,height_cm,sex,activity_level,clinical_notes)>
+<!ATTLIST bmr_mifflin_tdee xmlns CDATA #FIXED "https://formexamples.github.io/basal-metabolic-rate-mifflin-st-jeor-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_years (#PCDATA)>
+<!ELEMENT weight_kg (#PCDATA)>
+<!ELEMENT height_cm (#PCDATA)>
+<!ELEMENT sex (#PCDATA)>
+<!ELEMENT activity_level (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

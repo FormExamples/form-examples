@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pack_years_lung_grade_flag SYSTEM "pack_years_lung_grade_flag.dtd">
+<pack_years_lung_grade_flag xmlns="https://formexamples.github.io/pack-years-smoking-and-lung-screening-calculator/xml">
+<id>9f784751-2103-5343-a256-d7c47bc00b47</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pack_years_lung_grade_id>086501a4-34ad-5ba7-8d81-469f0ee782ad</pack_years_lung_grade_id>
+<flag_id>0a547798-edd7-5ff8-ac1e-c6445896c038</flag_id>
+<category>lung-cancer-screening-eligible</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</pack_years_lung_grade_flag>

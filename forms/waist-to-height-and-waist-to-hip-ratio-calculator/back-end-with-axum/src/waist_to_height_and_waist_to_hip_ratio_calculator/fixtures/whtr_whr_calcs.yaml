@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6dabe845-292c-5faa-91a2-299570578d39"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  waistCm: 76.0
+  hipCm: 96.0
+  heightCm: 170.0
+  sex: "female"
+  clinicalNotes: "Healthy WHtR."
+  patientId: "7ad22262-87ee-5750-b541-d55c0aca0a51"
+  clinicianId: null

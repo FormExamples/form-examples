@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "30e6847f-6bc1-5418-a001-470bb6b7be0e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/65bc01ec-f313-50ae-a44b-14da91d2bc8e"
+  },
+  "encounter": {
+    "reference": "Encounter/b71559aa-96a5-527b-afd5-b85ed08ebf57"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Waist To Height And Waist To Hip Ratio Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: healthy-central-adiposity; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

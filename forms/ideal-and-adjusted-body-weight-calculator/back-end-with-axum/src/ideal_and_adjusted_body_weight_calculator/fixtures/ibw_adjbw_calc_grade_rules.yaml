@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ba4f3963-a6ba-541c-8ddb-81859ec6b2b9"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "devine-ibw"
+  points: 1
+  band: "aligned-with-ibw"
+  category: "criterion"
+  description: "Sample grading rule"
+  ibwAdjbwCalcGradeId: "a72156b1-e093-5ab1-a7b1-7bfdaaec7804"

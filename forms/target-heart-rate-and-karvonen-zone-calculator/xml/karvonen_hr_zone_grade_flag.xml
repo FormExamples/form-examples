@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE karvonen_hr_zone_grade_flag SYSTEM "karvonen_hr_zone_grade_flag.dtd">
+<karvonen_hr_zone_grade_flag xmlns="https://formexamples.github.io/target-heart-rate-and-karvonen-zone-calculator/xml">
+<id>fa979c65-3fb2-5590-9b4c-9b6704630646</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<karvonen_hr_zone_grade_id>0031d89b-14d6-5f72-96a3-1b9e52ae1517</karvonen_hr_zone_grade_id>
+<flag_id>e2d37ed6-50b8-508e-b374-474834375410</flag_id>
+<category>beta-blocker-hr-blunting</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</karvonen_hr_zone_grade_flag>

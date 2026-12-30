@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e9909fa2-6f56-5c00-b8ac-807c7dced582"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "homa-ir"
+  points: 1
+  band: "normal-insulin-sensitivity"
+  category: "criterion"
+  description: "Sample grading rule"
+  homaIrCalcGradeId: "c457241e-9b9c-5651-80d4-cd9394dcce8b"

@@ -1,0 +1,28 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: homa_ir_calc_grade
+
+syntax = "proto3";
+
+package form_examples.homa_ir_insulin_resistance_calculator;
+
+enum HomaIrCalcGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_NORMAL_INSULIN_SENSITIVITY = 1;  // normal-insulin-sensitivity
+  RISKBAND_EARLY_INSULIN_RESISTANCE = 2;  // early-insulin-resistance
+  RISKBAND_SIGNIFICANT_INSULIN_RESISTANCE = 3;  // significant-insulin-resistance
+  RISKBAND_NON_FASTING_REPEAT_REQUIRED = 4;  // non-fasting-repeat-required
+}
+
+message HomaIrCalcGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string homa_ir_calc_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(7,2) — numeric(7,2)
+  HomaIrCalcGradeRiskBandEnum risk_band = 7;  // VARCHAR(35)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

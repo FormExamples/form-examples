@@ -1,0 +1,22 @@
+export function detectFlaggedIssues(_data, ev, riskBand) {
+  const flags = [];
+  if (riskBand === 'below-essential-fat-floor') {
+    flags.push({
+      id: 'F-BF-LOW-001',
+      category: 'low-essential-fat-warning',
+      priority: 'high',
+      description: `Estimated body fat (${ev.bfPct}%) is near or below essential physiological fat floor (<5% men / <13% women) — risk of RED-S / endocrine dysfunction.`,
+      suggestedAction: 'Screen for Relative Energy Deficiency in Sport (RED-S), amenorrhoea, bone-density risk, and disordered eating.'
+    });
+  }
+  if (ev.missingItems.length > 0) {
+    flags.push({
+      id: 'F-INCOMPLETE-001',
+      category: 'incomplete-assessment',
+      priority: 'low',
+      description: `Missing circumference input(s) (${ev.missingItems.length}): ${ev.missingItems.join(', ').slice(0, 420)}.`,
+      suggestedAction: 'Provide sex, height, neck, waist, and hip circumferences (cm).'
+    });
+  }
+  return flags;
+}

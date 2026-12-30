@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "cc23e7b7-9cd5-5430-846a-412518bec68b"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  hba1cIfccMmolMol: 36
+  alteredRbcTurnover: "no"
+  clinicalNotes: "Normal HbA1c."
+  patientId: "550fec7c-b6b6-5d8a-9e14-2fce395d9a59"
+  clinicianId: null

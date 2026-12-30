@@ -1,0 +1,16 @@
+<!ELEMENT abpi_doppler (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,left_brachial_mm_hg,right_brachial_mm_hg,highest_ankle_mm_hg,clinical_notes)>
+<!ATTLIST abpi_doppler xmlns CDATA #FIXED "https://formexamples.github.io/ankle-brachial-pressure-index-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT left_brachial_mm_hg (#PCDATA)>
+<!ELEMENT right_brachial_mm_hg (#PCDATA)>
+<!ELEMENT highest_ankle_mm_hg (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

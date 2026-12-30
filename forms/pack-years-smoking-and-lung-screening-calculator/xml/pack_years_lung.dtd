@@ -1,0 +1,18 @@
+<!ELEMENT pack_years_lung (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_years,cigarettes_per_day,years_smoked,years_since_quit,smoking_status,clinical_notes)>
+<!ATTLIST pack_years_lung xmlns CDATA #FIXED "https://formexamples.github.io/pack-years-smoking-and-lung-screening-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_years (#PCDATA)>
+<!ELEMENT cigarettes_per_day (#PCDATA)>
+<!ELEMENT years_smoked (#PCDATA)>
+<!ELEMENT years_since_quit (#PCDATA)>
+<!ELEMENT smoking_status (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

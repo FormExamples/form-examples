@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bmr_mifflin_tdee SYSTEM "bmr_mifflin_tdee.dtd">
+<bmr_mifflin_tdee xmlns="https://formexamples.github.io/basal-metabolic-rate-mifflin-st-jeor-calculator/xml">
+<id>f63d37ac-5d2d-564d-98d4-9740ca4ad76a</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>5398f358-7d6d-5149-b590-81fd0076aa76</patient_id>
+<clinician_id>b5b4d406-e831-5ea5-89d1-a3bf41c0f7ff</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>dietetics</care_setting>
+<age_years>45</age_years>
+<weight_kg>70.0</weight_kg>
+<height_cm>170.0</height_cm>
+<sex>male</sex>
+<activity_level>sedentary</activity_level>
+<clinical_notes>Example text.</clinical_notes>
+</bmr_mifflin_tdee>

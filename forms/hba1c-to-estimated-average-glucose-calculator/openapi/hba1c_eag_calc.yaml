@@ -1,0 +1,478 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: hba1c_eag_calc
+openapi: 3.1.0
+info:
+  title: Hba1c To Estimated Average Glucose Calculator — Hba1cEagCalc
+  version: 1.0.0
+  description: HbA1c IFCC-DCCT and ADAG estimated average glucose conversion record.
+x-namespace:
+  form: hba1c-to-estimated-average-glucose-calculator
+  apiPrefix: /api/hba1c-to-estimated-average-glucose-calculator/
+  sqlSchema: hba1c_to_estimated_average_glucose_calculator
+  xmlNamespace: https://formexamples.github.io/hba1c-to-estimated-average-glucose-calculator/xml
+tags:
+  - name: hba1c-to-estimated-average-glucose-calculator
+    description: Hba1c To Estimated Average Glucose Calculator form
+paths:
+  /api/hba1c-to-estimated-average-glucose-calculator/hba1c_eag_calcs:
+    get:
+      summary: List Hba1cEagCalc records
+      tags: [hba1c-to-estimated-average-glucose-calculator]
+      operationId: listHba1cEagCalc
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of Hba1cEagCalc records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hba1cEagCalc"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new Hba1cEagCalc
+      tags: [hba1c-to-estimated-average-glucose-calculator]
+      operationId: createHba1cEagCalc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Hba1cEagCalcCreate"
+      responses:
+        "200":
+          description: The newly created Hba1cEagCalc
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hba1cEagCalc"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/hba1c-to-estimated-average-glucose-calculator/hba1c_eag_calcs/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one Hba1cEagCalc by id
+      tags: [hba1c-to-estimated-average-glucose-calculator]
+      operationId: getHba1cEagCalc
+      responses:
+        "200":
+          description: The requested Hba1cEagCalc
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hba1cEagCalc"
+        "404":
+          description: Hba1cEagCalc not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing Hba1cEagCalc
+      tags: [hba1c-to-estimated-average-glucose-calculator]
+      operationId: updateHba1cEagCalc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Hba1cEagCalcPatch"
+      responses:
+        "200":
+          description: The updated Hba1cEagCalc
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hba1cEagCalc"
+        "404":
+          description: Hba1cEagCalc not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing Hba1cEagCalc
+      tags: [hba1c-to-estimated-average-glucose-calculator]
+      operationId: replaceHba1cEagCalc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Hba1cEagCalcCreate"
+      responses:
+        "200":
+          description: The updated Hba1cEagCalc
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hba1cEagCalc"
+        "404":
+          description: Hba1cEagCalc not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a Hba1cEagCalc
+      tags: [hba1c-to-estimated-average-glucose-calculator]
+      operationId: deleteHba1cEagCalc
+      responses:
+        "200":
+          description: Hba1cEagCalc deleted
+        "404":
+          description: Hba1cEagCalc not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    Hba1cEagCalc:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - endocrinology
+            - self-assessment
+            - ""
+          description: Care setting where assessment occurred.
+        hba1c_ifcc_mmol_mol:
+          type: [integer, 'null']
+          format: int32
+          description: IFCC HbA1c (mmol/mol).
+        altered_rbc_turnover:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Condition invalidating HbA1c reliability.
+        clinical_notes:
+          type: string
+          description: Glycaemic notes.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - altered_rbc_turnover
+        - clinical_notes
+      description: HbA1c IFCC-DCCT and ADAG estimated average glucose conversion record.
+    Hba1cEagCalcCreate:
+      type: object
+      description: Writable fields to create or replace a Hba1cEagCalc (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - endocrinology
+            - self-assessment
+            - ""
+          description: Care setting where assessment occurred.
+        hba1c_ifcc_mmol_mol:
+          type: [integer, 'null']
+          format: int32
+          description: IFCC HbA1c (mmol/mol).
+        altered_rbc_turnover:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Condition invalidating HbA1c reliability.
+        clinical_notes:
+          type: string
+          description: Glycaemic notes.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - altered_rbc_turnover
+        - clinical_notes
+    Hba1cEagCalcPatch:
+      type: object
+      description: Partial merge-patch fields for a Hba1cEagCalc (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - endocrinology
+            - self-assessment
+            - ""
+          description: Care setting where assessment occurred.
+        hba1c_ifcc_mmol_mol:
+          type: [integer, 'null']
+          format: int32
+          description: IFCC HbA1c (mmol/mol).
+        altered_rbc_turnover:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Condition invalidating HbA1c reliability.
+        clinical_notes:
+          type: string
+          description: Glycaemic notes.

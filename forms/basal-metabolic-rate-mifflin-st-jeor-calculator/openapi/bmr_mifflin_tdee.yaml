@@ -1,0 +1,534 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: bmr_mifflin_tdee
+openapi: 3.1.0
+info:
+  title: Basal Metabolic Rate Mifflin St Jeor Calculator — BmrMifflinTdee
+  version: 1.0.0
+  description: Mifflin-St Jeor BMR and TDEE energy requirement record.
+x-namespace:
+  form: basal-metabolic-rate-mifflin-st-jeor-calculator
+  apiPrefix: /api/basal-metabolic-rate-mifflin-st-jeor-calculator/
+  sqlSchema: basal_metabolic_rate_mifflin_st_jeor_calculator
+  xmlNamespace: https://formexamples.github.io/basal-metabolic-rate-mifflin-st-jeor-calculator/xml
+tags:
+  - name: basal-metabolic-rate-mifflin-st-jeor-calculator
+    description: Basal Metabolic Rate Mifflin St Jeor Calculator form
+paths:
+  /api/basal-metabolic-rate-mifflin-st-jeor-calculator/bmr_mifflin_tdees:
+    get:
+      summary: List BmrMifflinTdee records
+      tags: [basal-metabolic-rate-mifflin-st-jeor-calculator]
+      operationId: listBmrMifflinTdee
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of BmrMifflinTdee records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BmrMifflinTdee"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new BmrMifflinTdee
+      tags: [basal-metabolic-rate-mifflin-st-jeor-calculator]
+      operationId: createBmrMifflinTdee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BmrMifflinTdeeCreate"
+      responses:
+        "200":
+          description: The newly created BmrMifflinTdee
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BmrMifflinTdee"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/basal-metabolic-rate-mifflin-st-jeor-calculator/bmr_mifflin_tdees/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one BmrMifflinTdee by id
+      tags: [basal-metabolic-rate-mifflin-st-jeor-calculator]
+      operationId: getBmrMifflinTdee
+      responses:
+        "200":
+          description: The requested BmrMifflinTdee
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BmrMifflinTdee"
+        "404":
+          description: BmrMifflinTdee not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing BmrMifflinTdee
+      tags: [basal-metabolic-rate-mifflin-st-jeor-calculator]
+      operationId: updateBmrMifflinTdee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BmrMifflinTdeePatch"
+      responses:
+        "200":
+          description: The updated BmrMifflinTdee
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BmrMifflinTdee"
+        "404":
+          description: BmrMifflinTdee not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing BmrMifflinTdee
+      tags: [basal-metabolic-rate-mifflin-st-jeor-calculator]
+      operationId: replaceBmrMifflinTdee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BmrMifflinTdeeCreate"
+      responses:
+        "200":
+          description: The updated BmrMifflinTdee
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BmrMifflinTdee"
+        "404":
+          description: BmrMifflinTdee not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a BmrMifflinTdee
+      tags: [basal-metabolic-rate-mifflin-st-jeor-calculator]
+      operationId: deleteBmrMifflinTdee
+      responses:
+        "200":
+          description: BmrMifflinTdee deleted
+        "404":
+          description: BmrMifflinTdee not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    BmrMifflinTdee:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - dietetics
+            - primary-care
+            - sports-medicine
+            - ""
+          description: Care setting where assessment occurred.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Age in years.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight (kg).
+        height_cm:
+          type: [number, 'null']
+          format: double
+          description: Height (cm).
+        sex:
+          type: string
+          enum:
+            - male
+            - female
+            - ""
+          description: Biological sex.
+        activity_level:
+          type: string
+          enum:
+            - sedentary
+            - lightly-active
+            - moderately-active
+            - very-active
+            - extra-active
+            - ""
+          description: Physical activity multiplier tier.
+        clinical_notes:
+          type: string
+          description: Dietetics notes.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - sex
+        - activity_level
+        - clinical_notes
+      description: Mifflin-St Jeor BMR and TDEE energy requirement record.
+    BmrMifflinTdeeCreate:
+      type: object
+      description: Writable fields to create or replace a BmrMifflinTdee (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - dietetics
+            - primary-care
+            - sports-medicine
+            - ""
+          description: Care setting where assessment occurred.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Age in years.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight (kg).
+        height_cm:
+          type: [number, 'null']
+          format: double
+          description: Height (cm).
+        sex:
+          type: string
+          enum:
+            - male
+            - female
+            - ""
+          description: Biological sex.
+        activity_level:
+          type: string
+          enum:
+            - sedentary
+            - lightly-active
+            - moderately-active
+            - very-active
+            - extra-active
+            - ""
+          description: Physical activity multiplier tier.
+        clinical_notes:
+          type: string
+          description: Dietetics notes.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - sex
+        - activity_level
+        - clinical_notes
+    BmrMifflinTdeePatch:
+      type: object
+      description: Partial merge-patch fields for a BmrMifflinTdee (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - dietetics
+            - primary-care
+            - sports-medicine
+            - ""
+          description: Care setting where assessment occurred.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Age in years.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight (kg).
+        height_cm:
+          type: [number, 'null']
+          format: double
+          description: Height (cm).
+        sex:
+          type: string
+          enum:
+            - male
+            - female
+            - ""
+          description: Biological sex.
+        activity_level:
+          type: string
+          enum:
+            - sedentary
+            - lightly-active
+            - moderately-active
+            - very-active
+            - extra-active
+            - ""
+          description: Physical activity multiplier tier.
+        clinical_notes:
+          type: string
+          description: Dietetics notes.

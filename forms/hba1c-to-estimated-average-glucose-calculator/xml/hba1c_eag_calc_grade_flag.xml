@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hba1c_eag_calc_grade_flag SYSTEM "hba1c_eag_calc_grade_flag.dtd">
+<hba1c_eag_calc_grade_flag xmlns="https://formexamples.github.io/hba1c-to-estimated-average-glucose-calculator/xml">
+<id>37891c31-0823-516a-8fde-61bb90f6600d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<hba1c_eag_calc_grade_id>a4dfa975-28cb-5b00-bdba-21c8142f2852</hba1c_eag_calc_grade_id>
+<flag_id>f43d6cb6-471e-5888-b1f3-5ea475a53a21</flag_id>
+<category>hba1c-unreliable-rbc</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</hba1c_eag_calc_grade_flag>

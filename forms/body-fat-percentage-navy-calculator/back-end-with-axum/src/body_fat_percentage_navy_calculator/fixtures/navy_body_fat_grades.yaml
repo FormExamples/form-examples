@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "19f4bc6b-06b9-5dee-8f00-8abbfac07dd3"
+  deletedAt: null
+  score: 14.5
+  riskBand: "healthy-fitness-range"
+  recommendedAction: "Maintain fitness."
+  gradedAt: "2026-01-01T00:00:00Z"
+  navyBodyFatId: "8b6fe81d-4f6f-5a34-a7fc-7e647efe3d84"
+  provisional: false
+  missingItems: []

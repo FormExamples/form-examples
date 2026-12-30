@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "fa0848de-7417-5629-badb-0f22743162f4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:ankle-brachial-pressure-index-calculator",
+          "code": "grading-additional-flag",
+          "display": "critical-limb-ischaemia"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:ankle-brachial-pressure-index-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/297d4daa-2a0a-5d72-9d30-01306e76b26d"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pack_years_lung_grade_rule SYSTEM "pack_years_lung_grade_rule.dtd">
+<pack_years_lung_grade_rule xmlns="https://formexamples.github.io/pack-years-smoking-and-lung-screening-calculator/xml">
+<id>b5204fb5-50f4-59f8-baba-afcc2b3018c6</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pack_years_lung_grade_id>086501a4-34ad-5ba7-8d81-469f0ee782ad</pack_years_lung_grade_id>
+<rule_id>72e8115b-bbba-5cec-ba68-ce81d16c0666</rule_id>
+<instrument>pack-years-ldct</instrument>
+<points>1</points>
+<band>low-or-no-exposure</band>
+<category>General</category>
+<description>Example text.</description>
+</pack_years_lung_grade_rule>

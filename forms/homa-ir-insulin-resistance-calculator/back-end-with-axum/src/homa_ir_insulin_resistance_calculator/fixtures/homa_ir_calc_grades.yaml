@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c457241e-9b9c-5651-80d4-cd9394dcce8b"
+  deletedAt: null
+  score: 1.28
+  riskBand: "normal-insulin-sensitivity"
+  recommendedAction: "Normal insulin sensitivity."
+  gradedAt: "2026-01-01T00:00:00Z"
+  homaIrCalcId: "e2059581-6ad5-54f4-8ce9-bc5892ff9687"
+  provisional: false
+  missingItems: []

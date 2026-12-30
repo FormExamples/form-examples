@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE karvonen_hr_zone_grade_rule SYSTEM "karvonen_hr_zone_grade_rule.dtd">
+<karvonen_hr_zone_grade_rule xmlns="https://formexamples.github.io/target-heart-rate-and-karvonen-zone-calculator/xml">
+<id>ca298263-e59e-5dd7-919f-a3562f27a8c7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<karvonen_hr_zone_grade_id>0031d89b-14d6-5f72-96a3-1b9e52ae1517</karvonen_hr_zone_grade_id>
+<rule_id>a87bb8fb-7f0e-5d3d-8bf8-db3e1b69b36f</rule_id>
+<instrument>karvonen-tanaka</instrument>
+<points>1</points>
+<band>light-recovery-rehab-zone</band>
+<category>General</category>
+<description>Example text.</description>
+</karvonen_hr_zone_grade_rule>

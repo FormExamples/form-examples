@@ -1,0 +1,27 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: pack_years_lung_grade
+
+syntax = "proto3";
+
+package form_examples.pack_years_smoking_and_lung_screening_calculator;
+
+enum PackYearsLungGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_LOW_OR_NO_EXPOSURE = 1;  // low-or-no-exposure
+  RISKBAND_MODERATE_HEAVY_EXPOSURE = 2;  // moderate-heavy-exposure
+  RISKBAND_LDCT_SCREENING_ELIGIBLE = 3;  // ldct-screening-eligible
+}
+
+message PackYearsLungGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string pack_years_lung_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(6,1) — numeric(6,1)
+  PackYearsLungGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

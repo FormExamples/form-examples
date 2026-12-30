@@ -1,0 +1,229 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for HbA1c (IFCC ↔ DCCT) & Estimated Average Glucose (eAG) Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-36",
+      "description": "IFCC 36 mmol/mol -> 5.4% DCCT, eAG 6.0 mmol/L.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "A1C-8601"
+        },
+        "glycaemia": {
+          "hba1cIfccMmolMol": 36,
+          "alteredRbcTurnover": "no"
+        },
+        "note": {
+          "clinicalNotes": "Normal annual HbA1c."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "normal-glycaemia",
+        "recommendedAction": "Normal glycaemic range (HbA1c 36 mmol/mol = 5.4%; eAG 6 mmol/L) — routine preventive care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-A1C-ADAG",
+            "instrument": "hba1c-eag",
+            "points": 36,
+            "band": "",
+            "category": "glycaemic-conversion",
+            "description": "IFCC 36 mmol/mol = DCCT 5.4% = ADAG eAG 6 mmol/L (108 mg/dL)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "prediabetes-45",
+      "description": "IFCC 45 mmol/mol -> 6.3% DCCT, eAG 7.4 mmol/L (prediabetes).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "A1C-8601"
+        },
+        "glycaemia": {
+          "hba1cIfccMmolMol": 45,
+          "alteredRbcTurnover": "no"
+        },
+        "note": {
+          "clinicalNotes": "Normal annual HbA1c."
+        }
+      },
+      "expected": {
+        "score": 7.4,
+        "riskBand": "non-diabetic-hyperglycaemia",
+        "recommendedAction": "Non-diabetic hyperglycaemia / prediabetes (HbA1c 45 mmol/mol = 6.3%) — refer to structured Diabetes Prevention Programme and repeat HbA1c annually.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-A1C-ADAG",
+            "instrument": "hba1c-eag",
+            "points": 45,
+            "band": "",
+            "category": "glycaemic-conversion",
+            "description": "IFCC 45 mmol/mol = DCCT 6.3% = ADAG eAG 7.4 mmol/L (134 mg/dL)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "diabetes-58",
+      "description": "IFCC 58 mmol/mol -> 7.5% DCCT, eAG 9.3 mmol/L (diabetes range).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "A1C-8601"
+        },
+        "glycaemia": {
+          "hba1cIfccMmolMol": 58,
+          "alteredRbcTurnover": "no"
+        },
+        "note": {
+          "clinicalNotes": "Normal annual HbA1c."
+        }
+      },
+      "expected": {
+        "score": 9.3,
+        "riskBand": "diabetes-range",
+        "recommendedAction": "Diabetes diagnostic range (HbA1c 58 mmol/mol = 7.5%; eAG 9.3 mmol/L) — confirm with repeat test if asymptomatic, or review individualized NICE NG28 target.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-A1C-ADAG",
+            "instrument": "hba1c-eag",
+            "points": 58,
+            "band": "",
+            "category": "glycaemic-conversion",
+            "description": "IFCC 58 mmol/mol = DCCT 7.5% = ADAG eAG 9.3 mmol/L (169 mg/dL)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "marked-84-rbc-flag",
+      "description": "IFCC 84 mmol/mol with pregnancy/haemolysis flag -> urgent review + RBC caveat.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "A1C-8601"
+        },
+        "glycaemia": {
+          "hba1cIfccMmolMol": 84,
+          "alteredRbcTurnover": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Normal annual HbA1c."
+        }
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "markedly-elevated-diabetes",
+        "recommendedAction": "Markedly elevated HbA1c (84 mmol/mol = 9.8%; eAG 13 mmol/L) — urgent glycaemic intensification and ketone/symptom screen.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-A1C-ADAG",
+            "instrument": "hba1c-eag",
+            "points": 84,
+            "band": "",
+            "category": "glycaemic-conversion",
+            "description": "IFCC 84 mmol/mol = DCCT 9.8% = ADAG eAG 13 mmol/L (235 mg/dL)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-A1C-RBC-001",
+            "category": "hba1c-unreliable-rbc",
+            "priority": "high",
+            "description": "Altered red-cell turnover, pregnancy, haemolysis, CKD/EPO, or haemoglobinopathy — HbA1c is unreliable for diagnosis or titration.",
+            "suggestedAction": "Use fasting plasma glucose, OGTT, fructosamine, or continuous glucose monitoring (CGM/GMI) instead."
+          },
+          {
+            "id": "F-A1C-HIGH-001",
+            "category": "marked-hyperglycaemia",
+            "priority": "high",
+            "description": "Markedly elevated HbA1c (84 mmol/mol / 9.8%; eAG 13 mmol/L) — assess for osmotic symptoms, ketones, and urgent treatment intensification.",
+            "suggestedAction": "Check capillary glucose/ketones immediately if unwell and schedule urgent diabetes medication review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank HbA1c — withheld normal clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "A1C-8601"
+        },
+        "glycaemia": {
+          "hba1cIfccMmolMol": null,
+          "alteredRbcTurnover": ""
+        },
+        "note": {
+          "clinicalNotes": "Normal annual HbA1c."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "HbA1c (IFCC mmol/mol)",
+          "Altered RBC turnover / haemoglobinopathy status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing HbA1c input(s) (2): HbA1c (IFCC mmol/mol), Altered RBC turnover / haemoglobinopathy status.",
+            "suggestedAction": "Provide IFCC HbA1c (mmol/mol) and altered RBC turnover status."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hba1c_eag_calc SYSTEM "hba1c_eag_calc.dtd">
+<hba1c_eag_calc xmlns="https://formexamples.github.io/hba1c-to-estimated-average-glucose-calculator/xml">
+<id>c9a7b962-2ed6-5c95-831d-c1fbef8404c1</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>17f8b7a1-f0aa-50e9-a998-0d05f9e3cd5e</patient_id>
+<clinician_id>008058b8-0db9-5c78-aea6-bc649a48a6b1</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<hba1c_ifcc_mmol_mol>1</hba1c_ifcc_mmol_mol>
+<altered_rbc_turnover>yes</altered_rbc_turnover>
+<clinical_notes>Example text.</clinical_notes>
+</hba1c_eag_calc>

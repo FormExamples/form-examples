@@ -1,0 +1,199 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Waist-to-Height Ratio (NICE NG246) & Waist-to-Hip Ratio Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "healthy-female",
+      "description": "Waist 76, hip 96, height 170 -> WHtR 0.45, WHR 0.79 (healthy).",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "WHT-8401"
+        },
+        "measures": {
+          "waistCm": 76,
+          "hipCm": 96,
+          "heightCm": 170,
+          "sex": "female"
+        },
+        "note": {
+          "clinicalNotes": "Healthy waist-to-height ratio."
+        }
+      },
+      "expected": {
+        "score": 0.45,
+        "riskBand": "healthy-central-adiposity",
+        "recommendedAction": "Healthy central adiposity (WHtR 0.45 < 0.50; waist under half of height) — maintain healthy diet and regular physical activity.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WHTR-CALC",
+            "instrument": "nice-whtr-whr",
+            "points": 45,
+            "band": "",
+            "category": "central-adiposity",
+            "description": "Waist-to-Height Ratio = 0.45 (NICE NG246 healthy < 0.50); WHO Waist-to-Hip Ratio = 0.79."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "increased-male",
+      "description": "Waist 96, hip 102, height 178 -> WHtR 0.54, WHR 0.94 (WHO abdominal obesity flag).",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "WHT-8401"
+        },
+        "measures": {
+          "waistCm": 96,
+          "hipCm": 102,
+          "heightCm": 178,
+          "sex": "male"
+        },
+        "note": {
+          "clinicalNotes": "Healthy waist-to-height ratio."
+        }
+      },
+      "expected": {
+        "score": 0.54,
+        "riskBand": "increased-central-adiposity",
+        "recommendedAction": "Increased central adiposity (WHtR 0.54 0.50–0.59; NICE NG246) — advise keeping waist circumference below half of height and check BP/lipids/HbA1c.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WHTR-CALC",
+            "instrument": "nice-whtr-whr",
+            "points": 54,
+            "band": "",
+            "category": "central-adiposity",
+            "description": "Waist-to-Height Ratio = 0.54 (NICE NG246 healthy < 0.50); WHO Waist-to-Hip Ratio = 0.94."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WHR-WHO-001",
+            "category": "who-abdominal-obesity",
+            "priority": "medium",
+            "description": "WHO Waist-to-Hip Ratio (0.94) meets abdominal obesity threshold (>= 0.90 men / >= 0.85 women).",
+            "suggestedAction": "Screen for cardiometabolic comorbidities (BP, HbA1c, lipid panel, MASLD) and discuss sustainable lifestyle interventions."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-central-adiposity",
+      "description": "Waist 112, hip 114, height 172 -> WHtR 0.65, WHR 0.98 (high central adiposity).",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "WHT-8401"
+        },
+        "measures": {
+          "waistCm": 112,
+          "hipCm": 114,
+          "heightCm": 172,
+          "sex": "female"
+        },
+        "note": {
+          "clinicalNotes": "Healthy waist-to-height ratio."
+        }
+      },
+      "expected": {
+        "score": 0.65,
+        "riskBand": "high-central-adiposity",
+        "recommendedAction": "High central adiposity (WHtR 0.65 >= 0.60; NICE NG246) — high risk of type 2 diabetes, hypertension, and CVD; offer structured weight-management and cardiometabolic screening.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WHTR-CALC",
+            "instrument": "nice-whtr-whr",
+            "points": 65,
+            "band": "",
+            "category": "central-adiposity",
+            "description": "Waist-to-Height Ratio = 0.65 (NICE NG246 healthy < 0.50); WHO Waist-to-Hip Ratio = 0.98."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WHR-WHO-001",
+            "category": "who-abdominal-obesity",
+            "priority": "medium",
+            "description": "WHO Waist-to-Hip Ratio (0.98) meets abdominal obesity threshold (>= 0.90 men / >= 0.85 women).",
+            "suggestedAction": "Screen for cardiometabolic comorbidities (BP, HbA1c, lipid panel, MASLD) and discuss sustainable lifestyle interventions."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank measurements — withheld healthy clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "WHT-8401"
+        },
+        "measures": {
+          "waistCm": null,
+          "hipCm": null,
+          "heightCm": null,
+          "sex": ""
+        },
+        "note": {
+          "clinicalNotes": "Healthy waist-to-height ratio."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Waist circumference (cm)",
+          "Hip circumference (cm)",
+          "Height (cm)",
+          "Biological sex"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing measurement(s) (4): Waist circumference (cm), Hip circumference (cm), Height (cm), Biological sex.",
+            "suggestedAction": "Provide waist (cm), hip (cm), height (cm), and biological sex."
+          }
+        ]
+      }
+    }
+  ]
+}

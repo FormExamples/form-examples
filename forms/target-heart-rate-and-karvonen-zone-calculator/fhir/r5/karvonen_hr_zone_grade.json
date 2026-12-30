@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "0031d89b-14d6-5f72-96a3-1b9e52ae1517",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/32a10a70-1952-5a45-a769-29fa579e062c"
+  },
+  "encounter": {
+    "reference": "Encounter/08dd3f32-e4a2-59f2-ae45-1298276507e5"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Target Heart Rate And Karvonen Zone Calculator grading result",
+  "summary": "Score: 5; Risk Band: light-recovery-rehab-zone; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

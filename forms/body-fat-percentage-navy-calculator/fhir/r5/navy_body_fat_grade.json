@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "72b80bcb-833c-578d-9a07-2066de028eb2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/bdfdae41-6b62-5a85-b3a4-97c156cd57c4"
+  },
+  "encounter": {
+    "reference": "Encounter/fcb65711-75b4-5a32-a055-0298678955c5"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Body Fat Percentage Navy Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: below-essential-fat-floor; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

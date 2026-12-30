@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bmr_mifflin_tdee_grade_flag SYSTEM "bmr_mifflin_tdee_grade_flag.dtd">
+<bmr_mifflin_tdee_grade_flag xmlns="https://formexamples.github.io/basal-metabolic-rate-mifflin-st-jeor-calculator/xml">
+<id>fca78420-f5ef-5499-8e22-63ffb6c92cf2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<bmr_mifflin_tdee_grade_id>e6829c72-97d9-59aa-8c19-f4748ff3fcc6</bmr_mifflin_tdee_grade_id>
+<flag_id>ebfadea1-b314-5621-bcd2-63dc39a8440b</flag_id>
+<category>refeeding-risk-caveat</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</bmr_mifflin_tdee_grade_flag>

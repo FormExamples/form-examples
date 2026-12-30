@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a418c911-9a94-545f-9d5e-37ac3185ae0d"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "critical-limb-ischaemia"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  abpiDopplerGradeId: "a59f94e8-f2d9-59f4-891d-99bb26089690"

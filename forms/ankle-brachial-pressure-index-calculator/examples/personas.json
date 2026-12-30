@@ -1,0 +1,236 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Ankle-Brachial Pressure Index (ABPI / ABI) Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-1-05",
+      "description": "Brachial 130/126, ankle 136 -> ABPI 1.05 (normal).",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "vascular-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAS-8001"
+        },
+        "doppler": {
+          "leftBrachialMmHg": 130,
+          "rightBrachialMmHg": 126,
+          "highestAnkleMmHg": 136
+        },
+        "note": {
+          "clinicalNotes": "Triphasic pedal signals, venous leg ulcer safe for compression."
+        }
+      },
+      "expected": {
+        "score": 1.05,
+        "riskBand": "normal-abpi",
+        "recommendedAction": "Normal ABPI (0.90–1.30) — no resting haemodynamically significant PAD detected; safe for standard compression if venous ulcer present.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ABPI-CALC",
+            "instrument": "abpi-doppler",
+            "points": 105,
+            "band": "",
+            "category": "ankle-brachial-index",
+            "description": "ABPI = 1.05 (highest ankle 136 / highest brachial 130 mmHg)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-pad-0-72",
+      "description": "Brachial 140/136, ankle 100 -> ABPI 0.71 (mild-moderate PAD).",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "vascular-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAS-8001"
+        },
+        "doppler": {
+          "leftBrachialMmHg": 140,
+          "rightBrachialMmHg": 136,
+          "highestAnkleMmHg": 100
+        },
+        "note": {
+          "clinicalNotes": "Triphasic pedal signals, venous leg ulcer safe for compression."
+        }
+      },
+      "expected": {
+        "score": 0.71,
+        "riskBand": "mild-moderate-pad",
+        "recommendedAction": "Mild-to-moderate PAD (ABPI 0.50–0.89) — initiate secondary cardiovascular risk reduction (statin, clopidogrel, smoking cessation, supervised exercise); avoid full compression if < 0.80.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ABPI-CALC",
+            "instrument": "abpi-doppler",
+            "points": 71,
+            "band": "",
+            "category": "ankle-brachial-index",
+            "description": "ABPI = 0.71 (highest ankle 100 / highest brachial 140 mmHg)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-cli-0-40",
+      "description": "Brachial 150/144, ankle 60 -> ABPI 0.40 (severe PAD / CLI; no compression).",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "vascular-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAS-8001"
+        },
+        "doppler": {
+          "leftBrachialMmHg": 150,
+          "rightBrachialMmHg": 144,
+          "highestAnkleMmHg": 60
+        },
+        "note": {
+          "clinicalNotes": "Triphasic pedal signals, venous leg ulcer safe for compression."
+        }
+      },
+      "expected": {
+        "score": 0.4,
+        "riskBand": "severe-pad-cli",
+        "recommendedAction": "Severe PAD / critical limb ischaemia (ABPI < 0.50) — CONTRAINDICATION to compression; urgent Vascular Surgery referral and antiplatelet/statin secondary prevention.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ABPI-CALC",
+            "instrument": "abpi-doppler",
+            "points": 40,
+            "band": "",
+            "category": "ankle-brachial-index",
+            "description": "ABPI = 0.4 (highest ankle 60 / highest brachial 150 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ABPI-CLI-001",
+            "category": "critical-limb-ischaemia",
+            "priority": "high",
+            "description": "ABPI 0.4 (< 0.50) indicates severe peripheral arterial disease / critical limb-threatening ischaemia — DO NOT apply compression bandaging.",
+            "suggestedAction": "Refer urgently to Vascular Surgery (same-day if rest pain or tissue loss) and withhold all compression therapy."
+          }
+        ]
+      }
+    },
+    {
+      "name": "calcified-1-46",
+      "description": "Brachial 130/128, ankle 190 -> ABPI 1.46 (non-compressible; order TBI).",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "vascular-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAS-8001"
+        },
+        "doppler": {
+          "leftBrachialMmHg": 130,
+          "rightBrachialMmHg": 128,
+          "highestAnkleMmHg": 190
+        },
+        "note": {
+          "clinicalNotes": "Triphasic pedal signals, venous leg ulcer safe for compression."
+        }
+      },
+      "expected": {
+        "score": 1.46,
+        "riskBand": "non-compressible-calcified",
+        "recommendedAction": "Non-compressible calcified arteries (ABPI > 1.30) — unreliable for excluding PAD; obtain Toe-Brachial Index (TBI) or vascular duplex.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ABPI-CALC",
+            "instrument": "abpi-doppler",
+            "points": 146,
+            "band": "",
+            "category": "ankle-brachial-index",
+            "description": "ABPI = 1.46 (highest ankle 190 / highest brachial 130 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ABPI-CALC-001",
+            "category": "medial-arterial-calcification",
+            "priority": "high",
+            "description": "ABPI 1.46 (> 1.30) indicates non-compressible calcified vessels (common in diabetes/CKD) — PAD is NOT excluded.",
+            "suggestedAction": "Order Toe-Brachial Index (TBI) or arterial duplex ultrasound before applying compression or excluding PAD."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank Doppler inputs — withheld normal ABPI clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "vascular-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAS-8001"
+        },
+        "doppler": {
+          "leftBrachialMmHg": null,
+          "rightBrachialMmHg": null,
+          "highestAnkleMmHg": null
+        },
+        "note": {
+          "clinicalNotes": "Triphasic pedal signals, venous leg ulcer safe for compression."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Left brachial systolic BP (mmHg)",
+          "Right brachial systolic BP (mmHg)",
+          "Highest ankle (DP or PT) systolic BP (mmHg)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Doppler BP input(s) (3): Left brachial systolic BP (mmHg), Right brachial systolic BP (mmHg), Highest ankle (DP or PT) systolic BP (mmHg).",
+            "suggestedAction": "Provide left brachial, right brachial, and highest ipsilateral ankle systolic pressures."
+          }
+        ]
+      }
+    }
+  ]
+}

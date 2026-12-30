@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ibw_adjbw_calc_grade_rule SYSTEM "ibw_adjbw_calc_grade_rule.dtd">
+<ibw_adjbw_calc_grade_rule xmlns="https://formexamples.github.io/ideal-and-adjusted-body-weight-calculator/xml">
+<id>0a2add77-517b-53e2-a840-32c19edf846b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ibw_adjbw_calc_grade_id>0c652dc6-93b0-559d-8c76-0fac2e9f8cda</ibw_adjbw_calc_grade_id>
+<rule_id>129357c8-7a3d-52b9-9b9b-cf98434e2677</rule_id>
+<instrument>devine-ibw</instrument>
+<points>1</points>
+<band>aligned-with-ibw</band>
+<category>General</category>
+<description>Example text.</description>
+</ibw_adjbw_calc_grade_rule>

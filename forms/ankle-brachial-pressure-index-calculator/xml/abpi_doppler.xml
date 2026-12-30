@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE abpi_doppler SYSTEM "abpi_doppler.dtd">
+<abpi_doppler xmlns="https://formexamples.github.io/ankle-brachial-pressure-index-calculator/xml">
+<id>01ad338f-9913-5f1b-8ce3-695c188a568d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>297d4daa-2a0a-5d72-9d30-01306e76b26d</patient_id>
+<clinician_id>63a1621d-99f8-54ff-84f8-3c493d34b5e5</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>vascular-clinic</care_setting>
+<left_brachial_mm_hg>1</left_brachial_mm_hg>
+<right_brachial_mm_hg>1</right_brachial_mm_hg>
+<highest_ankle_mm_hg>1</highest_ankle_mm_hg>
+<clinical_notes>Example text.</clinical_notes>
+</abpi_doppler>

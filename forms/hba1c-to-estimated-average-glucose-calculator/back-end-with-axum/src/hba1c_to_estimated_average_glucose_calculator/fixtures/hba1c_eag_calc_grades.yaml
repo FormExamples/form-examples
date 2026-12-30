@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e37e833a-fc71-5ea2-ab15-2c7672bc15b1"
+  deletedAt: null
+  score: 6.0
+  riskBand: "normal-glycaemia"
+  recommendedAction: "Normal glycaemia."
+  gradedAt: "2026-01-01T00:00:00Z"
+  hba1cEagCalcId: "cc23e7b7-9cd5-5430-846a-412518bec68b"
+  provisional: false
+  missingItems: []

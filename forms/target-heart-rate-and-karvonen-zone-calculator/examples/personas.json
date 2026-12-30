@@ -1,0 +1,199 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Target Heart Rate & Karvonen Training Zone Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "moderate-aerobic",
+      "description": "50y, RHR 65, 65% HRR -> Target HR 135 bpm.",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "cardiac-rehab"
+        },
+        "identification": {
+          "patientIdentifier": "HRZ-7901"
+        },
+        "cardio": {
+          "ageYears": 50,
+          "restingHeartRateBpm": 65,
+          "targetIntensityPct": 65,
+          "onBetaBlocker": "no"
+        },
+        "note": {
+          "clinicalNotes": "Phase III aerobic endurance prescription."
+        }
+      },
+      "expected": {
+        "score": 135,
+        "riskBand": "moderate-aerobic-zone",
+        "recommendedAction": "Moderate-to-aerobic endurance target HR = 135 bpm (65% HRR; Max HR 173) — aligns with WHO/AHA cardiovascular fitness guidelines.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KARV-CALC",
+            "instrument": "karvonen-tanaka",
+            "points": 135,
+            "band": "",
+            "category": "target-heart-rate",
+            "description": "Tanaka Max HR = 173 bpm; HR Reserve = 108 bpm; Karvonen target HR at 65% = 135 bpm."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "light-rehab-beta-blocker",
+      "description": "68y on bisoprolol, RHR 58, 50% HRR -> Target 109 bpm with beta-blocker Borg RPE flag.",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "cardiac-rehab"
+        },
+        "identification": {
+          "patientIdentifier": "HRZ-7901"
+        },
+        "cardio": {
+          "ageYears": 68,
+          "restingHeartRateBpm": 58,
+          "targetIntensityPct": 50,
+          "onBetaBlocker": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Phase III aerobic endurance prescription."
+        }
+      },
+      "expected": {
+        "score": 109,
+        "riskBand": "light-recovery-rehab-zone",
+        "recommendedAction": "Light / early cardiac-rehab target HR = 109 bpm (50% HRR; Max HR 160) — ideal for deconditioned or early-recovery training.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KARV-CALC",
+            "instrument": "karvonen-tanaka",
+            "points": 109,
+            "band": "",
+            "category": "target-heart-rate",
+            "description": "Tanaka Max HR = 160 bpm; HR Reserve = 102 bpm; Karvonen target HR at 50% = 109 bpm."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-KARV-BB-001",
+            "category": "beta-blocker-hr-blunting",
+            "priority": "medium",
+            "description": "Patient takes beta-blocker or rate-limiting therapy — age-predicted Max HR overestimates true peak heart rate.",
+            "suggestedAction": "Guide cardiac rehab intensity using Borg RPE (11–14) and Talk Test alongside supervised exercise testing rather than predicted HR alone."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vigorous-tachycardic",
+      "description": "35y, RHR 105, 85% HRR -> vigorous zone + resting tachycardia flag.",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "cardiac-rehab"
+        },
+        "identification": {
+          "patientIdentifier": "HRZ-7901"
+        },
+        "cardio": {
+          "ageYears": 35,
+          "restingHeartRateBpm": 105,
+          "targetIntensityPct": 85,
+          "onBetaBlocker": "no"
+        },
+        "note": {
+          "clinicalNotes": "Phase III aerobic endurance prescription."
+        }
+      },
+      "expected": {
+        "score": 172,
+        "riskBand": "vigorous-anaerobic-zone",
+        "recommendedAction": "Vigorous / threshold zone target HR = 172 bpm (85% HRR; Max HR 184) — appropriate for conditioned individuals without unstable cardiac disease.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KARV-CALC",
+            "instrument": "karvonen-tanaka",
+            "points": 172,
+            "band": "",
+            "category": "target-heart-rate",
+            "description": "Tanaka Max HR = 184 bpm; HR Reserve = 79 bpm; Karvonen target HR at 85% = 172 bpm."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-KARV-TACH-001",
+            "category": "resting-tachycardia",
+            "priority": "high",
+            "description": "Resting tachycardia (105 bpm >= 100 bpm) — medical evaluation needed before vigorous exercise prescription.",
+            "suggestedAction": "Exclude arrhythmia, anaemia, infection, dehydration, or hyperthyroidism before clearing for aerobic training."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank HR inputs — withheld zone clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "cardiac-rehab"
+        },
+        "identification": {
+          "patientIdentifier": "HRZ-7901"
+        },
+        "cardio": {
+          "ageYears": null,
+          "restingHeartRateBpm": null,
+          "targetIntensityPct": null,
+          "onBetaBlocker": ""
+        },
+        "note": {
+          "clinicalNotes": "Phase III aerobic endurance prescription."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age (years)",
+          "Resting heart rate (bpm)",
+          "Target exercise intensity (% HRR)",
+          "Beta-blocker / rate-limiting drug status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Karvonen input(s) (4): Age (years), Resting heart rate (bpm), Target exercise intensity (% HRR), Beta-blocker / rate-limiting drug status.",
+            "suggestedAction": "Provide age, resting HR, target % HRR, and beta-blocker status."
+          }
+        ]
+      }
+    }
+  ]
+}

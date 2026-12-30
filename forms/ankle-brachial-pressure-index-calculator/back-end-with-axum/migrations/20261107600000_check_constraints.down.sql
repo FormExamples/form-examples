@@ -1,0 +1,13 @@
+ALTER TABLE "abpi_doppler_grade_flags" DROP CONSTRAINT IF EXISTS "abpi_doppler_grade_flags_priority_check";
+ALTER TABLE "abpi_doppler_grade_flags" DROP CONSTRAINT IF EXISTS "abpi_doppler_grade_flags_category_check";
+ALTER TABLE "abpi_doppler_grade_rules" DROP CONSTRAINT IF EXISTS "abpi_doppler_grade_rules_band_check";
+ALTER TABLE "abpi_doppler_grade_rules" DROP CONSTRAINT IF EXISTS "abpi_doppler_grade_rules_instrument_check";
+ALTER TABLE "abpi_doppler_grades" DROP CONSTRAINT IF EXISTS "abpi_doppler_grades_risk_band_check";
+ALTER TABLE "abpi_dopplers" DROP CONSTRAINT IF EXISTS "abpi_dopplers_highest_ankle_mm_hg_check";
+ALTER TABLE "abpi_dopplers" DROP CONSTRAINT IF EXISTS "abpi_dopplers_right_brachial_mm_hg_check";
+ALTER TABLE "abpi_dopplers" DROP CONSTRAINT IF EXISTS "abpi_dopplers_left_brachial_mm_hg_check";
+ALTER TABLE "abpi_dopplers" DROP CONSTRAINT IF EXISTS "abpi_dopplers_care_setting_check";
+ALTER TABLE "abpi_dopplers" DROP CONSTRAINT IF EXISTS "abpi_dopplers_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "93571172-b597-50c3-a438-91ccaf0e226a"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "mifflin-st-jeor"
+  points: 1
+  band: "low-energy-requirement"
+  category: "criterion"
+  description: "Sample grading rule"
+  bmrMifflinTdeeGradeId: "d949128f-bb4b-5c31-b8b2-af1c77f7eb1f"

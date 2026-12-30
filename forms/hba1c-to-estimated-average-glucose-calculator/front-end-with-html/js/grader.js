@@ -1,0 +1,37 @@
+import { evaluateHba1c } from './rules.js';
+import { detectFlaggedIssues } from './flags.js';
+
+export function calculateGrade(data) {
+  const ev = evaluateHba1c(data);
+  const complete = ev.missingItems.length === 0;
+  let riskBand = '';
+  let recommendedAction = '';
+
+  if (ev.ifccMmolMol !== null) {
+    if (ev.ifccMmolMol >= 75) {
+      riskBand = 'markedly-elevated-diabetes';
+      recommendedAction = `Markedly elevated HbA1c (${ev.ifccMmolMol} mmol/mol = ${ev.dcctPct}%; eAG ${ev.eagMmolL} mmol/L) — urgent glycaemic intensification and ketone/symptom screen.`;
+    } else if (ev.ifccMmolMol >= 48) {
+      riskBand = 'diabetes-range';
+      recommendedAction = `Diabetes diagnostic range (HbA1c ${ev.ifccMmolMol} mmol/mol = ${ev.dcctPct}%; eAG ${ev.eagMmolL} mmol/L) — confirm with repeat test if asymptomatic, or review individualized NICE NG28 target.`;
+    } else if (ev.ifccMmolMol >= 42) {
+      riskBand = 'non-diabetic-hyperglycaemia';
+      recommendedAction = `Non-diabetic hyperglycaemia / prediabetes (HbA1c ${ev.ifccMmolMol} mmol/mol = ${ev.dcctPct}%) — refer to structured Diabetes Prevention Programme and repeat HbA1c annually.`;
+    } else if (complete) {
+      riskBand = 'normal-glycaemia';
+      recommendedAction = `Normal glycaemic range (HbA1c ${ev.ifccMmolMol} mmol/mol = ${ev.dcctPct}%; eAG ${ev.eagMmolL} mmol/L) — routine preventive care.`;
+    }
+  }
+
+  const flaggedIssues = detectFlaggedIssues(data, ev, riskBand);
+  return {
+    score: ev.eagMmolL,
+    riskBand,
+    recommendedAction,
+    complete,
+    provisional: !complete,
+    missingItems: ev.missingItems,
+    firedRules: ev.firedRules,
+    flaggedIssues
+  };
+}

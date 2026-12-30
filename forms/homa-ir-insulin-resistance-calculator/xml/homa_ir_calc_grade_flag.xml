@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE homa_ir_calc_grade_flag SYSTEM "homa_ir_calc_grade_flag.dtd">
+<homa_ir_calc_grade_flag xmlns="https://formexamples.github.io/homa-ir-insulin-resistance-calculator/xml">
+<id>6bc81dd5-536c-5ce5-b432-15f512f709a1</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<homa_ir_calc_grade_id>2a53f47d-877c-50f4-b491-49b5d5eb2b4c</homa_ir_calc_grade_id>
+<flag_id>1b908543-b446-51ae-adc8-883cbb902955</flag_id>
+<category>non-fasting-invalid</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</homa_ir_calc_grade_flag>

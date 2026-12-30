@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE navy_body_fat_grade_flag SYSTEM "navy_body_fat_grade_flag.dtd">
+<navy_body_fat_grade_flag xmlns="https://formexamples.github.io/body-fat-percentage-navy-calculator/xml">
+<id>1b6604da-9aed-5106-b271-ed3055383026</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<navy_body_fat_grade_id>72b80bcb-833c-578d-9a07-2066de028eb2</navy_body_fat_grade_id>
+<flag_id>a9bee9ee-ba42-533f-a49b-431d252e6989</flag_id>
+<category>low-essential-fat-warning</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</navy_body_fat_grade_flag>

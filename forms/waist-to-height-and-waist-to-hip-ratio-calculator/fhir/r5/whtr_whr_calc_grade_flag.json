@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "9a798ed1-ac75-5437-afb5-48371bca4130",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:waist-to-height-and-waist-to-hip-ratio-calculator",
+          "code": "grading-additional-flag",
+          "display": "who-abdominal-obesity"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:waist-to-height-and-waist-to-hip-ratio-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/65bc01ec-f313-50ae-a44b-14da91d2bc8e"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

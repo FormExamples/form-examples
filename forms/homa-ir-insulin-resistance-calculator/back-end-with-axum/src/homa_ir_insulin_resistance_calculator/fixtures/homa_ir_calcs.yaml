@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e2059581-6ad5-54f4-8ce9-bc5892ff9687"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "endocrinology"
+  fastingGlucoseMmolL: 4.8
+  fastingInsulinMuL: 6.0
+  fastingConfirmed: "yes"
+  clinicalNotes: "Normal sensitivity."
+  patientId: "ec2cea24-0c80-5f5d-b135-a3aa5d3fc041"
+  clinicianId: null

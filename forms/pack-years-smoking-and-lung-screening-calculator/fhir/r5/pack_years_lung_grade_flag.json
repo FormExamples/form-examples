@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "9f784751-2103-5343-a256-d7c47bc00b47",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:pack-years-smoking-and-lung-screening-calculator",
+          "code": "grading-additional-flag",
+          "display": "lung-cancer-screening-eligible"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:pack-years-smoking-and-lung-screening-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/514f4e79-2c3b-56da-8cc1-3bf36046ea09"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

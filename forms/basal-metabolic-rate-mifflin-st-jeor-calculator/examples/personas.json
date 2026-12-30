@@ -1,0 +1,196 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Basal Metabolic Rate (Mifflin-St Jeor) & TDEE Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "standard-adult-male",
+      "description": "35y male, 70 kg, 175 cm, moderately active -> TDEE 2517 kcal.",
+      "state": {
+        "context": {
+          "clinicianName": "RD H. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "dietetics"
+        },
+        "identification": {
+          "patientIdentifier": "NUT-8201"
+        },
+        "nutrition": {
+          "ageYears": 35,
+          "weightKg": 70,
+          "heightCm": 175,
+          "sex": "male",
+          "activityLevel": "moderately-active"
+        },
+        "note": {
+          "clinicalNotes": "Weight maintenance nutrition consult."
+        }
+      },
+      "expected": {
+        "score": 2517,
+        "riskBand": "standard-energy-requirement",
+        "recommendedAction": "Estimated TDEE = 2517 kcal/day (BMR 1624 kcal/day) — maintenance energy target; adjust by +/- 300–500 kcal/day for individualized weight goals.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BMR-MSJ",
+            "instrument": "mifflin-st-jeor",
+            "points": 2517,
+            "band": "",
+            "category": "energy-requirement",
+            "description": "Mifflin-St Jeor BMR = 1624 kcal/day; TDEE (moderately-active, ×1.55) = 2517 kcal/day (BMI 22.9 kg/m²)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "underweight-low-tdee",
+      "description": "72y female, 45 kg, 165 cm, sedentary -> BMI 16.5, TDEE 1272 kcal + refeeding flag.",
+      "state": {
+        "context": {
+          "clinicianName": "RD H. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "dietetics"
+        },
+        "identification": {
+          "patientIdentifier": "NUT-8201"
+        },
+        "nutrition": {
+          "ageYears": 72,
+          "weightKg": 45,
+          "heightCm": 165,
+          "sex": "female",
+          "activityLevel": "sedentary"
+        },
+        "note": {
+          "clinicalNotes": "Weight maintenance nutrition consult."
+        }
+      },
+      "expected": {
+        "score": 1152,
+        "riskBand": "low-energy-requirement",
+        "recommendedAction": "Estimated TDEE = 1152 kcal/day (BMR 960 kcal/day) — prioritize nutrient-dense protein and micronutrient adequacy without falling below BMR.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BMR-MSJ",
+            "instrument": "mifflin-st-jeor",
+            "points": 1152,
+            "band": "",
+            "category": "energy-requirement",
+            "description": "Mifflin-St Jeor BMR = 960 kcal/day; TDEE (sedentary, ×1.2) = 1152 kcal/day (BMI 16.5 kg/m²)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BMR-REFEED-001",
+            "category": "refeeding-risk-caveat",
+            "priority": "high",
+            "description": "Underweight BMI (16.5 < 18.5 kg/m²) — screen for malnutrition and refeeding syndrome (NICE CG32) before prescribing full TDEE.",
+            "suggestedAction": "If malnourished or prolonged poor intake, start feeding cautiously (10–20 kcal/kg/day) with thiamine and K+/PO4/Mg2+ monitoring."
+          }
+        ]
+      }
+    },
+    {
+      "name": "athlete-high-tdee",
+      "description": "26y male, 82 kg, 185 cm, very active -> TDEE 3193 kcal.",
+      "state": {
+        "context": {
+          "clinicianName": "RD H. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "dietetics"
+        },
+        "identification": {
+          "patientIdentifier": "NUT-8201"
+        },
+        "nutrition": {
+          "ageYears": 26,
+          "weightKg": 82,
+          "heightCm": 185,
+          "sex": "male",
+          "activityLevel": "very-active"
+        },
+        "note": {
+          "clinicalNotes": "Weight maintenance nutrition consult."
+        }
+      },
+      "expected": {
+        "score": 3193,
+        "riskBand": "high-energy-requirement",
+        "recommendedAction": "Estimated TDEE = 3193 kcal/day (BMR 1851 kcal/day) — high energy demand; ensure adequate protein (1.2–1.6 g/kg) and hydration.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BMR-MSJ",
+            "instrument": "mifflin-st-jeor",
+            "points": 3193,
+            "band": "",
+            "category": "energy-requirement",
+            "description": "Mifflin-St Jeor BMR = 1851 kcal/day; TDEE (very-active, ×1.725) = 3193 kcal/day (BMI 24 kg/m²)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank nutrition inputs — withheld TDEE.",
+      "state": {
+        "context": {
+          "clinicianName": "RD H. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "dietetics"
+        },
+        "identification": {
+          "patientIdentifier": "NUT-8201"
+        },
+        "nutrition": {
+          "ageYears": null,
+          "weightKg": null,
+          "heightCm": null,
+          "sex": "",
+          "activityLevel": ""
+        },
+        "note": {
+          "clinicalNotes": "Weight maintenance nutrition consult."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age (years)",
+          "Body weight (kg)",
+          "Height (cm)",
+          "Biological sex",
+          "Physical activity multiplier"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing BMR/TDEE input(s) (5): Age (years), Body weight (kg), Height (cm), Biological sex, Physical activity multiplier.",
+            "suggestedAction": "Provide age, weight, height, biological sex, and activity level."
+          }
+        ]
+      }
+    }
+  ]
+}

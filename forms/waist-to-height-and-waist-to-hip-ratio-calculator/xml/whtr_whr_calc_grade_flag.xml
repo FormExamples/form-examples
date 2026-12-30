@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE whtr_whr_calc_grade_flag SYSTEM "whtr_whr_calc_grade_flag.dtd">
+<whtr_whr_calc_grade_flag xmlns="https://formexamples.github.io/waist-to-height-and-waist-to-hip-ratio-calculator/xml">
+<id>9a798ed1-ac75-5437-afb5-48371bca4130</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<whtr_whr_calc_grade_id>30e6847f-6bc1-5418-a001-470bb6b7be0e</whtr_whr_calc_grade_id>
+<flag_id>1fad0b56-0372-5764-827b-65a3199f3536</flag_id>
+<category>who-abdominal-obesity</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</whtr_whr_calc_grade_flag>

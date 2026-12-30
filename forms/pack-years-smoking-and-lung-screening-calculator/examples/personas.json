@@ -1,0 +1,263 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Smoking Pack-Years & Lung Cancer Screening Eligibility Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "never-smoker",
+      "description": "45y never smoker -> 0 pack-years.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "SMK-8101"
+        },
+        "smoking": {
+          "ageYears": 45,
+          "cigarettesPerDay": 0,
+          "yearsSmoked": 0,
+          "yearsSinceQuit": 0,
+          "smokingStatus": "never"
+        },
+        "note": {
+          "clinicalNotes": "Lifelong non-smoker."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-or-no-exposure",
+        "recommendedAction": "Low or zero cumulative pack-year exposure (0 pack-years) — reinforce tobacco abstinence and routine preventive care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SMK-PY",
+            "instrument": "pack-years-ldct",
+            "points": 0,
+            "band": "",
+            "category": "tobacco-exposure",
+            "description": "Cumulative tobacco exposure = 0 pack-years (0/day × 0 years; USPSTF LDCT eligible: no)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-current-42y",
+      "description": "42y current smoker, 15/day × 20y = 15 pack-years (below age 50; cessation flag).",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "SMK-8101"
+        },
+        "smoking": {
+          "ageYears": 42,
+          "cigarettesPerDay": 15,
+          "yearsSmoked": 20,
+          "yearsSinceQuit": 0,
+          "smokingStatus": "current"
+        },
+        "note": {
+          "clinicalNotes": "Lifelong non-smoker."
+        }
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "moderate-heavy-exposure",
+        "recommendedAction": "Significant cumulative tobacco exposure (15 pack-years) — offer smoking cessation, evaluate COPD/spirometry if symptomatic, and optimize cardiovascular risk.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SMK-PY",
+            "instrument": "pack-years-ldct",
+            "points": 15,
+            "band": "",
+            "category": "tobacco-exposure",
+            "description": "Cumulative tobacco exposure = 15 pack-years (15/day × 20 years; USPSTF LDCT eligible: no)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SMK-CESS-001",
+            "category": "smoking-cessation-offer",
+            "priority": "medium",
+            "description": "Active tobacco smoker — offer evidence-based behavioural support plus NRT, varenicline, or cytisine.",
+            "suggestedAction": "Provide Very Brief Advice (VBA: Ask, Advise, Act) and refer to local smoking cessation service."
+          }
+        ]
+      }
+    },
+    {
+      "name": "ldct-eligible-current",
+      "description": "62y current smoker, 20/day × 35y = 35 pack-years -> LDCT eligible + cessation.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "SMK-8101"
+        },
+        "smoking": {
+          "ageYears": 62,
+          "cigarettesPerDay": 20,
+          "yearsSmoked": 35,
+          "yearsSinceQuit": 0,
+          "smokingStatus": "current"
+        },
+        "note": {
+          "clinicalNotes": "Lifelong non-smoker."
+        }
+      },
+      "expected": {
+        "score": 35,
+        "riskBand": "ldct-screening-eligible",
+        "recommendedAction": "High cumulative exposure (35 pack-years) AND meets USPSTF LDCT screening criteria — offer annual low-dose chest CT plus smoking cessation support.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SMK-PY",
+            "instrument": "pack-years-ldct",
+            "points": 35,
+            "band": "",
+            "category": "tobacco-exposure",
+            "description": "Cumulative tobacco exposure = 35 pack-years (20/day × 35 years; USPSTF LDCT eligible: yes)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SMK-LDCT-001",
+            "category": "lung-cancer-screening-eligible",
+            "priority": "high",
+            "description": "Meets USPSTF 2021 low-dose CT lung cancer screening criteria (age 50–80, >=20 pack-years, current or quit <=15 years).",
+            "suggestedAction": "Conduct shared decision-making for annual low-dose CT (LDCT) lung cancer screening (or NHS Targeted Lung Health Check)."
+          },
+          {
+            "id": "F-SMK-CESS-001",
+            "category": "smoking-cessation-offer",
+            "priority": "medium",
+            "description": "Active tobacco smoker — offer evidence-based behavioural support plus NRT, varenicline, or cytisine.",
+            "suggestedAction": "Provide Very Brief Advice (VBA: Ask, Advise, Act) and refer to local smoking cessation service."
+          }
+        ]
+      }
+    },
+    {
+      "name": "ldct-eligible-former",
+      "description": "60y former smoker, quit 8 years ago, 25 pack-years -> LDCT eligible.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "SMK-8101"
+        },
+        "smoking": {
+          "ageYears": 60,
+          "cigarettesPerDay": 20,
+          "yearsSmoked": 25,
+          "yearsSinceQuit": 8,
+          "smokingStatus": "former"
+        },
+        "note": {
+          "clinicalNotes": "Lifelong non-smoker."
+        }
+      },
+      "expected": {
+        "score": 25,
+        "riskBand": "ldct-screening-eligible",
+        "recommendedAction": "High cumulative exposure (25 pack-years) AND meets USPSTF LDCT screening criteria — offer annual low-dose chest CT plus smoking cessation support.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SMK-PY",
+            "instrument": "pack-years-ldct",
+            "points": 25,
+            "band": "",
+            "category": "tobacco-exposure",
+            "description": "Cumulative tobacco exposure = 25 pack-years (20/day × 25 years; USPSTF LDCT eligible: yes)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SMK-LDCT-001",
+            "category": "lung-cancer-screening-eligible",
+            "priority": "high",
+            "description": "Meets USPSTF 2021 low-dose CT lung cancer screening criteria (age 50–80, >=20 pack-years, current or quit <=15 years).",
+            "suggestedAction": "Conduct shared decision-making for annual low-dose CT (LDCT) lung cancer screening (or NHS Targeted Lung Health Check)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank smoking history — withheld low-exposure clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "SMK-8101"
+        },
+        "smoking": {
+          "ageYears": null,
+          "cigarettesPerDay": null,
+          "yearsSmoked": null,
+          "yearsSinceQuit": null,
+          "smokingStatus": ""
+        },
+        "note": {
+          "clinicalNotes": "Lifelong non-smoker."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age (years)",
+          "Average cigarettes per day",
+          "Total years smoked",
+          "Years since quitting (0 if current/never)",
+          "Current smoking status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing smoking-history input(s) (5): Age (years), Average cigarettes per day, Total years smoked, Years since quitting (0 if current/never), Current smoking status.",
+            "suggestedAction": "Provide age, cigarettes/day, years smoked, years since quitting, and smoking status."
+          }
+        ]
+      }
+    }
+  ]
+}

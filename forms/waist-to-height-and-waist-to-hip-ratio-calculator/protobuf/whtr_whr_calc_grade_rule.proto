@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: whtr_whr_calc_grade_rule
+
+syntax = "proto3";
+
+package form_examples.waist_to_height_and_waist_to_hip_ratio_calculator;
+
+enum WhtrWhrCalcGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_NICE_WHTR_WHR = 1;  // nice-whtr-whr
+}
+
+enum WhtrWhrCalcGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_HEALTHY_CENTRAL_ADIPOSITY = 1;  // healthy-central-adiposity
+  BAND_INCREASED_CENTRAL_ADIPOSITY = 2;  // increased-central-adiposity
+  BAND_HIGH_CENTRAL_ADIPOSITY = 3;  // high-central-adiposity
+}
+
+message WhtrWhrCalcGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string whtr_whr_calc_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  WhtrWhrCalcGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  WhtrWhrCalcGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

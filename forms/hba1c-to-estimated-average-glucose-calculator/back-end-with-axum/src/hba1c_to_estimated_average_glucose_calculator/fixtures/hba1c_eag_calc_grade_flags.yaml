@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "536d479f-4f3c-5800-adee-1852b80234c0"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "hba1c-unreliable-rbc"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  hba1cEagCalcGradeId: "e37e833a-fc71-5ea2-ab15-2c7672bc15b1"

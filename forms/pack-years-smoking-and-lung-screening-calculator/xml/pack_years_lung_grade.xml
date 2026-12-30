@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pack_years_lung_grade SYSTEM "pack_years_lung_grade.dtd">
+<pack_years_lung_grade xmlns="https://formexamples.github.io/pack-years-smoking-and-lung-screening-calculator/xml">
+<id>086501a4-34ad-5ba7-8d81-469f0ee782ad</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pack_years_lung_id>fb02cf96-c2b2-5f16-b563-85e3fdf7eb9d</pack_years_lung_id>
+<score>5.0</score>
+<risk_band>low-or-no-exposure</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</pack_years_lung_grade>

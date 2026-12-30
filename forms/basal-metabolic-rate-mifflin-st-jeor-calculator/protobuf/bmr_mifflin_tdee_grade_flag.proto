@@ -1,0 +1,33 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: bmr_mifflin_tdee_grade_flag
+
+syntax = "proto3";
+
+package form_examples.basal_metabolic_rate_mifflin_st_jeor_calculator;
+
+enum BmrMifflinTdeeGradeFlagCategoryEnum {
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_REFEEDING_RISK_CAVEAT = 1;  // refeeding-risk-caveat
+  CATEGORY_INCOMPLETE_ASSESSMENT = 2;  // incomplete-assessment
+  CATEGORY_OTHER = 3;  // other
+}
+
+enum BmrMifflinTdeeGradeFlagPriorityEnum {
+  PRIORITY_UNSPECIFIED = 0;
+  PRIORITY_LOW = 1;  // low
+  PRIORITY_MEDIUM = 2;  // medium
+  PRIORITY_HIGH = 3;  // high
+}
+
+message BmrMifflinTdeeGradeFlag {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string bmr_mifflin_tdee_grade_id = 5;  // UUID — uuid
+  string flag_id = 6;  // VARCHAR(60) — max 60 chars
+  BmrMifflinTdeeGradeFlagCategoryEnum category = 7;  // VARCHAR(60)
+  BmrMifflinTdeeGradeFlagPriorityEnum priority = 8;  // VARCHAR(15)
+  string description = 9;  // VARCHAR(500) — max 500 chars
+  string suggested_action = 10;  // VARCHAR(500) — max 500 chars
+}

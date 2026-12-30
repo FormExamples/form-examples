@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "75afe3c6-a84d-5545-a521-18d1fde630e4"
+  deletedAt: null
+  score: 0.0
+  riskBand: "low-or-no-exposure"
+  recommendedAction: "Reinforce abstinence."
+  gradedAt: "2026-01-01T00:00:00Z"
+  packYearsLungId: "406d062d-9eec-5936-b27e-87170b00be01"
+  provisional: false
+  missingItems: []

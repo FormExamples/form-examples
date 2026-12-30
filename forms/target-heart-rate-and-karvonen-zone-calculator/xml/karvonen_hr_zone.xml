@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE karvonen_hr_zone SYSTEM "karvonen_hr_zone.dtd">
+<karvonen_hr_zone xmlns="https://formexamples.github.io/target-heart-rate-and-karvonen-zone-calculator/xml">
+<id>08dd3f32-e4a2-59f2-ae45-1298276507e5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>32a10a70-1952-5a45-a769-29fa579e062c</patient_id>
+<clinician_id>b27d12ee-42a3-512a-ab15-461b53fb4ca3</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>cardiac-rehab</care_setting>
+<age_years>45</age_years>
+<resting_heart_rate_bpm>1</resting_heart_rate_bpm>
+<target_intensity_pct>1</target_intensity_pct>
+<on_beta_blocker>yes</on_beta_blocker>
+<clinical_notes>Example text.</clinical_notes>
+</karvonen_hr_zone>

@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8435db2e-e296-5abf-9776-c88eabdede2e"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "cardiac-rehab"
+  ageYears: 50
+  restingHeartRateBpm: 65
+  targetIntensityPct: 65
+  onBetaBlocker: "no"
+  clinicalNotes: "Aerobic zone."
+  patientId: "e5fb50f5-a9b1-5f73-8f08-96b98de47b3d"
+  clinicianId: null

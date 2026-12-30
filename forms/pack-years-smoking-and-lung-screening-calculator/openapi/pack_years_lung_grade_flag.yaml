@@ -1,0 +1,436 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: pack_years_lung_grade_flag
+openapi: 3.1.0
+info:
+  title: Pack Years Smoking And Lung Screening Calculator — PackYearsLungGradeFlag
+  version: 1.0.0
+  description: Clinical and completeness safety flags raised during Smoking Pack-Years & Lung Cancer Screening Eligibility Calculator grading.
+x-namespace:
+  form: pack-years-smoking-and-lung-screening-calculator
+  apiPrefix: /api/pack-years-smoking-and-lung-screening-calculator/
+  sqlSchema: pack_years_smoking_and_lung_screening_calculator
+  xmlNamespace: https://formexamples.github.io/pack-years-smoking-and-lung-screening-calculator/xml
+tags:
+  - name: pack-years-smoking-and-lung-screening-calculator
+    description: Pack Years Smoking And Lung Screening Calculator form
+paths:
+  /api/pack-years-smoking-and-lung-screening-calculator/pack_years_lung_grade_flags:
+    get:
+      summary: List PackYearsLungGradeFlag records
+      tags: [pack-years-smoking-and-lung-screening-calculator]
+      operationId: listPackYearsLungGradeFlag
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of PackYearsLungGradeFlag records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PackYearsLungGradeFlag"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new PackYearsLungGradeFlag
+      tags: [pack-years-smoking-and-lung-screening-calculator]
+      operationId: createPackYearsLungGradeFlag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PackYearsLungGradeFlagCreate"
+      responses:
+        "200":
+          description: The newly created PackYearsLungGradeFlag
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PackYearsLungGradeFlag"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/pack-years-smoking-and-lung-screening-calculator/pack_years_lung_grade_flags/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one PackYearsLungGradeFlag by id
+      tags: [pack-years-smoking-and-lung-screening-calculator]
+      operationId: getPackYearsLungGradeFlag
+      responses:
+        "200":
+          description: The requested PackYearsLungGradeFlag
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PackYearsLungGradeFlag"
+        "404":
+          description: PackYearsLungGradeFlag not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing PackYearsLungGradeFlag
+      tags: [pack-years-smoking-and-lung-screening-calculator]
+      operationId: updatePackYearsLungGradeFlag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PackYearsLungGradeFlagPatch"
+      responses:
+        "200":
+          description: The updated PackYearsLungGradeFlag
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PackYearsLungGradeFlag"
+        "404":
+          description: PackYearsLungGradeFlag not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing PackYearsLungGradeFlag
+      tags: [pack-years-smoking-and-lung-screening-calculator]
+      operationId: replacePackYearsLungGradeFlag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PackYearsLungGradeFlagCreate"
+      responses:
+        "200":
+          description: The updated PackYearsLungGradeFlag
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PackYearsLungGradeFlag"
+        "404":
+          description: PackYearsLungGradeFlag not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a PackYearsLungGradeFlag
+      tags: [pack-years-smoking-and-lung-screening-calculator]
+      operationId: deletePackYearsLungGradeFlag
+      responses:
+        "200":
+          description: PackYearsLungGradeFlag deleted
+        "404":
+          description: PackYearsLungGradeFlag not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    PackYearsLungGradeFlag:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was most recently updated.
+        pack_years_lung_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier.
+        category:
+          type: string
+          enum:
+            - lung-cancer-screening-eligible
+            - smoking-cessation-offer
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category slug.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: Flag priority level.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or administrative follow-up action.
+      required:
+        - created_at
+        - updated_at
+        - pack_years_lung_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+      description: Clinical and completeness safety flags raised during Smoking Pack-Years & Lung Cancer Screening Eligibility Calculator grading.
+    PackYearsLungGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PackYearsLungGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        pack_years_lung_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier.
+        category:
+          type: string
+          enum:
+            - lung-cancer-screening-eligible
+            - smoking-cessation-offer
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category slug.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: Flag priority level.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or administrative follow-up action.
+      required:
+        - pack_years_lung_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    PackYearsLungGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PackYearsLungGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        pack_years_lung_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier.
+        category:
+          type: string
+          enum:
+            - lung-cancer-screening-eligible
+            - smoking-cessation-offer
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category slug.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: Flag priority level.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or administrative follow-up action.

@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6795ad87-dc65-5f4d-b13a-e1b57fd3b515"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "vascular-clinic"
+  leftBrachialMmHg: 130
+  rightBrachialMmHg: 126
+  highestAnkleMmHg: 136
+  clinicalNotes: "Normal ABPI."
+  patientId: "e983b9fe-56a2-51b5-b498-ee7fcc83e7af"
+  clinicianId: null

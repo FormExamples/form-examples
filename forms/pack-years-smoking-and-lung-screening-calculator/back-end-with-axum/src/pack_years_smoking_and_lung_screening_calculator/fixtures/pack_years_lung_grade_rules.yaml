@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d93404b6-63c1-5d86-8b27-6d68eeb1b580"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "pack-years-ldct"
+  points: 1
+  band: "low-or-no-exposure"
+  category: "criterion"
+  description: "Sample grading rule"
+  packYearsLungGradeId: "75afe3c6-a84d-5545-a521-18d1fde630e4"

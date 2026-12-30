@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "e6829c72-97d9-59aa-8c19-f4748ff3fcc6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/5398f358-7d6d-5149-b590-81fd0076aa76"
+  },
+  "encounter": {
+    "reference": "Encounter/f63d37ac-5d2d-564d-98d4-9740ca4ad76a"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Basal Metabolic Rate Mifflin St Jeor Calculator grading result",
+  "summary": "Score: 5; Risk Band: low-energy-requirement; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

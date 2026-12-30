@@ -1,0 +1,13 @@
+ALTER TABLE "ibw_adjbw_calc_grade_flags" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calc_grade_flags_priority_check";
+ALTER TABLE "ibw_adjbw_calc_grade_flags" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calc_grade_flags_category_check";
+ALTER TABLE "ibw_adjbw_calc_grade_rules" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calc_grade_rules_band_check";
+ALTER TABLE "ibw_adjbw_calc_grade_rules" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calc_grade_rules_instrument_check";
+ALTER TABLE "ibw_adjbw_calc_grades" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calc_grades_risk_band_check";
+ALTER TABLE "ibw_adjbw_calcs" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calcs_sex_check";
+ALTER TABLE "ibw_adjbw_calcs" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calcs_actual_weight_kg_check";
+ALTER TABLE "ibw_adjbw_calcs" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calcs_height_cm_check";
+ALTER TABLE "ibw_adjbw_calcs" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calcs_care_setting_check";
+ALTER TABLE "ibw_adjbw_calcs" DROP CONSTRAINT IF EXISTS "ibw_adjbw_calcs_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

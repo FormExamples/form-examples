@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE abpi_doppler_grade SYSTEM "abpi_doppler_grade.dtd">
+<abpi_doppler_grade xmlns="https://formexamples.github.io/ankle-brachial-pressure-index-calculator/xml">
+<id>72f74274-748a-5ef4-bf63-e67a48ed1bcf</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<abpi_doppler_id>01ad338f-9913-5f1b-8ce3-695c188a568d</abpi_doppler_id>
+<score>5.0</score>
+<risk_band>normal-abpi</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</abpi_doppler_grade>

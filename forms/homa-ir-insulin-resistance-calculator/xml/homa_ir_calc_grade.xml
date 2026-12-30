@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE homa_ir_calc_grade SYSTEM "homa_ir_calc_grade.dtd">
+<homa_ir_calc_grade xmlns="https://formexamples.github.io/homa-ir-insulin-resistance-calculator/xml">
+<id>2a53f47d-877c-50f4-b491-49b5d5eb2b4c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<homa_ir_calc_id>64767231-5f5c-5ca5-b864-3c95476c1ca7</homa_ir_calc_id>
+<score>5.0</score>
+<risk_band>normal-insulin-sensitivity</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</homa_ir_calc_grade>

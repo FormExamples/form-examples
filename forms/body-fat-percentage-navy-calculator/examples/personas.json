@@ -1,0 +1,196 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for US Navy Circumference Body Fat Percentage Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "healthy-male",
+      "description": "Male 178 cm, neck 38, waist 84 -> ~14.5% (healthy).",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "sports-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "BFP-8701"
+        },
+        "body": {
+          "sex": "male",
+          "heightCm": 178,
+          "neckCm": 38,
+          "waistCm": 84,
+          "hipCm": 96
+        },
+        "note": {
+          "clinicalNotes": "Athletic fitness assessment."
+        }
+      },
+      "expected": {
+        "score": 15.7,
+        "riskBand": "healthy-fitness-range",
+        "recommendedAction": "Healthy / fitness body fat range (15.7% for male) — maintain resistance training, aerobic activity, and balanced nutrition.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAVY-BF",
+            "instrument": "us-navy-body-fat",
+            "points": 16,
+            "band": "",
+            "category": "body-composition",
+            "description": "US Navy circumference estimated body fat = 15.7% (male; height 178 cm, neck 38 cm, waist 84 cm, hip 96 cm)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "elevated-female",
+      "description": "Female 164 cm, neck 34, waist 92, hip 108 -> ~35% (elevated).",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "sports-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "BFP-8701"
+        },
+        "body": {
+          "sex": "female",
+          "heightCm": 164,
+          "neckCm": 34,
+          "waistCm": 92,
+          "hipCm": 108
+        },
+        "note": {
+          "clinicalNotes": "Athletic fitness assessment."
+        }
+      },
+      "expected": {
+        "score": 41,
+        "riskBand": "elevated-body-fat-obesity-range",
+        "recommendedAction": "Elevated body fat (41% >= 32% ACE threshold) — combine with Waist-to-Height Ratio and cardiometabolic risk screen.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAVY-BF",
+            "instrument": "us-navy-body-fat",
+            "points": 41,
+            "band": "",
+            "category": "body-composition",
+            "description": "US Navy circumference estimated body fat = 41% (female; height 164 cm, neck 34 cm, waist 92 cm, hip 108 cm)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "low-essential-fat-female",
+      "description": "Female 172 cm, neck 34, waist 60, hip 82 -> <13% (RED-S alert).",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "sports-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "BFP-8701"
+        },
+        "body": {
+          "sex": "female",
+          "heightCm": 172,
+          "neckCm": 34,
+          "waistCm": 60,
+          "hipCm": 82
+        },
+        "note": {
+          "clinicalNotes": "Athletic fitness assessment."
+        }
+      },
+      "expected": {
+        "score": 9.2,
+        "riskBand": "below-essential-fat-floor",
+        "recommendedAction": "Very low body fat (9.2% < 13% essential-fat floor) — evaluate energy availability (RED-S) and nutritional adequacy.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAVY-BF",
+            "instrument": "us-navy-body-fat",
+            "points": 9,
+            "band": "",
+            "category": "body-composition",
+            "description": "US Navy circumference estimated body fat = 9.2% (female; height 172 cm, neck 34 cm, waist 60 cm, hip 82 cm)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BF-LOW-001",
+            "category": "low-essential-fat-warning",
+            "priority": "high",
+            "description": "Estimated body fat (9.2%) is near or below essential physiological fat floor (<5% men / <13% women) — risk of RED-S / endocrine dysfunction.",
+            "suggestedAction": "Screen for Relative Energy Deficiency in Sport (RED-S), amenorrhoea, bone-density risk, and disordered eating."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank body measurements — withheld healthy clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "sports-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "BFP-8701"
+        },
+        "body": {
+          "sex": "",
+          "heightCm": null,
+          "neckCm": null,
+          "waistCm": null,
+          "hipCm": null
+        },
+        "note": {
+          "clinicalNotes": "Athletic fitness assessment."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Biological sex",
+          "Height (cm)",
+          "Neck circumference (cm)",
+          "Waist circumference (cm)",
+          "Hip circumference (cm)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing circumference input(s) (5): Biological sex, Height (cm), Neck circumference (cm), Waist circumference (cm), Hip circumference (cm).",
+            "suggestedAction": "Provide sex, height, neck, waist, and hip circumferences (cm)."
+          }
+        ]
+      }
+    }
+  ]
+}

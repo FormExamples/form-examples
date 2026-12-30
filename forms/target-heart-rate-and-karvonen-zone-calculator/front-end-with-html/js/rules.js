@@ -1,0 +1,35 @@
+export function evaluateKarvonen(data) {
+  const d = data || {};
+  const c = d.cardio || ({});
+  const firedRules = [];
+  const missingItems = [];
+
+  const age = typeof c.ageYears === 'number' && Number.isFinite(c.ageYears) && c.ageYears > 0 ? c.ageYears : null;
+  const rhr = typeof c.restingHeartRateBpm === 'number' && Number.isFinite(c.restingHeartRateBpm) && c.restingHeartRateBpm > 0 ? c.restingHeartRateBpm : null;
+  const pct = typeof c.targetIntensityPct === 'number' && Number.isFinite(c.targetIntensityPct) && c.targetIntensityPct > 0 ? c.targetIntensityPct : null;
+  const betaBlocker = c.onBetaBlocker || '';
+
+  if (age === null) missingItems.push('Age (years)');
+  if (rhr === null) missingItems.push('Resting heart rate (bpm)');
+  if (pct === null) missingItems.push('Target exercise intensity (% HRR)');
+  if (!betaBlocker) missingItems.push('Beta-blocker / rate-limiting drug status');
+
+  let maxHr = null;
+  let hrr = null;
+  let targetHr = null;
+
+  if (age !== null && rhr !== null && pct !== null) {
+    maxHr = Math.round(208 - 0.7 * age);
+    hrr = Math.max(0, maxHr - rhr);
+    targetHr = Math.round(rhr + hrr * (pct / 100));
+    firedRules.push({
+      id: 'R-KARV-CALC',
+      instrument: 'karvonen-tanaka',
+      points: targetHr,
+      band: '',
+      category: 'target-heart-rate',
+      description: `Tanaka Max HR = ${maxHr} bpm; HR Reserve = ${hrr} bpm; Karvonen target HR at ${pct}% = ${targetHr} bpm.`
+    });
+  }
+  return { targetHr, maxHr, hrr, restingHr: rhr, betaBlocker, intensityPct: pct, firedRules, missingItems };
+}

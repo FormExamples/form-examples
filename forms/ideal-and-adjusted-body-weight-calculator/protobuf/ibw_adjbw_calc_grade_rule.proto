@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: ibw_adjbw_calc_grade_rule
+
+syntax = "proto3";
+
+package form_examples.ideal_and_adjusted_body_weight_calculator;
+
+enum IbwAdjbwCalcGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_DEVINE_IBW = 1;  // devine-ibw
+}
+
+enum IbwAdjbwCalcGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_ALIGNED_WITH_IBW = 1;  // aligned-with-ibw
+  BAND_USE_ACTUAL_BODY_WEIGHT_UNDERWEIGHT = 2;  // use-actual-body-weight-underweight
+  BAND_USE_ADJUSTED_BODY_WEIGHT = 3;  // use-adjusted-body-weight
+}
+
+message IbwAdjbwCalcGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string ibw_adjbw_calc_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  IbwAdjbwCalcGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  IbwAdjbwCalcGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

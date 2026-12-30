@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bmr_mifflin_tdee_grade_rule SYSTEM "bmr_mifflin_tdee_grade_rule.dtd">
+<bmr_mifflin_tdee_grade_rule xmlns="https://formexamples.github.io/basal-metabolic-rate-mifflin-st-jeor-calculator/xml">
+<id>bac3a46d-0748-5708-b9a9-6aca785fe1f7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<bmr_mifflin_tdee_grade_id>e6829c72-97d9-59aa-8c19-f4748ff3fcc6</bmr_mifflin_tdee_grade_id>
+<rule_id>c370087f-7f0f-563b-b0d1-46db840d3b0e</rule_id>
+<instrument>mifflin-st-jeor</instrument>
+<points>1</points>
+<band>low-energy-requirement</band>
+<category>General</category>
+<description>Example text.</description>
+</bmr_mifflin_tdee_grade_rule>

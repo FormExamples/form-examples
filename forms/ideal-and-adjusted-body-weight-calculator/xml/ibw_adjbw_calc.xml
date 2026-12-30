@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ibw_adjbw_calc SYSTEM "ibw_adjbw_calc.dtd">
+<ibw_adjbw_calc xmlns="https://formexamples.github.io/ideal-and-adjusted-body-weight-calculator/xml">
+<id>9f30bd23-7ba4-5a64-9532-b38ca90928f8</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>75635f21-775b-55e8-a3a1-ec0f1f54ae82</patient_id>
+<clinician_id>2a2e272b-71ac-5636-a821-d7256fcb016c</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>icu</care_setting>
+<height_cm>170.0</height_cm>
+<actual_weight_kg>70.0</actual_weight_kg>
+<sex>male</sex>
+<clinical_notes>Example text.</clinical_notes>
+</ibw_adjbw_calc>

@@ -1,0 +1,14 @@
+ALTER TABLE "karvonen_hr_zone_grade_flags" DROP CONSTRAINT IF EXISTS "karvonen_hr_zone_grade_flags_priority_check";
+ALTER TABLE "karvonen_hr_zone_grade_flags" DROP CONSTRAINT IF EXISTS "karvonen_hr_zone_grade_flags_category_check";
+ALTER TABLE "karvonen_hr_zone_grade_rules" DROP CONSTRAINT IF EXISTS "karvonen_hr_zone_grade_rules_band_check";
+ALTER TABLE "karvonen_hr_zone_grade_rules" DROP CONSTRAINT IF EXISTS "karvonen_hr_zone_grade_rules_instrument_check";
+ALTER TABLE "karvonen_hr_zone_grades" DROP CONSTRAINT IF EXISTS "karvonen_hr_zone_grades_risk_band_check";
+ALTER TABLE "karvonen_hr_zones" DROP CONSTRAINT IF EXISTS "karvonen_hr_zones_on_beta_blocker_check";
+ALTER TABLE "karvonen_hr_zones" DROP CONSTRAINT IF EXISTS "karvonen_hr_zones_target_intensity_pct_check";
+ALTER TABLE "karvonen_hr_zones" DROP CONSTRAINT IF EXISTS "karvonen_hr_zones_resting_heart_rate_bpm_check";
+ALTER TABLE "karvonen_hr_zones" DROP CONSTRAINT IF EXISTS "karvonen_hr_zones_age_years_check";
+ALTER TABLE "karvonen_hr_zones" DROP CONSTRAINT IF EXISTS "karvonen_hr_zones_care_setting_check";
+ALTER TABLE "karvonen_hr_zones" DROP CONSTRAINT IF EXISTS "karvonen_hr_zones_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

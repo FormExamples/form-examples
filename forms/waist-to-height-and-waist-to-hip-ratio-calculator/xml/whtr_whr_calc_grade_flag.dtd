@@ -1,0 +1,12 @@
+<!ELEMENT whtr_whr_calc_grade_flag (id,created_at,updated_at,deleted_at?,whtr_whr_calc_grade_id,flag_id,category,priority,description,suggested_action)>
+<!ATTLIST whtr_whr_calc_grade_flag xmlns CDATA #FIXED "https://formexamples.github.io/waist-to-height-and-waist-to-hip-ratio-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT whtr_whr_calc_grade_id (#PCDATA)>
+<!ELEMENT flag_id (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT priority (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT suggested_action (#PCDATA)>

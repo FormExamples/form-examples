@@ -1,0 +1,12 @@
+<!ELEMENT karvonen_hr_zone_grade_flag (id,created_at,updated_at,deleted_at?,karvonen_hr_zone_grade_id,flag_id,category,priority,description,suggested_action)>
+<!ATTLIST karvonen_hr_zone_grade_flag xmlns CDATA #FIXED "https://formexamples.github.io/target-heart-rate-and-karvonen-zone-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT karvonen_hr_zone_grade_id (#PCDATA)>
+<!ELEMENT flag_id (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT priority (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT suggested_action (#PCDATA)>

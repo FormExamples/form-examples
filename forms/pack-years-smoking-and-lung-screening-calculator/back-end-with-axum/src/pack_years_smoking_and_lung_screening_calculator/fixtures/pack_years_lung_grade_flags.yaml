@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "609b5eba-2f68-50c1-ac93-5f30d7c3b766"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "lung-cancer-screening-eligible"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  packYearsLungGradeId: "75afe3c6-a84d-5545-a521-18d1fde630e4"

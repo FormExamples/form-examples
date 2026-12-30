@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE whtr_whr_calc_grade_rule SYSTEM "whtr_whr_calc_grade_rule.dtd">
+<whtr_whr_calc_grade_rule xmlns="https://formexamples.github.io/waist-to-height-and-waist-to-hip-ratio-calculator/xml">
+<id>912d1d9f-3b44-5f83-a411-b991916d00ee</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<whtr_whr_calc_grade_id>30e6847f-6bc1-5418-a001-470bb6b7be0e</whtr_whr_calc_grade_id>
+<rule_id>f0556ff6-f6c5-56bf-9cf4-e45707c5ee69</rule_id>
+<instrument>nice-whtr-whr</instrument>
+<points>1</points>
+<band>healthy-central-adiposity</band>
+<category>General</category>
+<description>Example text.</description>
+</whtr_whr_calc_grade_rule>

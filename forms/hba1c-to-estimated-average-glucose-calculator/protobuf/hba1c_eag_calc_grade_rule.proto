@@ -1,0 +1,33 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: hba1c_eag_calc_grade_rule
+
+syntax = "proto3";
+
+package form_examples.hba1c_to_estimated_average_glucose_calculator;
+
+enum Hba1cEagCalcGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_HBA1C_EAG = 1;  // hba1c-eag
+}
+
+enum Hba1cEagCalcGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_NORMAL_GLYCAEMIA = 1;  // normal-glycaemia
+  BAND_NON_DIABETIC_HYPERGLYCAEMIA = 2;  // non-diabetic-hyperglycaemia
+  BAND_DIABETES_RANGE = 3;  // diabetes-range
+  BAND_MARKEDLY_ELEVATED_DIABETES = 4;  // markedly-elevated-diabetes
+}
+
+message Hba1cEagCalcGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string hba1c_eag_calc_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  Hba1cEagCalcGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  Hba1cEagCalcGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

@@ -1,0 +1,12 @@
+<!ELEMENT hba1c_eag_calc_grade_flag (id,created_at,updated_at,deleted_at?,hba1c_eag_calc_grade_id,flag_id,category,priority,description,suggested_action)>
+<!ATTLIST hba1c_eag_calc_grade_flag xmlns CDATA #FIXED "https://formexamples.github.io/hba1c-to-estimated-average-glucose-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT hba1c_eag_calc_grade_id (#PCDATA)>
+<!ELEMENT flag_id (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT priority (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT suggested_action (#PCDATA)>

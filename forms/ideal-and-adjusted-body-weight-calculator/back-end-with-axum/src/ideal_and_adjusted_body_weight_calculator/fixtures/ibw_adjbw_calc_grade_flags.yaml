@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5b6a4605-851a-5ab0-87dc-681dfa45c70f"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "adjusted-weight-dosing"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ibwAdjbwCalcGradeId: "a72156b1-e093-5ab1-a7b1-7bfdaaec7804"

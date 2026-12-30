@@ -1,0 +1,33 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: homa_ir_calc_grade_rule
+
+syntax = "proto3";
+
+package form_examples.homa_ir_insulin_resistance_calculator;
+
+enum HomaIrCalcGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_HOMA_IR = 1;  // homa-ir
+}
+
+enum HomaIrCalcGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_NORMAL_INSULIN_SENSITIVITY = 1;  // normal-insulin-sensitivity
+  BAND_EARLY_INSULIN_RESISTANCE = 2;  // early-insulin-resistance
+  BAND_SIGNIFICANT_INSULIN_RESISTANCE = 3;  // significant-insulin-resistance
+  BAND_NON_FASTING_REPEAT_REQUIRED = 4;  // non-fasting-repeat-required
+}
+
+message HomaIrCalcGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string homa_ir_calc_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  HomaIrCalcGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  HomaIrCalcGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

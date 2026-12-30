@@ -1,0 +1,186 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Ideal Body Weight (Devine), Adjusted BW & ARDS Tidal Volume Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "aligned-male",
+      "description": "Male 175 cm, 72 kg -> IBW 70.5 kg, ARDS Vt 423 mL.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "IBW-8301"
+        },
+        "body": {
+          "heightCm": 175,
+          "actualWeightKg": 72,
+          "sex": "male"
+        },
+        "note": {
+          "clinicalNotes": "Lung-protective ventilation setup."
+        }
+      },
+      "expected": {
+        "score": 70.5,
+        "riskBand": "aligned-with-ibw",
+        "recommendedAction": "Actual weight aligns with Devine IBW (70.5 kg); ARDS lung-protective tidal volume (6 mL/kg PBW) = 423 mL.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IBW-DEVINE",
+            "instrument": "devine-ibw",
+            "points": 71,
+            "band": "",
+            "category": "body-weight-metrics",
+            "description": "Devine IBW/PBW = 70.5 kg; Adjusted BW = 71.1 kg; ARDS 6 mL/kg PBW tidal volume = 423 mL (+2% vs IBW)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "underweight-female",
+      "description": "Female 165 cm, 46 kg -> IBW 56.9 kg (dose on actual weight).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "IBW-8301"
+        },
+        "body": {
+          "heightCm": 165,
+          "actualWeightKg": 46,
+          "sex": "female"
+        },
+        "note": {
+          "clinicalNotes": "Lung-protective ventilation setup."
+        }
+      },
+      "expected": {
+        "score": 56.9,
+        "riskBand": "use-actual-body-weight-underweight",
+        "recommendedAction": "Actual weight is below IBW (-19%) — use Actual Body Weight for drug dosing and PBW (56.9 kg; 6 mL/kg = 341 mL) for ventilation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IBW-DEVINE",
+            "instrument": "devine-ibw",
+            "points": 57,
+            "band": "",
+            "category": "body-weight-metrics",
+            "description": "Devine IBW/PBW = 56.9 kg; Adjusted BW = 46 kg; ARDS 6 mL/kg PBW tidal volume = 341 mL (-19% vs IBW)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "obese-adjusted-bw",
+      "description": "Male 180 cm, 125 kg -> IBW 75.0 kg, AdjBW 95.0 kg, ARDS Vt 450 mL.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "IBW-8301"
+        },
+        "body": {
+          "heightCm": 180,
+          "actualWeightKg": 125,
+          "sex": "male"
+        },
+        "note": {
+          "clinicalNotes": "Lung-protective ventilation setup."
+        }
+      },
+      "expected": {
+        "score": 75,
+        "riskBand": "use-adjusted-body-weight",
+        "recommendedAction": "Actual weight exceeds IBW by +67% — use Adjusted BW (95 kg) for hydrophilic drug dosing and PBW (75 kg; 6 mL/kg = 450 mL) for mechanical ventilation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IBW-DEVINE",
+            "instrument": "devine-ibw",
+            "points": 75,
+            "band": "",
+            "category": "body-weight-metrics",
+            "description": "Devine IBW/PBW = 75 kg; Adjusted BW = 95 kg; ARDS 6 mL/kg PBW tidal volume = 450 mL (+67% vs IBW)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-IBW-ADJ-001",
+            "category": "adjusted-weight-dosing",
+            "priority": "medium",
+            "description": "Actual weight is >= 20% above Ideal Body Weight (+67%) — use Adjusted Body Weight (95 kg) for aminoglycosides/dosing and PBW (75 kg -> 450 mL) for ventilation.",
+            "suggestedAction": "Never set ventilator tidal volume from actual body weight in obese patients; use PBW (6 mL/kg)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank inputs — withheld IBW clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "IBW-8301"
+        },
+        "body": {
+          "heightCm": null,
+          "actualWeightKg": null,
+          "sex": ""
+        },
+        "note": {
+          "clinicalNotes": "Lung-protective ventilation setup."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Height (cm)",
+          "Actual body weight (kg)",
+          "Biological sex"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing IBW input(s) (3): Height (cm), Actual body weight (kg), Biological sex.",
+            "suggestedAction": "Provide height (cm), actual weight (kg), and biological sex."
+          }
+        ]
+      }
+    }
+  ]
+}

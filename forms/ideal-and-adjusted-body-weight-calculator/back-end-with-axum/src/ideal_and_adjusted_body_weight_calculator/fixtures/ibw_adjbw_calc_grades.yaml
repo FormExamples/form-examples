@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a72156b1-e093-5ab1-a7b1-7bfdaaec7804"
+  deletedAt: null
+  score: 70.5
+  riskBand: "aligned-with-ibw"
+  recommendedAction: "Use PBW 70.5 kg."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ibwAdjbwCalcId: "aec81332-0da0-5956-9130-1c281bfa7448"
+  provisional: false
+  missingItems: []

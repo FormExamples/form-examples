@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "aec81332-0da0-5956-9130-1c281bfa7448"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "icu"
+  heightCm: 175.0
+  actualWeightKg: 72.0
+  sex: "male"
+  clinicalNotes: "PBW 70.5 kg."
+  patientId: "22e81347-9c4e-5abb-9440-57b43a406798"
+  clinicianId: null

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "30387957-9a2f-59f2-b535-d5e97cbf06a4"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "abpi-doppler"
+  points: 1
+  band: "normal-abpi"
+  category: "criterion"
+  description: "Sample grading rule"
+  abpiDopplerGradeId: "a59f94e8-f2d9-59f4-891d-99bb26089690"

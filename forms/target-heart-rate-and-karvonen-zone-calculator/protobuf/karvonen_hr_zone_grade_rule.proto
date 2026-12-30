@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: karvonen_hr_zone_grade_rule
+
+syntax = "proto3";
+
+package form_examples.target_heart_rate_and_karvonen_zone_calculator;
+
+enum KarvonenHrZoneGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_KARVONEN_TANAKA = 1;  // karvonen-tanaka
+}
+
+enum KarvonenHrZoneGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_LIGHT_RECOVERY_REHAB_ZONE = 1;  // light-recovery-rehab-zone
+  BAND_MODERATE_AEROBIC_ZONE = 2;  // moderate-aerobic-zone
+  BAND_VIGOROUS_ANAEROBIC_ZONE = 3;  // vigorous-anaerobic-zone
+}
+
+message KarvonenHrZoneGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string karvonen_hr_zone_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  KarvonenHrZoneGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  KarvonenHrZoneGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

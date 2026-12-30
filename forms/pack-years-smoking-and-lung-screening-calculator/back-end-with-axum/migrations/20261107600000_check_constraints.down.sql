@@ -1,0 +1,15 @@
+ALTER TABLE "pack_years_lung_grade_flags" DROP CONSTRAINT IF EXISTS "pack_years_lung_grade_flags_priority_check";
+ALTER TABLE "pack_years_lung_grade_flags" DROP CONSTRAINT IF EXISTS "pack_years_lung_grade_flags_category_check";
+ALTER TABLE "pack_years_lung_grade_rules" DROP CONSTRAINT IF EXISTS "pack_years_lung_grade_rules_band_check";
+ALTER TABLE "pack_years_lung_grade_rules" DROP CONSTRAINT IF EXISTS "pack_years_lung_grade_rules_instrument_check";
+ALTER TABLE "pack_years_lung_grades" DROP CONSTRAINT IF EXISTS "pack_years_lung_grades_risk_band_check";
+ALTER TABLE "pack_years_lungs" DROP CONSTRAINT IF EXISTS "pack_years_lungs_smoking_status_check";
+ALTER TABLE "pack_years_lungs" DROP CONSTRAINT IF EXISTS "pack_years_lungs_years_since_quit_check";
+ALTER TABLE "pack_years_lungs" DROP CONSTRAINT IF EXISTS "pack_years_lungs_years_smoked_check";
+ALTER TABLE "pack_years_lungs" DROP CONSTRAINT IF EXISTS "pack_years_lungs_cigarettes_per_day_check";
+ALTER TABLE "pack_years_lungs" DROP CONSTRAINT IF EXISTS "pack_years_lungs_age_years_check";
+ALTER TABLE "pack_years_lungs" DROP CONSTRAINT IF EXISTS "pack_years_lungs_care_setting_check";
+ALTER TABLE "pack_years_lungs" DROP CONSTRAINT IF EXISTS "pack_years_lungs_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

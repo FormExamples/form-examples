@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e848afc3-8e69-5b68-be59-f243b10a23d4"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "hba1c-eag"
+  points: 1
+  band: "normal-glycaemia"
+  category: "criterion"
+  description: "Sample grading rule"
+  hba1cEagCalcGradeId: "e37e833a-fc71-5ea2-ab15-2c7672bc15b1"

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4f1e2f57-5880-5b4f-99b7-4612edb91af7"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "non-fasting-invalid"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  homaIrCalcGradeId: "c457241e-9b9c-5651-80d4-cd9394dcce8b"

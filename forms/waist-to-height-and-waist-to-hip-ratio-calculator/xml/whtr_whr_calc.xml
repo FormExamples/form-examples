@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE whtr_whr_calc SYSTEM "whtr_whr_calc.dtd">
+<whtr_whr_calc xmlns="https://formexamples.github.io/waist-to-height-and-waist-to-hip-ratio-calculator/xml">
+<id>b71559aa-96a5-527b-afd5-b85ed08ebf57</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>65bc01ec-f313-50ae-a44b-14da91d2bc8e</patient_id>
+<clinician_id>570a89a5-26a6-5d55-b887-6e82d98426da</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<waist_cm>0.0</waist_cm>
+<hip_cm>0.0</hip_cm>
+<height_cm>170.0</height_cm>
+<sex>male</sex>
+<clinical_notes>Example text.</clinical_notes>
+</whtr_whr_calc>

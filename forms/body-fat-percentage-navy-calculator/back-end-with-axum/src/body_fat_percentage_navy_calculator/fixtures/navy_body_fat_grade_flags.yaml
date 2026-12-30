@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8bca1741-5e4f-5900-a3ec-af3fe0c762c6"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "low-essential-fat-warning"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  navyBodyFatGradeId: "19f4bc6b-06b9-5dee-8f00-8abbfac07dd3"

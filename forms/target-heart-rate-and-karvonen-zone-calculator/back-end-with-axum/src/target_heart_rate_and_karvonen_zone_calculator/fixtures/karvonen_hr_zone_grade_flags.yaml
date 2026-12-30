@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "22d54dec-bbb8-5b36-9c3a-a5ab726d74dd"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "beta-blocker-hr-blunting"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  karvonenHrZoneGradeId: "a7159145-452e-56ef-81a0-aeb6af6fe05d"

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a59f94e8-f2d9-59f4-891d-99bb26089690"
+  deletedAt: null
+  score: 1.05
+  riskBand: "normal-abpi"
+  recommendedAction: "Normal ABPI."
+  gradedAt: "2026-01-01T00:00:00Z"
+  abpiDopplerId: "6795ad87-dc65-5f4d-b13a-e1b57fd3b515"
+  provisional: false
+  missingItems: []

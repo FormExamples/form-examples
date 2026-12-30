@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE abpi_doppler_grade_flag SYSTEM "abpi_doppler_grade_flag.dtd">
+<abpi_doppler_grade_flag xmlns="https://formexamples.github.io/ankle-brachial-pressure-index-calculator/xml">
+<id>fa0848de-7417-5629-badb-0f22743162f4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<abpi_doppler_grade_id>72f74274-748a-5ef4-bf63-e67a48ed1bcf</abpi_doppler_grade_id>
+<flag_id>558522ad-f714-546c-bb97-ba470dad570d</flag_id>
+<category>critical-limb-ischaemia</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</abpi_doppler_grade_flag>

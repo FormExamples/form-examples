@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: pack_years_lung_grade_rule
+
+syntax = "proto3";
+
+package form_examples.pack_years_smoking_and_lung_screening_calculator;
+
+enum PackYearsLungGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_PACK_YEARS_LDCT = 1;  // pack-years-ldct
+}
+
+enum PackYearsLungGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_LOW_OR_NO_EXPOSURE = 1;  // low-or-no-exposure
+  BAND_MODERATE_HEAVY_EXPOSURE = 2;  // moderate-heavy-exposure
+  BAND_LDCT_SCREENING_ELIGIBLE = 3;  // ldct-screening-eligible
+}
+
+message PackYearsLungGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string pack_years_lung_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  PackYearsLungGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  PackYearsLungGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

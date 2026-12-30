@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hba1c_eag_calc_grade_rule SYSTEM "hba1c_eag_calc_grade_rule.dtd">
+<hba1c_eag_calc_grade_rule xmlns="https://formexamples.github.io/hba1c-to-estimated-average-glucose-calculator/xml">
+<id>39c1ceb5-8661-5922-8368-3d5334a677ed</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<hba1c_eag_calc_grade_id>a4dfa975-28cb-5b00-bdba-21c8142f2852</hba1c_eag_calc_grade_id>
+<rule_id>7639eae1-efd5-503e-97ca-bde2a6b4a9fe</rule_id>
+<instrument>hba1c-eag</instrument>
+<points>1</points>
+<band>normal-glycaemia</band>
+<category>General</category>
+<description>Example text.</description>
+</hba1c_eag_calc_grade_rule>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE homa_ir_calc SYSTEM "homa_ir_calc.dtd">
+<homa_ir_calc xmlns="https://formexamples.github.io/homa-ir-insulin-resistance-calculator/xml">
+<id>64767231-5f5c-5ca5-b864-3c95476c1ca7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>88950bc5-cbbf-5b5c-9093-7d36c82cea31</patient_id>
+<clinician_id>592e254d-1b80-5f2d-ad85-3784ff97cae3</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>endocrinology</care_setting>
+<fasting_glucose_mmol_l>0.0</fasting_glucose_mmol_l>
+<fasting_insulin_mu_l>0.0</fasting_insulin_mu_l>
+<fasting_confirmed>yes</fasting_confirmed>
+<clinical_notes>Example text.</clinical_notes>
+</homa_ir_calc>

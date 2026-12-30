@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8b6fe81d-4f6f-5a34-a7fc-7e647efe3d84"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "sports-medicine"
+  sex: "male"
+  heightCm: 178.0
+  neckCm: 38.0
+  waistCm: 84.0
+  hipCm: 96.0
+  clinicalNotes: "Fitness range."
+  patientId: "3dc2382f-df1e-5b3f-a94c-34efe5c862d9"
+  clinicianId: null

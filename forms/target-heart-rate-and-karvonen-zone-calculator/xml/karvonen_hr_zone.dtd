@@ -1,0 +1,17 @@
+<!ELEMENT karvonen_hr_zone (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_years,resting_heart_rate_bpm,target_intensity_pct,on_beta_blocker,clinical_notes)>
+<!ATTLIST karvonen_hr_zone xmlns CDATA #FIXED "https://formexamples.github.io/target-heart-rate-and-karvonen-zone-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_years (#PCDATA)>
+<!ELEMENT resting_heart_rate_bpm (#PCDATA)>
+<!ELEMENT target_intensity_pct (#PCDATA)>
+<!ELEMENT on_beta_blocker (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "a4dfa975-28cb-5b00-bdba-21c8142f2852",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/17f8b7a1-f0aa-50e9-a998-0d05f9e3cd5e"
+  },
+  "encounter": {
+    "reference": "Encounter/c9a7b962-2ed6-5c95-831d-c1fbef8404c1"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Hba1C To Estimated Average Glucose Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: normal-glycaemia; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}
