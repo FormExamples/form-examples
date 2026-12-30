@@ -5,6 +5,57 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['microbiology-culture-test-result', 'model-for-end-stage-liver-disease-score']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const micro = slug === 'microbiology-culture-test-result';
+      const name = micro ? 'normal-urine-no-growth-complete' : 'minimum-score-floor';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      if (!micro) {
+        await page.selectOption('#identification-ageBand', '40-59');
+      }
+      await submit.click();
+      if (micro) {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.fill('#findingsNarrative', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('findings narrative');
+        await page.fill('#findingsNarrative', 'No growth.');
+        await page.selectOption('#specimenCondition', 'insufficient');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.selectOption('#specimenCondition', 'satisfactory');
+        await page.selectOption('#specimenType', 'blood-culture');
+        await page.selectOption('#cultureResult', 'positive');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+      } else {
+        await expect(report).toContainText('low band');
+        await page.fill('#renal-dialysisSessionsPastWeek', '');
+        await submit.click();
+        await expect(report).toContainText('Not computed');
+        await expect(report).toContainText('dialysis sessions');
+        await page.fill('#renal-dialysisSessionsPastWeek', '3');
+        await submit.click();
+        await expect(report).toContainText('Dialysis rule applied');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['medical-information-form-for-air-travel', 'medical-operation-note']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

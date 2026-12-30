@@ -1105,5 +1105,60 @@
       "flag": "F-INCOMPLETE",
       "required": {"safety": ["clavienDindoGrade"]}
     }
+  ],
+  "microbiology-culture-test-result": [
+    {
+      "persona": "normal-urine-no-growth-complete",
+      "before": {
+        "resultClassification": "normal",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "normal",
+        "followUpUrgency": "routine",
+        "recommendation": "no-action"
+      },
+      "after": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "followUpUrgency": "",
+        "recommendation": ""
+      },
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {
+        "$": ["specimenType", "specimenCondition", "cultureResult", "findingsNarrative", "impression"]
+      }
+    }
+  ],
+  "model-for-end-stage-liver-disease-score": [
+    {
+      "persona": "minimum-score-floor",
+      "before": {"meldScore": 6, "mortalityBand": "low"},
+      "after": {"meldScore": null, "mortalityBand": ""},
+      "flag": "F-INCOMPLETE-ASSESSMENT-001",
+      "required": {
+        "context": ["meldVariant"],
+        "bilirubin": ["bilirubin", "bilirubinUnit"],
+        "inr": ["inr"],
+        "renal": ["creatinine", "creatinineUnit", "dialysisSessionsPastWeek", "cvvhd24h"]
+      }
+    },
+    {
+      "persona": "meld-na-sodium-correction",
+      "before": {"meldScore": 22, "mortalityBand": "high"},
+      "after": {"meldScore": null, "mortalityBand": ""},
+      "flag": "F-INCOMPLETE-ASSESSMENT-001",
+      "required": {"sodium": ["sodium"]}
+    },
+    {
+      "persona": "meld-3-with-albumin",
+      "before": {"meldScore": 24, "mortalityBand": "high"},
+      "after": {"meldScore": null, "mortalityBand": ""},
+      "flag": "F-INCOMPLETE-ASSESSMENT-001",
+      "required": {
+        "identification": ["sex"],
+        "sodium": ["sodium"],
+        "albumin": ["albumin"]
+      }
+    }
   ]
 }

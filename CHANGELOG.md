@@ -18,6 +18,13 @@ for them.
 
 ### Fixed
 
+- Require `specimenType` and `findingsNarrative` before reporting `normal` and
+  withhold `abnormalitySeverity` on `inconclusive` reports in
+  `microbiology-culture-test-result`; require units, positive lab values,
+  dialysis status, and MELD 3.0 `sex` while retaining independent safety flags
+  in `model-for-end-stage-liver-disease-score`; add 17 single-cleared-answer
+  omission checks, Playwright edited-report tests, and cover both engines to
+  100.0% on both stacks.
 - Add 44 single-cleared-answer omission checks, Playwright edited-report tests,
   and `examples/engine-checks.cjs` for `medical-information-form-for-air-travel`
   and `medical-operation-note`, covering both engines to 100.0% on both stacks.

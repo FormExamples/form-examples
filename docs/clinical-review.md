@@ -140,6 +140,15 @@ record the decision in that form's spec.
 - Review [HLA disease association requests](../forms/medical-human-leukocyte-and-disease-association-request/spec/index.md)
   requirement for a recorded EDTA `sampleVolumeMl` (`R-ID-VOL-02`, caution) and
   `completenessPercent === 100` before recommending `accept`.
+- Review [microbiology culture results](../forms/microbiology-culture-test-result/spec/index.md)
+  requirement for `specimenType` and `findingsNarrative` before reporting
+  `normal`, and withholding `abnormalitySeverity` (`indeterminate`) on
+  `inconclusive` reports.
+- Review [MELD score](../forms/model-for-end-stage-liver-disease-score/spec/index.md)
+  requirement for `bilirubinUnit`, `creatinineUnit`, positive laboratory values,
+  dialysis status (`dialysisSessionsPastWeek` and `cvvhd24h` when neither
+  confirms dialysis), and `sex` (`female` or `male`) for MELD 3.0 before
+  computing a score, while retaining independent safety flags.
 - Review [lumbar puncture requests](../forms/lumbar-puncture-test-request/spec/index.md)
   requirement for all Axis C mandatory booking fields (`completenessPercent === 100`)
   before recommending `accept`, contraindicating suspected raised ICP whenever

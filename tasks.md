@@ -35,15 +35,17 @@ Resume B10 and B14 together. Completed in this session:
 `lumbar-puncture-test-request` (`15c4a3095f`), `lumbar-puncture-test-result`
 (`d559250945`), `medical-error-report` (`5593e7142a`),
 `medical-human-leukocyte-and-disease-association-request` (`f8f9bf49ae`),
-`medical-information-form-for-air-travel` (`1a0215147e`), and
-`medical-operation-note` (`d5b20f5433`), all
-at >=99% HTML and Svelte line coverage, with 343 new single-cleared-answer
-checks (696 total across 50 forms), Playwright edited-report browser tests, and
-updated `etc/engine-coverage-baseline.tsv` (94 forms at >=99% on both stacks).
+`medical-information-form-for-air-travel` (`1a0215147e`),
+`medical-operation-note` (`d5b20f5433`), `microbiology-culture-test-result`
+(`f81665c8a8`), and `model-for-end-stage-liver-disease-score` (`f433e2c478`),
+all at >=99% HTML and Svelte line coverage, with 360 new single-cleared-answer
+checks (713 total across 52 forms), Playwright edited-report browser tests, and
+updated `etc/engine-coverage-baseline.tsv` (95 forms at >=99% on both stacks).
 
-Of the 20 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with `microbiology-culture-test-result`
-and `model-for-end-stage-liver-disease-score`.
+Of the 18 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, continue alphabetically with `neurodiversity-adjustment-review`,
+`newborn-and-infant-physical-examination` (coverage lift), and
+`obstetrics-assessment`.
 
 - [ ] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec

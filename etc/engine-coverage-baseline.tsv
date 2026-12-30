@@ -209,9 +209,9 @@ mental-health-act-assessment	74.0	78.0
 mental-health-assessment	74.6	78.8
 mental-state-examination	71.2	75.9
 microbiology-culture-test-request	74.8	86.4
-microbiology-culture-test-result	75.3	78.1
+microbiology-culture-test-result	100.0	100.0
 mobility-assessment	98.2	96.1
-model-for-end-stage-liver-disease-score	99.6	99.6
+model-for-end-stage-liver-disease-score	100.0	100.0
 modified-early-warning-score	98.7	96.7
 mri-scan-test-request	69.9	78.2
 mri-scan-test-result	72.5	72.7

@@ -13,7 +13,7 @@ file only records changes scoped to the **Microbiology Culture Test Result** for
 ## [Unreleased]
 
 ### Added
-- `examples/engine-checks.cjs` covering insufficient/contaminated specimens, positive specialised tests, isolated resistance markers, and mixed growth for 100% scoring-engine line coverage on both stacks.
+- `examples/engine-checks.cjs` covering insufficient/contaminated specimens, positive specialized tests, isolated resistance markers, and mixed growth for 100% scoring-engine line coverage on both stacks.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
