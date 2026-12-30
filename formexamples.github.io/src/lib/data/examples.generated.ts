@@ -5,6 +5,29 @@ export type ExampleEntry = { slug: string; title: string; description: string; p
 
 export const examples: ExampleEntry[] = [
   {
+    "slug": "abcd2-score-for-tia-stroke-risk",
+    "title": "ABCD2 Score for TIA Stroke Risk",
+    "description": "Published ABCD2 clinical prediction score (Johnston et al., Lancet 2007) estimating 2-day, 7-day, and 90-day stroke risk after TIA, accompanied by the NICE NG128 safety caveat that all suspected TIAs warrant urgent specialist review.",
+    "personas": [
+      {
+        "name": "low-risk-0",
+        "description": "Under 60, normotensive, brief sensory episode, no diabetes — ABCD2 0."
+      },
+      {
+        "name": "moderate-risk-4",
+        "description": "Age >=60, BP >=140/90, speech disturbance for 25 min — ABCD2 4."
+      },
+      {
+        "name": "high-risk-7",
+        "description": "Age >=60, BP >=140/90, unilateral weakness lasting 90 min, diabetic — ABCD2 7."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Unanswered ABCD2 items — withheld low-risk classification."
+      }
+    ]
+  },
+  {
     "slug": "abdominal-aortic-aneurysm-screening",
     "title": "Abdominal Aortic Aneurysm (AAA) Screening",
     "description": "A documentation and result-classification form for the UK NHS Abdominal Aortic Aneurysm (AAA) Screening Programme. It records a single abdominal ultrasound of the aorta: eligibility, consent, and the maximum antero-posterior aortic diameter measured in centimetres. From that diameter a validated engine classifies the aorta into one of four categories — normal, small aneurysm, medium aneurysm, or large aneurysm — and sets the corresponding surveillance or referral action. It checks completeness and raises clinical flags (large aneurysm requiring vascular referral, rapid growth, a non-visualized aorta requiring re-scan, or a symptomatic patient requiring emergency assessment).",
@@ -43,6 +66,37 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "adult-safeguarding-referral",
+    "title": "Adult Safeguarding Referral (Care Act 2014 s.42)",
+    "description": "Adult safeguarding referral form aligned with England's Care Act 2014 section 42 and Making Safeguarding Personal principles — the adult counterpart to Child Safeguarding Referral.",
+    "personas": [
+      {
+        "name": "no-safeguarding-action",
+        "description": "No care needs and no abuse/neglect identified — no safeguarding action."
+      },
+      {
+        "name": "early-help-support",
+        "description": "Has care needs but able to protect self and no abuse — early help / care support."
+      },
+      {
+        "name": "s42-with-consent",
+        "description": "All three Care Act s.42 criteria met with adult's consent — formal s.42 referral."
+      },
+      {
+        "name": "s42-no-consent-discussion",
+        "description": "All three s.42 criteria met, adult declined consent, no override factor — consent discussion flag."
+      },
+      {
+        "name": "immediate-emergency-crime-override",
+        "description": "Immediate physical danger with suspected assault and coercion, adult declined consent — 999 emergency + crime + public-interest override."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Unanswered s.42 and immediate-danger fields — withheld band and incomplete flag."
+      }
+    ]
+  },
+  {
     "slug": "advance-decision-to-refuse-treatment",
     "title": "Advance Decision to Refuse Treatment",
     "description": "Legal document allowing patients to record treatment refusal decisions in advance, assessed for legal validity per Mental Capacity Act 2005.",
@@ -77,6 +131,33 @@ export const examples: ExampleEntry[] = [
       {
         "name": "verified-fully-acknowledged",
         "description": "Signed, witnessed, AND acknowledged by the GP with a review date — the engine's top tier — expect verified."
+      }
+    ]
+  },
+  {
+    "slug": "adverse-drug-reaction-report",
+    "title": "Adverse Drug Reaction (ADR) Report & Naranjo Scale",
+    "description": "Structured adverse drug reaction reporting form pairing ICH E2A seriousness classification with the published Naranjo Adverse Drug Reaction Probability Scale (Naranjo et al., Clin Pharmacol Ther 1981).",
+    "personas": [
+      {
+        "name": "doubtful-minus-4",
+        "description": "Alternative cause present, placebo positive, did not follow drug — Naranjo -4 (doubtful)."
+      },
+      {
+        "name": "possible-3",
+        "description": "Followed drug with prior reports — Naranjo 3 (possible)."
+      },
+      {
+        "name": "probable-7",
+        "description": "Followed drug, improved on stopping, no alternative cause, objective evidence — Naranjo 7 (probable)."
+      },
+      {
+        "name": "definite-13",
+        "description": "All positive causality criteria including positive rechallenge — Naranjo 13 (definite)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 10 Naranjo questions blank — withheld causality band."
       }
     ]
   },
@@ -341,6 +422,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "alvarado-score-for-appendicitis",
+    "title": "Alvarado Score for Acute Appendicitis (MANTRELS)",
+    "description": "Bedside implementation of the published Alvarado (MANTRELS) Score (Alvarado, Ann Emerg Med 1986) combining symptoms, abdominal examination signs, and WBC/neutrophil indices.",
+    "personas": [
+      {
+        "name": "low-probability-0",
+        "description": "All eight MANTRELS criteria absent — Alvarado 0, low probability."
+      },
+      {
+        "name": "equivocal-5",
+        "description": "Migration, anorexia, nausea, and RLQ tenderness with normal WBC — Alvarado 5, equivocal."
+      },
+      {
+        "name": "high-probability-10",
+        "description": "Classic acute appendicitis with rebound, fever, leukocytosis, and left shift — Alvarado 10."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All MANTRELS criteria blank — withheld low-probability classification."
+      }
+    ]
+  },
+  {
     "slug": "ambulatory-blood-pressure-test-request",
     "title": "Ambulatory Blood Pressure Test Request",
     "description": "A UK NHS–aligned ambulatory blood pressure monitoring (ABPM) request (referral) that a clinician completes to request 24-hour ambulatory blood pressure monitoring (or home blood pressure monitoring) for a patient. It records the most recent clinic blood pressure, the clinical indication and specific question, current antihypertensive medication, symptoms and accuracy-affecting factors, and the requested urgency — then computes a four-axis grading (appropriateness, suitability, request completeness, and triage priority) plus a set of safety-critical flags. The output is a vetting report that supports the monitoring service's triage and booking decision.",
@@ -589,6 +693,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "apfel-score-for-postoperative-nausea-and-vomiting",
+    "title": "Apfel Score for Postoperative Nausea and Vomiting (PONV)",
+    "description": "Bedside implementation of the published Simplified Apfel PONV Score (Apfel et al., Anesthesiology 1999; SAMBA 4th Consensus Guidelines 2020) — companion to Pre-Anaesthesia Assessment and PACU Record.",
+    "personas": [
+      {
+        "name": "low-risk-0",
+        "description": "Zero Apfel risk factors — 10% PONV risk."
+      },
+      {
+        "name": "moderate-risk-2",
+        "description": "Female non-smoker without prior PONV or opioids — Apfel 2 (39% risk)."
+      },
+      {
+        "name": "high-risk-4",
+        "description": "All four Apfel risk factors present — Apfel 4 (79% risk), multimodal TIVA + antiemetics."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All four factors blank — withheld low-risk classification."
+      }
+    ]
+  },
+  {
     "slug": "apgar-score",
     "title": "Apgar Score",
     "description": "A rapid, structured assessment of a newborn's condition in the first minutes after birth. It records five clinical signs — Appearance (skin colour), Pulse (heart rate), Grimace (reflex irritability), Activity (muscle tone), and Respiration — each scored 0, 1, or 2, summed to a total of 0–10 at each timepoint. The assessment is repeated at 1 minute and 5 minutes after birth, and again at 10 minutes (and, where indicated, at subsequent 5-minute intervals) whenever the 5-minute score is below 7. The score summarizes the newborn's transition to extrauterine life and the response to any resuscitation given; it is a description of condition and trend, not a prediction of long-term outcome.",
@@ -635,6 +762,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "mature-all-drivers-met-no-flags",
         "description": "The same payments-gateway architecture, further matured: 5 non-draft ADRs (was 3), and 3 risk items each carrying a mitigation, one of them technical debt (was 1 risk with mitigation), plus a documented coding convention — every section remains complete, all four mature drivers are now met (nonDraftAdrs >= 5, fullyPopulatedQualityScenarios >= 3, risksWithMitigation >= 3, no medium-priority flag), and the added convention/technical-debt entries also clear the two low-priority flags the previous revision carried: expect computedMaturity mature, finalMaturity mature (no override), and zero fired flags."
+      }
+    ]
+  },
+  {
+    "slug": "asthma-annual-review",
+    "title": "Asthma Annual Review",
+    "description": "A UK NHS primary-care Asthma Annual Review aligned with BTS/NICE/SIGN NG245 (2024) and QOF asthma indicators — completing the primary-care chronic disease annual review suite.",
+    "personas": [
+      {
+        "name": "well-controlled",
+        "description": "Zero RCP symptoms, no exacerbations, good inhaler technique and current PAAP."
+      },
+      {
+        "name": "partially-controlled-gaps",
+        "description": "Daytime symptoms, 1 OCS course, and missing PAAP — partially controlled."
+      },
+      {
+        "name": "high-risk-severe",
+        "description": "All 3 RCP symptoms, SABA overuse, >=2 OCS courses, and ED admission — high-risk uncontrolled."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Unanswered control and risk questions — withheld band."
       }
     ]
   },
@@ -770,6 +920,33 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Incomplete - six points already reached",
         "description": "Partly answered: items 1, 7, 8 and 10 blank, slightly disagree to the other six (1 point each). No total, but 6 points already reach the threshold."
+      }
+    ]
+  },
+  {
+    "slug": "barthel-index-for-activities-of-daily-living",
+    "title": "Barthel Index for Activities of Daily Living",
+    "description": "Public-domain implementation of the original 10-item Barthel Index (Mahoney & Barthel, Md State Med J 1965) scored 0–100 in 5-point increments across feeding, bathing, grooming, dressing, bowels, bladder, toilet use, transfers, mobility, and stairs.",
+    "personas": [
+      {
+        "name": "independent-100",
+        "description": "Fully independent across all 10 ADL domains — Barthel 100."
+      },
+      {
+        "name": "moderate-65",
+        "description": "Needs partial help with dressing, transfers, mobility, stairs — Barthel 65."
+      },
+      {
+        "name": "severe-50",
+        "description": "Needs substantial help across all 10 ADL domains (5 pts each) — Barthel 50."
+      },
+      {
+        "name": "total-dependency-0",
+        "description": "Totally dependent with incontinence — Barthel 0."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 10 ADL items blank — withheld score and band."
       }
     ]
   },
@@ -910,6 +1087,60 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "bisap-score-for-pancreatitis-mortality",
+    "title": "BISAP Score for Acute Pancreatitis Mortality",
+    "description": "Bedside implementation of the published BISAP Score (Wu et al., Gut 2008) stratifying early in-hospital mortality risk and severe acute pancreatitis within the first 24 hours of admission.",
+    "personas": [
+      {
+        "name": "low-risk-0",
+        "description": "Zero BISAP criteria — low predicted mortality."
+      },
+      {
+        "name": "moderate-risk-2",
+        "description": "SIRS and age > 60 — BISAP 2, moderate risk."
+      },
+      {
+        "name": "high-risk-5",
+        "description": "All five BISAP criteria present including impaired mental status and pleural effusion — BISAP 5, ICU escalation."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All BISAP criteria blank — withheld low-risk classification."
+      }
+    ]
+  },
+  {
+    "slug": "bishop-score-for-cervical-ripening",
+    "title": "Bishop Score for Cervical Ripening",
+    "description": "Bedside implementation of the published Bishop Score (Bishop, Obstet Gynecol 1964; NICE NG207) guiding cervical ripening versus direct amniotomy/oxytocin induction of labour — companion to the Partogram.",
+    "personas": [
+      {
+        "name": "unfavourable-0",
+        "description": "Closed, firm, posterior, high station — Bishop 0."
+      },
+      {
+        "name": "unfavourable-5",
+        "description": "All five items rated 1 — Bishop 5, ripening indicated."
+      },
+      {
+        "name": "intermediate-6",
+        "description": "Bishop 6 — intermediate readiness."
+      },
+      {
+        "name": "favourable-10",
+        "description": "All five items rated 2 — Bishop 10, favourable."
+      },
+      {
+        "name": "favourable-13",
+        "description": "Maximal Bishop 13 — highly favourable cervix."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All five Bishop items blank — withheld band."
+      }
+    ]
+  },
+  {
     "slug": "blood-cross-match-test-request",
     "title": "Blood Cross-Match Test Request",
     "description": "A UK NHS–aligned blood cross-match / transfusion compatibility request (referral) that a clinician completes to request group-and-save, antibody screen, crossmatch, or emergency blood for a patient. It records the requested test type and blood component, the clinical indication, the patient's ABO/Rh blood group, antibody and transfusion history, pre-transfusion sample collection and two-sample (group-check) status, and the requested urgency — then computes a four-axis grading (appropriateness, identity / sample safety, request completeness, and triage priority) plus a set of safety-critical flags. The output is a vetting report that supports the transfusion laboratory's acceptance, query, and prioritization decision.",
@@ -1041,6 +1272,33 @@ export const examples: ExampleEntry[] = [
       {
         "name": "both-bands-deviate",
         "description": "When both bands deviate, display the renal band and retain the structured finding."
+      }
+    ]
+  },
+  {
+    "slug": "blood-transfusion-administration-record",
+    "title": "Blood Transfusion Administration Record",
+    "description": "Bedside haemovigilance and blood component administration checklist aligned with British Society for Haematology (BSH) and Serious Hazards of Transfusion (SHOT) guidelines — the clinical administration partner to Blood Cross-Match Test Request and Result.",
+    "personas": [
+      {
+        "name": "safe-completed",
+        "description": "All bedside checks verified, 15-min obs recorded, no reaction."
+      },
+      {
+        "name": "mild-febrile-reaction",
+        "description": "Mild febrile reaction with 4-hour window breach — pause and review."
+      },
+      {
+        "name": "do-not-transfuse-check-failed",
+        "description": "ABO compatibility and baseline obs failed — DO NOT TRANSFUSE."
+      },
+      {
+        "name": "stop-severe-reaction",
+        "description": "Severe acute transfusion reaction (hypotension/rigors) — STOP immediately."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Bedside checks blank — withheld safe-completed clearance."
       }
     ]
   },
@@ -1242,6 +1500,60 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-one-blank-positive",
         "description": "Two yes, one no, one blank: already a positive screen, shown as \"at least 2\" because one item is blank."
+      }
+    ]
+  },
+  {
+    "slug": "canadian-c-spine-rule",
+    "title": "Canadian C-Spine Rule",
+    "description": "Bedside implementation of the published Canadian C-Spine Rule (Stiell et al., JAMA 2001; NEJM 2003) endorsed by NICE NG41 for adult blunt trauma patients who are alert (GCS 15) and haemodynamically stable.",
+    "personas": [
+      {
+        "name": "clear-no-imaging",
+        "description": "Low-speed rear-end MVC, no high-risk factors, ambulatory, able to rotate 45 deg — clear without imaging."
+      },
+      {
+        "name": "imaging-high-risk-neuro",
+        "description": "70-year-old after fall down stairs with hand paraesthesias — immediate imaging + neurological flag."
+      },
+      {
+        "name": "imaging-no-low-risk",
+        "description": "No high-risk factors, but zero low-risk factors present — imaging indicated without ROM test."
+      },
+      {
+        "name": "imaging-failed-rotation",
+        "description": "Low-risk factor present, but unable to rotate 45 degrees — imaging indicated."
+      },
+      {
+        "name": "incomplete-missing-rotation",
+        "description": "Low-risk factor present, rotation not yet tested — withheld clearance."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All criteria blank — withheld clearance and incomplete flag."
+      }
+    ]
+  },
+  {
+    "slug": "canadian-ct-head-rule",
+    "title": "Canadian CT Head Rule",
+    "description": "Bedside implementation of the published Canadian CT Head Rule (Stiell et al., Lancet 2001) for adults (age >=16) with minor head injury (GCS 13–15) with witnessed LOC, amnesia, or disorientation.",
+    "personas": [
+      {
+        "name": "no-ct-indicated",
+        "description": "All high-risk and medium-risk criteria absent — no CT indicated."
+      },
+      {
+        "name": "medium-risk-amnesia-mechanism",
+        "description": "Retrograde amnesia 45 min after fall down 6 stairs — medium-risk CT indicated."
+      },
+      {
+        "name": "high-risk-all-red-flags",
+        "description": "Elderly patient with GCS 14 at 2h, basal skull fracture, open skull fracture, and vomiting — urgent CT."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All criteria blank — withheld no-CT decision."
       }
     ]
   },
@@ -1911,6 +2223,37 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "ciwa-ar-alcohol-withdrawal-scale",
+    "title": "CIWA-Ar Alcohol Withdrawal Scale",
+    "description": "Public-domain implementation of the Revised Clinical Institute Withdrawal Assessment for Alcohol (CIWA-Ar; Sullivan et al., Br J Addict 1989; NICE CG100) for monitoring acute alcohol withdrawal severity.",
+    "personas": [
+      {
+        "name": "mild-0",
+        "description": "No withdrawal symptoms — CIWA-Ar 0."
+      },
+      {
+        "name": "moderate-15",
+        "description": "Moderate tremor, anxiety, agitation, and disorientation >2d — CIWA-Ar 15."
+      },
+      {
+        "name": "moderate-all-2s-and-1",
+        "description": "Mild symptoms across all 9 domains plus uncertain date — CIWA-Ar 19."
+      },
+      {
+        "name": "severe-all-4s-and-2",
+        "description": "Moderate symptoms across all 9 domains plus date disorientation <=2d — CIWA-Ar 38."
+      },
+      {
+        "name": "severe-max-67",
+        "description": "Severe delirium tremens with hallucinations and complete disorientation — CIWA-Ar 67."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 10 items blank — withheld absent/mild band."
+      }
+    ]
+  },
+  {
     "slug": "clinical-biology-waiting-list-card",
     "title": "Clinical Biology Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a clinical biology waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -1983,6 +2326,37 @@ export const examples: ExampleEntry[] = [
       {
         "name": "long-wait-breach",
         "description": "P3 clinical neurophysiology referral whose RTT clock started 56 weeks ago with no appointment booked — 52-week long-wait breach, harm review and booking flags expected."
+      }
+    ]
+  },
+  {
+    "slug": "clinical-opiate-withdrawal-scale",
+    "title": "Clinical Opiate Withdrawal Scale (COWS)",
+    "description": "Public-domain implementation of the Clinical Opiate Withdrawal Scale (COWS; Wesson & Ling, J Psychoactive Drugs 2003) quantifying resting pulse, sweating, restlessness, pupil size, aches, rhinorrhoea, GI upset, tremor, yawning, anxiety, and piloerection.",
+    "personas": [
+      {
+        "name": "none-0",
+        "description": "Zero opioid withdrawal signs — COWS 0."
+      },
+      {
+        "name": "mild-10",
+        "description": "Mild autonomic/somatic symptoms — COWS 10."
+      },
+      {
+        "name": "moderate-21",
+        "description": "Moderate opioid withdrawal — COWS 21, buprenorphine induction window."
+      },
+      {
+        "name": "moderately-severe-28",
+        "description": "Moderately severe withdrawal with sweating/GI/piloerection — COWS 28."
+      },
+      {
+        "name": "severe-48",
+        "description": "Maximal severe opioid withdrawal — COWS 48."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 11 COWS items blank — withheld band."
       }
     ]
   },
@@ -2327,6 +2701,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "critical-care-pain-observation-tool",
+    "title": "Critical-Care Pain Observation Tool (CPOT)",
+    "description": "Bedside implementation of the published Critical-Care Pain Observation Tool (CPOT; Gélinas et al., Am J Crit Care 2006; SCCM PADIS Guidelines) identifying clinically significant pain (CPOT >= 3) in critically ill patients unable to self-report.",
+    "personas": [
+      {
+        "name": "comfortable-0",
+        "description": "Relaxed and tolerating ventilator — CPOT 0."
+      },
+      {
+        "name": "significant-pain-4",
+        "description": "Tense face, protective movement, tense muscles, coughing — CPOT 4."
+      },
+      {
+        "name": "severe-pain-8",
+        "description": "Grimacing, thrashing, rigid, fighting ventilator — CPOT 8."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All four CPOT domains unanswered — withheld band."
+      }
+    ]
+  },
+  {
     "slug": "ct-scan-test-request",
     "title": "CT Scan Test Request",
     "description": "A UK NHS–aligned CT (computed tomography) scan request (referral) that a clinician completes to request a CT examination for a patient. It records the requested body region, the clinical indication and specific question, relevant history, the contrast and radiation-safety factors (renal function, allergy, metformin, pregnancy), the IR(ME)R radiation justification, and the requested urgency — then computes a four-axis grading (appropriateness, radiation / contrast safety, request completeness, and triage priority) plus a set of safety-critical flags. The output is a vetting report that supports the imaging department's triage and protocolling decision.",
@@ -2623,6 +3020,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-result-withheld",
         "description": "A preliminary report saved part-way: lowest T-score or WHO classification and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
+      }
+    ]
+  },
+  {
+    "slug": "diabetes-annual-review",
+    "title": "Diabetes Annual Review",
+    "description": "A UK NHS primary-care Diabetes Annual Review aligned with NICE NG28, NG17, NG19, and the National Diabetes Audit 8 care processes.",
+    "personas": [
+      {
+        "name": "on-target",
+        "description": "HbA1c on target, normotensive, low foot risk, all screenings current."
+      },
+      {
+        "name": "needs-intensification",
+        "description": "HbA1c 59-75, BP uncontrolled, and moderate foot risk — needs intensification (score 4)."
+      },
+      {
+        "name": "high-risk-ulcer-hypo",
+        "description": "HbA1c >75, severe hypoglycaemia, active foot ulcer, albuminuria — urgent MDT review."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Unanswered fields — withheld on-target classification."
       }
     ]
   },
@@ -3241,6 +3661,45 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "endoscopy-test-result",
+    "title": "Endoscopy Test Result",
+    "description": "A UK NHS-aligned gastrointestinal endoscopy procedure result (report) covering OGD, colonoscopy, flexible sigmoidoscopy, ERCP, EUS, and capsule endoscopy — completing the pair with Endoscopy Test Request.",
+    "personas": [
+      {
+        "name": "normal-ogd",
+        "description": "Complete OGD to D2 with good views and no abnormality — normal, no-action."
+      },
+      {
+        "name": "minor-gastritis",
+        "description": "Mild antral gastritis on OGD — abnormal, minor severity, routine follow-up."
+      },
+      {
+        "name": "moderate-barretts-ulcer",
+        "description": "Barrett oesophagus with distal ulcer on OGD — abnormal, moderate severity, surveillance flag."
+      },
+      {
+        "name": "major-varices-stricture",
+        "description": "Grade 2 oesophageal varices and peptic stricture — abnormal, major severity, urgent specialist referral."
+      },
+      {
+        "name": "critical-mass-uncommunicated",
+        "description": "Suspected obstructing oesophageal carcinoma not yet communicated — critical-alert with uncommunicated flag."
+      },
+      {
+        "name": "critical-perforation-communicated",
+        "description": "Colonoscopy complicated by suspected perforation, already communicated to surgical registrar — critical-alert."
+      },
+      {
+        "name": "inconclusive-poor-prep",
+        "description": "Colonoscopy with poor bowel preparation and no definite pathology — inconclusive, repeat recommended."
+      },
+      {
+        "name": "incomplete-draft",
+        "description": "Preliminary report missing narrative and impression — withheld classification and incomplete flag."
+      }
+    ]
+  },
+  {
     "slug": "epilepsy-review",
     "title": "Epilepsy Annual Review",
     "description": "A UK primary-care structured annual review for adults with epilepsy, aligned with NICE NG217 (Epilepsies in children, young people and adults, 2022). It is a documentation-completeness and control-classification instrument rather than a numeric score: the clinician records what has happened since the last review — seizure type and frequency, seizure-free status, anti-seizure medication (ASM) and adherence and side effects, triggers, injuries and status epilepticus events, safety (driving, bathing, occupation), Sudden Unexpected Death in Epilepsy (SUDEP) risk discussion, valproate and pregnancy-prevention arrangements for women of childbearing potential, mental health, and the agreed care plan — and the engine classifies seizure control, grades review completeness, and raises safety flags.",
@@ -3603,6 +4062,68 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "fib-4-index-for-liver-fibrosis",
+    "title": "FIB-4 Index for Liver Fibrosis",
+    "description": "Point-of-care calculator implementing the published FIB-4 Index (Sterling et al., Hepatology 2006; EASL/BSG/AASLD MASLD pathways) — companion to Child-Pugh and MELD scores.",
+    "personas": [
+      {
+        "name": "low-risk-adult",
+        "description": "45y, AST 24, ALT 25, Plt 250 -> FIB-4 = 0.86 (low risk)."
+      },
+      {
+        "name": "low-risk-elderly-adjusted",
+        "description": "70y, AST 28, ALT 25, Plt 210 -> FIB-4 = 1.87 (< 2.00 age-adjusted cutoff, low risk)."
+      },
+      {
+        "name": "low-risk-young-caveat",
+        "description": "28y, AST 22, ALT 25, Plt 260 -> FIB-4 = 0.47 with young-adult interpretation caveat."
+      },
+      {
+        "name": "indeterminate",
+        "description": "55y, AST 45, ALT 36, Plt 210 -> FIB-4 = 1.96 (indeterminate; ELF / FibroScan)."
+      },
+      {
+        "name": "high-risk-cirrhosis",
+        "description": "62y, AST 85, ALT 49, Plt 110 -> FIB-4 = 6.84 (high risk; hepatology referral)."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Missing lab values — withheld FIB-4 score and band."
+      }
+    ]
+  },
+  {
+    "slug": "findrisc-type-2-diabetes-risk-score",
+    "title": "FINDRISC Type 2 Diabetes Risk Score",
+    "description": "Published Finnish Diabetes Risk Score (FINDRISC; Lindström & Tuomilehto, Diabetes Care 2003) endorsed by IDF and NICE PH38 for non-invasive type 2 diabetes risk stratification.",
+    "personas": [
+      {
+        "name": "low-risk-0",
+        "description": "Young active adult with healthy BMI/waist and no history — FINDRISC 0."
+      },
+      {
+        "name": "slightly-elevated-9",
+        "description": "Age 45–54 (+2), BMI 25–30 (+1), moderate waist (+3), 2nd-degree FHx (+3) — FINDRISC 9."
+      },
+      {
+        "name": "moderate-12",
+        "description": "Age 55–64 (+3), BMI 25–30 (+1), moderate waist (+3), inactive (+2), BP meds (+2), low veg (+1) — FINDRISC 12."
+      },
+      {
+        "name": "high-16",
+        "description": "Age >64 (+4), BMI >30 (+3), high waist (+4), prior high glucose (+5) — FINDRISC 16."
+      },
+      {
+        "name": "very-high-26",
+        "description": "All highest FINDRISC risk factors — FINDRISC 26."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 8 FINDRISC items unanswered — withheld band."
+      }
+    ]
+  },
+  {
     "slug": "first-aid-training-checklist",
     "title": "First Aid Training Checklist",
     "description": "First Aid at Work (FAW) competency assessment aligned with UK HSE guidance and the St John Ambulance syllabus, covering scene assessment, primary survey, life-threatening emergencies, and injury management with a pass / fail / needs-development outcome.",
@@ -3641,6 +4162,33 @@ export const examples: ExampleEntry[] = [
       {
         "name": "expert-airway-and-vision-not-assessed",
         "description": "Same responder with airway management and the vision test not assessed: \"fit for duty\", \"low risk\" and the clinical level are withheld."
+      }
+    ]
+  },
+  {
+    "slug": "flacc-paediatric-pain-scale",
+    "title": "FLACC Paediatric Pain Scale",
+    "description": "Bedside implementation of the published FLACC Scale (Merkel et al., Pediatr Nurs 1997) scoring five behavioural domains (0–2 each, total 0–10) to guide paediatric analgesia.",
+    "personas": [
+      {
+        "name": "comfortable-0",
+        "description": "Child sleeping peacefully — FLACC 0."
+      },
+      {
+        "name": "mild-2",
+        "description": "Occasional grimace and whimpering — FLACC 2."
+      },
+      {
+        "name": "moderate-5",
+        "description": "All five items rated 1 — FLACC 5, moderate pain."
+      },
+      {
+        "name": "severe-10",
+        "description": "All five items rated 2 — FLACC 10, severe pain."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All five items unanswered — withheld comfortable rating."
       }
     ]
   },
@@ -3745,6 +4293,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-alertness-only",
         "description": "Partly answered: alertness normal, nothing else. No points, so no band is given."
+      }
+    ]
+  },
+  {
+    "slug": "four-ts-score-for-heparin-induced-thrombocytopenia",
+    "title": "4Ts Score for Heparin-Induced Thrombocytopenia (HIT)",
+    "description": "Bedside implementation of the published 4Ts Score (Lo et al., J Thromb Haemost 2006; ASH 2018 HIT Guidelines) guiding immediate heparin cessation, alternative anticoagulation, and anti-PF4 immunoassay ordering.",
+    "personas": [
+      {
+        "name": "low-probability-0",
+        "description": "Early platelet drop with definite sepsis — 4Ts 0, HIT unlikely."
+      },
+      {
+        "name": "intermediate-probability-4",
+        "description": "40% drop around day 7, suspected clot, possible other cause — 4Ts 4."
+      },
+      {
+        "name": "high-probability-8",
+        "description": ">50% platelet drop day 7, new DVT, no other cause — 4Ts 8, stop heparin immediately."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 4Ts criteria unanswered — withheld low-probability result."
       }
     ]
   },
@@ -4361,6 +4932,33 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "heart-score-for-major-cardiac-events",
+    "title": "HEART Score for Major Cardiac Events",
+    "description": "Bedside implementation of the published HEART Score (Six et al., 2008; Backus et al., 2013) scoring History, ECG, Age, Risk factors, and Troponin (each 0–2 points, total 0–10) for adults presenting with undifferentiated chest pain.",
+    "personas": [
+      {
+        "name": "low-risk-0",
+        "description": "Young patient with atypical pain, normal ECG and normal troponin — HEART 0, low risk."
+      },
+      {
+        "name": "moderate-risk-5",
+        "description": "55-year-old with moderately suspicious pain, nonspecific ECG, 2 risk factors, mild troponin rise — HEART 5."
+      },
+      {
+        "name": "high-risk-10",
+        "description": "72-year-old with typical angina, ST depression, known CAD, and troponin >3x ULN — HEART 10, high risk."
+      },
+      {
+        "name": "incomplete-missing-troponin",
+        "description": "Troponin pending on otherwise low-risk history — low-risk band withheld until troponin returns."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All five HEART domains unanswered — withheld band and incomplete flag."
+      }
+    ]
+  },
+  {
     "slug": "hematology-assessment",
     "title": "Hematology Assessment",
     "description": "Haematological evaluation covering complete blood count, coagulation studies, peripheral blood film, iron studies, haemoglobinopathy screening, bone-marrow review, transfusion history, and current treatment, graded by the worst laboratory result.",
@@ -4954,6 +5552,33 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "kidney-failure-risk-equation",
+    "title": "Kidney Failure Risk Equation (KFRE 4-Variable)",
+    "description": "Point-of-care calculator implementing the published Tangri 4-variable Kidney Failure Risk Equation (Tangri et al., JAMA 2011; recalibrated non-North American baseline survival per Tangri et al., JAMA 2016 and NICE NG203).",
+    "personas": [
+      {
+        "name": "low-risk-ckd3a",
+        "description": "72F, eGFR 52, uACR 2.0 — low 5-year risk (<1%)."
+      },
+      {
+        "name": "low-risk-egfr-over-60-caveat",
+        "description": "55M, eGFR 68, uACR 5.0 — outside validated eGFR <60 caveat flag."
+      },
+      {
+        "name": "moderate-risk-ckd3b",
+        "description": "65M, eGFR 40, uACR 12.0 — moderate 5-year risk (3–4.9%)."
+      },
+      {
+        "name": "high-risk-krt-planning",
+        "description": "58M, eGFR 18, uACR 120.0 — high 5-year and >=20% 2-year risk triggering nephrology and KRT planning."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Unanswered KFRE inputs — withheld calculation and band."
+      }
+    ]
+  },
+  {
     "slug": "kinesiology-assessment",
     "title": "Kinesiology Assessment",
     "description": "Functional movement screening using the FMS (Functional Movement Screen) with 7 standardized movement tests.",
@@ -5027,6 +5652,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "long-wait-breach",
         "description": "P3 laboratory medicine referral whose RTT clock started 56 weeks ago with no appointment booked — 52-week long-wait breach, harm review and booking flags expected."
+      }
+    ]
+  },
+  {
+    "slug": "lawton-iadl-scale",
+    "title": "Lawton-Brody Instrumental Activities of Daily Living (IADL) Scale",
+    "description": "Published Lawton-Brody Instrumental Activities of Daily Living Scale (Lawton & Brody, Gerontologist 1969) assessing complex everyday skills needed for independent community living — companion to the Barthel Index.",
+    "personas": [
+      {
+        "name": "independent-8",
+        "description": "Independent in all 8 IADL domains — Lawton 8/8."
+      },
+      {
+        "name": "moderate-5",
+        "description": "Independent in 5 domains, needs help with transport, medications, and finances — Lawton 5/8."
+      },
+      {
+        "name": "dependent-0",
+        "description": "Dependent across all 8 domains — Lawton 0/8."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 8 domains blank — withheld band."
       }
     ]
   },
@@ -5134,6 +5782,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-result-withheld",
         "description": "A preliminary report saved part-way: CSF protein and glucose and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
+      }
+    ]
+  },
+  {
+    "slug": "m-chat-rf-autism-screening",
+    "title": "M-CHAT-R/F Toddler Autism Screening",
+    "description": "Implementation of the published M-CHAT-R/F two-stage toddler developmental screening questionnaire (Robins et al., Pediatrics 2014) for children aged 16 to 30 months — paediatric counterpart to the adult AQ-10 autism assessment.",
+    "personas": [
+      {
+        "name": "low-risk-0",
+        "description": "Typical developmental responses across all 20 items — M-CHAT-R 0."
+      },
+      {
+        "name": "medium-risk-4",
+        "description": "4 at-risk items (including reverse-scored item 2) — M-CHAT-R 4, Follow-Up interview required."
+      },
+      {
+        "name": "high-risk-20",
+        "description": "All 20 items at-risk (including reverse-scored 2, 5, 12) — M-CHAT-R 20, immediate referral."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 20 items unanswered — withheld low-risk classification."
       }
     ]
   },
@@ -5859,6 +6530,37 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "mental-capacity-assessment",
+    "title": "Mental Capacity Assessment (MCA 2005)",
+    "description": "Structured Mental Capacity Act 2005 (England and Wales) decision-specific assessment recording practicable support steps, the four-part functional test (understand, retain, use/weigh, communicate), diagnostic impairment, causative nexus, and best-interests safeguards.",
+    "personas": [
+      {
+        "name": "has-capacity-full",
+        "description": "Demonstrates all four functional abilities with practicable support — has capacity."
+      },
+      {
+        "name": "has-capacity-no-nexus",
+        "description": "Has dementia (impairment present) but passes all four functional tests — presumption of capacity upheld."
+      },
+      {
+        "name": "lacks-capacity-with-lpa-imca",
+        "description": "Unable to retain or weigh discharge risks due to acute delirium (causative nexus met), with LPA and IMCA flags."
+      },
+      {
+        "name": "defer-support-not-taken",
+        "description": "Interpreter not yet arranged — practicable steps not taken, determination deferred."
+      },
+      {
+        "name": "incomplete-missing-nexus",
+        "description": "Functional inability and impairment present, but causative nexus left blank — incomplete."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Unanswered decision and functional fields — withheld capacity determination."
+      }
+    ]
+  },
+  {
     "slug": "mental-health-act-assessment",
     "title": "Mental Health Act Assessment",
     "description": "A formal assessment under the UK Mental Health Act 1983 (as amended by the Mental Health Act 2007) to determine whether a person with a mental disorder should be detained in hospital for assessment or treatment, admitted informally, or supported in the community. It records the coordinated assessment by an Approved Mental Health Professional (AMHP) together with the required medical recommendations from two registered medical practitioners (at least one of whom is Section 12 approved), documents the statutory criteria that must be satisfied, captures the nearest relative / consultee position, and records the recommended section and the outcome.",
@@ -6068,6 +6770,37 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-meld-na-missing-sodium",
         "description": "MELD-Na selected but sodium has not been entered: the variant's required input is missing, so no partial score is computed — meldScore stays null rather than silently falling back to the base MELD."
+      }
+    ]
+  },
+  {
+    "slug": "modified-early-obstetric-warning-score",
+    "title": "Modified Early Obstetric Warning Score (MEOWS)",
+    "description": "A UK NHS-aligned Modified Early Obstetric Warning Score (MEOWS) chart for pregnant and postnatal women (up to 42 days postpartum). Completes the Early Warning Score trilogy alongside NEWS2 and PEWS.",
+    "personas": [
+      {
+        "name": "routine-green",
+        "description": "All maternal vital signs and obstetric checks in normal green zone."
+      },
+      {
+        "name": "single-yellow-tachycardia",
+        "description": "Single YELLOW trigger (HR 108 bpm) — repeat observations in 30 minutes."
+      },
+      {
+        "name": "two-yellow-preeclampsia",
+        "description": "BP 154/94 with ++ proteinuria — multiple YELLOW triggers escalating to urgent obstetric review."
+      },
+      {
+        "name": "single-red-severe-htn",
+        "description": "Severe hypertension (168/108 mmHg) — RED trigger + severe hypertension flag."
+      },
+      {
+        "name": "emergency-sepsis-collapse",
+        "description": "Maternal sepsis with pyrexia 38.9 C, RR 32, SpO2 92%, HR 132, BP 84/52, responsive only to pain — emergency 2222."
+      },
+      {
+        "name": "incomplete-missing-obs",
+        "description": "Missing vital signs — withheld routine band and incomplete-assessment flag."
       }
     ]
   },
@@ -7401,6 +8134,49 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "pecarn-paediatric-head-injury-rule",
+    "title": "PECARN Paediatric Head Injury Rule",
+    "description": "Bedside implementation of the published PECARN Paediatric Head Injury / Trauma Algorithm (Kuppermann et al., Lancet 2009) with distinct validated decision trees for children under 2 years and children 2 years and older.",
+    "personas": [
+      {
+        "name": "under-2-very-low-risk",
+        "description": "Child <2y with zero high- or intermediate-risk predictors — CT not recommended."
+      },
+      {
+        "name": "under-2-intermediate",
+        "description": "Child <2y with parietal haematoma and severe mechanism — observe vs CT."
+      },
+      {
+        "name": "under-2-high-risk",
+        "description": "Child <2y with somnolence and palpable skull fracture — CT recommended."
+      },
+      {
+        "name": "two-plus-very-low-risk",
+        "description": "Child >=2y with zero predictors — CT not recommended."
+      },
+      {
+        "name": "two-plus-intermediate",
+        "description": "Child >=2y with vomiting and severe headache — observe vs CT."
+      },
+      {
+        "name": "two-plus-high-risk",
+        "description": "Child >=2y with GCS 14 and basilar skull fracture signs — CT recommended."
+      },
+      {
+        "name": "incomplete-missing-u2",
+        "description": "Child <2y missing palpable skull fracture and intermediate checks — withheld."
+      },
+      {
+        "name": "incomplete-missing-g2",
+        "description": "Child >=2y missing basilar skull fracture and intermediate checks — withheld."
+      },
+      {
+        "name": "incomplete-no-age-group",
+        "description": "Age group blank — withheld very-low-risk classification."
+      }
+    ]
+  },
+  {
     "slug": "pediatric-assessment",
     "title": "Pediatric Assessment",
     "description": "Child development screening covering birth history, growth, developmental milestones, immunization status, and family environment.",
@@ -7812,6 +8588,45 @@ export const examples: ExampleEntry[] = [
       {
         "name": "redirect-anomaly-screening-anomaly-scan-30-weeks-outside-window-incomplete",
         "description": "A missed booking anomaly scan now presenting at 30 weeks: the anomaly scan type is itself the recommended (ideal) examination for the anomaly-screening indication — there is no appropriateness mismatch — but at 30+0 weeks the gestation is far outside the anomaly scan's 18+0-20+6 window (and outside even the one-week borderline grace), so this engine's gestational-age-window axis independently forces `redirect`, recommending a growth scan instead; several administrative fields are not yet captured — expect usually-appropriate + outside-window fit (recommending growth) + routine + redirect, completeness below 100."
+      }
+    ]
+  },
+  {
+    "slug": "pregnancy-ultrasound-test-result",
+    "title": "Pregnancy Ultrasound Test Result",
+    "description": "A UK NHS-aligned obstetric ultrasound report aligned with ISUOG, RCOG, and NHS FASP guidance — completing the pair with Pregnancy Ultrasound Test Request.",
+    "personas": [
+      {
+        "name": "normal-anomaly",
+        "description": "Routine 20-week FASP anomaly scan with adequate views and normal anatomy."
+      },
+      {
+        "name": "minor-breech-term",
+        "description": "36-week growth scan showing uncomplicated breech presentation — minor abnormality, routine review for ECV."
+      },
+      {
+        "name": "moderate-short-cervix",
+        "description": "Cervical length 19 mm at 21 weeks with oligohydramnios — moderate severity, preterm-birth referral."
+      },
+      {
+        "name": "major-fgr-praevia",
+        "description": "32-week growth scan showing EFW < 5th centile and anterior placenta praevia — major severity, urgent obstetric review."
+      },
+      {
+        "name": "critical-reversed-doppler-uncommunicated",
+        "description": "30-week Doppler showing reversed end-diastolic umbilical flow, not yet communicated — critical-alert."
+      },
+      {
+        "name": "critical-ectopic-communicated",
+        "description": "7-week early-pregnancy scan showing adnexal ectopic pregnancy, communicated immediately to EPAU registrar."
+      },
+      {
+        "name": "inconclusive-non-diagnostic",
+        "description": "Non-diagnostic views at 19 weeks requiring rescan — inconclusive."
+      },
+      {
+        "name": "incomplete-draft",
+        "description": "Preliminary report missing narrative and impression — withheld classification."
       }
     ]
   },
@@ -8522,6 +9337,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "sbar-clinical-handover",
+    "title": "SBAR Clinical Handover & Escalation",
+    "description": "Structured clinical communication and shift-handover tool based on the NHS England / IHI SBAR framework, checking all four handover domains, escalation urgency, closed-loop read-back, and pending critical investigations.",
+    "personas": [
+      {
+        "name": "routine-complete",
+        "description": "All 4 SBAR sections complete with closed-loop read-back and no pending results."
+      },
+      {
+        "name": "urgent-missing-readback-pending",
+        "description": "Urgent 30-min escalation with pending critical results and unconfirmed read-back."
+      },
+      {
+        "name": "immediate-escalation",
+        "description": "Acute deterioration requiring immediate bedside review."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Blank SBAR sections and urgency — withheld routine-complete status."
+      }
+    ]
+  },
+  {
     "slug": "seasonal-affective-disorder-assessment",
     "title": "Seasonal Affective Disorder Assessment",
     "description": "Seasonal mood disorder evaluation using SPAQ Global Seasonality Score (GSS) and PHQ-9 depression severity screening with combined severity classification.",
@@ -8576,6 +9414,33 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "sepsis-six-care-bundle",
+    "title": "Sepsis Six 1-Hour Care Bundle",
+    "description": "Bedside clinical safety checklist for the UK Sepsis Trust / NICE NG51 Sepsis Six 1-hour care bundle — the action-bundle companion to NEWS2, qSOFA, and SOFA.",
+    "personas": [
+      {
+        "name": "bundle-complete-6",
+        "description": "All 6 elements completed within 1 hour."
+      },
+      {
+        "name": "bundle-complete-na",
+        "description": "Normotensive on room air (O2 and fluids N/A, other 4 completed) — 6/6 complete."
+      },
+      {
+        "name": "incomplete-urgent-4",
+        "description": "Antibiotics and urine output still pending — 4/6 urgent with overdue antibiotics flag."
+      },
+      {
+        "name": "breach-critical-1",
+        "description": "Only blood cultures taken — 1/6 critical breach with antibiotics, lactate, and resuscitation flags."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 6 bundle items blank — withheld completion status."
+      }
+    ]
+  },
+  {
     "slug": "sequential-organ-failure-assessment",
     "title": "Sequential Organ Failure Assessment (SOFA)",
     "description": "A UK NHS–aligned, clinician-driven Sequential Organ Failure Assessment (SOFA) score that records objective physiological and laboratory findings for six organ systems and computes an organ-dysfunction score for each system (0–4), a total SOFA score (0–24), the change from a prior assessment (delta-SOFA), a mortality-risk band, and a set of safety-critical flags. The output is a signed clinician report suitable for the intensive-care record and for sepsis screening under the Sepsis-3 definition.",
@@ -8599,6 +9464,25 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-blood-tests-awaited",
         "description": "Partly answered: ventilated P/F 180 (3) and platelets 90 (2), four systems blank. Total at least 5, so the rise of at least 5 already meets Sepsis-3; the low mortality band of a total of 5 is withheld as Incomplete."
+      }
+    ]
+  },
+  {
+    "slug": "simplified-pesi-score-for-pulmonary-embolism",
+    "title": "Simplified PESI (sPESI) Score for Pulmonary Embolism",
+    "description": "Bedside implementation of the published Simplified Pulmonary Embolism Severity Index (sPESI; Jiménez et al., Arch Intern Med 2010), recommended by NICE NG158 and ESC PE guidelines as the downstream companion to Wells PE and PERC.",
+    "personas": [
+      {
+        "name": "low-risk-0",
+        "description": "Zero sPESI criteria met — low 30-day mortality risk, outpatient candidate."
+      },
+      {
+        "name": "high-risk-all-6",
+        "description": "All six sPESI criteria met including hypotension and hypoxaemia — high risk with shock & hypoxia flags."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "Unanswered sPESI items — withheld low-risk classification."
       }
     ]
   },
@@ -9417,6 +10301,56 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "united-kingdom-driver-and-vehicle-licensing-agency-d4-form",
+    "title": "UK DVLA D4 Form — Group 2 (Lorry/Bus) Medical Examination",
+    "description": "Structured UK Driver and Vehicle Licensing Agency (DVLA) Form D4 Medical Examination Report for Group 2 (bus and lorry) vocational licence applications and renewals.",
+    "personas": [
+      {
+        "name": "meets-group2",
+        "description": "All six D4 sections clear — meets Group 2 vocational driving standards."
+      },
+      {
+        "name": "msk-assessment-needed",
+        "description": "All major medical sections clear, minor MSK limitation requiring DVLA assessment."
+      },
+      {
+        "name": "unfit-multiple-flags",
+        "description": "Fails vision, neurology, cardiac, untreated OSA, and psychiatric checks — refer to DVLA / must not drive."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All six D4 sections blank — withheld Group 2 fitness clearance."
+      }
+    ]
+  },
+  {
+    "slug": "united-kingdom-driver-and-vehicle-licensing-agency-diab1-form",
+    "title": "UK DVLA DIAB1 Form — Diabetes Medical Fitness to Drive",
+    "description": "Structured UK Driver and Vehicle Licensing Agency (DVLA) DIAB1 diabetes medical questionnaire aligned with Assessing fitness to drive: a guide for medical professionals — extending the existing DVLA B1/M1/V1 suite.",
+    "personas": [
+      {
+        "name": "meets-standards-group1",
+        "description": "Group 1 diet-controlled T2DM with zero hypos and full awareness."
+      },
+      {
+        "name": "notify-group1-one-hypo",
+        "description": "Group 1 driver on sulphonylurea with 1 severe hypo in 12 months — notify DVLA / medical review (score 3)."
+      },
+      {
+        "name": "notify-group2-one-hypo",
+        "description": "Group 2 driver on sulphonylurea with 1 severe hypo in 12 months — Group 2 bar flag."
+      },
+      {
+        "name": "must-not-drive-impaired-awareness",
+        "description": "Insulin-treated driver with >=2 severe hypos, impaired awareness, non-compliant testing, and retinopathy."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All DIAB1 items blank — withheld fitness clearance."
+      }
+    ]
+  },
+  {
     "slug": "united-kingdom-driver-and-vehicle-licensing-agency-m1-form",
     "title": "United Kingdom Driver and Vehicle Licensing Agency M1 Form",
     "description": "Confidential medical information — mental health conditions for driving fitness assessment.",
@@ -9625,6 +10559,29 @@ export const examples: ExampleEntry[] = [
     ]
   },
   {
+    "slug": "united-kingdom-personal-independence-payment-assessment",
+    "title": "United Kingdom Personal Independence Payment (PIP2) Assessment",
+    "description": "Structured implementation of the UK Personal Independence Payment (PIP2 — How your disability affects you) functional descriptor framework under the Social Security (Personal Independence Payment) Regulations 2013.",
+    "personas": [
+      {
+        "name": "below-threshold-0",
+        "description": "Independent across all 12 activities — 0 points."
+      },
+      {
+        "name": "standard-both-16",
+        "description": "8 pts Daily Living + 8 pts Mobility — Standard rate on both components."
+      },
+      {
+        "name": "enhanced-both-28",
+        "description": "16 pts Daily Living + 12 pts Mobility — Enhanced rate on both with Motability/Blue Badge passport flag."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 12 PIP activities blank — withheld below-threshold classification."
+      }
+    ]
+  },
+  {
     "slug": "united-kingdom-statement-of-fitness-for-work",
     "title": "United Kingdom Statement of Fitness for Work",
     "description": "A digital implementation of the UK Statement of Fitness for Work — commonly known as the fit note or Med 3 — issued by a healthcare professional (doctor, nurse, occupational therapist, pharmacist, or physiotherapist) to record the impact of a patient's health condition on their fitness for work.",
@@ -9758,6 +10715,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "v62-no-identity-overpaid",
         "description": "V62 acquired without a V5C with a slip enclosed but a fee paid and no identity evidence: needs documents; low overpayment flag. Not insured, so the low insurance flag also fires."
+      }
+    ]
+  },
+  {
+    "slug": "united-states-ada-workplace-accommodation-request",
+    "title": "United States ADA Workplace Accommodation Request",
+    "description": "Structured US ADA Title I (42 U.S.C. § 12112 / 29 CFR Part 1630) workplace reasonable accommodation request and interactive-process tracker — the US counterpart to the UK Neurodiversity Adjustment Request.",
+    "personas": [
+      {
+        "name": "ready-to-implement",
+        "description": "Interactive dialogue complete, confidential file separated, no undue hardship."
+      },
+      {
+        "name": "dialogue-pending",
+        "description": "Request received but interactive dialogue not yet held."
+      },
+      {
+        "name": "undue-hardship-confidentiality",
+        "description": "Undue hardship asserted and medical records not separated — legal + confidentiality flags."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All fields blank — withheld ready-to-implement status."
       }
     ]
   },
@@ -9915,6 +10895,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Ready: Washington springing power with named determiner",
         "description": "Washington UPOAA state: notary arranged, no witnesses required, springing allowed with a physician determiner, successor agent named, no hot powers. Expect ready-to-execute with only the low default-deny advisory."
+      }
+    ]
+  },
+  {
+    "slug": "united-states-fmla-medical-certification-wh-380-e",
+    "title": "United States FMLA Medical Certification (Form WH-380-E)",
+    "description": "Structured US Family and Medical Leave Act (FMLA) Certification of Health Care Provider for Employee's Serious Health Condition (DOL Form WH-380-E) — the US counterpart to the UK Statement of Fitness for Work (Med 3).",
+    "personas": [
+      {
+        "name": "certified-inpatient",
+        "description": "Signed certification for inpatient surgery + continuous leave — certified."
+      },
+      {
+        "name": "not-qualifying",
+        "description": "Minor cold not meeting any serious-health-condition category — does not meet threshold."
+      },
+      {
+        "name": "unsigned-gina-warning",
+        "description": "Chronic condition certified but unsigned and GINA warning triggered."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All WH-380-E items blank — withheld certification status."
       }
     ]
   },
@@ -10111,6 +11114,29 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Incomplete, Ohio, ceremony dated before the license issued",
         "description": "The ceremony date (2026-08-01) is before the license issue date (2026-08-05), a date typo or a ceremony held without a license. Expect incomplete with the ceremony-before-issuance flag."
+      }
+    ]
+  },
+  {
+    "slug": "united-states-polst-portable-medical-orders",
+    "title": "United States POLST — Portable Medical Orders",
+    "description": "Structured United States Portable Orders for Life-Sustaining Treatment (National POLST) form — the US counterpart to the UK ReSPECT emergency care and treatment plan.",
+    "personas": [
+      {
+        "name": "valid-dnr-comfort",
+        "description": "Valid signed DNR + Comfort-Focused + no artificial nutrition."
+      },
+      {
+        "name": "valid-full-code",
+        "description": "Valid signed Attempt CPR + Full Treatment + trial nutrition."
+      },
+      {
+        "name": "invalid-conflict-unsigned",
+        "description": "Attempt CPR paired with Comfort-Focused AND missing clinician signature — invalid."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All POLST orders and signatures blank — withheld validity."
       }
     ]
   },
@@ -10714,6 +11740,41 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-likely-provisional",
         "description": "Clinical signs of DVT (3) and a previous PE (1.5), nothing else answered: already 4.5, so PE likely stands as provisional."
+      }
+    ]
+  },
+  {
+    "slug": "who-5-well-being-index",
+    "title": "WHO-5 Well-Being Index",
+    "description": "Public-domain implementation of the WHO-5 Well-Being Index (WHO Regional Office for Europe, 1998; Topp et al., Psychother Psychosom 2015) measuring positive subjective wellbeing over the past 2 weeks.",
+    "personas": [
+      {
+        "name": "good-100",
+        "description": "All items 5 — WHO-5 100%."
+      },
+      {
+        "name": "good-80",
+        "description": "All items 4 — WHO-5 80%."
+      },
+      {
+        "name": "good-60",
+        "description": "All items 3 — WHO-5 60%."
+      },
+      {
+        "name": "reduced-40",
+        "description": "All items 2 — WHO-5 40% (reduced wellbeing)."
+      },
+      {
+        "name": "likely-depression-20",
+        "description": "All items 1 — WHO-5 20% (positive depression screen)."
+      },
+      {
+        "name": "likely-depression-0",
+        "description": "All items 0 — WHO-5 0%."
+      },
+      {
+        "name": "incomplete-blank",
+        "description": "All 5 items blank — withheld score and band."
       }
     ]
   },

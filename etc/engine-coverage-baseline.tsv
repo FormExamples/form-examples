@@ -1,10 +1,13 @@
 # Line coverage of the scoring engines by the example cases, in percent.
 # Written by bin/test-engine-coverage --update-baseline. A figure may only rise.
 # Columns: slug, HTML engine, Svelte engine.
+abcd2-score-for-tia-stroke-risk	100.0	100.0
 abdominal-aortic-aneurysm-screening	99.4	99.4
 accident-and-emergency-medicine-waiting-list-card	100.0	100.0
+adult-safeguarding-referral	100.0	100.0
 advance-decision-to-refuse-treatment	99.6	99.6
 advance-statement-about-care	100.0	100.0
+adverse-drug-reaction-report	100.0	100.0
 agile-checklist	100.0	99.8
 agile-consulting-scorecard-for-hiring-help	100.0	99.8
 agile-principles-assessment	100.0	100.0
@@ -13,6 +16,7 @@ allergist-waiting-list-card	100.0	100.0
 allergy-assessment	100.0	100.0
 allergy-skin-test-request	100.0	100.0
 allergy-skin-test-result	99.7	99.7
+alvarado-score-for-appendicitis	100.0	100.0
 ambulatory-blood-pressure-test-request	100.0	100.0
 ambulatory-blood-pressure-test-result	99.7	99.7
 anaesthetic-record	100.0	99.5
@@ -21,23 +25,29 @@ anesthesiology-assessment	100.0	100.0
 angiography-test-request	100.0	100.0
 angiography-test-result	99.7	99.7
 anion-gap-calculator	99.5	99.5
+apfel-score-for-postoperative-nausea-and-vomiting	100.0	100.0
 apgar-score	100.0	100.0
 arc42	100.0	100.0
 architecture-decision-record	-	-
+asthma-annual-review	100.0	100.0
 asthma-assessment	100.0	100.0
 attention-deficit-assessment	99.5	99.5
 audio-vestibular-assessment	100.0	100.0
 audiology-assessment	99.3	99.6
 autism-assessment	100.0	100.0
+barthel-index-for-activities-of-daily-living	100.0	100.0
 bhutani-bilirubin-nomogram	99.6	99.6
 biopsy-test-request	100.0	100.0
 biopsy-test-result	99.7	99.7
 birth-control-assessment	100.0	100.0
+bisap-score-for-pancreatitis-mortality	100.0	100.0
+bishop-score-for-cervical-ripening	100.0	100.0
 blood-cross-match-test-request	100.0	100.0
 blood-cross-match-test-result	99.7	99.7
 blood-donation-assessment	99.8	99.8
 blood-test-request	100.0	100.0
 blood-test-result	99.7	99.7
+blood-transfusion-administration-record	100.0	100.0
 body-mass-index-and-body-surface-area-calculator	99.4	99.5
 bone-marrow-donation-assessment	100.0	100.0
 bowel-cancer-screening-with-faecal-immunochemical-test	100.0	100.0
@@ -45,6 +55,8 @@ breast-screening	99.5	99.5
 bronchoscopy-test-request	100.0	100.0
 bronchoscopy-test-result	99.7	99.7
 cage-alcohol-questionnaire	99.2	99.2
+canadian-c-spine-rule	100.0	100.0
+canadian-ct-head-rule	100.0	100.0
 caprini-venous-thromboembolism-risk-assessment	99.5	99.6
 cardiac-stress-test-request	100.0	100.0
 cardiac-stress-test-result	99.7	99.7
@@ -64,10 +76,12 @@ child-pugh-score	99.6	99.7
 child-safeguarding-referral	99.5	99.5
 chronic-kidney-disease-review	99.6	99.6
 chronic-obstructive-pulmonary-disease-review	99.6	99.7
+ciwa-ar-alcohol-withdrawal-scale	100.0	100.0
 clinical-biology-waiting-list-card	100.0	100.0
 clinical-chemistry-waiting-list-card	100.0	100.0
 clinical-microbiology-waiting-list-card	100.0	100.0
 clinical-neurophysiology-waiting-list-card	100.0	100.0
+clinical-opiate-withdrawal-scale	100.0	100.0
 coagulation-test-request	100.0	100.0
 coagulation-test-result	99.7	99.7
 code-of-conduct-notice	100.0	100.0
@@ -80,6 +94,7 @@ consent-to-treatment	100.0	100.0
 contraception-assessment	100.0	100.0
 corrected-calcium-calculator	99.3	99.3
 craniofacial-surgery-waiting-list-card	100.0	100.0
+critical-care-pain-observation-tool	100.0	100.0
 ct-scan-test-request	100.0	100.0
 ct-scan-test-result	99.7	99.7
 curb-65-pneumonia-severity-score	99.0	99.1
@@ -92,6 +107,7 @@ dermatology-assessment	100.0	100.0
 dermatology-waiting-list-card	100.0	100.0
 dexa-bone-density-test-request	100.0	100.0
 dexa-bone-density-test-result	99.7	99.7
+diabetes-annual-review	100.0	100.0
 diabetes-assessment	99.6	99.6
 diabetes-eye-screening	99.5	99.5
 diabetes-podiatry-assessment	99.6	99.6
@@ -114,6 +130,7 @@ endocrinology-assessment	100.0	99.7
 endocrinology-waiting-list-card	100.0	100.0
 endometriosis-assessment	100.0	100.0
 endoscopy-test-request	100.0	100.0
+endoscopy-test-result	100.0	100.0
 epilepsy-review	99.6	99.6
 ergonomic-assessment	100.0	100.0
 estimated-glomerular-filtration-rate-calculator	99.5	99.6
@@ -124,12 +141,16 @@ eye-vision-test-result	100.0	100.0
 fall-risk-assessment	100.0	99.5
 family-and-general-medicine-waiting-list-card	100.0	100.0
 fertility-assessment	99.8	99.8
+fib-4-index-for-liver-fibrosis	100.0	100.0
+findrisc-type-2-diabetes-risk-score	100.0	100.0
 first-aid-training-checklist	99.5	99.5
 first-responder-assessment	100.0	100.0
+flacc-paediatric-pain-scale	100.0	100.0
 fluid-balance-chart	100.0	99.6
 fluoroscopy-test-request	100.0	100.0
 fluoroscopy-test-result	99.7	99.7
 four-a-test-for-delirium	99.4	99.4
+four-ts-score-for-heparin-induced-thrombocytopenia	100.0	100.0
 framingham-risk-score-for-hard-coronary-heart-disease	100.0	100.0
 gastroenterologic-surgery-waiting-list-card	100.0	100.0
 gastroenterology-assessment	99.6	99.4
@@ -154,6 +175,7 @@ hearing-test-request	100.0	100.0
 hearing-test-result	100.0	100.0
 heart-failure-review	100.0	100.0
 heart-health-check	99.6	100.0
+heart-score-for-major-cardiac-events	100.0	100.0
 hematology-assessment	100.0	100.0
 hematology-waiting-list-card	100.0	100.0
 hernia-diagnostic-evaluation	100.0	100.0
@@ -177,15 +199,18 @@ internal-medicine-waiting-list-card	100.0	100.0
 international-certificate-of-vaccination-or-prophylaxis	100.0	100.0
 international-patient-summary	99.6	99.6
 issue-tracker	100.0	100.0
+kidney-failure-risk-equation	100.0	100.0
 kinesiology-assessment	100.0	100.0
 knee-replacement-surgery-evaluation	100.0	100.0
 laboratory-medicine-waiting-list-card	100.0	100.0
+lawton-iadl-scale	100.0	100.0
 learning-disability-annual-health-check	100.0	100.0
 learning-disability-assessment	99.6	99.6
 legal-requirements-privacy-notice	-	-
 lifeguard-certification-checklist	99.6	99.6
 lumbar-puncture-test-request	100.0	100.0
 lumbar-puncture-test-result	100.0	100.0
+m-chat-rf-autism-screening	100.0	100.0
 mammography-test-request	100.0	100.0
 mammography-test-result	99.7	99.8
 mast-cell-activation-syndrome-assessment	100.0	100.0
@@ -205,6 +230,7 @@ medical-renal-transplant-recipient-request	100.0	100.0
 medical-waiting-list-card	100.0	100.0
 medication-reconciliation	99.4	99.5
 meeting	100.0	100.0
+mental-capacity-assessment	100.0	100.0
 mental-health-act-assessment	100.0	100.0
 mental-health-assessment	99.7	99.3
 mental-state-examination	100.0	100.0
@@ -212,6 +238,7 @@ microbiology-culture-test-request	100.0	100.0
 microbiology-culture-test-result	100.0	100.0
 mobility-assessment	100.0	100.0
 model-for-end-stage-liver-disease-score	100.0	100.0
+modified-early-obstetric-warning-score	100.0	100.0
 modified-early-warning-score	100.0	100.0
 mri-scan-test-request	100.0	100.0
 mri-scan-test-result	99.7	99.7
@@ -263,6 +290,7 @@ patient-intake	99.2	99.2
 patient-reported-outcome-measures	100.0	100.0
 patient-room-readiness	100.0	100.0
 patient-satisfaction-survey	99.7	99.7
+pecarn-paediatric-head-injury-rule	100.0	100.0
 pediatric-assessment	100.0	100.0
 perioperative-optimization	99.2	99.0
 pet-scan-test-request	100.0	100.0
@@ -280,6 +308,7 @@ pre-operative-assessment-by-clinician	100.0	100.0
 pre-operative-assessment-by-patient	99.8	99.8
 predicting-risk-of-cardiovascular-disease-events	100.0	100.0
 pregnancy-ultrasound-test-request	100.0	100.0
+pregnancy-ultrasound-test-result	100.0	100.0
 prenatal-assessment	100.0	100.0
 prescription-request	100.0	100.0
 preventive-medicine-waiting-list-card	100.0	100.0
@@ -306,10 +335,13 @@ return-to-work	100.0	100.0
 rheumatology-assessment	99.6	99.6
 rheumatology-waiting-list-card	100.0	100.0
 rockall-score-for-upper-gastrointestinal-bleeding	99.2	99.2
+sbar-clinical-handover	100.0	100.0
 screening-program-privacy-notice	-	-
 seasonal-affective-disorder-assessment	99.7	100.0
 semaglutide-assessment	100.0	100.0
+sepsis-six-care-bundle	100.0	100.0
 sequential-organ-failure-assessment	100.0	100.0
+simplified-pesi-score-for-pulmonary-embolism	100.0	100.0
 sleep-quality-assessment	100.0	100.0
 sleep-study-test-request	100.0	100.0
 sleep-study-test-result	99.7	99.7
@@ -336,6 +368,8 @@ united-kingdom-council-tax-discount-application	100.0	100.0
 united-kingdom-death-registration	100.0	100.0
 united-kingdom-divorce-application	100.0	100.0
 united-kingdom-driver-and-vehicle-licensing-agency-b1-form	99.3	99.5
+united-kingdom-driver-and-vehicle-licensing-agency-d4-form	100.0	100.0
+united-kingdom-driver-and-vehicle-licensing-agency-diab1-form	100.0	100.0
 united-kingdom-driver-and-vehicle-licensing-agency-m1-form	99.6	99.6
 united-kingdom-driver-and-vehicle-licensing-agency-v1-form	99.7	99.7
 united-kingdom-last-will-and-testament	100.0	100.0
@@ -344,16 +378,20 @@ united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions	100.0	100
 united-kingdom-marriage-certificate-application	100.0	100.0
 united-kingdom-maternity-certificate-mat-b1	99.0	99.6
 united-kingdom-nhs-england-medical-exemption-certificate	99.7	99.7
+united-kingdom-personal-independence-payment-assessment	100.0	100.0
 united-kingdom-statement-of-fitness-for-work	99.1	99.3
 united-kingdom-vehicle-bill-of-sale	99.4	99.6
 united-kingdom-vehicle-registration-application	100.0	100.0
+united-states-ada-workplace-accommodation-request	100.0	100.0
 united-states-birth-certificate-application	99.5	99.7
 united-states-divorce-petition	100.0	100.0
 united-states-durable-financial-power-of-attorney	99.6	99.6
+united-states-fmla-medical-certification-wh-380-e	100.0	100.0
 united-states-health-care-power-of-attorney	100.0	99.8
 united-states-hipaa-authorization-form	100.0	99.6
 united-states-last-will-and-testament	99.5	99.5
 united-states-marriage-license-application	99.0	99.1
+united-states-polst-portable-medical-orders	100.0	100.0
 united-states-property-tax-exemption-application	100.0	100.0
 united-states-social-security-card-application	100.0	100.0
 united-states-standard-certificate-of-death	100.0	100.0
@@ -371,6 +409,7 @@ ward-round-note	99.5	99.6
 waterlow-pressure-ulcer-risk-assessment	100.0	100.0
 wells-score-for-deep-vein-thrombosis	99.5	99.5
 wells-score-for-pulmonary-embolism	99.4	99.4
+who-5-well-being-index	100.0	100.0
 who-acute-referral-form	99.4	99.4
 who-counter-referral-form	99.4	99.4
 who-emergency-first-aid-form	99.4	99.4

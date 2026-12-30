@@ -16,6 +16,49 @@ for them.
 
 ## [Unreleased]
 
+### Added
+
+- Add **39 new forms** (bringing the fleet from 383 to **422** forms, with all
+  **419 of 419** scored forms at >=99.0% HTML and Svelte engine line coverage):
+  - **Test-result pair completion (2):** `endoscopy-test-result` and
+    `pregnancy-ultrasound-test-result` (including per-persona FHIR R5 bundles
+    and synchronized dashboard samples).
+  - **Chronic reviews & acute/emergency decision rules (13):**
+    `modified-early-obstetric-warning-score` (MEOWS),
+    `mental-capacity-assessment` (UK MCA 2005), `adult-safeguarding-referral`
+    (UK Care Act 2014 s.42), `asthma-annual-review`, `diabetes-annual-review`,
+    `heart-score-for-major-cardiac-events`, `abcd2-score-for-tia-stroke-risk`,
+    `canadian-c-spine-rule`, `canadian-ct-head-rule`,
+    `pecarn-paediatric-head-injury-rule`,
+    `simplified-pesi-score-for-pulmonary-embolism`,
+    `alvarado-score-for-appendicitis`, and
+    `bisap-score-for-pancreatitis-mortality`.
+  - **Inpatient withdrawal, pain, ADL, obstetric, anaesthesia & hepatology
+    scores (10):** `four-ts-score-for-heparin-induced-thrombocytopenia`,
+    `ciwa-ar-alcohol-withdrawal-scale`, `clinical-opiate-withdrawal-scale`,
+    `flacc-paediatric-pain-scale`, `critical-care-pain-observation-tool`,
+    `barthel-index-for-activities-of-daily-living`, `lawton-iadl-scale`,
+    `bishop-score-for-cervical-ripening`,
+    `apfel-score-for-postoperative-nausea-and-vomiting`, and
+    `fib-4-index-for-liver-fibrosis`.
+  - **Preventive screening, acute clinical safety & US/UK statutory forms
+    (14):** `kidney-failure-risk-equation` (KFRE),
+    `findrisc-type-2-diabetes-risk-score`, `m-chat-rf-autism-screening`,
+    `who-5-well-being-index`, `sepsis-six-care-bundle`,
+    `blood-transfusion-administration-record`, `adverse-drug-reaction-report`
+    (Naranjo), `sbar-clinical-handover`,
+    `united-states-fmla-medical-certification-wh-380-e`,
+    `united-states-polst-portable-medical-orders`,
+    `united-states-ada-workplace-accommodation-request`,
+    `united-kingdom-driver-and-vehicle-licensing-agency-diab1-form`,
+    `united-kingdom-driver-and-vehicle-licensing-agency-d4-form`, and
+    `united-kingdom-personal-independence-payment-assessment`.
+- Catalogue all 25 newly added published clinical instruments in
+  [`docs/instruments.md`](docs/instruments.md) (71 instruments total), update
+  [`forms/AGENTS.md`](forms/AGENTS.md), ratchet
+  `etc/engine-coverage-baseline.tsv`, and regenerate `formexamples.github.io`
+  form/example/search data for all 422 forms.
+
 ## [3.1.0] - 2026-12-30
 
 ### Added

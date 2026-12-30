@@ -4,6 +4,12 @@ export type Form = { slug: string; title: string; description: string; app: bool
 
 export const forms: Form[] = [
   {
+    "slug": "abcd2-score-for-tia-stroke-risk",
+    "title": "ABCD2 Score for TIA Stroke Risk",
+    "description": "Published ABCD2 clinical prediction score (Johnston et al., Lancet 2007) estimating 2-day, 7-day, and 90-day stroke risk after TIA, accompanied by the NICE NG128 safety caveat that all suspected TIAs warrant urgent…",
+    "app": true
+  },
+  {
     "slug": "abdominal-aortic-aneurysm-screening",
     "title": "Abdominal Aortic Aneurysm (AAA) Screening",
     "description": "A documentation and result-classification form for the UK NHS Abdominal Aortic Aneurysm (AAA) Screening Programme.",
@@ -16,6 +22,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "adult-safeguarding-referral",
+    "title": "Adult Safeguarding Referral (Care Act 2014 s.42)",
+    "description": "Adult safeguarding referral form aligned with England's Care Act 2014 section 42 and Making Safeguarding Personal principles — the adult counterpart to Child Safeguarding Referral.",
+    "app": true
+  },
+  {
     "slug": "advance-decision-to-refuse-treatment",
     "title": "Advance Decision to Refuse Treatment",
     "description": "Legal document allowing patients to record treatment refusal decisions in advance, assessed for legal validity per Mental Capacity Act 2005.",
@@ -25,6 +37,12 @@ export const forms: Form[] = [
     "slug": "advance-statement-about-care",
     "title": "Advance Statement About Care",
     "description": "Document for recording a patient's wishes and preferences about future care, including values, beliefs, care preferences, medical treatment wishes, communication preferences, people important to them, and practical…",
+    "app": true
+  },
+  {
+    "slug": "adverse-drug-reaction-report",
+    "title": "Adverse Drug Reaction (ADR) Report & Naranjo Scale",
+    "description": "Structured adverse drug reaction reporting form pairing ICH E2A seriousness classification with the published Naranjo Adverse Drug Reaction Probability Scale (Naranjo et al., Clin Pharmacol Ther 1981).",
     "app": true
   },
   {
@@ -76,6 +94,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "alvarado-score-for-appendicitis",
+    "title": "Alvarado Score for Acute Appendicitis (MANTRELS)",
+    "description": "Bedside implementation of the published Alvarado (MANTRELS) Score (Alvarado, Ann Emerg Med 1986) combining symptoms, abdominal examination signs, and WBC/neutrophil indices.",
+    "app": true
+  },
+  {
     "slug": "ambulatory-blood-pressure-test-request",
     "title": "Ambulatory Blood Pressure Test Request",
     "description": "A UK NHS–aligned ambulatory blood pressure monitoring (ABPM) request (referral) that a clinician completes to request 24-hour ambulatory blood pressure monitoring (or home blood pressure monitoring) for a patient.",
@@ -124,6 +148,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "apfel-score-for-postoperative-nausea-and-vomiting",
+    "title": "Apfel Score for Postoperative Nausea and Vomiting (PONV)",
+    "description": "Bedside implementation of the published Simplified Apfel PONV Score (Apfel et al., Anesthesiology 1999; SAMBA 4th Consensus Guidelines 2020) — companion to Pre-Anaesthesia Assessment and PACU Record.",
+    "app": true
+  },
+  {
     "slug": "apgar-score",
     "title": "Apgar Score",
     "description": "A rapid, structured assessment of a newborn's condition in the first minutes after birth.",
@@ -139,6 +169,12 @@ export const forms: Form[] = [
     "slug": "architecture-decision-record",
     "title": "Architecture Decision Record (Tyree & Akerman)",
     "description": "A structured form for capturing an Architecture Decision Record (ADR) using the Jeff Tyree & Art Akerman template (\"Architecture Decisions: Demystifying Architecture\", IEEE Software, 2005).",
+    "app": true
+  },
+  {
+    "slug": "asthma-annual-review",
+    "title": "Asthma Annual Review",
+    "description": "A UK NHS primary-care Asthma Annual Review aligned with BTS/NICE/SIGN NG245 (2024) and QOF asthma indicators — completing the primary-care chronic disease annual review suite.",
     "app": true
   },
   {
@@ -172,6 +208,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "barthel-index-for-activities-of-daily-living",
+    "title": "Barthel Index for Activities of Daily Living",
+    "description": "Public-domain implementation of the original 10-item Barthel Index (Mahoney & Barthel, Md State Med J 1965) scored 0–100 in 5-point increments across feeding, bathing, grooming, dressing, bowels, bladder, toilet use,…",
+    "app": true
+  },
+  {
     "slug": "bhutani-bilirubin-nomogram",
     "title": "Bhutani Bilirubin Nomogram",
     "description": "A predictive risk-stratification tool for neonatal hyperbilirubinaemia. It plots a newborn infant's total serum bilirubin (TSB) against the infant's age in hours on the hour-specific Bhutani nomogram to assign a…",
@@ -193,6 +235,18 @@ export const forms: Form[] = [
     "slug": "birth-control-assessment",
     "title": "Birth Control Assessment",
     "description": "Contraceptive suitability evaluation using UK Medical Eligibility Criteria (UK MEC) categories with comprehensive risk profiling for DVT, cardiovascular disease, BMI, smoking, and migraine with aura.",
+    "app": true
+  },
+  {
+    "slug": "bisap-score-for-pancreatitis-mortality",
+    "title": "BISAP Score for Acute Pancreatitis Mortality",
+    "description": "Bedside implementation of the published BISAP Score (Wu et al., Gut 2008) stratifying early in-hospital mortality risk and severe acute pancreatitis within the first 24 hours of admission.",
+    "app": true
+  },
+  {
+    "slug": "bishop-score-for-cervical-ripening",
+    "title": "Bishop Score for Cervical Ripening",
+    "description": "Bedside implementation of the published Bishop Score (Bishop, Obstet Gynecol 1964; NICE NG207) guiding cervical ripening versus direct amniotomy/oxytocin induction of labour — companion to the Partogram.",
     "app": true
   },
   {
@@ -223,6 +277,12 @@ export const forms: Form[] = [
     "slug": "blood-test-result",
     "title": "Blood Test Result",
     "description": "A UK NHS–aligned blood / pathology test result (report) that a reporting clinician completes after a blood specimen has been analysed.",
+    "app": true
+  },
+  {
+    "slug": "blood-transfusion-administration-record",
+    "title": "Blood Transfusion Administration Record",
+    "description": "Bedside haemovigilance and blood component administration checklist aligned with British Society for Haematology (BSH) and Serious Hazards of Transfusion (SHOT) guidelines — the clinical administration partner to Blood…",
     "app": true
   },
   {
@@ -265,6 +325,18 @@ export const forms: Form[] = [
     "slug": "cage-alcohol-questionnaire",
     "title": "CAGE Alcohol Questionnaire",
     "description": "A brief four-item screening questionnaire for alcohol misuse and dependence in adults.",
+    "app": true
+  },
+  {
+    "slug": "canadian-c-spine-rule",
+    "title": "Canadian C-Spine Rule",
+    "description": "Bedside implementation of the published Canadian C-Spine Rule (Stiell et al., JAMA 2001; NEJM 2003) endorsed by NICE NG41 for adult blunt trauma patients who are alert (GCS 15) and haemodynamically stable.",
+    "app": true
+  },
+  {
+    "slug": "canadian-ct-head-rule",
+    "title": "Canadian CT Head Rule",
+    "description": "Bedside implementation of the published Canadian CT Head Rule (Stiell et al., Lancet 2001) for adults (age >=16) with minor head injury (GCS 13–15) with witnessed LOC, amnesia, or disorientation.",
     "app": true
   },
   {
@@ -382,6 +454,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "ciwa-ar-alcohol-withdrawal-scale",
+    "title": "CIWA-Ar Alcohol Withdrawal Scale",
+    "description": "Public-domain implementation of the Revised Clinical Institute Withdrawal Assessment for Alcohol (CIWA-Ar; Sullivan et al., Br J Addict 1989; NICE CG100) for monitoring acute alcohol withdrawal severity.",
+    "app": true
+  },
+  {
     "slug": "clinical-biology-waiting-list-card",
     "title": "Clinical Biology Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a clinical biology waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming appointment(s).",
@@ -403,6 +481,12 @@ export const forms: Form[] = [
     "slug": "clinical-neurophysiology-waiting-list-card",
     "title": "Clinical Neurophysiology Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a clinical neurophysiology waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming…",
+    "app": true
+  },
+  {
+    "slug": "clinical-opiate-withdrawal-scale",
+    "title": "Clinical Opiate Withdrawal Scale (COWS)",
+    "description": "Public-domain implementation of the Clinical Opiate Withdrawal Scale (COWS; Wesson & Ling, J Psychoactive Drugs 2003) quantifying resting pulse, sweating, restlessness, pupil size, aches, rhinorrhoea, GI upset, tremor,…",
     "app": true
   },
   {
@@ -478,6 +562,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "critical-care-pain-observation-tool",
+    "title": "Critical-Care Pain Observation Tool (CPOT)",
+    "description": "Bedside implementation of the published Critical-Care Pain Observation Tool (CPOT; Gélinas et al., Am J Crit Care 2006; SCCM PADIS Guidelines) identifying clinically significant pain (CPOT >= 3) in critically ill…",
+    "app": true
+  },
+  {
     "slug": "ct-scan-test-request",
     "title": "CT Scan Test Request",
     "description": "A UK NHS–aligned CT (computed tomography) scan request (referral) that a clinician completes to request a CT examination for a patient.",
@@ -547,6 +637,12 @@ export const forms: Form[] = [
     "slug": "dexa-bone-density-test-result",
     "title": "DEXA Bone Density Test Result",
     "description": "A UK NHS–aligned DEXA / DXA (dual-energy X-ray absorptiometry) bone-density result (report) that a reporting clinician completes after a DEXA examination has been performed.",
+    "app": true
+  },
+  {
+    "slug": "diabetes-annual-review",
+    "title": "Diabetes Annual Review",
+    "description": "A UK NHS primary-care Diabetes Annual Review aligned with NICE NG28, NG17, NG19, and the National Diabetes Audit 8 care processes.",
     "app": true
   },
   {
@@ -682,6 +778,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "endoscopy-test-result",
+    "title": "Endoscopy Test Result",
+    "description": "A UK NHS-aligned gastrointestinal endoscopy procedure result (report) covering OGD, colonoscopy, flexible sigmoidoscopy, ERCP, EUS, and capsule endoscopy — completing the pair with Endoscopy Test Request.",
+    "app": true
+  },
+  {
     "slug": "epilepsy-review",
     "title": "Epilepsy Annual Review",
     "description": "A UK primary-care structured annual review for adults with epilepsy, aligned with NICE NG217 (Epilepsies in children, young people and adults, 2022).",
@@ -742,6 +844,18 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "fib-4-index-for-liver-fibrosis",
+    "title": "FIB-4 Index for Liver Fibrosis",
+    "description": "Point-of-care calculator implementing the published FIB-4 Index (Sterling et al., Hepatology 2006; EASL/BSG/AASLD MASLD pathways) — companion to Child-Pugh and MELD scores.",
+    "app": true
+  },
+  {
+    "slug": "findrisc-type-2-diabetes-risk-score",
+    "title": "FINDRISC Type 2 Diabetes Risk Score",
+    "description": "Published Finnish Diabetes Risk Score (FINDRISC; Lindström & Tuomilehto, Diabetes Care 2003) endorsed by IDF and NICE PH38 for non-invasive type 2 diabetes risk stratification.",
+    "app": true
+  },
+  {
     "slug": "first-aid-training-checklist",
     "title": "First Aid Training Checklist",
     "description": "First Aid at Work (FAW) competency assessment aligned with UK HSE guidance and the St John Ambulance syllabus, covering scene assessment, primary survey, life-threatening emergencies, and injury management with a pass /…",
@@ -751,6 +865,12 @@ export const forms: Form[] = [
     "slug": "first-responder-assessment",
     "title": "First Responder Assessment",
     "description": "First responder fitness and competency evaluation for paramedics, EMTs, and first aiders. Covers physical fitness, clinical skills, equipment competency, and psychological readiness.",
+    "app": true
+  },
+  {
+    "slug": "flacc-paediatric-pain-scale",
+    "title": "FLACC Paediatric Pain Scale",
+    "description": "Bedside implementation of the published FLACC Scale (Merkel et al., Pediatr Nurs 1997) scoring five behavioural domains (0–2 each, total 0–10) to guide paediatric analgesia.",
     "app": true
   },
   {
@@ -775,6 +895,12 @@ export const forms: Form[] = [
     "slug": "four-a-test-for-delirium",
     "title": "4AT — Rapid Delirium and Cognitive-Impairment Screen",
     "description": "The 4AT is a validated, rapid bedside screening instrument for delirium and possible cognitive impairment.",
+    "app": true
+  },
+  {
+    "slug": "four-ts-score-for-heparin-induced-thrombocytopenia",
+    "title": "4Ts Score for Heparin-Induced Thrombocytopenia (HIT)",
+    "description": "Bedside implementation of the published 4Ts Score (Lo et al., J Thromb Haemost 2006; ASH 2018 HIT Guidelines) guiding immediate heparin cessation, alternative anticoagulation, and anti-PF4 immunoassay ordering.",
     "app": true
   },
   {
@@ -922,6 +1048,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "heart-score-for-major-cardiac-events",
+    "title": "HEART Score for Major Cardiac Events",
+    "description": "Bedside implementation of the published HEART Score (Six et al., 2008; Backus et al., 2013) scoring History, ECG, Age, Risk factors, and Troponin (each 0–2 points, total 0–10) for adults presenting with undifferentiated…",
+    "app": true
+  },
+  {
     "slug": "hematology-assessment",
     "title": "Hematology Assessment",
     "description": "Haematological evaluation covering complete blood count, coagulation studies, peripheral blood film, iron studies, haemoglobinopathy screening, bone-marrow review, transfusion history, and current treatment, graded by…",
@@ -1060,6 +1192,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "kidney-failure-risk-equation",
+    "title": "Kidney Failure Risk Equation (KFRE 4-Variable)",
+    "description": "Point-of-care calculator implementing the published Tangri 4-variable Kidney Failure Risk Equation (Tangri et al., JAMA 2011; recalibrated non-North American baseline survival per Tangri et al., JAMA 2016 and NICE…",
+    "app": true
+  },
+  {
     "slug": "kinesiology-assessment",
     "title": "Kinesiology Assessment",
     "description": "Functional movement screening using the FMS (Functional Movement Screen) with 7 standardized movement tests.",
@@ -1075,6 +1213,12 @@ export const forms: Form[] = [
     "slug": "laboratory-medicine-waiting-list-card",
     "title": "Laboratory Medicine Waiting List Card",
     "description": "A practitioner-completed administrative card that places a patient on a laboratory medicine waiting list and gives the patient a transparent, easy-to-use view of their referral, expected wait, and upcoming…",
+    "app": true
+  },
+  {
+    "slug": "lawton-iadl-scale",
+    "title": "Lawton-Brody Instrumental Activities of Daily Living (IADL) Scale",
+    "description": "Published Lawton-Brody Instrumental Activities of Daily Living Scale (Lawton & Brody, Gerontologist 1969) assessing complex everyday skills needed for independent community living — companion to the Barthel Index.",
     "app": true
   },
   {
@@ -1111,6 +1255,12 @@ export const forms: Form[] = [
     "slug": "lumbar-puncture-test-result",
     "title": "Lumbar Puncture Test Result",
     "description": "A UK NHS–aligned lumbar puncture (LP) / cerebrospinal-fluid (CSF) analysis result (report) that a reporting clinician completes after a lumbar puncture has been performed.",
+    "app": true
+  },
+  {
+    "slug": "m-chat-rf-autism-screening",
+    "title": "M-CHAT-R/F Toddler Autism Screening",
+    "description": "Implementation of the published M-CHAT-R/F two-stage toddler developmental screening questionnaire (Robins et al., Pediatrics 2014) for children aged 16 to 30 months — paediatric counterpart to the adult AQ-10 autism…",
     "app": true
   },
   {
@@ -1228,6 +1378,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "mental-capacity-assessment",
+    "title": "Mental Capacity Assessment (MCA 2005)",
+    "description": "Structured Mental Capacity Act 2005 (England and Wales) decision-specific assessment recording practicable support steps, the four-part functional test (understand, retain, use/weigh, communicate), diagnostic…",
+    "app": true
+  },
+  {
     "slug": "mental-health-act-assessment",
     "title": "Mental Health Act Assessment",
     "description": "A formal assessment under the UK Mental Health Act 1983 (as amended by the Mental Health Act 2007) to determine whether a person with a mental disorder should be detained in hospital for assessment or treatment,…",
@@ -1267,6 +1423,12 @@ export const forms: Form[] = [
     "slug": "model-for-end-stage-liver-disease-score",
     "title": "Model for End-Stage Liver Disease (MELD) Score",
     "description": "A laboratory-based severity calculator for chronic liver disease. It takes a small number of objective blood results — total bilirubin, INR, serum creatinine, and (for MELD-Na) serum sodium — applies a validated…",
+    "app": true
+  },
+  {
+    "slug": "modified-early-obstetric-warning-score",
+    "title": "Modified Early Obstetric Warning Score (MEOWS)",
+    "description": "A UK NHS-aligned Modified Early Obstetric Warning Score (MEOWS) chart for pregnant and postnatal women (up to 42 days postpartum). Completes the Early Warning Score trilogy alongside NEWS2 and PEWS.",
     "app": true
   },
   {
@@ -1576,6 +1738,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "pecarn-paediatric-head-injury-rule",
+    "title": "PECARN Paediatric Head Injury Rule",
+    "description": "Bedside implementation of the published PECARN Paediatric Head Injury / Trauma Algorithm (Kuppermann et al., Lancet 2009) with distinct validated decision trees for children under 2 years and children 2 years and older.",
+    "app": true
+  },
+  {
     "slug": "pediatric-assessment",
     "title": "Pediatric Assessment",
     "description": "Child development screening covering birth history, growth, developmental milestones, immunization status, and family environment.",
@@ -1675,6 +1843,12 @@ export const forms: Form[] = [
     "slug": "pregnancy-ultrasound-test-request",
     "title": "Pregnancy Ultrasound Test Request",
     "description": "A UK NHS–aligned obstetric ultrasound scan request (referral) that a clinician completes to request an ultrasound examination for a pregnant patient.",
+    "app": true
+  },
+  {
+    "slug": "pregnancy-ultrasound-test-result",
+    "title": "Pregnancy Ultrasound Test Result",
+    "description": "A UK NHS-aligned obstetric ultrasound report aligned with ISUOG, RCOG, and NHS FASP guidance — completing the pair with Pregnancy Ultrasound Test Request.",
     "app": true
   },
   {
@@ -1834,6 +2008,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "sbar-clinical-handover",
+    "title": "SBAR Clinical Handover & Escalation",
+    "description": "Structured clinical communication and shift-handover tool based on the NHS England / IHI SBAR framework, checking all four handover domains, escalation urgency, closed-loop read-back, and pending critical investigations.",
+    "app": true
+  },
+  {
     "slug": "screening-program-privacy-notice",
     "title": "Screening Program Privacy Notice",
     "description": "A UK NHS GP practice privacy notice informing patients how their information is used for medical research, planning services, and checking the quality of care (national clinical audits).",
@@ -1852,9 +2032,21 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "sepsis-six-care-bundle",
+    "title": "Sepsis Six 1-Hour Care Bundle",
+    "description": "Bedside clinical safety checklist for the UK Sepsis Trust / NICE NG51 Sepsis Six 1-hour care bundle — the action-bundle companion to NEWS2, qSOFA, and SOFA.",
+    "app": true
+  },
+  {
     "slug": "sequential-organ-failure-assessment",
     "title": "Sequential Organ Failure Assessment (SOFA)",
     "description": "A UK NHS–aligned, clinician-driven Sequential Organ Failure Assessment (SOFA) score that records objective physiological and laboratory findings for six organ systems and computes an organ-dysfunction score for each…",
+    "app": true
+  },
+  {
+    "slug": "simplified-pesi-score-for-pulmonary-embolism",
+    "title": "Simplified PESI (sPESI) Score for Pulmonary Embolism",
+    "description": "Bedside implementation of the published Simplified Pulmonary Embolism Severity Index (sPESI; Jiménez et al., Arch Intern Med 2010), recommended by NICE NG158 and ESC PE guidelines as the downstream companion to Wells PE…",
     "app": true
   },
   {
@@ -2014,6 +2206,18 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "united-kingdom-driver-and-vehicle-licensing-agency-d4-form",
+    "title": "UK DVLA D4 Form — Group 2 (Lorry/Bus) Medical Examination",
+    "description": "Structured UK Driver and Vehicle Licensing Agency (DVLA) Form D4 Medical Examination Report for Group 2 (bus and lorry) vocational licence applications and renewals.",
+    "app": true
+  },
+  {
+    "slug": "united-kingdom-driver-and-vehicle-licensing-agency-diab1-form",
+    "title": "UK DVLA DIAB1 Form — Diabetes Medical Fitness to Drive",
+    "description": "Structured UK Driver and Vehicle Licensing Agency (DVLA) DIAB1 diabetes medical questionnaire aligned with Assessing fitness to drive: a guide for medical professionals — extending the existing DVLA B1/M1/V1 suite.",
+    "app": true
+  },
+  {
     "slug": "united-kingdom-driver-and-vehicle-licensing-agency-m1-form",
     "title": "United Kingdom Driver and Vehicle Licensing Agency M1 Form",
     "description": "Confidential medical information — mental health conditions for driving fitness assessment.",
@@ -2062,6 +2266,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "united-kingdom-personal-independence-payment-assessment",
+    "title": "United Kingdom Personal Independence Payment (PIP2) Assessment",
+    "description": "Structured implementation of the UK Personal Independence Payment (PIP2 — How your disability affects you) functional descriptor framework under the Social Security (Personal Independence Payment) Regulations 2013.",
+    "app": true
+  },
+  {
     "slug": "united-kingdom-statement-of-fitness-for-work",
     "title": "United Kingdom Statement of Fitness for Work",
     "description": "A digital implementation of the UK Statement of Fitness for Work — commonly known as the fit note or Med 3 — issued by a healthcare professional (doctor, nurse, occupational therapist, pharmacist, or physiotherapist) to…",
@@ -2080,6 +2290,12 @@ export const forms: Form[] = [
     "app": true
   },
   {
+    "slug": "united-states-ada-workplace-accommodation-request",
+    "title": "United States ADA Workplace Accommodation Request",
+    "description": "Structured US ADA Title I (42 U.S.C. § 12112 / 29 CFR Part 1630) workplace reasonable accommodation request and interactive-process tracker — the US counterpart to the UK Neurodiversity Adjustment Request.",
+    "app": true
+  },
+  {
     "slug": "united-states-birth-certificate-application",
     "title": "United States Birth Certificate Application",
     "description": "Request a certified copy of a US birth certificate from the state or territory vital records office that registered the birth.",
@@ -2095,6 +2311,12 @@ export const forms: Form[] = [
     "slug": "united-states-durable-financial-power-of-attorney",
     "title": "United States Durable Financial Power of Attorney",
     "description": "A United States execution-readiness checker for a durable power of attorney for property and finances.",
+    "app": true
+  },
+  {
+    "slug": "united-states-fmla-medical-certification-wh-380-e",
+    "title": "United States FMLA Medical Certification (Form WH-380-E)",
+    "description": "Structured US Family and Medical Leave Act (FMLA) Certification of Health Care Provider for Employee's Serious Health Condition (DOL Form WH-380-E) — the US counterpart to the UK Statement of Fitness for Work (Med 3).",
     "app": true
   },
   {
@@ -2119,6 +2341,12 @@ export const forms: Form[] = [
     "slug": "united-states-marriage-license-application",
     "title": "United States Marriage License Application",
     "description": "A single-page, step-by-step questionnaire for applying for a United States marriage license and, after the ceremony, the certified marriage certificate.",
+    "app": true
+  },
+  {
+    "slug": "united-states-polst-portable-medical-orders",
+    "title": "United States POLST — Portable Medical Orders",
+    "description": "Structured United States Portable Orders for Life-Sustaining Treatment (National POLST) form — the US counterpart to the UK ReSPECT emergency care and treatment plan.",
     "app": true
   },
   {
@@ -2221,6 +2449,12 @@ export const forms: Form[] = [
     "slug": "wells-score-for-pulmonary-embolism",
     "title": "Wells Score for Pulmonary Embolism",
     "description": "A clinical prediction rule that estimates the pre-test probability of acute pulmonary embolism (PE) in adults presenting with suspected PE.",
+    "app": true
+  },
+  {
+    "slug": "who-5-well-being-index",
+    "title": "WHO-5 Well-Being Index",
+    "description": "Public-domain implementation of the WHO-5 Well-Being Index (WHO Regional Office for Europe, 1998; Topp et al., Psychother Psychosom 2015) measuring positive subjective wellbeing over the past 2 weeks.",
     "app": true
   },
   {
