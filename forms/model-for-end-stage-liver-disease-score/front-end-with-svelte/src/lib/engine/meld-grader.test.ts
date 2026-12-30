@@ -145,6 +145,26 @@ describe('MELD engine — formula', () => {
     expect(calculateMeld(m3).meldScore).toBeNull(); // albumin still missing
     m3.albumin.albumin = 3.0;
     expect(calculateMeld(m3).meldScore).not.toBeNull();
+    m3.identification.sex = '';
+    expect(calculateMeld(m3).meldScore).toBeNull();
+  });
+
+  it('withholds the score when units, dialysis status, or positive lab values are missing while keeping independent flags', () => {
+    const noUnit = createBasePatient();
+    noUnit.bilirubin.bilirubinUnit = '';
+    expect(calculateMeld(noUnit).meldScore).toBeNull();
+
+    const noCvvhd = createBasePatient();
+    noCvvhd.renal.cvvhd24h = '';
+    expect(calculateMeld(noCvvhd).meldScore).toBeNull();
+
+    const withCoag = createBasePatient();
+    withCoag.bilirubin.bilirubin = null;
+    withCoag.inr.inr = 3.2;
+    const r = calculateMeld(withCoag);
+    expect(r.meldScore).toBeNull();
+    expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
+    expect(r.flaggedIssues.some((f) => f.id === 'F-COAGULOPATHY-001')).toBe(true);
   });
 
   it('rounds to the requested decimal places', () => {

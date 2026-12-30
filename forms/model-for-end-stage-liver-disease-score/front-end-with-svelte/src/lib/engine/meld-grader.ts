@@ -26,6 +26,11 @@ export function isNum(n: number | null | undefined): n is number {
   return n !== null && n !== undefined && !Number.isNaN(Number(n));
 }
 
+/** Strictly positive numeric predicate for lab measurements. */
+function isPosNum(n: number | null | undefined): n is number {
+  return isNum(n) && Number(n) > 0;
+}
+
 /** Round to n decimal places (returns null unchanged). */
 export function roundTo(n: number | null, dp: number): number | null {
   if (n === null || n === undefined || Number.isNaN(n)) return null;
@@ -39,28 +44,46 @@ export function clamp(n: number, lo: number, hi: number): number {
 }
 
 /**
- * Which laboratory inputs does the chosen variant require? Returns a
+ * Which laboratory and clinical inputs does the chosen variant require? Returns a
  * human-readable list of missing inputs ([] when complete).
  */
 export function missingInputs(
   variant: MeldVariant,
   v: {
     bili: number | null;
+    biliUnit: string;
     inr: number | null;
     creat: number | null;
+    creatUnit: string;
+    dialysisSessions: number | null;
+    cvvhd: string;
     sodium: number | null;
     albumin: number | null;
+    sex: string;
   }
 ): string[] {
   const missing: string[] = [];
   if (variant === '') missing.push('MELD variant');
-  if (!isNum(v.bili)) missing.push('total bilirubin');
-  if (!isNum(v.inr)) missing.push('INR');
-  if (!isNum(v.creat)) missing.push('serum creatinine');
-  if ((variant === 'meld-na' || variant === 'meld-3') && !isNum(v.sodium)) {
+  if (!isPosNum(v.bili)) missing.push('total bilirubin');
+  if (!v.biliUnit) missing.push('bilirubin unit');
+  if (!isPosNum(v.inr)) missing.push('INR');
+  if (!isPosNum(v.creat)) missing.push('serum creatinine');
+  if (!v.creatUnit) missing.push('creatinine unit');
+  const onDialysis =
+    (isNum(v.dialysisSessions) && Number(v.dialysisSessions) >= 2) || v.cvvhd === 'yes';
+  if (!onDialysis) {
+    if (!isNum(v.dialysisSessions) || Number(v.dialysisSessions) < 0) {
+      missing.push('dialysis sessions in past week');
+    }
+    if (v.cvvhd === '') missing.push('24 h CVVHD status');
+  }
+  if ((variant === 'meld-na' || variant === 'meld-3') && !isPosNum(v.sodium)) {
     missing.push('serum sodium');
   }
-  if (variant === 'meld-3' && !isNum(v.albumin)) missing.push('serum albumin');
+  if (variant === 'meld-3' && !isPosNum(v.albumin)) missing.push('serum albumin');
+  if (variant === 'meld-3' && v.sex !== 'female' && v.sex !== 'male') {
+    missing.push('sex');
+  }
   return missing;
 }
 
@@ -69,19 +92,15 @@ function classifyBand(
   score: number,
   firedRules: FiredRule[]
 ): { band: MortalityBand; percent: number | null } {
-  for (const rule of bandRules) {
-    if (rule.evaluate(score)) {
-      firedRules.push({
-        id: rule.id,
-        instrument: rule.instrument,
-        band: rule.band,
-        category: rule.category,
-        description: rule.description
-      });
-      return { band: rule.band, percent: rule.percent };
-    }
-  }
-  return { band: '', percent: null };
+  const rule = bandRules.find((r) => r.evaluate(score)) ?? bandRules[bandRules.length - 1];
+  firedRules.push({
+    id: rule.id,
+    instrument: rule.instrument,
+    band: rule.band,
+    category: rule.category,
+    description: rule.description
+  });
+  return { band: rule.band, percent: rule.percent };
 }
 
 /**
@@ -148,7 +167,18 @@ export function calculateMeld(data: AssessmentData): GradingResult {
   result.dialysisRuleApplied = dialysisRuleApplied;
 
   // ─── Missing-input gate ────────────────────────────────────────
-  const missing = missingInputs(variant, { bili, inr, creat, sodium, albumin });
+  const missing = missingInputs(variant, {
+    bili,
+    biliUnit,
+    inr,
+    creat,
+    creatUnit,
+    dialysisSessions,
+    cvvhd,
+    sodium,
+    albumin,
+    sex: data.identification.sex
+  });
   if (missing.length > 0) {
     firedRules.push({
       id: 'R-INCOMPLETE-01',

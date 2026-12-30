@@ -13,8 +13,7 @@ file only records changes scoped to the **Model for End-Stage Liver Disease (MEL
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering missing unit/dialysis/sex gates and independent safety-flag retention while a score is withheld.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +26,7 @@ file only records changes scoped to the **Model for End-Stage Liver Disease (MEL
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `bilirubinUnit`, `creatinineUnit`, positive lab values, dialysis status (`dialysisSessionsPastWeek` and `cvvhd24h` when neither confirms dialysis), and `sex` (`female` or `male`) for MELD 3.0 before computing a score; retain independent dialysis, hyponatraemia, and coagulopathy flags when a score is withheld; and remove the unreachable `classifyBand` fallback on both HTML and Svelte engines.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

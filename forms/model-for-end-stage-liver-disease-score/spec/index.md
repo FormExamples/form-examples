@@ -109,8 +109,14 @@ interaction terms). Documented in the engine's `meld-rules.ts`.
 **Step 8 — band.** Map to a mortality band: `≤9` low (~2 %), `10–19` moderate
 (~6 %), `20–29` high (~20 %), `30–39` very high (~53 %), `≥40` extreme (~71 %).
 
-- Any missing lab input required by the chosen variant leaves `meldScore = null`
-  and raises an incomplete-assessment flag rather than computing a partial score.
+- Any missing or non-positive input required by the chosen variant leaves
+  `meldScore = null` and `mortalityBand = ''` and raises an
+  incomplete-assessment flag rather than computing a partial score. Required
+  inputs are `meldVariant`, positive `bilirubin` and `bilirubinUnit`, positive
+  `inr`, positive `creatinine` and `creatinineUnit`, dialysis status
+  (`dialysisSessionsPastWeek` and `cvvhd24h` whenever neither already triggers
+  the dialysis rule), positive `sodium` for MELD-Na and MELD 3.0, and positive
+  `albumin` plus `sex` (`female` or `male`) for MELD 3.0.
 
 ## 5. Flagged issues (red flags)
 
@@ -126,8 +132,10 @@ Emitted with a priority alongside the score:
 - **Hyponatraemia** (medium) — `sodium < 130`: low serum sodium raises mortality
   risk independently and increases MELD-Na.
 - **Coagulopathy** (medium) — `inr >= 2.5`: marked derangement of clotting.
-- **Incomplete assessment** (low) — a lab input required by the chosen variant is
-  missing: no score is produced; complete and re-calculate.
+- **Incomplete assessment** (low) — a required input for the chosen variant is
+  missing or non-positive: no score is produced; complete and re-calculate.
+  Independent safety flags (dialysis, hyponatraemia, coagulopathy) are still
+  emitted alongside it when those values are present.
 
 ## 6. Inputs and outputs
 

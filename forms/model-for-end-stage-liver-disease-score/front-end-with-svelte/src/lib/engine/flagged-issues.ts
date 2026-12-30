@@ -28,10 +28,15 @@ export function detectFlaggedIssues(data: AssessmentData, result: GradingResult)
   if (meldScore === null) {
     const missing = missingInputs(variant, {
       bili: data.bilirubin.bilirubin,
+      biliUnit: data.bilirubin.bilirubinUnit,
       inr: data.inr.inr,
       creat: data.renal.creatinine,
+      creatUnit: data.renal.creatinineUnit,
+      dialysisSessions: data.renal.dialysisSessionsPastWeek,
+      cvvhd: data.renal.cvvhd24h,
       sodium: data.sodium.sodium,
-      albumin: data.albumin.albumin
+      albumin: data.albumin.albumin,
+      sex: data.identification.sex
     });
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
@@ -40,11 +45,10 @@ export function detectFlaggedIssues(data: AssessmentData, result: GradingResult)
       description: `Missing input(s): ${missing.join(', ')} — no MELD score can be computed`,
       suggestedAction: 'Record the missing laboratory value(s) and re-calculate.'
     });
-    return flags;
   }
 
   // ─── Transplant referral (HIGH) ─────────────────────────────
-  if (meldScore >= 15) {
+  if (meldScore !== null && meldScore >= 15) {
     flags.push({
       id: 'F-TRANSPLANT-REFERRAL-001',
       category: 'transplant-referral',
@@ -55,7 +59,7 @@ export function detectFlaggedIssues(data: AssessmentData, result: GradingResult)
   }
 
   // ─── Urgent review (HIGH) ───────────────────────────────────
-  if (meldScore >= 30) {
+  if (meldScore !== null && meldScore >= 30) {
     flags.push({
       id: 'F-URGENT-REVIEW-001',
       category: 'urgent-review',
