@@ -29,7 +29,7 @@ only the DVLA decides.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (validity report).
 - `src/routes/united-kingdom-vehicle-registration-application/vehicle-registration-applications/`
   — RESTful routes: `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]`
-  (wizard) + `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  (wizard) + `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

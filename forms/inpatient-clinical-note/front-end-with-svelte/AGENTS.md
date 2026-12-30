@@ -33,7 +33,7 @@ Critical, overridable with a recorded reason). There is no single numeric score.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document carrying both gradings.
 - `src/routes/inpatient-clinical-note/` — welcome page + RESTful routes under
   `inpatient-clinical-notes/`: `/` (dashboard, `ssr = false`), `/[id]` (wizard),
-  `/[id]/report` (+ `report/pdf` server endpoint).
+  `/[id]/report` (with a PDF built in the browser).
 
 ## Engines
 

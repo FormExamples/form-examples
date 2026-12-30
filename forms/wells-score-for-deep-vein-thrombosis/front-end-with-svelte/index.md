@@ -18,7 +18,7 @@ dashboard, both driven by the same pure scoring engine.
 | `/wells-score-for-deep-vein-thromboses` | Clinician dashboard (SVAR DataGrid) |
 | `/wells-score-for-deep-vein-thromboses/[id]` | Single-page assessment wizard |
 | `/wells-score-for-deep-vein-thromboses/[id]/report` | Graded report |
-| `/wells-score-for-deep-vein-thromboses/[id]/report/pdf` | PDF endpoint (POST) |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Wizard steps
 

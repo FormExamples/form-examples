@@ -20,7 +20,7 @@ or band table.
   all statuses on submit.
 - **Report** (`/heart-failure-reviews/[id]/report`) — NYHA / optimization /
   completeness banners, interpretation, four-pillar table, domain-documentation
-  table, and flagged issues; PDF via `report/pdf`.
+  table, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/heart-failure-reviews`) — SVAR DataGrid of reviewed patients
   (client-only, `ssr = false`), filterable by NYHA status, optimization status,
   and completeness.

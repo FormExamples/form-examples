@@ -29,7 +29,7 @@ and no plan) and force an `incomplete` status. There is no numeric score.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (completeness, not score).
 - `src/routes/history-and-physical-examinations/` — RESTful routes:
   `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

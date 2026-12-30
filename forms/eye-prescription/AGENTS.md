@@ -106,7 +106,7 @@ may override on step 11 with a documented reason. Both the **computed** and
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for client-side PDF preview, server-side PDF for download
+- `pdfmake` for the PDF, built in the browser
 - Vitest for engine unit tests
 - Dynamic step route `/prescription/[step=step]/+page.svelte` with the
   `step` param matcher validating 1–11

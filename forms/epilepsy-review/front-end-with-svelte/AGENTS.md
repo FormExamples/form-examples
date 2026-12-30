@@ -29,7 +29,7 @@ raises safety flags. There is no numeric score.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (control + completeness, not score).
 - `src/routes/epilepsy-reviews/` — RESTful routes: `/epilepsy-reviews/`
   (dashboard, `ssr = false`) + `/epilepsy-reviews/[id]` (wizard) +
-  `/epilepsy-reviews/[id]/report` (+ `report/pdf` server endpoint).
+  `/epilepsy-reviews/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

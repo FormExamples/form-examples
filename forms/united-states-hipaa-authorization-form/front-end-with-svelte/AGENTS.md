@@ -21,7 +21,6 @@ See parent [`../index.md`](../index.md) for the full form specification.
   in-place `deepAssign` merge; re-exports `createDefaultAuthorization`.
 - `src/lib/components/steps/` — `Step1Patient` … `Step9SignatureWitness`.
 - `src/routes/united-states-hipaa-authorization-forms/` — RESTful routes:
-  `/` (dashboard, `ssr = false`), `/[id]` (wizard), `/[id]/report`,
-  `/[id]/report/pdf`.
+  `/` (dashboard, `ssr = false`), `/[id]` (wizard), `/[id]/report` (with a PDF built in the browser).
 
 @../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md

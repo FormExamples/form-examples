@@ -18,7 +18,7 @@ dashboard, both driven by the same pure decision engine.
 | `/ottawa-ankle-ruleses` | Clinician dashboard (SVAR DataGrid) |
 | `/ottawa-ankle-ruleses/[id]` | Single-page assessment wizard |
 | `/ottawa-ankle-ruleses/[id]/report` | Graded report |
-| `/ottawa-ankle-ruleses/[id]/report/pdf` | PDF endpoint (POST) |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Wizard steps
 

@@ -31,7 +31,7 @@ court decides whether a will is valid.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (validity report, not a score).
 - `src/routes/united-states-last-will-and-testaments/` — RESTful routes:
   `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

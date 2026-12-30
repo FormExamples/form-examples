@@ -11,7 +11,7 @@ DataGrid clinician dashboard, sharing one pure validation engine.
 - `/hospital-discharges` — clinician dashboard (SVAR DataGrid; client-only)
 - `/hospital-discharges/new` and `/hospital-discharges/[id]` — discharge wizard
 - `/hospital-discharges/[id]/report` — completeness report
-- `/hospital-discharges/[id]/report/pdf` — server-rendered PDF
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

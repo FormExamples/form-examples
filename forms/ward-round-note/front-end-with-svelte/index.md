@@ -21,8 +21,7 @@ independently — raises safety flags. There is no total, cut-off, or band table
 - **Wizard** (`/ward-round-notes/[id]`) — the eleven-section ward round note;
   grades completeness on submit.
 - **Report** (`/ward-round-notes/[id]/report`) — completeness banner,
-  interpretation, review-component presence table, and safety flags; PDF via
-  `report/pdf`.
+  interpretation, review-component presence table, and safety flags; PDF built in the browser.
 - **Dashboard** (`/ward-round-notes`) — SVAR DataGrid of documented reviews
   (client-only, `ssr = false`), filterable by completeness and ward.
 

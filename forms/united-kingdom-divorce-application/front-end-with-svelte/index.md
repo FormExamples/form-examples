@@ -31,7 +31,7 @@ gives **no legal advice**.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/united-kingdom-divorce-application/united-kingdom-divorce-applications/`
   — RESTful routes: `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]`
-  (wizard) + `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  (wizard) + `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Verify
 

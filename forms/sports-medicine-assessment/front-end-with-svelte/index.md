@@ -6,7 +6,7 @@ a clinician dashboard, sharing one pure grading engine.
 
 - RESTful routes: `/sports-medicine-assessments/` (SVAR DataGrid dashboard) and
   `/sports-medicine-assessments/[id]` (ten-section wizard), with
-  `[id]/report` and `[id]/report/pdf` for the graded report.
+  `[id]/report` (with a PDF built in the browser) for the graded report.
 - Engine in `src/lib/engine/` (`types.ts`, `ppe-rules.ts`, `ppe-grader.ts`,
   `flagged-issues.ts`, `utils.ts`) ported from the HTML form's JavaScript engine,
   with Vitest tests in `ppe-grader.test.ts`.

@@ -99,7 +99,7 @@ table, and safety-flag catalogue.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF rendering matching the official DWP layout
+- `pdfmake` for in-browser PDF rendering matching the official DWP layout
 - Vitest for engine unit tests
 - Dynamic step route `/fit-note/[step=step]/+page.svelte` with the `step`
   param matcher validating 1–10

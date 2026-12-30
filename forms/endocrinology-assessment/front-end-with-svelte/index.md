@@ -11,7 +11,7 @@ clinician dashboard, served from RESTful routes:
 - `/endocrinology-assessments/new` — new assessment wizard
 - `/endocrinology-assessments/[id]` — edit an assessment (seeded from samples)
 - `/endocrinology-assessments/[id]/report` — graded report
-- `/endocrinology-assessments/[id]/report/pdf` — server-rendered PDF
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 The shared pure engine (`src/lib/engine/`) grades each endocrine axis
 (thyroid, adrenal, glucose, reproductive, pituitary, bone & calcium) as

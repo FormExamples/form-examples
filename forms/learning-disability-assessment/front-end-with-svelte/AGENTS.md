@@ -5,8 +5,7 @@ headless). Vitest for unit tests. SVAR DataGrid for the clinician dashboard.
 
 Consolidated `front-end-with-svelte/`: RESTful routes
 `/learning-disability-assessments/` (dashboard) and
-`/learning-disability-assessments/[id]` (wizard) + `[id]/report` +
-`[id]/report/pdf`.
+`/learning-disability-assessments/[id]` (wizard) + `[id]/report` (with a PDF built in the browser).
 
 See parent [`../index.md`](../index.md) for the form specification.
 

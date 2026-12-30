@@ -40,7 +40,7 @@ Inter-provider handover form for transferring a patient's care between clinician
 - Multi-step wizard with StepNavigation and ProgressBar components
 - Pure validation engine with no side effects
 - Class-based reactive store (assessment.svelte.ts)
-- PDF handover generation via /report/pdf server endpoint
+- PDF handover generation in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for validation logic
 
 ## Dashboard

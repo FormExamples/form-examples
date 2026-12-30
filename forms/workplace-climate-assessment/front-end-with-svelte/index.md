@@ -7,7 +7,7 @@ Consolidated gold front-end: an anonymous single-page questionnaire wizard plus
 a leadership dashboard, sharing one pure scoring engine.
 
 - Questionnaire wizard: `/workplace-climate-assessments/[id]`
-- Report: `/workplace-climate-assessments/[id]/report` (+ `/report/pdf`)
+- Report: `/workplace-climate-assessments/[id]/report` (with a PDF built in the browser)
 - Leadership dashboard (SVAR DataGrid): `/workplace-climate-assessments`
 - Welcome page: `/`
 

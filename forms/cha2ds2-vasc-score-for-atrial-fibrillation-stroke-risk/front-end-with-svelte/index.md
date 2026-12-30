@@ -24,7 +24,7 @@ clinician dashboard, sharing one pure scoring engine.
 - `/cha2ds2-vasc-assessments/[id]` — edit an existing assessment (seeded from a
   sample or a saved draft).
 - `/cha2ds2-vasc-assessments/[id]/report` — graded report.
-- `/cha2ds2-vasc-assessments/[id]/report/pdf` — PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Develop
 

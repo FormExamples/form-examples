@@ -28,7 +28,7 @@ issues. There is **no numeric score**; it is documentation support, not legal ad
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/united-kingdom-vehicle-bills-of-sale/` — RESTful routes:
   `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

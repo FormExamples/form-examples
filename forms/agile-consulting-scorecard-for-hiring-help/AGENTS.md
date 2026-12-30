@@ -28,7 +28,7 @@ table. The unmodified design seed lives in [`seed.md`](./seed.md).
   printable report (`index.html`, `report.html`)
 - `./front-end-with-svelte/` — SvelteKit wizard with the scoring
   engine, zod schema, pdfmake export, pre-tender summary, diff,
-  recommendations, and `/report/pdf` server endpoint
+  recommendations, and a PDF built in the browser
 - `./back-end-with-axum/` — Rust JSON API over PostgreSQL, one controller per
   domain table. It has no scoring engine: it stores and serves what the front end
   graded
@@ -108,7 +108,7 @@ rendered in the report and FHIR Bundle.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for client- or server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
 - Single-page wizard with `StepNavigation` and `ProgressBar`
 

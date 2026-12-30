@@ -19,7 +19,7 @@ score, cut-off, or total.
 - **Wizard** (`/breast-screenings/[id]`) — the seven-step screening record;
   classifies on submit.
 - **Report** (`/breast-screenings/[id]/report`) — outcome banner, recommended
-  action, classification table, and flagged issues; PDF via `report/pdf`.
+  action, classification table, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/breast-screenings`) — SVAR DataGrid of screening records
   (client-only, `ssr = false`), filterable by screening unit and outcome band.
 

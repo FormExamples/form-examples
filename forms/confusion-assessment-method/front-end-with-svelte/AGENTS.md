@@ -26,7 +26,7 @@ feature set. There is no numeric score.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/confusion-assessment-methods/` — RESTful routes:
   `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

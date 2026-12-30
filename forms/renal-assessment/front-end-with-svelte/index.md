@@ -8,7 +8,7 @@ clinician dashboard, served from RESTful routes:
 
 - `/renal-assessments/` — SVAR DataGrid dashboard (engine-derived rows)
 - `/renal-assessments/[id]` — single-page assessment wizard
-- `/renal-assessments/[id]/report` — classified report (+ `report/pdf`)
+- `/renal-assessments/[id]/report` — classified report (with a PDF built in the browser)
 
 The shared engine in `src/lib/engine/` applies the KDIGO 2012/2024 CKD
 classification (GFR category G1–G5 × albuminuria category A1–A3 → composite

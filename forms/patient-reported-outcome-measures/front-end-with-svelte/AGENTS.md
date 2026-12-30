@@ -29,7 +29,7 @@ headless conventions:
 - `src/routes/patient-reported-outcome-measures/patient-reported-outcome-measure-visits/`
   — RESTful routes: `/<plural>/` (dashboard, `ssr = false`) +
   `/<plural>/[id]` (9-step wizard) + `/<plural>/[id]/report`
-  (+ `report/pdf` server endpoint).
+  (with a PDF built in the browser).
 
 ## Conventions
 

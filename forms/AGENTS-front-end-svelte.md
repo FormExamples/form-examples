@@ -23,7 +23,7 @@ plural base directory; individual items use a dynamic `[id]` route parameter:
 | ----------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/routes/<slug>/<plural>/+page.svelte`             | `/<slug>/<plural>/`            | **Dashboard** — the collection list                                                                                                                                           |
 | `src/routes/<slug>/<plural>/[id]/+page.svelte`        | `/<slug>/<plural>/[id]`        | **Input form** — the single-page wizard for one item (`[id] = new` to create)                                                                                                 |
-| `src/routes/<slug>/<plural>/[id]/report/+page.svelte` | `/<slug>/<plural>/[id]/report` | Report view for one item (PDF via `report/pdf/+server.ts`)                                                                                                                    |
+| `src/routes/<slug>/<plural>/[id]/report/+page.svelte` | `/<slug>/<plural>/[id]/report` | Report view for one item (PDF built in the browser)                                                                                                                        |
 | `src/routes/<slug>/+page.svelte`                      | `/<slug>/`                     | **Welcome page** — one-sentence summary, links to every route choice, then a detailed user-friendly explanation of the form and its specification                             |
 | `src/routes/+server.ts`                               | `/`                            | **Root redirect** — a bare `GET` handler that 307-redirects to `/<slug>/`, so visiting the dev server (or a deployed root) at `/` lands on the welcome page instead of 404ing |
 
@@ -40,10 +40,11 @@ only job is redirecting `/` to `/<slug>/`:
 
 ```ts
 import { redirect } from "@sveltejs/kit";
+import type { RequestHandler } from "./$types";
 
-export function GET() {
+export const GET: RequestHandler = () => {
   redirect(307, "/<slug>/");
-}
+};
 ```
 
 The form-root (`/<slug>/`) is a **welcome page**, not a form and not a

@@ -30,7 +30,7 @@ replace statutory judgement.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/medical-certificates-of-cause-of-death/` — RESTful routes:
   `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

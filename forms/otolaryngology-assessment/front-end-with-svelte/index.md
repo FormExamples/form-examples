@@ -12,7 +12,7 @@ both powered by the shared SNOT-22 scoring engine.
 - `/otolaryngology-assessments` — clinician dashboard (SVAR DataGrid).
 - `/otolaryngology-assessments/[id]` — the assessment wizard.
 - `/otolaryngology-assessments/[id]/report` — the graded report.
-- `/otolaryngology-assessments/[id]/report/pdf` — server-rendered PDF.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Scoring
 

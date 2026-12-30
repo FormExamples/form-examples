@@ -21,7 +21,7 @@ no numeric score, cut-off, or band table.
   record; classifies on submit.
 - **Report** (`/newborn-blood-spot-screenings/[id]/report`) — outcome banner,
   interpretation, condition-result table, urgent referrals, and flagged issues;
-  PDF via `report/pdf`.
+  PDF built in the browser.
 - **Dashboard** (`/newborn-blood-spot-screenings`) — SVAR DataGrid of screened
   babies (client-only, `ssr = false`), filterable by outcome and referral status.
 

@@ -37,7 +37,7 @@ Authorization form for releasing medical records, validated for completeness of 
 - Multi-step wizard with StepNavigation and ProgressBar components
 - Pure scoring engine with no side effects
 - Class-based reactive store (assessment.svelte.ts)
-- PDF report generation via /report/pdf server endpoint
+- PDF report generation in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for grading logic
 
 ## Dashboard

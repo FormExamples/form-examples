@@ -8,4 +8,4 @@ pregnancy into low, moderate, or high risk and flags issues for the care team.
 
 - `/obstetrics-assessments/` — dashboard (risk level, care pathway, flags)
 - `/obstetrics-assessments/[id]` — assessment wizard
-- `/obstetrics-assessments/[id]/report` — graded report (+ PDF endpoint)
+- `/obstetrics-assessments/[id]/report` — graded report (with a PDF built in the browser)

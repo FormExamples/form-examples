@@ -109,7 +109,7 @@ clinician professional status, centre stamp image, optional medical waiver.
 - sqlx 1.1 with PostgreSQL
 - a JSON API (no server-rendered templates)
 - `serde(rename_all = "camelCase")` for front-end interop
-- `printpdf` or `pdfmake-rs` for server-side PDF rendering
+- `pdfmake` for in-browser PDF rendering
 
 ## Clinical and regulatory grounding
 

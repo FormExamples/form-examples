@@ -22,8 +22,7 @@ See the form root [`../index.md`](../index.md) and the living domain spec
 - `/caprini-venous-thromboembolism-risk-assessments/[id]` — the wizard
   (`new` for a fresh draft, or a sample id).
 - `/caprini-venous-thromboembolism-risk-assessments/[id]/report` — the report.
-- `/caprini-venous-thromboembolism-risk-assessments/[id]/report/pdf` — the
-  server-side `pdfmake` PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Commands
 

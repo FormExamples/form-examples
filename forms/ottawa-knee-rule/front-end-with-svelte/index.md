@@ -18,7 +18,7 @@ same pure decision engine.
 | `/ottawa-knee-rules` | Clinician dashboard (SVAR DataGrid) |
 | `/ottawa-knee-rules/[id]` | Single-page assessment wizard |
 | `/ottawa-knee-rules/[id]/report` | Graded report |
-| `/ottawa-knee-rules/[id]/report/pdf` | PDF endpoint (POST) |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Wizard steps
 

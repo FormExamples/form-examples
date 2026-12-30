@@ -32,7 +32,7 @@ registrar.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/united-kingdom-birth-registration/` — welcome page and
   `united-kingdom-birth-registrations/`: dashboard (`ssr = false`), `[id]`
-  wizard, `[id]/report` (+ `report/pdf` server endpoint).
+  wizard, `[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

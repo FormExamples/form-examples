@@ -20,7 +20,7 @@ decision aid, not a diagnosis.
 - `/centor-score-for-streptococcal-pharyngitises/[id]` — the wizard
   (`new` for a fresh assessment; a sample id seeds the fields).
 - `/centor-score-for-streptococcal-pharyngitises/[id]/report` — graded report.
-- `/centor-score-for-streptococcal-pharyngitises/[id]/report/pdf` — PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

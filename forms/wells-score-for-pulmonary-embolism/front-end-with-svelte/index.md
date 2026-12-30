@@ -18,7 +18,7 @@ dashboard, both driven by the same pure scoring engine.
 | `/wells-score-for-pulmonary-embolisms` | Clinician dashboard (SVAR DataGrid) |
 | `/wells-score-for-pulmonary-embolisms/[id]` | Single-page assessment wizard |
 | `/wells-score-for-pulmonary-embolisms/[id]/report` | Graded report |
-| `/wells-score-for-pulmonary-embolisms/[id]/report/pdf` | PDF endpoint (POST) |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Wizard steps
 

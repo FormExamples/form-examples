@@ -7,5 +7,4 @@ A single continuous seven-step wizard collects the allergy testing referral and
 the shared pure engine computes a four-axis grade (appropriateness, validity and
 safety, request completeness, triage priority) plus safety flags and a vetting
 recommendation. RESTful routes: `/allergy-skin-test-requests` (vetting
-dashboard) and `/allergy-skin-test-requests/[id]` (wizard) with `[id]/report`
-and `[id]/report/pdf`.
+dashboard) and `/allergy-skin-test-requests/[id]` (wizard) with `[id]/report` (with a PDF built in the browser).

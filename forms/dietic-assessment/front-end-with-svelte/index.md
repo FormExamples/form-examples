@@ -12,7 +12,7 @@ safety flags, and a signed PDF report.
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - TypeScript strict
 - Tailwind CSS 4 (`@import 'tailwindcss'`, `@theme`)
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - Lily Design System Svelte headless components in `src/lib/components/ui/`
 
@@ -25,7 +25,7 @@ safety flags, and a signed PDF report.
 | `/dietic-assessment/dietic-assessments/` | review dashboard: MUST, GLIM, refeeding risk, composite risk, flags |
 | `/dietic-assessment/dietic-assessments/[id]/` | the sixteen-step wizard (`new` for a fresh assessment) |
 | `/dietic-assessment/dietic-assessments/[id]/report/` | the signed report |
-| `/dietic-assessment/dietic-assessments/[id]/report/pdf` | `POST` endpoint returning the PDF |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Engine
 

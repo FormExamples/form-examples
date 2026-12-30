@@ -89,7 +89,7 @@ regardless of priority.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
 - Dynamic step route `/card/[step=step]/+page.svelte` with the `step`
   param matcher validating 1–7.

@@ -11,7 +11,7 @@ recommendation, and a set of safety flags, then a signed PDF report.
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - TypeScript strict
 - Tailwind CSS 4 (`@import 'tailwindcss'`, `@theme`)
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - Lily Design System Svelte headless components in `src/lib/components/ui/`
 
@@ -24,7 +24,7 @@ recommendation, and a set of safety flags, then a signed PDF report.
 | `/health-screening-questionnaire/health-screening-questionnaires/` | review dashboard: PAR-Q+ clearance, AUDIT-C band, risk band, flags |
 | `/health-screening-questionnaire/health-screening-questionnaires/[id]/` | the fourteen-step wizard (`new` for a fresh screening) |
 | `/health-screening-questionnaire/health-screening-questionnaires/[id]/report/` | the signed report |
-| `/health-screening-questionnaire/health-screening-questionnaires/[id]/report/pdf` | `POST` endpoint returning the PDF |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Engine
 

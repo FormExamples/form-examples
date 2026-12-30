@@ -17,7 +17,7 @@ clinically significant flags.
 - `/provider-transfer-requests` — clinician dashboard (SVAR DataGrid)
 - `/provider-transfer-requests/[id]` — handover wizard (`new` or a sample id)
 - `/provider-transfer-requests/[id]/report` — validation report
-- `/provider-transfer-requests/[id]/report/pdf` — PDF endpoint
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

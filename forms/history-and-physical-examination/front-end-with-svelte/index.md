@@ -20,7 +20,7 @@ with a completeness percentage, and raises safety flags. Two flags are
   clerking; grades completeness on submit.
 - **Report** (`/history-and-physical-examinations/[id]/report`) — completeness
   and blocking-flag banners, interpretation, required-component documentation
-  table, and flagged issues; PDF via `report/pdf`.
+  table, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/history-and-physical-examinations`) — SVAR DataGrid of clerked
   patients (client-only, `ssr = false`), filterable by completeness and care
   setting.

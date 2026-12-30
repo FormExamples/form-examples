@@ -33,7 +33,7 @@ for the specification and completeness engine. Lily Svelte headless conventions:
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/anaesthetic-records/` — RESTful routes: `/<plural>/` (dashboard,
   `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
-  (+ `report/pdf` server endpoint).
+  (with a PDF built in the browser).
 
 ## Completeness classification
 

@@ -32,4 +32,4 @@ sit alongside each module.
 ## PDF report
 
 The card is rendered as a patient-facing PDF via a `+server.ts` endpoint
-at `/report/pdf` using `pdfmake`.
+built in the browser using `pdfmake`.

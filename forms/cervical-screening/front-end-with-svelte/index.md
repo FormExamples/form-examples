@@ -18,7 +18,7 @@ first-match cascade. There is no numeric score, cut-off, or band table.
 - **Wizard** (`/cervical-screenings/[id]`) — the nine-step screening record;
   classifies on submit.
 - **Report** (`/cervical-screenings/[id]/report`) — result banner,
-  interpretation, result detail, and flagged issues; PDF via `report/pdf`.
+  interpretation, result detail, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/cervical-screenings`) — SVAR DataGrid of screened patients
   (client-only, `ssr = false`), filterable by care setting and result class.
 

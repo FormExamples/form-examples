@@ -50,8 +50,7 @@ src/
     │   ├── +layout.svelte           # Assessment layout + progress bar
     │   └── [step=step]/+page.svelte # Dynamic step renderer
     └── report/
-        ├── +page.svelte             # Report preview
-        └── pdf/+server.ts           # PDF generation endpoint
+        └── +page.svelte             # Report preview
 ```
 
 ### ASA Grading Engine

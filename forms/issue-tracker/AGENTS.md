@@ -99,7 +99,7 @@ rendered in the report and FHIR Bundle.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
 - Single-page wizard with `StepNavigation` and `ProgressBar`
 

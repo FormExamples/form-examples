@@ -34,7 +34,7 @@ Read-and-acknowledge privacy notice covering the use of patient data for researc
 - Multi-step wizard with StepNavigation and ProgressBar components
 - Pure validation engine with no side effects
 - Class-based reactive store (assessment.svelte.ts)
-- PDF acknowledgement generation via /report/pdf server endpoint
+- PDF acknowledgement generation in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for validation logic
 
 ## Dashboard

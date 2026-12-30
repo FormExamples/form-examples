@@ -11,7 +11,7 @@ shared monorepo conventions.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for unit tests
 - Dynamic step route `/card/[step=step]/+page.svelte` with `step` param
   matcher validating 1–7

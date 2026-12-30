@@ -10,7 +10,7 @@ tissue-viability dashboard, served from RESTful routes:
 - `/integumentary-assessments` — dashboard (SVAR DataGrid; client-only)
 - `/integumentary-assessments/[id]` — assessment wizard (`new` or a sample id)
 - `/integumentary-assessments/[id]/report` — graded report
-- `/integumentary-assessments/[id]/report/pdf` — server-rendered PDF
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 The shared engine grades pressure-ulcer risk with the Braden Scale (total
 6-23, lower = higher risk) and raises flagged issues for skin, wound, hair,

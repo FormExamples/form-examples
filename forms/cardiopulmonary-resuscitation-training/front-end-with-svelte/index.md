@@ -7,7 +7,7 @@ graded by a shared pure TypeScript engine.
 
 - RESTful routes: `/cardiopulmonary-resuscitation-trainings/` (dashboard) and
   `/cardiopulmonary-resuscitation-trainings/[id]` (wizard) with
-  `[id]/report` and `[id]/report/pdf`.
+  `[id]/report` (with a PDF built in the browser).
 - Engine: `src/lib/engine/` (`types.ts`, `bls-rules.ts`, `bls-grader.ts`,
   `flagged-issues.ts`, `utils.ts`); Pass / Fail with critical-action criteria.
 - Vitest unit tests: `src/lib/engine/bls-grader.test.ts`.

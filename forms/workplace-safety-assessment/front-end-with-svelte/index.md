@@ -18,7 +18,7 @@ issues.
 - `/workplace-safety-assessments/new` — start a new audit (wizard)
 - `/workplace-safety-assessments/[id]` — edit an audit (wizard, seeded from sample records)
 - `/workplace-safety-assessments/[id]/report` — graded audit report
-- `/workplace-safety-assessments/[id]/report/pdf` — server-rendered PDF (pdfmake)
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Structure
 

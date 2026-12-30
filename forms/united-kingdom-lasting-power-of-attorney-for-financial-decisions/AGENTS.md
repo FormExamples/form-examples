@@ -118,7 +118,7 @@ remediation hint with a legal reference.
 - SvelteKit 2.x + TypeScript.
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`).
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`.
-- `pdfmake` for server-side PDF (LP1F replica with LPC continuation sheets).
+- `pdfmake` for in-browser PDF (LP1F replica with LPC continuation sheets).
 - Vitest for engine unit tests.
 - Dynamic step route `/lpa/[step=step]/+page.svelte` with the `step`
   param matcher validating 1–15.

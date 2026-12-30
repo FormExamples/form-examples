@@ -25,7 +25,7 @@ for the review specification and engine. Lily Svelte headless conventions:
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/structured-medication-reviews/` — RESTful routes:
   `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Conventions
 

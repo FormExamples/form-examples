@@ -17,4 +17,4 @@ with their engine-derived outcome.
 - `/employee-offboarding-checklists` — HR dashboard (SVAR DataGrid; client-only)
 - `/employee-offboarding-checklists/[id]` — checklist wizard
 - `/employee-offboarding-checklists/[id]/report` — completeness report
-- `/employee-offboarding-checklists/[id]/report/pdf` — PDF endpoint
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).

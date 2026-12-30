@@ -38,7 +38,7 @@ Structured annual health check and adaptive-functioning assessment for people wi
 - Easy-read presentation mode for patient-facing sections
 - Pure scoring engine with no side effects
 - Class-based reactive store (assessment.svelte.ts)
-- PDF report generation via /report/pdf server endpoint
+- PDF report generation in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for grading logic
 
 ## Dashboard

@@ -20,7 +20,7 @@ with an HTML report preview and a downloadable PDF.
 - `/neurodiversity-adjustment-reviews/new` — new review wizard.
 - `/neurodiversity-adjustment-reviews/[id]` — edit a review.
 - `/neurodiversity-adjustment-reviews/[id]/report` — graded report preview.
-- `/neurodiversity-adjustment-reviews/[id]/report/pdf` — server-rendered PDF.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

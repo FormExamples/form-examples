@@ -36,7 +36,7 @@ for the specification and engine. Lily Svelte headless conventions:
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/fluid-balance-charts/` — RESTful routes: `/<plural>/` (dashboard,
   `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
-  (+ `report/pdf` server endpoint).
+  (with a PDF built in the browser).
 
 ## Reconciliation engine
 

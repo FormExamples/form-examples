@@ -30,7 +30,7 @@ clinical score. Urgency is always computed, even for an incomplete referral.
 - `src/routes/child-safeguarding-referrals/` — RESTful routes:
   `/child-safeguarding-referrals` (dashboard, `ssr = false`) +
   `/child-safeguarding-referrals/[id]` (wizard) +
-  `/child-safeguarding-referrals/[id]/report` (+ `report/pdf` server endpoint).
+  `/child-safeguarding-referrals/[id]/report` (with a PDF built in the browser).
 
 ## Conventions
 

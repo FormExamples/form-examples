@@ -17,6 +17,6 @@ overall concern level, and raises flagged issues.
 - `/workplace-stress-assessments` — occupational-health dashboard (SVAR DataGrid)
 - `/workplace-stress-assessments/[id]` — single-page wizard (9 steps)
 - `/workplace-stress-assessments/[id]/report` — id-based report
-- `/workplace-stress-assessments/[id]/report/pdf` — server-rendered PDF
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 See parent [`../index.md`](../index.md) for the full form specification.

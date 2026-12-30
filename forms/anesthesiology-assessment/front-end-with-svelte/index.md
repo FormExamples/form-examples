@@ -16,7 +16,7 @@ level (Low / Moderate / High / Critical) and raises safety-critical flags.
 - `/anesthesiology-assessments` — anaesthetist dashboard (SVAR DataGrid)
 - `/anesthesiology-assessments/[id]` — assessment wizard
 - `/anesthesiology-assessments/[id]/report` — graded report
-- `/anesthesiology-assessments/[id]/report/pdf` — PDF endpoint
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Commands
 

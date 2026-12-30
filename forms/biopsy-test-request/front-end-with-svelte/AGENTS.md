@@ -10,7 +10,7 @@ headless + SVAR DataGrid. Vitest for engine unit tests.
   `grader.test.ts`. Ported from the HTML reference engine
   (`../front-end-with-html/js/`).
 - Routes: `/biopsy-test-requests/` (SVAR dashboard, `ssr = false`),
-  `/biopsy-test-requests/[id]` (wizard), `[id]/report`, `[id]/report/pdf`.
+  `/biopsy-test-requests/[id]` (wizard), `[id]/report` (with a PDF built in the browser).
 
 See parent [`../index.md`](../index.md) for the form specification.
 

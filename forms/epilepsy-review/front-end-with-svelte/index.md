@@ -42,7 +42,7 @@ score. The engine:
 - `/epilepsy-reviews` — clinician dashboard (SVAR DataGrid, `ssr = false`).
 - `/epilepsy-reviews/[id]` — the wizard (`new` or a sample id).
 - `/epilepsy-reviews/[id]/report` — the graded report (print + PDF download).
-- `/epilepsy-reviews/[id]/report/pdf` — server-side `pdfmake` endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Develop
 

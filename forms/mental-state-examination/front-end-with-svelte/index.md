@@ -20,7 +20,7 @@ safety flags raised. There is no total, cut-off, or band table.
   completeness and risk on submit.
 - **Report** (`/mental-state-examinations/[id]/report`) — completeness and risk
   banners, interpretation, ASEPTIC domain-documentation table, and flagged
-  issues; PDF via `report/pdf`.
+  issues; PDF built in the browser.
 - **Dashboard** (`/mental-state-examinations`) — SVAR DataGrid of assessed
   patients (client-only, `ssr = false`), filterable by risk level and
   completeness.

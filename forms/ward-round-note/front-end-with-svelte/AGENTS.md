@@ -27,8 +27,7 @@ safety flags. There is no numeric score.
 - `src/lib/data/sample-reports.ts` — sample records + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (completeness, not score).
 - `src/routes/ward-round-notes/` — RESTful routes: `/<plural>/` (dashboard,
-  `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report` (+
-  `report/pdf` server endpoint).
+  `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

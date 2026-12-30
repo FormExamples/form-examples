@@ -12,7 +12,7 @@ quality-of-life score, a set of safety flags, and a signed PDF report.
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - TypeScript strict
 - Tailwind CSS 4 (`@import 'tailwindcss'`, `@theme`)
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - Lily Design System Svelte headless components in `src/lib/components/ui/`
 
@@ -25,7 +25,7 @@ quality-of-life score, a set of safety flags, and a signed PDF report.
 | `/cataract-diagnostic-evaluation/cataract-diagnostic-evaluations/` | review dashboard: LOCS III severity per eye, computed/final surgical candidacy, flags |
 | `/cataract-diagnostic-evaluation/cataract-diagnostic-evaluations/[id]/` | the fifteen-step wizard (`new` for a fresh evaluation) |
 | `/cataract-diagnostic-evaluation/cataract-diagnostic-evaluations/[id]/report/` | the signed report |
-| `/cataract-diagnostic-evaluation/cataract-diagnostic-evaluations/[id]/report/pdf` | `POST` endpoint returning the PDF |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Engine
 

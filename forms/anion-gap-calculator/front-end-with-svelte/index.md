@@ -23,7 +23,7 @@ Collection resource: **`anion-gap-calculators`** (pluralized slug).
 | `src/routes/anion-gap-calculators/+page.svelte` | `/anion-gap-calculators/` | Dashboard (SVAR DataGrid; `ssr = false`) |
 | `src/routes/anion-gap-calculators/[id]/+page.svelte` | `/anion-gap-calculators/[id]` | Single-page wizard (`[id] = new` to create) |
 | `src/routes/anion-gap-calculators/[id]/report/+page.svelte` | `…/report` | Report view |
-| `src/routes/anion-gap-calculators/[id]/report/pdf/+server.ts` | `…/report/pdf` | Server-side `pdfmake` PDF endpoint |
+| `src/lib/report/pdf-client.ts` | — | Builds the report PDF in the browser |
 
 ## Layout
 

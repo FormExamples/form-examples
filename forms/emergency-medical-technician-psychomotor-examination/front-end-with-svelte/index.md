@@ -15,7 +15,7 @@ overrides, and returns an overall Pass / Fail with flagged issues.
 - `/emergency-medical-technician-psychomotor-examinations` — SVAR DataGrid dashboard
 - `/emergency-medical-technician-psychomotor-examinations/[id]` — examiner wizard
 - `/emergency-medical-technician-psychomotor-examinations/[id]/report` — graded report
-- `/emergency-medical-technician-psychomotor-examinations/[id]/report/pdf` — PDF endpoint
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

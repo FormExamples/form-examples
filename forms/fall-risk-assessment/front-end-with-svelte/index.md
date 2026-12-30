@@ -13,7 +13,7 @@ SVAR DataGrid clinician dashboard.
 - `/fall-risk-assessments/new` — new assessment wizard
 - `/fall-risk-assessments/[id]` — edit an existing (seeded) assessment
 - `/fall-risk-assessments/[id]/report` — graded report
-- `/fall-risk-assessments/[id]/report/pdf` — server-rendered PDF (pdfmake)
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Scoring
 

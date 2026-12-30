@@ -21,7 +21,7 @@ Security number is never collected.
 - `src/lib/components/steps/` — six steps: request, applicant, evidence, signer,
   Tell SSA, summary.
 - `src/routes/united-states-social-security-card-application/united-states-social-security-card-applications/` — RESTful routes: the dashboard
-  (`/`), the wizard (`/[id]`, `/new`), the report, and a PDF endpoint.
+  (`/`), the wizard (`/[id]`, `/new`), and the report, with a PDF built in the browser.
 
 ## Verify
 

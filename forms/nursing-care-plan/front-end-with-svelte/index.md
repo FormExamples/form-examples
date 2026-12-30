@@ -19,7 +19,7 @@ rows plus an inline evaluation (the ADPIE nursing process).
   (step 6).
 - **Report** (`/nursing-care-plans/[id]/report`) — status banner with completeness
   percent, per-problem completeness classes, goals / interventions / evaluation,
-  and flagged issues; PDF via `report/pdf` (`pdfmake`).
+  and flagged issues; PDF built in the browser.
 - **Dashboard** (`/nursing-care-plans`) — SVAR DataGrid of care plans with
   engine-derived status, completeness percent, problem count, and flag count
   (`ssr = false`).

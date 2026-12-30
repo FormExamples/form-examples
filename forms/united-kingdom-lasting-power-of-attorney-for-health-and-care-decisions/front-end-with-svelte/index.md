@@ -47,8 +47,7 @@ src/
     ├── +page.svelte
     ├── lpa/[step=step]/+page.svelte
     └── report/
-        ├── +page.svelte
-        └── pdf/+server.ts
+        └── +page.svelte
 ```
 
 ## Running

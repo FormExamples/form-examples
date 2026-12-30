@@ -86,7 +86,7 @@ Patient intake questionnaire application:
 - 16-step patient questionnaire wizard
 - ASA grading engine (43 rules, 11 body systems)
 - Safety flag detection (20+ alert categories)
-- PDF report generation (server-side pdfmake)
+- PDF report generation (in-browser pdfmake)
 - Vitest unit tests
 - See ./front-end-with-svelte/AGENTS.md for specific instructions
 

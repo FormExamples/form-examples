@@ -8,6 +8,6 @@ anticoagulant stratification) plus an overall recommendation and safety-critical
 flags. Lily Design System Svelte conventions; rule IDs (`R-APPROP-*`,
 `R-URGENCY-*`, `R-COMPLETE-*`, `R-RISK-*`) and flag IDs (`F-*`) match the
 back-end. RESTful routes: `/endoscopy-test-requests/` (SVAR vetting dashboard) +
-`/endoscopy-test-requests/[id]` (wizard) + `[id]/report` + `[id]/report/pdf`,
+`/endoscopy-test-requests/[id]` (wizard) + `[id]/report` (with a PDF built in the browser),
 all reusing the same engine. See the form root [`../AGENTS.md`](../AGENTS.md) and
 [`../spec/`](../spec).

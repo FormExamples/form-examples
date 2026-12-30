@@ -99,7 +99,7 @@ core-element check:
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - Dynamic step route `/authorization/[step=step]/+page.svelte` with the
   `step` param matcher validating 1–9.

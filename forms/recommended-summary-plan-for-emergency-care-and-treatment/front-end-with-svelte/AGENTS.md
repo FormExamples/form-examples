@@ -27,7 +27,7 @@ flaggedIssues }` — no numeric clinical score.
 - `src/lib/data/sample-reports.ts` — sample plans + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/plans/` — RESTful routes: `/plans` (dashboard, `ssr = false`) +
-  `/plans/[id]` (wizard) + `/plans/[id]/report` (+ `report/pdf` server endpoint).
+  `/plans/[id]` (wizard) + `/plans/[id]/report` (with a PDF built in the browser).
 
 ## Conventions
 

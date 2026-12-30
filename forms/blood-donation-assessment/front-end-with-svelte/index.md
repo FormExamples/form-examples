@@ -16,6 +16,6 @@ and clinician-facing flagged issues.
 - `/blood-donation-assessments/new` — new donor questionnaire (wizard)
 - `/blood-donation-assessments/[id]` — edit a donor questionnaire
 - `/blood-donation-assessments/[id]/report` — eligibility report
-- `/blood-donation-assessments/[id]/report/pdf` — PDF report endpoint
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 See parent [`../index.md`](../index.md) for the form specification.

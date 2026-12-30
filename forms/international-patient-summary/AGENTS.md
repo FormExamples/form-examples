@@ -40,7 +40,7 @@ International Patient Summary (IPS) — a standardized, minimal, specialty-agnos
 - Pure validation engine with no side effects
 - Class-based reactive store (assessment.svelte.ts)
 - Export via FHIR R5 IPS bundle from the `/ips` server endpoint
-- PDF report generation via /report/pdf server endpoint
+- PDF report generation in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for validation logic
 
 ## Dashboard

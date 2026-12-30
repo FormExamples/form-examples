@@ -19,8 +19,7 @@ cut-off, or band table.
 - **Wizard** (`/diabetes-eye-screenings/[id]`) — the five-step screening record;
   classifies on submit.
 - **Report** (`/diabetes-eye-screenings/[id]/report`) — outcome banner,
-  interpretation, per-eye grading, outcome detail, and flagged issues; PDF via
-  `report/pdf`.
+  interpretation, per-eye grading, outcome detail, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/diabetes-eye-screenings`) — SVAR DataGrid of screened patients
   (client-only, `ssr = false`), filterable by outcome and referral.
 

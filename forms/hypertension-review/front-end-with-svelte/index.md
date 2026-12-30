@@ -26,7 +26,7 @@ There is no total, cut-off, or band table.
   classifies control and grades completeness on submit.
 - **Report** (`/hypertension-reviews/[id]/report`) — control, completeness, and
   stage banners, blood-pressure target, interpretation, the review-completeness
-  table, and flagged issues; PDF via `report/pdf`.
+  table, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/hypertension-reviews`) — SVAR DataGrid of reviewed patients
   (client-only, `ssr = false`), filterable by control and completeness.
 

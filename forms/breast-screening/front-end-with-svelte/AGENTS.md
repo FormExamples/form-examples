@@ -29,7 +29,7 @@ ordered first-match pathway. There is no numeric score.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/breast-screenings/` — RESTful routes: `/breast-screenings/`
   (dashboard, `ssr = false`) + `/breast-screenings/[id]` (wizard) +
-  `/breast-screenings/[id]/report` (+ `report/pdf` server endpoint).
+  `/breast-screenings/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

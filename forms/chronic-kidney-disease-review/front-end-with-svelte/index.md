@@ -20,7 +20,7 @@ there is no numeric score.
 - `/chronic-kidney-disease-reviews/[id]` — the eight-section wizard
   (`new` for a fresh draft, or a sample id to seed from a demo record).
 - `/chronic-kidney-disease-reviews/[id]/report` — the graded report.
-- `/chronic-kidney-disease-reviews/[id]/report/pdf` — server-rendered PDF.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Wizard sections
 

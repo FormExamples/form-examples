@@ -11,7 +11,7 @@ This consolidated front-end provides:
   lesion, bleeding & coagulation, live risk review, triage & submit).
 - A **vetting dashboard** at `/biopsy-test-requests/` (SVAR DataGrid; client-only).
 - An id-based **report** at `/biopsy-test-requests/[id]/report` with a
-  server-rendered **PDF** at `/biopsy-test-requests/[id]/report/pdf`.
+  **PDF** built in the browser.
 
 The shared engine grades each request on four orthogonal axes — appropriateness
 (ACR 1–9 + band), periprocedural bleeding risk (low / moderate / high +

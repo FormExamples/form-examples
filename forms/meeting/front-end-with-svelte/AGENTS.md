@@ -25,7 +25,7 @@ See parent [`../index.md`](../index.md) for the full form specification.
 - `src/lib/report/pdf-builder.ts` — pdfmake document.
 - `src/routes/meetings/` — `+page.svelte` (SVAR dashboard) + `+page.ts`
   (`ssr = false`), `[id]/+page.svelte` (wizard), `[id]/report/+page.svelte`,
-  `[id]/report/pdf/+server.ts`.
+  `src/lib/report/pdf-client.ts`.
 
 ## Validation engine
 

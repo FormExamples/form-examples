@@ -21,7 +21,7 @@ headless conventions: [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-en
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/abdominal-aortic-aneurysm-screenings/` — RESTful routes:
   `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Classification engine
 

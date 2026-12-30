@@ -20,7 +20,7 @@ total, cut-off, or band table.
   eleven-section review; classifies on submit.
 - **Report** (`/chronic-obstructive-pulmonary-disease-reviews/[id]/report`) —
   GOLD + ABE banners, symptom / exacerbation / completeness tiles,
-  interpretation, and flagged issues; PDF via `report/pdf`.
+  interpretation, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/chronic-obstructive-pulmonary-disease-reviews`) — SVAR
   DataGrid of reviewed patients (client-only, `ssr = false`), filterable by GOLD
   grade and ABE group.

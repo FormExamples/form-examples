@@ -15,6 +15,6 @@ RESTful routes:
 - `/angiography-test-requests` — vetting dashboard (SVAR DataGrid)
 - `/angiography-test-requests/[id]` — request wizard (`new` for a blank draft)
 - `/angiography-test-requests/[id]/report` — vetting report
-- `/angiography-test-requests/[id]/report/pdf` — server-rendered PDF
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 See parent [`../index.md`](../index.md) for the clinical specification.

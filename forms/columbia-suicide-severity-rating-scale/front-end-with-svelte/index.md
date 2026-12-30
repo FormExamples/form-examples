@@ -19,7 +19,7 @@ band table.
   C-SSRS screen; classifies on submit.
 - **Report** (`/columbia-suicide-severity-rating-scales/[id]/report`) —
   risk-tier banner, management recommendation, ideation and behaviour tables,
-  and flagged issues; PDF via `report/pdf`.
+  and flagged issues; PDF built in the browser.
 - **Dashboard** (`/columbia-suicide-severity-rating-scales`) — SVAR DataGrid of
   assessed patients (client-only, `ssr = false`), filterable by care setting
   and risk tier.

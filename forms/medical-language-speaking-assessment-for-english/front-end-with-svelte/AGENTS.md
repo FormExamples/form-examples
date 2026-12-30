@@ -8,7 +8,7 @@ Single consolidated front-end with RESTful routes:
 - `/` — welcome page
 - `/medical-language-speaking-assessments-for-english` — dashboard (SVAR DataGrid, client-only)
 - `/medical-language-speaking-assessments-for-english/[id]` — single-page wizard
-- `/medical-language-speaking-assessments-for-english/[id]/report` — graded report (+ PDF endpoint)
+- `/medical-language-speaking-assessments-for-english/[id]/report` — graded report (with a PDF built in the browser)
 
 See parent [`../index.md`](../index.md) for the form specification.
 

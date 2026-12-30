@@ -18,7 +18,7 @@ risk, and so on).
   (`ssr = false`); filters on completeness and the Health Action Plan.
 - `/learning-disability-annual-health-checks/[id]` — the ten-step wizard.
 - `/learning-disability-annual-health-checks/[id]/report` — graded report.
-- `/learning-disability-annual-health-checks/[id]/report/pdf` — PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

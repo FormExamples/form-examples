@@ -28,7 +28,7 @@ score**, and **eligibility is decided by the billing authority**.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/united-kingdom-council-tax-discount-application/united-kingdom-council-tax-discount-applications/`
   — `/<plural>/` (dashboard, `ssr = false`), `/<plural>/[id]` (wizard),
-  `/<plural>/[id]/report` (+ `report/pdf`).
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Conventions
 

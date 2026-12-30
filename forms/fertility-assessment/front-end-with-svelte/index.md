@@ -13,7 +13,7 @@ clinician dashboard, served from RESTful routes.
 - `/fertility-assessments/new` — new assessment wizard.
 - `/fertility-assessments/[id]` — edit a seeded sample assessment.
 - `/fertility-assessments/[id]/report` — graded report view.
-- `/fertility-assessments/[id]/report/pdf` — server-rendered PDF (pdfmake).
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Scoring
 

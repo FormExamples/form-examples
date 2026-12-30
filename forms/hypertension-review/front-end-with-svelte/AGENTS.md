@@ -30,7 +30,7 @@ flags. There is no numeric score.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (control + completeness, not score).
 - `src/routes/hypertension-reviews/` — RESTful routes: `/<plural>/` (dashboard,
   `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
-  (+ `report/pdf` server endpoint).
+  (with a PDF built in the browser).
 
 ## Engine
 

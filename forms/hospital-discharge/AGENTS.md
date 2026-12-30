@@ -41,7 +41,7 @@ Hospital discharge summary form aligned with UK NICE NG27 and the SAFER patient-
 - Multi-step wizard with StepNavigation and ProgressBar components
 - Pure validation engine with no side effects
 - Class-based reactive store (assessment.svelte.ts)
-- PDF discharge summary generation via /report/pdf server endpoint
+- PDF discharge summary generation in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for validation logic
 
 ## Dashboard

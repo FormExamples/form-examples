@@ -22,7 +22,7 @@ conventions: [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/ottawa-knee-rules/` — RESTful routes: `/<plural>/` (dashboard,
   `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
-  (+ `report/pdf` server endpoint).
+  (with a PDF built in the browser).
 
 ## Decision engine
 

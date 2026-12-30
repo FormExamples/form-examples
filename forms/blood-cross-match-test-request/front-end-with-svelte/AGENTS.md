@@ -10,7 +10,7 @@ independent axes — appropriateness (NICE NG24), identity / sample safety
 safety-critical flags.
 
 RESTful routes: `/blood-cross-match-test-requests/` (dashboard) and
-`/blood-cross-match-test-requests/[id]` (wizard) + `[id]/report` + `[id]/report/pdf`.
+`/blood-cross-match-test-requests/[id]` (wizard) + `[id]/report` (with a PDF built in the browser).
 
 See the form root [`../index.md`](../index.md) and [`../AGENTS.md`](../AGENTS.md)
 for the clinical specification.

@@ -36,8 +36,7 @@ src/
         [id]/
           +page.svelte                      # the 24-step wizard
           report/
-            +page.svelte                    # printable report
-            pdf/+server.ts                   # pdfmake PDF export
+            +page.svelte                    # printable report, PDF built in the browser
   lib/
     config/
       items.ts                              # the 97 checkpoints (id, section, sectionTitle, subsection?, text)

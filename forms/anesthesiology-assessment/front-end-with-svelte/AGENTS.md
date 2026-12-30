@@ -5,7 +5,7 @@ dashboard. SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily Design System
 Svelte headless contract. Vitest for the scoring engine.
 
 RESTful routes: `/anesthesiology-assessments/` (dashboard) and
-`/anesthesiology-assessments/[id]` (wizard) + `[id]/report` + `[id]/report/pdf`.
+`/anesthesiology-assessments/[id]` (wizard) + `[id]/report` (with a PDF built in the browser).
 
 The shared engine (`src/lib/engine/`) combines four validated instruments —
 ASA Physical Status, the Mallampati / airway assessment, the Revised Cardiac

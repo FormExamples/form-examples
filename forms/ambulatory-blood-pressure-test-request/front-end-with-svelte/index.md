@@ -11,7 +11,7 @@ DataGrid vetting dashboard, sharing one pure four-axis grading engine.
 - `/ambulatory-blood-pressure-test-requests` — vetting dashboard (SVAR DataGrid, client-only).
 - `/ambulatory-blood-pressure-test-requests/[id]` — request wizard (`new` for a fresh draft).
 - `/ambulatory-blood-pressure-test-requests/[id]/report` — vetting report.
-- `/ambulatory-blood-pressure-test-requests/[id]/report/pdf` — server PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

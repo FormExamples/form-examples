@@ -27,7 +27,7 @@ WA). Documentation support, not legal advice.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` readiness report.
 - `src/routes/united-states-durable-financial-power-of-attorney/` — welcome page,
   `<plural>/` dashboard (`ssr = false`), `<plural>/[id]` wizard,
-  `<plural>/[id]/report` and `report/pdf`.
+  `<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Verify
 

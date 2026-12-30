@@ -23,7 +23,7 @@ cut-off, or band table.
   assessment record; classifies on submit.
 - **Report** (`/diabetes-podiatry-assessments/[id]/report`) — outcome
   banner, interpretation, per-foot examination, outcome detail, and flagged
-  issues; PDF via `report/pdf`.
+  issues; PDF built in the browser.
 - **Dashboard** (`/diabetes-podiatry-assessments`) — SVAR DataGrid of
   assessed patients (client-only, `ssr = false`), filterable by overall risk
   and referral.

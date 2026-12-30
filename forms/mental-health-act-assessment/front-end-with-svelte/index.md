@@ -22,8 +22,7 @@ definitive legal record, and decisions rest with the professionals.
   assessment; classifies and validates on submit.
 - **Report** (`/mental-health-act-assessments/[id]/report`) — section
   classification banner, completeness / urgency badges, interpretation, the
-  required-signatory and criteria tables, and flagged issues; PDF via
-  `report/pdf`.
+  required-signatory and criteria tables, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/mental-health-act-assessments`) — SVAR DataGrid of assessed
   people (client-only, `ssr = false`), filterable by recommended-section class
   and completeness status.

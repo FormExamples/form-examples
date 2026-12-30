@@ -39,7 +39,7 @@ Pool / beach lifeguard certification checklist aligned with the RLSS UK National
 - Multi-step wizard with StepNavigation and ProgressBar components
 - Pure scoring engine with no side effects
 - Class-based reactive store (assessment.svelte.ts)
-- PDF certificate generation via /report/pdf server endpoint
+- PDF certificate generation in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for grading logic
 
 ## Dashboard

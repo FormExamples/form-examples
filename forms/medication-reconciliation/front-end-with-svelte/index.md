@@ -13,8 +13,7 @@ numeric score.
   form of seven sections, including four repeating one-to-many editors
   (information sources, allergies, medication line items, discrepancies).
 - **Report** (`/medication-reconciliations/[id]/report`) — status banner, counts,
-  medication and discrepancy tables, safety flags; PDF via
-  `report/pdf` (`pdfmake`).
+  medication and discrepancy tables, safety flags; PDF built in the browser.
 - **Dashboard** (`/medication-reconciliations`) — SVAR DataGrid of reconciled
   patients with engine-derived status, counts, and flag count (`ssr = false`).
 

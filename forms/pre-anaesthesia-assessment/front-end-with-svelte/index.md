@@ -14,7 +14,7 @@ convention), the data-entry operator is a **clinician**, not the patient.
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - TypeScript strict
 - Tailwind CSS 4 (`@import 'tailwindcss'`, `@theme`)
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - ESLint + Prettier
 
@@ -50,8 +50,7 @@ src/
     ├── +page.svelte
     ├── assessment/[step=step]/+page.svelte
     └── report/
-        ├── +page.svelte
-        └── pdf/+server.ts
+        └── +page.svelte
 ```
 
 ## Running

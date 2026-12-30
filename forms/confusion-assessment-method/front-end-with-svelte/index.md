@@ -17,8 +17,7 @@ positive features. There is no numeric score, cut-off, or band table.
 - **Wizard** (`/confusion-assessment-methods/[id]`) — the eight-step CAM
   screen; classifies on submit.
 - **Report** (`/confusion-assessment-methods/[id]/report`) — classification
-  banner, interpretation, feature table, and flagged issues; PDF via
-  `report/pdf`.
+  banner, interpretation, feature table, and flagged issues; PDF built in the browser.
 - **Dashboard** (`/confusion-assessment-methods`) — SVAR DataGrid of assessed
   patients (client-only, `ssr = false`), filterable by CAM variant and
   classification.

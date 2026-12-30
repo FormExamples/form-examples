@@ -22,7 +22,7 @@ conventions: [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/fit-screenings/` — RESTful routes: `/fit-screenings` (dashboard,
   `ssr = false`) + `/fit-screenings/[id]` (wizard) + `/fit-screenings/[id]/report`
-  (+ `report/pdf` server endpoint).
+  (with a PDF built in the browser).
 
 ## Classification engine
 

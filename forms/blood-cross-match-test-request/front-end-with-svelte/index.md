@@ -17,7 +17,7 @@ vetting recommendation, and raises safety-critical flags.
   (client-only; `ssr = false`).
 - `/blood-cross-match-test-requests/[id]` — the seven-step wizard.
 - `/blood-cross-match-test-requests/[id]/report` — the vetting report.
-- `/blood-cross-match-test-requests/[id]/report/pdf` — PDF endpoint (pdfmake).
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 See parent [`../index.md`](../index.md) for the full clinical specification
 (steps, four-axis scoring engine, safety flags, conventions).

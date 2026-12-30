@@ -19,7 +19,7 @@ is no total, cut-off, or band table.
 - **Wizard** (`/soap-notes/[id]`) — the seven-section SOAP note; grades
   completeness on submit.
 - **Report** (`/soap-notes/[id]/report`) — completeness banner, interpretation,
-  SOAP section-presence table, and safety flags; PDF via `report/pdf`.
+  SOAP section-presence table, and safety flags; PDF built in the browser.
 - **Dashboard** (`/soap-notes`) — SVAR DataGrid of documented encounters
   (client-only, `ssr = false`), filterable by completeness and care setting.
 

@@ -21,7 +21,7 @@ Negative / Oliguria), and independently raises safety flags.
 - `/fluid-balance-charts/[id]` — the charting wizard (id-keyed; hydrates a saved
   draft, a sample seed, or a blank chart).
 - `/fluid-balance-charts/[id]/report` — the reconciliation report.
-- `/fluid-balance-charts/[id]/report/pdf` — server-side `pdfmake` PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Wizard steps
 

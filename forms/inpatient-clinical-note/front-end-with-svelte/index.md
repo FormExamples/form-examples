@@ -12,7 +12,7 @@ ward dashboard, all driven by one shared engine.
   Drafts persist to localStorage per id.
 - **Report** (`/inpatient-clinical-notes/[id]/report`) — both gradings side by
   side, per-component presence, the acuity rules that fired, and the safety
-  flags. `report/pdf` is a server endpoint returning a `pdfmake` PDF.
+  flags. The report page builds a `pdfmake` PDF in the browser.
 - **Dashboard** (`/inpatient-clinical-notes`) — SVAR DataGrid of notes with
   completeness, acuity, NEWS2, and flag counts. `ssr = false` because the grid
   is client-only. Sorted by acuity descending.

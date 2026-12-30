@@ -36,7 +36,7 @@ for the specification and progress engine. Lily Svelte headless conventions:
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/partograms/` — RESTful routes: `/<plural>/` (dashboard,
   `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
-  (+ `report/pdf` server endpoint).
+  (with a PDF built in the browser).
 
 ## Progress classification (spec §4)
 

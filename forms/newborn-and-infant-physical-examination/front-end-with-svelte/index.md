@@ -21,7 +21,7 @@ There is no numeric score, cut-off, or band table.
   NIPE screen; classifies on submit.
 - **Report** (`/newborn-and-infant-physical-examinations/[id]/report`) — outcome
   banner, interpretation, key-component table, referral pathways, and flagged
-  issues; PDF via `report/pdf`.
+  issues; PDF built in the browser.
 - **Dashboard** (`/newborn-and-infant-physical-examinations`) — SVAR DataGrid of
   examined babies (client-only, `ssr = false`), filterable by examination
   context and outcome.
