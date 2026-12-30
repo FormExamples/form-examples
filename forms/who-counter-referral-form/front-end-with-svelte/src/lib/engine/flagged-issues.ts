@@ -1,5 +1,5 @@
 import type { AssessmentData, FlaggedIssue } from './types';
-import { hasAnyStatusFlag, hasText } from './utils';
+import { hasText } from './utils';
 
 /**
  * Detects clinically significant issues in a WHO Counter-Referral Form
@@ -161,25 +161,6 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-HOSP-001',
       category: 'Hospitalisation',
       message: 'Patient was hospitalised during the referral episode.',
-      priority: 'low'
-    });
-  }
-
-  // ─── Any other status flag (low summary) — only emit when nothing else covered them. ───
-  // Skip: cognitive/carer/spinal/wb/palliative are already individually flagged above.
-  // Kept as a safety net for future status flag additions.
-  if (
-    hasAnyStatusFlag(data) &&
-    !data.recommendations.statusFlags.cognitiveImpairment &&
-    !data.recommendations.statusFlags.carerDependent &&
-    !data.recommendations.statusFlags.spinalPrecautions &&
-    !data.recommendations.statusFlags.weightBearingRestrictions &&
-    !data.recommendations.statusFlags.palliativeCare
-  ) {
-    flags.push({
-      id: 'FLAG-STAT-000',
-      category: 'Status',
-      message: 'A status flag is set for this patient — review recommendations carefully.',
       priority: 'low'
     });
   }
