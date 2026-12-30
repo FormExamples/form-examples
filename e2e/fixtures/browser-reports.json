@@ -2159,9 +2159,9 @@
       "oracle": "fYRvXTpd_l-eKdiQBreYpdSyHpCVlm5ZmmF02xuUlNE"
     },
     "deferred-pregnancy-hip-and-spine-secondary-osteoporosis-incomplete": {
-      "summary": "DEXA Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Region: Hip and spine · Indication: Secondary osteoporosis Redirect / defer Routine · Within 6-12 ",
-      "report": "qFtNlGx2HvjWpQ2qoFlFiqDnum26ozhNxP0hQLUX0No",
-      "oracle": "-gLvPlun3V1ti5GhAhjUR8Jg4h0IvWRxhc-WcLF42mE"
+      "summary": "DEXA Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Region: Hip and spine · Indication: Secondary osteoporosis Redirect / defer Incomplete Four-axis g",
+      "report": "6Rdg2Lcp0b9RCKeekDNVisvYmQoFqe4ttkFuhuHehiw",
+      "oracle": "FGS2ivuHuMCD0eSr7FQi1VYQwZtR3UyPniKz5Bgczjw"
     }
   },
   "dexa-bone-density-test-result": {
@@ -6965,28 +6965,28 @@
   },
   "stroke-assessment": {
     "Resolved TIA - no residual deficit, out of window": {
-      "summary": "Stroke Assessment Report Generated 9/3/2026, 11:00:00 AM NIHSS Total Score 0/42 No stroke symptoms Onset: 20.0 hours ago. Last known well: 20.3 hours ago. Contr",
-      "report": "D1aa4SUobA1lB9-98MaxD-dgYM2LoyA_EcnUmfAPvSU",
+      "summary": "Stroke Assessment Report Generated 9/3/2026, 12:00:00 PM NIHSS Total Score 0/42 No stroke symptoms Onset: 21.0 hours ago. Last known well: 21.3 hours ago. Contr",
+      "report": "cnCqsg-aoBbJh49CXX-uNIqatZRpedhJh0eTw9yjMR0",
       "oracle": "irQnp3SsJ-5274Ae_eVWLtcS441Wnt-vaAuVqhLxPLE"
     },
     "Moderate left hemiparesis - NIHSS 15, exactly 4.5 h": {
-      "summary": "Stroke Assessment Report Generated 9/3/2026, 11:00:00 AM NIHSS Total Score 15/42 Moderate stroke Onset: 3.5 hours ago. Last known well: 3.5 hours ago. Contribut",
-      "report": "4Q6PzsFbKCUA7IioMEKyYzsBo7lieXLgBGjTROsZorU",
+      "summary": "Stroke Assessment Report Generated 9/3/2026, 12:00:00 PM NIHSS Total Score 15/42 Moderate stroke Onset: 4.5 hours ago. Last known well: 4.5 hours ago. Contribut",
+      "report": "WDp2h3q1bjZj-LCxTAU5i6iJCn-ZGW1-5QseRUKNv3Y",
       "oracle": "vzAGUvmGQu7sDD3XhEyoiAfUmcla1d_hehBDPDGIKsk"
     },
     "Severe brainstem syndrome - NIHSS 33 on apixaban, sudden onset": {
-      "summary": "Stroke Assessment Report Generated 9/3/2026, 11:00:00 AM NIHSS Total Score 33/42 Severe stroke Onset: 0.2 hours ago. Last known well: 0.3 hours ago. Contributin",
-      "report": "jrr11xSAoMMd8s4jAJiJaq5YyojEZ8p1NZ2OTi6Y1gQ",
+      "summary": "Stroke Assessment Report Generated 9/3/2026, 12:00:00 PM NIHSS Total Score 33/42 Severe stroke Onset: 1.2 hours ago. Last known well: 1.3 hours ago. Contributin",
+      "report": "k9Fjuiy5qtcxXInNwoR0P7nkP93PBiJ8PHHkzHrE9Tg",
       "oracle": "UVnaX-dho8sHp1UfWulGnsCIA-swR4cqtE3y3ffLjKs"
     },
     "Found on the floor - last known well 10 h ago": {
-      "summary": "Stroke Assessment Report Generated 9/3/2026, 11:00:00 AM NIHSS Total Score 5/42 Moderate stroke Onset: 0.0 hours ago. Last known well: 9.0 hours ago. Contributi",
-      "report": "Br1qJ6itb5fBzExA4UqT5oin_ktLZ1Rwg7u8TkU5MI0",
+      "summary": "Stroke Assessment Report Generated 9/3/2026, 12:00:00 PM NIHSS Total Score 5/42 Moderate stroke Onset: 1.0 hours ago. Last known well: 10.0 hours ago. Contribut",
+      "report": "Qbs-jMTHmnO_cRQYkZw-GGCk50wHhYQv6P6KE7T95b4",
       "oracle": "HFTXtg5FXuHT0We2K99FR-GuW_aGuUn8IG-yUNGEhNU"
     },
     "Partly answered - NIHSS interrupted for imaging": {
-      "summary": "Stroke Assessment Report Generated 9/3/2026, 11:00:00 AM NIHSS Total Score 9/42 Moderate stroke Onset: not recorded. Last known well: not recorded. Contributing",
-      "report": "lTw87n-2qlvfPyv4TAdDHF5PZ9yO62Xf3SjdC9hrQ8k",
+      "summary": "Stroke Assessment Report Generated 9/3/2026, 12:00:00 PM NIHSS Total Score 9/42 Moderate stroke Onset: 0.8 hours ago. Last known well: not recorded. Contributin",
+      "report": "TDjuW_VGbC9itBpktiBp3PSXeu06HHpoQKnhFv4MvIM",
       "oracle": "HE2XpnV5MVgGjRCxFlxHzfnU-vGIk9lZdHdkduoFslY"
     }
   },
