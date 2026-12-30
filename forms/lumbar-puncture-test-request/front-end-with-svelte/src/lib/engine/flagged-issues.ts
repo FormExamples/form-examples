@@ -11,7 +11,7 @@
 import type { LumbarPunctureRequest, Flag } from './types';
 
 function hasNumber(v: number | null | undefined): v is number {
-  return v !== null && v !== undefined && !Number.isNaN(Number(v));
+  return v !== null && v !== undefined && Number.isFinite(Number(v)) && Number(v) >= 0;
 }
 
 /** Detect safety flags for a lumbar puncture request. Pure and deterministic. */
@@ -24,12 +24,7 @@ export function detectFlags(data: LumbarPunctureRequest): Flag[] {
     data.neuroSafety.reducedConsciousness === true;
 
   // --- Raised intracranial pressure -----------------------------------
-  if (
-    raisedIcp &&
-    (data.neuroSafety.ctHeadStatus === '' ||
-      data.neuroSafety.ctHeadStatus === 'awaited' ||
-      data.neuroSafety.ctHeadStatus === 'done-abnormal')
-  ) {
+  if (raisedIcp && data.neuroSafety.ctHeadStatus !== 'done-normal') {
     flags.push({
       flagId: 'F-RAISED-ICP-NEEDS-IMAGING-001',
       category: 'suspected-raised-icp-needs-imaging',

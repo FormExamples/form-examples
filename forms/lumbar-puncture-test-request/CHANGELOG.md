@@ -13,26 +13,12 @@ file only records changes scoped to the **Lumbar Puncture Test Request** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
-
-### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
-
-### Deprecated
-- _Pending._
-
-### Removed
-- _Pending._
+- `examples/engine-checks.cjs` covering plausible/other/mismatch/unspecified appropriateness rules, raised-ICP contraindication without `ctHeadStatus === 'done-normal'`, borderline (`40-49`) and low (`<40`) platelets, high INR, bleeding disorder, antiplatelet agent, local skin infection, conditional missing `anticoagulantAgent` / `antiplateletAgent`, negative INR/platelet rejection, SAH/CNS-infection/reduced-consciousness triage rules, and Axis C mandatory-field omissions.
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
-
-### Security
-- _Pending — record fixes affecting PHI handling, audit logging, or access
-  control._
+- Require all mandatory Axis C booking fields (`completenessPercent === 100`) before recommending `accept` (yielding `query-referrer` when incomplete while preserving `reject` and urgent/emergency triage escalations).
+- Contraindicate suspected raised intracranial pressure whenever `ctHeadStatus !== 'done-normal'` (including `'not-required'`).
+- Require `anticoagulantAgent` when `takingAnticoagulant` is ticked, `antiplateletAgent` when `takingAntiplatelet` is ticked, and non-negative numeric values for `inr` and `plateletCount`; route `scoreAppropriateness` through `appropriatenessBand` on both HTML and Svelte engines.
 
 ## Versioning policy
 

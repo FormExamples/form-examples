@@ -56,9 +56,10 @@ function scoreAppropriateness(indication, intent) {
   const indicationKey = indication.toUpperCase().replace(/[^A-Z]+/g, '-');
 
   if (map.ideal.includes(intent)) {
+    const score = 8;
     return {
-      score: 8,
-      band: 'usually-appropriate',
+      score,
+      band: appropriatenessBand(score),
       firedRule: {
         ruleId: `R-APPROP-${indicationKey}-IDEAL`,
         axis: 'appropriateness',
@@ -68,9 +69,10 @@ function scoreAppropriateness(indication, intent) {
     };
   }
   if (map.plausible.includes(intent)) {
+    const score = 5;
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score,
+      band: appropriatenessBand(score),
       firedRule: {
         ruleId: `R-APPROP-${indicationKey}-PLAUSIBLE`,
         axis: 'appropriateness',
@@ -80,9 +82,10 @@ function scoreAppropriateness(indication, intent) {
     };
   }
   if (indication === 'other') {
+    const score = 5;
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score,
+      band: appropriatenessBand(score),
       firedRule: {
         ruleId: 'R-APPROP-OTHER',
         axis: 'appropriateness',
@@ -91,9 +94,10 @@ function scoreAppropriateness(indication, intent) {
       }
     };
   }
+  const score = 3;
   return {
-    score: 3,
-    band: 'usually-not-appropriate',
+    score,
+    band: appropriatenessBand(score),
     firedRule: {
       ruleId: `R-APPROP-${indicationKey}-MISMATCH`,
       axis: 'appropriateness',
@@ -130,6 +134,10 @@ function maxBand(a, b) {
   return ia >= ib ? a : b;
 }
 
+function hasValidNonNegativeNumber(v) {
+  return v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
+}
+
 // Each safety rule forces at least the given band when it fires.
 const SAFETY_RULES = [
   {
@@ -143,31 +151,28 @@ const SAFETY_RULES = [
     ruleId: 'R-SAFETY-RAISED-ICP-NO-IMAGING',
     band: 'contraindicated',
     fires: (d) =>
-      raisedIcpSuspected(d) &&
-      (d.neuroSafety.ctHeadStatus === '' ||
-        d.neuroSafety.ctHeadStatus === 'awaited' ||
-        d.neuroSafety.ctHeadStatus === 'done-abnormal'),
+      raisedIcpSuspected(d) && d.neuroSafety.ctHeadStatus !== 'done-normal',
     category: 'suspected-raised-icp-needs-imaging',
     description: 'Suspected raised intracranial pressure without a reassuring CT head — image and stabilise before LP.'
   },
   {
     ruleId: 'R-SAFETY-PLATELETS-LOW',
     band: 'contraindicated',
-    fires: (d) => d.bleeding.plateletCount !== null && d.bleeding.plateletCount !== undefined && d.bleeding.plateletCount !== '' && Number(d.bleeding.plateletCount) < 40,
+    fires: (d) => hasValidNonNegativeNumber(d.bleeding.plateletCount) && Number(d.bleeding.plateletCount) < 40,
     category: 'thrombocytopenia',
     description: 'Platelet count below 40 ×10⁹/L — high spinal-haematoma risk; correct before LP.'
   },
   {
     ruleId: 'R-SAFETY-PLATELETS-BORDERLINE',
     band: 'caution',
-    fires: (d) => d.bleeding.plateletCount !== null && d.bleeding.plateletCount !== undefined && d.bleeding.plateletCount !== '' && Number(d.bleeding.plateletCount) >= 40 && Number(d.bleeding.plateletCount) < 50,
+    fires: (d) => hasValidNonNegativeNumber(d.bleeding.plateletCount) && Number(d.bleeding.plateletCount) >= 40 && Number(d.bleeding.plateletCount) < 50,
     category: 'thrombocytopenia',
     description: 'Platelet count 40–49 ×10⁹/L — borderline; consider platelet transfusion / haematology advice.'
   },
   {
     ruleId: 'R-SAFETY-INR-HIGH',
     band: 'caution',
-    fires: (d) => d.bleeding.inr !== null && d.bleeding.inr !== undefined && d.bleeding.inr !== '' && Number(d.bleeding.inr) > 1.5,
+    fires: (d) => hasValidNonNegativeNumber(d.bleeding.inr) && Number(d.bleeding.inr) > 1.5,
     category: 'coagulopathy',
     description: 'INR above 1.5 — correct coagulopathy before LP.'
   },

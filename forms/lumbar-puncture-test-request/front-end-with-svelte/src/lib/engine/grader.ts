@@ -91,6 +91,6 @@ export function deriveRecommendation(
   if (contraindicationBand === 'contraindicated') return 'reject';
   if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
   if (contraindicationBand === 'caution') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
+  if (completenessPercent < 100) return 'query-referrer';
   return 'accept';
 }

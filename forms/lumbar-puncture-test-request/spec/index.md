@@ -51,6 +51,9 @@ triage tier to **emergency** regardless of the other axes.
 A safety question that nobody answered is not a pass. The contraindication band depends on:
 
 - "All questions asked" (`bleeding.screenComplete`): the clinician confirms that the neurological and bleeding safety questions were asked, so that an unticked box means "no"
+- `bleeding.anticoagulantAgent` when `bleeding.takingAnticoagulant` is ticked
+- `bleeding.antiplateletAgent` when `bleeding.takingAntiplatelet` is ticked
+- non-negative numeric values when `bleeding.inr` or `bleeding.plateletCount` is recorded
 
 While any of these is open:
 
@@ -61,9 +64,18 @@ While any of these is open:
 - The request is not accepted: "accept" becomes `query-referrer`.
 - The `F-UNANSWERED-001` flag (high) lists the open questions.
 
+Suspected raised intracranial pressure (`suspectedRaisedIntracranialPressure`,
+`focalNeurologicalSigns`, or `reducedConsciousness`) requires a reassuring CT
+head (`ctHeadStatus === 'done-normal'`); any other status (including blank,
+`not-required`, `awaited`, or `done-abnormal`) is contraindicated
+(`R-SAFETY-RAISED-ICP-NO-IMAGING` and `F-RAISED-ICP-NEEDS-IMAGING-001`).
+
 Appropriateness is not scored until the request says what is wanted and why: the score is
-`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
-not a finding.
+`null` and its band `''`. Every mandatory Axis C booking field
+(`completenessPercent === 100`) is required before the request recommends
+`accept`; missing mandatory fields yield `query-referrer` while preserving
+`reject` and urgent/emergency triage escalations. The triage tier `routine` on
+a blank request is the default queue, not a finding.
 
 INR and platelet count are not on the list. The Association of British Neurologists
 [guidance on lumbar puncture](https://cdn.ymaws.com/www.theabn.org/resource/collection/555C7771-1AAB-41AE-AE28-211E01D3F838/26-10-ABN-LP-guidance-CORRECTION-OCT26.pdf)
@@ -88,8 +100,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 

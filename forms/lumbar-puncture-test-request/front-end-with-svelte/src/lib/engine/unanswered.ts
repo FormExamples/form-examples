@@ -12,6 +12,26 @@ export function unansweredQuestions(d: LumbarPunctureRequest): string[] {
   const missing: string[] = [];
   if (!d.bleeding.screenComplete)
     missing.push('confirmation that the neurological and bleeding safety questions were all asked');
+  if (d.bleeding.takingAnticoagulant && !String(d.bleeding.anticoagulantAgent || '').trim()) {
+    missing.push('anticoagulant agent');
+  }
+  if (d.bleeding.takingAntiplatelet && !String(d.bleeding.antiplateletAgent || '').trim()) {
+    missing.push('antiplatelet agent');
+  }
+  if (
+    d.bleeding.inr !== null &&
+    d.bleeding.inr !== undefined &&
+    (!Number.isFinite(Number(d.bleeding.inr)) || Number(d.bleeding.inr) < 0)
+  ) {
+    missing.push('valid INR');
+  }
+  if (
+    d.bleeding.plateletCount !== null &&
+    d.bleeding.plateletCount !== undefined &&
+    (!Number.isFinite(Number(d.bleeding.plateletCount)) || Number(d.bleeding.plateletCount) < 0)
+  ) {
+    missing.push('valid platelet count');
+  }
   return missing;
 }
 

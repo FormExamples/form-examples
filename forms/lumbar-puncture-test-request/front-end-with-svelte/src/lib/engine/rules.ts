@@ -60,9 +60,10 @@ export function scoreAppropriateness(
   const indicationKey = indication.toUpperCase().replace(/[^A-Z]+/g, '-');
 
   if (map.ideal.includes(intent)) {
+    const score = 8;
     return {
-      score: 8,
-      band: 'usually-appropriate',
+      score,
+      band: appropriatenessBand(score),
       firedRule: {
         ruleId: `R-APPROP-${indicationKey}-IDEAL`,
         axis: 'appropriateness',
@@ -72,9 +73,10 @@ export function scoreAppropriateness(
     };
   }
   if (map.plausible.includes(intent)) {
+    const score = 5;
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score,
+      band: appropriatenessBand(score),
       firedRule: {
         ruleId: `R-APPROP-${indicationKey}-PLAUSIBLE`,
         axis: 'appropriateness',
@@ -84,9 +86,10 @@ export function scoreAppropriateness(
     };
   }
   if (indication === 'other') {
+    const score = 5;
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score,
+      band: appropriatenessBand(score),
       firedRule: {
         ruleId: 'R-APPROP-OTHER',
         axis: 'appropriateness',
@@ -95,9 +98,10 @@ export function scoreAppropriateness(
       }
     };
   }
+  const score = 3;
   return {
-    score: 3,
-    band: 'usually-not-appropriate',
+    score,
+    band: appropriatenessBand(score),
     firedRule: {
       ruleId: `R-APPROP-${indicationKey}-MISMATCH`,
       axis: 'appropriateness',
@@ -128,7 +132,7 @@ export function maxBand(a: ContraindicationBand, b: ContraindicationBand): Contr
 }
 
 function hasNumber(v: number | null | undefined): v is number {
-  return v !== null && v !== undefined && !Number.isNaN(Number(v));
+  return v !== null && v !== undefined && Number.isFinite(Number(v)) && Number(v) >= 0;
 }
 
 /** Whether raised intracranial pressure is suspected. */
@@ -160,11 +164,7 @@ const SAFETY_RULES: SafetyRule[] = [
   {
     ruleId: 'R-SAFETY-RAISED-ICP-NO-IMAGING',
     band: 'contraindicated',
-    fires: (d) =>
-      raisedIcpSuspected(d) &&
-      (d.neuroSafety.ctHeadStatus === '' ||
-        d.neuroSafety.ctHeadStatus === 'awaited' ||
-        d.neuroSafety.ctHeadStatus === 'done-abnormal'),
+    fires: (d) => raisedIcpSuspected(d) && d.neuroSafety.ctHeadStatus !== 'done-normal',
     category: 'suspected-raised-icp-needs-imaging',
     description:
       'Suspected raised intracranial pressure without a reassuring CT head — image and stabilise before LP.'

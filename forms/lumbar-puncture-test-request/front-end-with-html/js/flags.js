@@ -9,6 +9,10 @@
 // Each flag is { flagId, category, priority, description, suggestedAction }.
 // Flag IDs are stable and identical across every front-end and the back-end.
 
+function hasValidNonNegativeNumber(v) {
+  return v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
+}
+
 /**
  * Detect safety flags for a lumbar puncture request.
  *
@@ -25,12 +29,7 @@ function detectFlags(data, context) {
     data.neuroSafety.reducedConsciousness === true;
 
   // --- Raised intracranial pressure -----------------------------------
-  if (
-    raisedIcp &&
-    (data.neuroSafety.ctHeadStatus === '' ||
-      data.neuroSafety.ctHeadStatus === 'awaited' ||
-      data.neuroSafety.ctHeadStatus === 'done-abnormal')
-  ) {
+  if (raisedIcp && data.neuroSafety.ctHeadStatus !== 'done-normal') {
     flags.push({
       flagId: 'F-RAISED-ICP-NEEDS-IMAGING-001',
       category: 'suspected-raised-icp-needs-imaging',
@@ -74,7 +73,7 @@ function detectFlags(data, context) {
   }
   if (
     data.bleeding.bleedingDisorder === true ||
-    (data.bleeding.inr !== null && data.bleeding.inr !== undefined && data.bleeding.inr !== '' && Number(data.bleeding.inr) > 1.5)
+    (hasValidNonNegativeNumber(data.bleeding.inr) && Number(data.bleeding.inr) > 1.5)
   ) {
     flags.push({
       flagId: 'F-COAGULOPATHY-001',
@@ -85,9 +84,7 @@ function detectFlags(data, context) {
     });
   }
   if (
-    data.bleeding.plateletCount !== null &&
-    data.bleeding.plateletCount !== undefined &&
-    data.bleeding.plateletCount !== '' &&
+    hasValidNonNegativeNumber(data.bleeding.plateletCount) &&
     Number(data.bleeding.plateletCount) < 50
   ) {
     const veryLow = Number(data.bleeding.plateletCount) < 40;

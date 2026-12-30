@@ -9,6 +9,28 @@ const LOWEST_RULES = ['R-SAFETY-OK'];
 function unansweredQuestions(d) {
   const missing = [];
   if (!d.bleeding.screenComplete) missing.push('confirmation that the neurological and bleeding safety questions were all asked');
+  if (d.bleeding.takingAnticoagulant && !String(d.bleeding.anticoagulantAgent || '').trim()) {
+    missing.push('anticoagulant agent');
+  }
+  if (d.bleeding.takingAntiplatelet && !String(d.bleeding.antiplateletAgent || '').trim()) {
+    missing.push('antiplatelet agent');
+  }
+  if (
+    d.bleeding.inr !== null &&
+    d.bleeding.inr !== undefined &&
+    d.bleeding.inr !== '' &&
+    (!Number.isFinite(Number(d.bleeding.inr)) || Number(d.bleeding.inr) < 0)
+  ) {
+    missing.push('valid INR');
+  }
+  if (
+    d.bleeding.plateletCount !== null &&
+    d.bleeding.plateletCount !== undefined &&
+    d.bleeding.plateletCount !== '' &&
+    (!Number.isFinite(Number(d.bleeding.plateletCount)) || Number(d.bleeding.plateletCount) < 0)
+  ) {
+    missing.push('valid platelet count');
+  }
   return missing;
 }
 
