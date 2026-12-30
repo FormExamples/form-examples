@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The lowest standardised score and the overall
+  // Lily DataGrid columns. The lowest standardised score and the overall
   // severity render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

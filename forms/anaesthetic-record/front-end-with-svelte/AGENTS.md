@@ -1,6 +1,6 @@
 # Anaesthetic Record — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -31,8 +31,7 @@ for the specification and completeness engine. Lily Svelte headless conventions:
 - `src/lib/data/sample-reports.ts` — 4 sample records (populated child arrays) +
   engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
-- `src/routes/anaesthetic-records/` — RESTful routes: `/<plural>/` (dashboard,
-  `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
+- `src/routes/anaesthetic-records/` — RESTful routes: `/<plural>/` (dashboard) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
   (with a PDF built in the browser).
 
 ## Completeness classification

@@ -8,7 +8,7 @@ Design System (Svelte headless) and powered by a pure Svelte 5 scoring engine.
   details, care recipient details, the 22 burden items, summary). Live per-item
   rating pills and a running ZBI total that follows the selected instrument
   form.
-- **Dashboard** — `/zarit-burden-interviews`: SVAR DataGrid with the
+- **Dashboard** — `/zarit-burden-interviews`: Lily DataGrid with the
   engine-derived ZBI total, instrument form, burden band, and flag count; filter
   by care setting and band.
 - **Report** — `/zarit-burden-interviews/[id]/report` with a server-generated
@@ -27,7 +27,7 @@ high-global-burden flags independently of the total. Tests in
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

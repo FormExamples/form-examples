@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The Manchester score, Bethesda count and overall
+  // Lily DataGrid columns. The Manchester score, Bethesda count and overall
   // genetic risk render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

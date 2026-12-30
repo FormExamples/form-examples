@@ -9,7 +9,7 @@ scoring engine.
   (assessment context, patient identification, laboratory markers, haemodynamics,
   clinical markers, summary). Live per-parameter points and a live score / risk
   band readout.
-- **Dashboard** — `/glasgow-blatchford-bleeding-scores`: SVAR DataGrid with the
+- **Dashboard** — `/glasgow-blatchford-bleeding-scores`: Lily DataGrid with the
   engine-derived Glasgow-Blatchford score, risk band, and flag count; filter by
   care setting and risk band.
 - **Report** — `/glasgow-blatchford-bleeding-scores/[id]/report` with a
@@ -30,7 +30,7 @@ band boundary (urea 6.5/8.0/10.0/25.0; Hb 100/120/130 for both sexes; SBP
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

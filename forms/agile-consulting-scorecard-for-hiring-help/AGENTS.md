@@ -114,7 +114,7 @@ rendered in the report and FHIR Bundle.
 
 ## Reviewer-dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns; dropdown filters on band, manifesto subtotal,
   principles subtotal, sector, organization size.
 - Backend API client with sample-data fallback for standalone development.

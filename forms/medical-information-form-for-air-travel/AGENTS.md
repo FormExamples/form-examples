@@ -22,7 +22,7 @@ See [`index.md`](./index.md) for the full design and the 14-step wizard table.
 - `./protobuf/` — Protocol Buffers `.proto` schemas per SQL entity
 - `./typespec/` — TypeSpec interface definitions per SQL entity
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end
 - `./back-end-with-axum-setup` — shell script of `cargo run -- generate scaffold` calls
 
@@ -101,7 +101,7 @@ Where carriers diverge, the most conservative window is used:
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns; dropdown filters (fitness band, airline, departure date).
 - Backend API client with sample-data fallback for standalone development.
 

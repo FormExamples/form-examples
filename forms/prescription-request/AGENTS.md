@@ -7,7 +7,7 @@ Prescription request form with priority classification engine (Routine / Urgent 
 - ./index.md - Project overview and documentation
 - ./AGENTS.md - Agent instructions (this file, referenced by CLAUDE.md)
 - ./plan.md - Development roadmap
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - ./sql/ - PostgreSQL schema migrations
 - ./xml/ - XML and DTD per SQL table entity
 - ./fhir/r5/ - FHIR HL7 R5 JSON per SQL table entity

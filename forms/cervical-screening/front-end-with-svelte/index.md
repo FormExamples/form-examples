@@ -5,7 +5,7 @@ NHS Cervical Screening Programme (HPV primary screening with reflex cytology). A
 single continuous single-page wizard captures the encounter context, patient
 identification, eligibility, consent, symptoms, sample adequacy, the primary
 hrHPV result, and reflex cytology; the shared pure engine classifies the result
-and the management outcome; and a SVAR DataGrid dashboard lists screened
+and the management outcome; and a Lily DataGrid dashboard lists screened
 patients with their engine-computed classification.
 
 This is a **documentation and result-classification** form. The engine resolves
@@ -19,8 +19,8 @@ first-match cascade. There is no numeric score, cut-off, or band table.
   classifies on submit.
 - **Report** (`/cervical-screenings/[id]/report`) — result banner,
   interpretation, result detail, and flagged issues; PDF built in the browser.
-- **Dashboard** (`/cervical-screenings`) — SVAR DataGrid of screened patients
-  (client-only, `ssr = false`), filterable by care setting and result class.
+- **Dashboard** (`/cervical-screenings`) — Lily DataGrid of screened patients,
+  filterable by care setting and result class.
 
 ## Algorithm
 
@@ -45,7 +45,7 @@ are computed independently of the result class.
 
 ## Stack
 
-SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, SVAR Svelte DataGrid,
+SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, Lily DataGrid,
 pdfmake, Vitest, and the Lily Design System (Svelte headless) component
 contract. See [`AGENTS.md`](AGENTS.md) for the directory layout and conventions.
 

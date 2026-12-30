@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Classification, positive-feature count, and the
+  // Lily DataGrid columns. Classification, positive-feature count, and the
   // delirium flag render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

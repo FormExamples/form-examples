@@ -31,7 +31,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The safety band, triage tier, and recommendation all
+  // Lily DataGrid columns. The safety band, triage tier, and recommendation all
   // render through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Request', sortable: true },

@@ -3,13 +3,13 @@
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests.
 
 Consolidated gold front-end for the Otolaryngology Assessment: a single
-continuous ten-section wizard and an SVAR DataGrid clinician dashboard,
+continuous ten-section wizard and a Lily DataGrid clinician dashboard,
 both powered by the shared SNOT-22 scoring engine.
 
 ## Routes
 
 - `/` — welcome page with links to the form and the dashboard.
-- `/otolaryngology-assessments` — clinician dashboard (SVAR DataGrid).
+- `/otolaryngology-assessments` — clinician dashboard (Lily DataGrid).
 - `/otolaryngology-assessments/[id]` — the assessment wizard.
 - `/otolaryngology-assessments/[id]/report` — the graded report.
 - The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).

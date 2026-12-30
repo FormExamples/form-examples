@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The composite priority, severity, and harm grade
+  // Lily DataGrid columns. The composite priority, severity, and harm grade
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

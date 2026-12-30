@@ -15,7 +15,7 @@ with an HTML report preview and a downloadable PDF.
 ## Routes
 
 - `/` — welcome page.
-- `/neurodiversity-adjustment-reviews` — reviews dashboard (SVAR DataGrid + review
+- `/neurodiversity-adjustment-reviews` — reviews dashboard (Lily DataGrid + review
   overview cards).
 - `/neurodiversity-adjustment-reviews/new` — new review wizard.
 - `/neurodiversity-adjustment-reviews/[id]` — edit a review.

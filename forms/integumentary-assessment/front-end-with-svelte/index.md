@@ -1,13 +1,13 @@
 # Integumentary Assessment — front-end (SvelteKit)
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4, styled with the Lily Design
-System token vocabulary. Vitest for unit tests; SVAR DataGrid for the dashboard.
+System token vocabulary. Vitest for unit tests; Lily DataGrid for the dashboard.
 
 Consolidated front-end: a single continuous nine-step wizard plus a
 tissue-viability dashboard, served from RESTful routes:
 
 - `/` — welcome page
-- `/integumentary-assessments` — dashboard (SVAR DataGrid; client-only)
+- `/integumentary-assessments` — dashboard (Lily DataGrid)
 - `/integumentary-assessments/[id]` — assessment wizard (`new` or a sample id)
 - `/integumentary-assessments/[id]/report` — graded report
 - The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).

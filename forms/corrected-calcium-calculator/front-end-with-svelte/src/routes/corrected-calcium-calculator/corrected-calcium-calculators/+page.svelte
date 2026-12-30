@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Corrected calcium, classification, and the severe
+  // Lily DataGrid columns. Corrected calcium, classification, and the severe
   // flag render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

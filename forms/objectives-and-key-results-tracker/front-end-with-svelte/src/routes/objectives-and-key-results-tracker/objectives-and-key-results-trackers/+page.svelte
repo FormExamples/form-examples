@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The composite RAG band renders through the shared
+  // Lily DataGrid columns. The composite RAG band renders through the shared
   // engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Objective' },

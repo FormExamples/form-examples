@@ -29,7 +29,7 @@
     )
   );
 
-  // SVAR DataGrid columns. HAS-BLED score, risk band, and high-bleeding-risk
+  // Lily DataGrid columns. HAS-BLED score, risk band, and high-bleeding-risk
   // flag render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

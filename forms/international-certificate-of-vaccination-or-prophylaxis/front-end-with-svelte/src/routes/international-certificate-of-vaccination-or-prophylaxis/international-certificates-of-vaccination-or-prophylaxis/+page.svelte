@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The validity status and error / warning counts render
+  // Lily DataGrid columns. The validity status and error / warning counts render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Certificate' },

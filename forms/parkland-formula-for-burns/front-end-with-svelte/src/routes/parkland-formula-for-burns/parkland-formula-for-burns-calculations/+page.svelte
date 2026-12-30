@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Total volume, first-phase rate, and plan status
+  // Lily DataGrid columns. Total volume, first-phase rate, and plan status
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

@@ -1,1 +1,1 @@
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

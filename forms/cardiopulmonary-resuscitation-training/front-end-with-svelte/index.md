@@ -1,7 +1,7 @@
 # Cardiopulmonary Resuscitation Training — front-end (SvelteKit)
 
 Consolidated gold-standard SvelteKit front-end for the AHA BLS Skills
-Verification Checklist: a single continuous wizard plus an SVAR DataGrid
+Verification Checklist: a single continuous wizard plus a Lily DataGrid
 coordinator dashboard, styled with the Lily Design System (headless) and
 graded by a shared pure TypeScript engine.
 

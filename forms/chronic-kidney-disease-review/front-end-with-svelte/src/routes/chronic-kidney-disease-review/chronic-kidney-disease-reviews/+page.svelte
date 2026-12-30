@@ -35,7 +35,7 @@
     return v === 'not-classified' ? 'Incomplete' : kdigoRiskZoneLabel(v as never);
   }
 
-  // SVAR DataGrid columns. G-stage, albuminuria stage, KDIGO risk zone, and
+  // Lily DataGrid columns. G-stage, albuminuria stage, KDIGO risk zone, and
   // review completeness render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

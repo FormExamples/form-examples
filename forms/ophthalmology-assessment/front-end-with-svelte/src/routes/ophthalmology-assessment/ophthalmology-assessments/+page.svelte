@@ -19,7 +19,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The visual acuity grade, IOP status and flag count
+  // Lily DataGrid columns. The visual acuity grade, IOP status and flag count
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

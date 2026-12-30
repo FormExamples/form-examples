@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Result class, management action, and the urgent /
+  // Lily DataGrid columns. Result class, management action, and the urgent /
   // flag indicators render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

@@ -9,7 +9,7 @@ engine.
   (context, patient identification, body weight, burn extent, time of injury,
   injury features, summary). Live total-volume readout, elapsed-time and
   plan-status feedback.
-- **Dashboard** — `/parkland-formula-for-burns-calculations`: SVAR DataGrid with
+- **Dashboard** — `/parkland-formula-for-burns-calculations`: Lily DataGrid with
   the engine-derived 24 h volume, first-phase rate, and plan status; filter by
   care setting and status.
 - **Report** — `/parkland-formula-for-burns-calculations/[id]/report` with a
@@ -30,7 +30,7 @@ mL per phase, and the overdue > 8 h → null first-phase rate).
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

@@ -9,7 +9,7 @@ classification engine.
   context, arrival, patient identification, presenting complaint, triage vital
   signs, pain score, Manchester Triage System discriminators, review/sign-off).
   Live per-parameter NEWS2 subscore pills and a live priority-level classification.
-- **Dashboard** — `/emergency-department-triage-notes`: SVAR DataGrid with the
+- **Dashboard** — `/emergency-department-triage-notes`: Lily DataGrid with the
   engine-derived MTS priority level, category, target time, supporting NEWS2
   aggregate, and flag count; filter by priority level and care setting.
 - **Report** — `/emergency-department-triage-notes/[id]/report` with a
@@ -31,7 +31,7 @@ derive from the level. Missing vital signs never lower the category. Tests in
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

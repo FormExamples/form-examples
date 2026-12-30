@@ -8,4 +8,4 @@ and `/employee-satisfaction-surveys/[id]` (wizard).
 
 See parent [`../index.md`](../index.md) for the form specification.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

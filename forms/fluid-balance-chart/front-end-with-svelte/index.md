@@ -15,7 +15,7 @@ Negative / Oliguria), and independently raises safety flags.
 ## Routes
 
 - `/` — welcome page (purpose, spec, docs, and links to the form and dashboard).
-- `/fluid-balance-charts` — clinician dashboard (SVAR DataGrid; `ssr = false`),
+- `/fluid-balance-charts` — clinician dashboard (Lily DataGrid),
   columns for totals, net balance, urine-output rate, and fluid status, with
   fluid-status and ward filters.
 - `/fluid-balance-charts/[id]` — the charting wizard (id-keyed; hydrates a saved

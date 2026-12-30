@@ -8,7 +8,7 @@ Svelte 5 scoring engine.
 - **Wizard** — `/edinburgh-postnatal-depression-scales/[id]`: six sections
   (context, respondent identification, items 1-4, items 5-9, item 10 safety
   item, summary). Live per-item symptom-score pills and a running EPDS total.
-- **Dashboard** — `/edinburgh-postnatal-depression-scales`: SVAR DataGrid with
+- **Dashboard** — `/edinburgh-postnatal-depression-scales`: Lily DataGrid with
   the engine-derived EPDS total, interpretation band, and self-harm flag; filter
   by care setting and band.
 - **Report** — `/edinburgh-postnatal-depression-scales/[id]/report` with a
@@ -25,7 +25,7 @@ raises a mandatory self-harm flag, independent of the total. Tests in
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

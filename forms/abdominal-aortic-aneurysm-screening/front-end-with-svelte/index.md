@@ -8,7 +8,7 @@ System (Svelte headless) and powered by a pure Svelte 5 classification engine.
   (scan context, patient identification and eligibility, consent, ultrasound
   measurement, clinical observations, summary). Live diameter classification and
   surveillance-band readout.
-- **Dashboard** — `/abdominal-aortic-aneurysm-screenings`: SVAR DataGrid with
+- **Dashboard** — `/abdominal-aortic-aneurysm-screenings`: Lily DataGrid with
   the engine-derived maximum aortic diameter, category, and referral flag;
   filter by eligibility route and category.
 - **Report** — `/abdominal-aortic-aneurysm-screenings/[id]/report` with a
@@ -29,7 +29,7 @@ every category, and the growth calculation.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Total GCS, severity band, GCS-P, and the airway flag
+  // Lily DataGrid columns. Total GCS, severity band, GCS-P, and the airway flag
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

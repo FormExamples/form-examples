@@ -3,7 +3,7 @@
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4, with the Lily Design System
 Svelte headless component contract. Vitest for engine unit tests.
 
-Consolidated single front-end: a continuous single-page wizard plus a SVAR
+Consolidated single front-end: a continuous single-page wizard plus a Lily
 DataGrid clinician dashboard.
 
 - Wizard: `/sundowner-syndrome-assessments/[id]` (10 sections; CMAI + NPI).

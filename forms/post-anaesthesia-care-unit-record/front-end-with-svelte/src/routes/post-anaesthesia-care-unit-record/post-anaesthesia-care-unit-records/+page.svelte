@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Aldrete total, readiness band, and not-ready flag
+  // Lily DataGrid columns. Aldrete total, readiness band, and not-ready flag
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

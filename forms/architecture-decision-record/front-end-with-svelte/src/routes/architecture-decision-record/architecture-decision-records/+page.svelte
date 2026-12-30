@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Status, group, completeness and flags render through
+  // Lily DataGrid columns. Status, group, completeness and flags render through
   // the shared engine output so the register and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'number', header: 'No.', sortable: true, format: fmt((v: number | null) => pad4(v)) },

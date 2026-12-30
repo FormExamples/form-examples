@@ -8,7 +8,7 @@ General ear-nose-throat (otolaryngology) consultation assessment covering presen
 - ./AGENTS.md - Agent instructions (this file, referenced by CLAUDE.md)
 - ./plan.md - Development roadmap
 - ./tasks.md - Task tracking
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 
 ## Scoring system
 
@@ -48,7 +48,7 @@ General ear-nose-throat (otolaryngology) consultation assessment covering presen
 
 ## Dashboard
 
-- SVAR DataGrid (@svar-ui/svelte-grid) with Willow theme
+- Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns and dropdown filters
 - Backend API client with sample data fallback
 

@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The diameter, category, and referral flag render
+  // Lily DataGrid columns. The diameter, category, and referral flag render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

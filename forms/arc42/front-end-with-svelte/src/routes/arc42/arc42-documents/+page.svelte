@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The maturity band, completed-section count, flags,
+  // Lily DataGrid columns. The maturity band, completed-section count, flags,
   // and recommendation render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

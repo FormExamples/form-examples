@@ -25,7 +25,7 @@ and every validation rule.
 - `./protobuf/` — generated Protocol Buffers `.proto` schemas
 - `./typespec/` — TypeSpec schemas
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust backend with
   a JSON API
 
@@ -125,7 +125,7 @@ remediation hint with a legal reference.
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns: donor name, attorneys, mode (jointly_and_severally /
   jointly / mixed), validity band, composite risk, application status.
 - Backend API client with sample-data fallback for standalone development.

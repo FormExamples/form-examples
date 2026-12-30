@@ -32,7 +32,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Functional status, medication optimisation, and
+  // Lily DataGrid columns. Functional status, medication optimisation, and
   // review completeness render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

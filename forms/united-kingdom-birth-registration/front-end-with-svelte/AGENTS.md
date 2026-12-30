@@ -1,6 +1,6 @@
 # United Kingdom Birth Registration — SvelteKit front-end (form + dashboard)
 
-SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -31,7 +31,7 @@ registrar.
   engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/united-kingdom-birth-registration/` — welcome page and
-  `united-kingdom-birth-registrations/`: dashboard (`ssr = false`), `[id]`
+  `united-kingdom-birth-registrations/`: dashboard, `[id]`
   wizard, `[id]/report` (with a PDF built in the browser).
 
 ## Engine

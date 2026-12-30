@@ -23,7 +23,7 @@ table.
 - `./protobuf/` — generated Protocol Buffers schemas
 - `./typespec/` — TypeSpec API definitions
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end
 - `./back-end-with-axum-new/` — Axum scaffold generator
 
@@ -94,7 +94,7 @@ See [`doc/rule-catalogue.md`](./doc/rule-catalogue.md) for the full table.
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns, dropdown filters (validity status, registration stage,
   donor jurisdiction).
 - Sample-data fallback for standalone development.

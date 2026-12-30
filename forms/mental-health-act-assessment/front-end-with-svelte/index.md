@@ -5,7 +5,7 @@ Consolidated SvelteKit front-end for the Mental Health Act 1983 (as amended
 AMHP-coordinated assessment, the medical recommendations, and the statutory
 criteria; the shared pure engine classifies the recommended section, validates
 whether the required documentation is complete, and classifies the urgency; and
-a SVAR DataGrid dashboard lists assessed people with their engine-computed
+a Lily DataGrid dashboard lists assessed people with their engine-computed
 status.
 
 This is a **documentation and legal-completeness** instrument. The engine emits
@@ -23,8 +23,8 @@ definitive legal record, and decisions rest with the professionals.
 - **Report** (`/mental-health-act-assessments/[id]/report`) — section
   classification banner, completeness / urgency badges, interpretation, the
   required-signatory and criteria tables, and flagged issues; PDF built in the browser.
-- **Dashboard** (`/mental-health-act-assessments`) — SVAR DataGrid of assessed
-  people (client-only, `ssr = false`), filterable by recommended-section class
+- **Dashboard** (`/mental-health-act-assessments`) — Lily DataGrid of assessed
+  people, filterable by recommended-section class
   and completeness status.
 
 ## Classification / validation algorithm

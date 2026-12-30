@@ -8,13 +8,13 @@ revocation, final payroll and benefits, references and recommendations,
 non-disclosure and post-employment, forwarding details, sign-off). The shared
 Offboarding Completeness Validation engine returns a Complete / Partial /
 Incomplete outcome with a completion percentage, a list of blocking items, and
-priority flags for HR. An SVAR DataGrid dashboard lists departing employees
+priority flags for HR. A Lily DataGrid dashboard lists departing employees
 with their engine-derived outcome.
 
 ## Routes
 
 - `/` — welcome page
-- `/employee-offboarding-checklists` — HR dashboard (SVAR DataGrid; client-only)
+- `/employee-offboarding-checklists` — HR dashboard (Lily DataGrid)
 - `/employee-offboarding-checklists/[id]` — checklist wizard
 - `/employee-offboarding-checklists/[id]/report` — completeness report
 - The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).

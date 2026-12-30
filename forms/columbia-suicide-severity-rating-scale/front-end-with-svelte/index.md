@@ -3,7 +3,7 @@
 Consolidated SvelteKit front-end for the Columbia Suicide Severity Rating Scale
 (C-SSRS). A single continuous single-page wizard captures the ideation items,
 behaviour categories, and lethality; the shared pure engine derives the risk
-tier and produces a classification report; and a SVAR DataGrid dashboard lists
+tier and produces a classification report; and a Lily DataGrid dashboard lists
 assessed patients with their engine-computed ideation level and risk tier.
 
 This is a **status- and severity-classification** form. The engine derives the
@@ -20,8 +20,8 @@ band table.
 - **Report** (`/columbia-suicide-severity-rating-scales/[id]/report`) —
   risk-tier banner, management recommendation, ideation and behaviour tables,
   and flagged issues; PDF built in the browser.
-- **Dashboard** (`/columbia-suicide-severity-rating-scales`) — SVAR DataGrid of
-  assessed patients (client-only, `ssr = false`), filterable by care setting
+- **Dashboard** (`/columbia-suicide-severity-rating-scales`) — Lily DataGrid of
+  assessed patients, filterable by care setting
   and risk tier.
 
 ## Algorithm
@@ -42,7 +42,7 @@ management recommendation is derived from the tier (spec §4).
 
 ## Stack
 
-SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, SVAR Svelte DataGrid,
+SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, Lily DataGrid,
 pdfmake, Vitest, and the Lily Design System (Svelte headless) component
 contract. See [`AGENTS.md`](AGENTS.md) for the directory layout and conventions.
 

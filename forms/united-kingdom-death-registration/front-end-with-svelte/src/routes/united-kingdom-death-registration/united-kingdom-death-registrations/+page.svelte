@@ -20,7 +20,7 @@
     sampleRegistrationRows.filter((r) => classFilter === '' || r.registrationClass === classFilter)
   );
 
-  // SVAR DataGrid columns. Registration class and deadline status
+  // Lily DataGrid columns. Registration class and deadline status
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

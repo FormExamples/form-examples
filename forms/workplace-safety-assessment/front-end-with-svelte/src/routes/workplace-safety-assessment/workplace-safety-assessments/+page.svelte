@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The overall outcome, finding counts and flags render
+  // Lily DataGrid columns. The overall outcome, finding counts and flags render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Audit' },

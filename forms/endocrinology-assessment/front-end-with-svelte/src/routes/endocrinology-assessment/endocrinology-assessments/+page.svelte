@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The overall endocrine status and abnormal-axis
+  // Lily DataGrid columns. The overall endocrine status and abnormal-axis
   // count render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

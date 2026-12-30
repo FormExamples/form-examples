@@ -1,6 +1,6 @@
 # Anesthesiology Assessment — front-end (SvelteKit)
 
-Consolidated SvelteKit front-end: a single continuous wizard plus an SVAR
+Consolidated SvelteKit front-end: a single continuous wizard plus a Lily DataGrid
 dashboard. SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily Design System
 Svelte headless contract. Vitest for the scoring engine.
 
@@ -14,4 +14,4 @@ level and raises safety-critical flags.
 
 See parent [`../index.md`](../index.md) for the form specification.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

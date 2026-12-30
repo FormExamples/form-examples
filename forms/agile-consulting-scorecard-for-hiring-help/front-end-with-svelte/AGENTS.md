@@ -16,7 +16,6 @@ SvelteKit wizard, store, and PDF report still need to be authored.
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
 - `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
-- SVAR Svelte Core for reusable UI primitives
 
 ## Conventions
 

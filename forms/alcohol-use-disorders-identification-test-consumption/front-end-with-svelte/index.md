@@ -10,7 +10,7 @@ powered by a pure Svelte 5 scoring engine.
   typical quantity, Q3 heavy episodic drinking, summary). Live per-item point
   pills and running AUDIT-C score.
 - **Dashboard** — `/alcohol-use-disorders-identification-test-consumptions`:
-  SVAR DataGrid with the engine-derived AUDIT-C score, risk band, and
+  Lily DataGrid with the engine-derived AUDIT-C score, risk band, and
   positive-screen flag; filter by care setting and risk band.
 - **Report** —
   `/alcohol-use-disorders-identification-test-consumptions/[id]/report` with a
@@ -27,7 +27,7 @@ boundaries (5, 8, 11), the sex-specific female cut of 4, and totals 0 and 12.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

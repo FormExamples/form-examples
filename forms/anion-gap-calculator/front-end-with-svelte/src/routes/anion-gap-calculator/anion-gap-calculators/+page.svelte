@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Anion gap, corrected gap, classification, and the
+  // Lily DataGrid columns. Anion gap, corrected gap, classification, and the
   // urgent flag render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

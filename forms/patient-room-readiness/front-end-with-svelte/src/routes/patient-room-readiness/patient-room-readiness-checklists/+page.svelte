@@ -36,7 +36,7 @@
     })
   );
 
-  // SVAR DataGrid columns. Checked/total both render through the shared
+  // Lily DataGrid columns. Checked/total both render through the shared
   // tally output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Checklist' },

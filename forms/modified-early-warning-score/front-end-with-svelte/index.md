@@ -9,7 +9,7 @@ engine.
   patient identification, systolic blood pressure, heart rate, respiratory rate,
   temperature, consciousness/AVPU, review). Live per-parameter subscore pills and
   a running aggregate MEWS.
-- **Dashboard** — `/modified-early-warning-scores`: SVAR DataGrid with the
+- **Dashboard** — `/modified-early-warning-scores`: Lily DataGrid with the
   engine-derived aggregate MEWS, risk band, single-parameter-trigger flag, and
   monitoring frequency; filter by risk band and single-parameter trigger.
 - **Report** — `/modified-early-warning-scores/[id]/report` with a
@@ -29,7 +29,7 @@ Tests in `mews-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

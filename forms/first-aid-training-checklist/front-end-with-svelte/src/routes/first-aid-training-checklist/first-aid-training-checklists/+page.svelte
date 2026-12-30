@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The outcome, skills-demonstrated tally, critical-skill
+  // Lily DataGrid columns. The outcome, skills-demonstrated tally, critical-skill
   // failure count, and certification currency all render through the shared
   // engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

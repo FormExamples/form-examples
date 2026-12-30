@@ -8,7 +8,7 @@ Workplace stress assessment using the UK HSE Management Standards Indicator Tool
 - ./AGENTS.md - Agent instructions (this file, referenced by CLAUDE.md)
 - ./plan.md - Development roadmap
 - ./tasks.md - Task tracking
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 
 ## Scoring system
 
@@ -43,7 +43,7 @@ Workplace stress assessment using the UK HSE Management Standards Indicator Tool
 
 ## Dashboard
 
-- SVAR DataGrid (@svar-ui/svelte-grid) with Willow theme
+- Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns and dropdown filters
 - Backend API client with sample data fallback
 

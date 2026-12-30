@@ -18,7 +18,7 @@ General confidential medical information — vision self-declaration for driving
 - ./tasks.md - Task tracking
 - ./doc/ - Reference documentation
 - ./front-end-with-html/ - single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - ./back-end-with-axum/ - Back-end JSON API; Rust + axum + axa + sqlx
 
 ## Form parts

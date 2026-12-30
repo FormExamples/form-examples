@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The MRC dyspnoea grade renders through
+  // Lily DataGrid columns. The MRC dyspnoea grade renders through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

@@ -5,7 +5,7 @@ Consolidated SvelteKit front-end for the **Wells Score for Deep Vein Thrombosis
 dashboard, both driven by the same pure scoring engine.
 
 - **Framework:** SvelteKit 2, Svelte 5 runes, Tailwind CSS 4.
-- **Dashboard:** SVAR Svelte DataGrid (client-only route, `ssr = false`).
+- **Dashboard:** Lily DataGrid.
 - **PDF:** `pdfmake` via a SvelteKit server endpoint.
 - **Tests:** Vitest over the scoring engine.
 - **Design system:** Lily Design System (Svelte headless) component contract.
@@ -15,7 +15,7 @@ dashboard, both driven by the same pure scoring engine.
 | Path | Purpose |
 | --- | --- |
 | `/` | Welcome page linking to the form and dashboard |
-| `/wells-score-for-deep-vein-thromboses` | Clinician dashboard (SVAR DataGrid) |
+| `/wells-score-for-deep-vein-thromboses` | Clinician dashboard (Lily DataGrid) |
 | `/wells-score-for-deep-vein-thromboses/[id]` | Single-page assessment wizard |
 | `/wells-score-for-deep-vein-thromboses/[id]/report` | Graded report |
 | `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |

@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The ESAS-r total, severity band, and severe-symptom
+  // Lily DataGrid columns. The ESAS-r total, severity band, and severe-symptom
   // count render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

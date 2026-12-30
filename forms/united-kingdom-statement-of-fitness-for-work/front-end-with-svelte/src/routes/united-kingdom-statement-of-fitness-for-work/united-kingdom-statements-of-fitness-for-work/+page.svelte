@@ -31,7 +31,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The fitness category, period compliance, validity,
+  // Lily DataGrid columns. The fitness category, period compliance, validity,
   // and recommendation render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

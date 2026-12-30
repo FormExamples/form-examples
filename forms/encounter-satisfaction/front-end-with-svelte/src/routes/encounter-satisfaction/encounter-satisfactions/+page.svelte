@@ -24,7 +24,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The composite ESS score and its category render
+  // Lily DataGrid columns. The composite ESS score and its category render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Survey' },

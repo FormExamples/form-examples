@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. CAGE score, result band, and positive screen render
+  // Lily DataGrid columns. CAGE score, result band, and positive screen render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

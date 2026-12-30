@@ -5,7 +5,7 @@ UK NHS Diabetic Eye Screening Programme. A single continuous single-page wizard
 captures the grading context, patient identification, and a per-eye grade block
 for each eye (retinopathy R, maculopathy M, photocoagulation P, ungradable U);
 the shared pure engine derives the worst-eye result across both eyes and routes
-to a recall interval or referral pathway; and a SVAR DataGrid dashboard lists
+to a recall interval or referral pathway; and a Lily DataGrid dashboard lists
 screened patients with their engine-computed classification.
 
 This is a **documentation and result-classification** form. The engine resolves
@@ -20,8 +20,8 @@ cut-off, or band table.
   classifies on submit.
 - **Report** (`/diabetes-eye-screenings/[id]/report`) — outcome banner,
   interpretation, per-eye grading, outcome detail, and flagged issues; PDF built in the browser.
-- **Dashboard** (`/diabetes-eye-screenings`) — SVAR DataGrid of screened patients
-  (client-only, `ssr = false`), filterable by outcome and referral.
+- **Dashboard** (`/diabetes-eye-screenings`) — Lily DataGrid of screened patients,
+  filterable by outcome and referral.
 
 ## Algorithm
 
@@ -46,7 +46,7 @@ eligibility) are computed independently of the pathway.
 
 ## Stack
 
-SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, SVAR Svelte DataGrid,
+SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, Lily DataGrid,
 pdfmake, Vitest, and the Lily Design System (Svelte headless) component
 contract. See [`AGENTS.md`](AGENTS.md) for the directory layout and conventions.
 

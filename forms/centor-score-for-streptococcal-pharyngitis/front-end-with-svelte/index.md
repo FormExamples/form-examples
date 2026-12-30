@@ -16,7 +16,7 @@ decision aid, not a diagnosis.
 
 - `/` — welcome page (purpose, spec, docs, and links to the form and dashboard).
 - `/centor-score-for-streptococcal-pharyngitises` — clinician dashboard
-  (SVAR DataGrid; `ssr = false`).
+  (Lily DataGrid).
 - `/centor-score-for-streptococcal-pharyngitises/[id]` — the wizard
   (`new` for a fresh assessment; a sample id seeds the fields).
 - `/centor-score-for-streptococcal-pharyngitises/[id]/report` — graded report.

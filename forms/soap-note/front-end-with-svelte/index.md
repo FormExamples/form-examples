@@ -4,7 +4,7 @@ Consolidated SvelteKit front-end for the SOAP Note. A single continuous
 single-page wizard captures one patient encounter across the four SOAP sections
 (Subjective, Objective, Assessment, Plan) plus encounter context, patient
 identification, and a free-text summary; the shared pure engine grades the note
-for documentation completeness and raises safety flags; and a SVAR DataGrid
+for documentation completeness and raises safety flags; and a Lily DataGrid
 dashboard lists documented encounters with their engine-computed completeness
 status and safety-flag counts.
 
@@ -20,8 +20,8 @@ is no total, cut-off, or band table.
   completeness on submit.
 - **Report** (`/soap-notes/[id]/report`) — completeness banner, interpretation,
   SOAP section-presence table, and safety flags; PDF built in the browser.
-- **Dashboard** (`/soap-notes`) — SVAR DataGrid of documented encounters
-  (client-only, `ssr = false`), filterable by completeness and care setting.
+- **Dashboard** (`/soap-notes`) — Lily DataGrid of documented encounters,
+  filterable by completeness and care setting.
 
 ## Engine
 
@@ -59,7 +59,7 @@ judgement.
 ## Stack
 
 SvelteKit 2 + Svelte 5 runes, Tailwind CSS 4, Lily Design System (Svelte
-headless) component contract, SVAR DataGrid (dashboard), pdfmake (report),
+headless) component contract, Lily DataGrid (dashboard), pdfmake (report),
 Vitest (engine tests).
 
 ## Commands

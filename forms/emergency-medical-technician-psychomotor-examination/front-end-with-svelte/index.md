@@ -12,7 +12,7 @@ overrides, and returns an overall Pass / Fail with flagged issues.
 ## Routes
 
 - `/` — welcome page with links to the form and dashboard
-- `/emergency-medical-technician-psychomotor-examinations` — SVAR DataGrid dashboard
+- `/emergency-medical-technician-psychomotor-examinations` — Lily DataGrid dashboard
 - `/emergency-medical-technician-psychomotor-examinations/[id]` — examiner wizard
 - `/emergency-medical-technician-psychomotor-examinations/[id]/report` — graded report
 - The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).

@@ -4,7 +4,7 @@ Consolidated SvelteKit front-end for the NHS Newborn Blood Spot (heel-prick)
 Screening record. A single continuous single-page wizard captures the sample
 event and its quality, eligibility and consent, and a per-condition result for
 nine screened conditions; the shared pure engine classifies each condition and
-derives the overall screening outcome by precedence; and a SVAR DataGrid
+derives the overall screening outcome by precedence; and a Lily DataGrid
 dashboard lists screened babies with their engine-computed outcome.
 
 This is a **documentation and result-classification** form. Each of the nine
@@ -22,8 +22,8 @@ no numeric score, cut-off, or band table.
 - **Report** (`/newborn-blood-spot-screenings/[id]/report`) — outcome banner,
   interpretation, condition-result table, urgent referrals, and flagged issues;
   PDF built in the browser.
-- **Dashboard** (`/newborn-blood-spot-screenings`) — SVAR DataGrid of screened
-  babies (client-only, `ssr = false`), filterable by outcome and referral status.
+- **Dashboard** (`/newborn-blood-spot-screenings`) — Lily DataGrid of screened
+  babies, filterable by outcome and referral status.
 
 ## Algorithm
 
@@ -46,7 +46,7 @@ otherwise                -> 'all-not-suspected'    (routine)
 
 ## Stack
 
-SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, SVAR Svelte DataGrid,
+SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, Lily DataGrid,
 pdfmake, Vitest, and the Lily Design System (Svelte headless) component
 contract. See [`AGENTS.md`](AGENTS.md) for the directory layout and conventions.
 

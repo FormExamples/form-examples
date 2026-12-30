@@ -14,7 +14,7 @@ scoring engine.
   (context, patient identification, eligibility, lifestyle, cardiometabolic
   measurements, comorbidity history, medication, summary). Live 10-year CVD
   risk, risk band, and heart age.
-- **Dashboard** — `/qrisk3-cardiovascular-disease-risk-scores`: SVAR DataGrid
+- **Dashboard** — `/qrisk3-cardiovascular-disease-risk-scores`: Lily DataGrid
   with the engine-derived 10-year risk, risk band, heart age, and statin-offer
   flag; filter by care setting and risk band.
 - **Report** — `/qrisk3-cardiovascular-disease-risk-scores/[id]/report` with a
@@ -32,7 +32,7 @@ survival `S0`. Bands at `>= 10` (`raised`, NICE statin threshold) and `>= 20`
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

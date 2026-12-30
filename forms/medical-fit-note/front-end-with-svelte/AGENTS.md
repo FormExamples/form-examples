@@ -12,8 +12,7 @@ spec is [`../spec/index.md`](../spec/index.md).
 - `src/lib/data/personas.json` mirrors `../examples/personas.json`; keep them
   identical and regenerate expectations with `bin/test-personas --update`.
 - Routes: `src/routes/medical-fit-note/medical-fit-notes/` (dashboard,
-  `[id]` wizard, `[id]/report`, with a PDF built in the browser). The dashboard sets
-  `ssr = false` (SVAR is not SSR-safe).
+  `[id]` wizard, `[id]/report`, with a PDF built in the browser).
 - Steps are `StepNName.svelte`, 1-indexed. localStorage key
   `medical-fit-note.front-end-with-svelte.v1`.
 

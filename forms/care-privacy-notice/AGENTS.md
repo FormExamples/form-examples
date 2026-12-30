@@ -12,7 +12,7 @@ Read-and-acknowledge privacy notice form based on the BMA GDPR template for GP p
 - ./xml/ - XML and DTD per SQL table entity
 - ./fhir/r5/ - FHIR HL7 R5 JSON per SQL table entity
 - ./front-end-with-html/ - single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 
 ## Scoring system
 
@@ -41,7 +41,7 @@ Read-and-acknowledge privacy notice form based on the BMA GDPR template for GP p
 
 ## Dashboard
 
-- SVAR DataGrid (@svar-ui/svelte-grid) with Willow theme
+- Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns and dropdown filters
 - Backend API client with sample data fallback
 

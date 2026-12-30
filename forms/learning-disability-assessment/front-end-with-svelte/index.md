@@ -7,7 +7,7 @@ A single continuous ten-step wizard that captures a learning-disability
 annual health check and adaptive-functioning assessment, then grades it with
 a pure engine into a DSM-5-TR aligned severity category (Mild / Moderate /
 Severe / Profound) with a mean adaptive-support score and clinician-facing
-flags. A SVAR DataGrid clinician dashboard lists assessed patients with their
+flags. A Lily DataGrid clinician dashboard lists assessed patients with their
 engine-derived severity, IQ band, communication need, and mental-capacity
 status.
 

@@ -146,7 +146,7 @@ agile-consulting-scorecard-for-hiring-help/
   front-end-with-html/                         # static single-page wizard + printable report
   front-end-with-svelte/                       # SvelteKit wizard + /report (PDF in browser) + /diff
   front-end-with-html/                    # static reviewer table (11 columns)
-  front-end-with-svelte/                  # SVAR Grid dashboard + /report/[id] + /import + stats panel
+  front-end-with-svelte/                  # Lily DataGrid dashboard + /report/[id] + /import + stats panel
   back-end-with-axum/            # Rust JSON API over PostgreSQL (no scoring engine)
   back-end-with-axum-setup       # Axum scaffold-generator shell script
 ```

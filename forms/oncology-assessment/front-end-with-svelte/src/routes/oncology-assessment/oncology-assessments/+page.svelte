@@ -30,7 +30,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The ECOG performance status, stage and treatment
+  // Lily DataGrid columns. The ECOG performance status, stage and treatment
   // response render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

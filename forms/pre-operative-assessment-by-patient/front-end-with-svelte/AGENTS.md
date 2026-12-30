@@ -2,7 +2,7 @@
 
 SvelteKit TypeScript application for patient pre-operative assessment intake questionnaire.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md
 
 ## Commands
 

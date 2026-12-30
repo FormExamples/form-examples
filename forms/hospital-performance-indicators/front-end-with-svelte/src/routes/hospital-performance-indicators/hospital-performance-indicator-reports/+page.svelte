@@ -20,7 +20,7 @@
   );
   const hospitalOptions = Array.from(new Set(sampleReportRows.map((r) => r.hospitalName)));
 
-  // SVAR DataGrid columns. Indicators-recorded counts all render through the
+  // Lily DataGrid columns. Indicators-recorded counts all render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Report' },

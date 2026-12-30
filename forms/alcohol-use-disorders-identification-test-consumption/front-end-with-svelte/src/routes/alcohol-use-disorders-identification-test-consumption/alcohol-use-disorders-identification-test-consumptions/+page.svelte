@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. AUDIT-C score, risk band, and positive screen render
+  // Lily DataGrid columns. AUDIT-C score, risk band, and positive screen render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

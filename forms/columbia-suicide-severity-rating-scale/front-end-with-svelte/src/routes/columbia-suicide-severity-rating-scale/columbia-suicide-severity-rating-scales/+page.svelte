@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Ideation level, risk tier, and the escalation flag
+  // Lily DataGrid columns. Ideation level, risk tier, and the escalation flag
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

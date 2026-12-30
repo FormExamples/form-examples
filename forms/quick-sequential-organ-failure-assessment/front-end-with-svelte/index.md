@@ -8,7 +8,7 @@ pure Svelte 5 scoring engine.
 - **Wizard** — `/quick-sequential-organ-failure-assessments/[id]`: six sections
   (context, patient identification, respiratory rate, mentation, systolic blood
   pressure, summary). Live per-criterion point pills and running qSOFA score.
-- **Dashboard** — `/quick-sequential-organ-failure-assessments`: SVAR DataGrid
+- **Dashboard** — `/quick-sequential-organ-failure-assessments`: Lily DataGrid
   with the engine-derived qSOFA score, risk band, and escalation flag; filter by
   care setting and risk band.
 - **Report** — `/quick-sequential-organ-failure-assessments/[id]/report` with a
@@ -23,7 +23,7 @@ screen (`higher` risk band). Tests in `qsofa-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

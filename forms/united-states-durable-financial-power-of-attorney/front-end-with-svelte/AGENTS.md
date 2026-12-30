@@ -1,6 +1,6 @@
 # United States Durable Financial Power of Attorney — SvelteKit front-end — Agent Instructions
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -26,7 +26,7 @@ WA). Documentation support, not legal advice.
 - `src/lib/data/sample-reports.ts` — sample plans plus engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` readiness report.
 - `src/routes/united-states-durable-financial-power-of-attorney/` — welcome page,
-  `<plural>/` dashboard (`ssr = false`), `<plural>/[id]` wizard,
+  `<plural>/` dashboard, `<plural>/[id]` wizard,
   `<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Verify

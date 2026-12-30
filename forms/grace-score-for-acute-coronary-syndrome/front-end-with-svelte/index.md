@@ -9,7 +9,7 @@ Svelte 5 scoring engine.
   (context, patient identification, haemodynamics, renal function, heart-failure
   severity, high-risk features, summary). Live per-variable point read-outs and
   a running GRACE total with risk category.
-- **Dashboard** — `/grace-scores-for-acute-coronary-syndrome`: SVAR DataGrid with
+- **Dashboard** — `/grace-scores-for-acute-coronary-syndrome`: Lily DataGrid with
   the engine-derived GRACE points, risk category, and escalation flag; filter by
   care setting and risk category.
 - **Report** — `/grace-scores-for-acute-coronary-syndrome/[id]/report` with a
@@ -27,7 +27,7 @@ which give the risk category. Serum creatinine is normalized to mg/dL (µmol/L &
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

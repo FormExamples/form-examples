@@ -1,7 +1,7 @@
 # Biopsy Test Request — consolidated front-end (SvelteKit)
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily Design System Svelte
-headless, with an SVAR DataGrid vetting dashboard and a pure four-axis grading
+headless, with a Lily DataGrid vetting dashboard and a pure four-axis grading
 engine. Vitest covers the engine.
 
 This consolidated front-end provides:
@@ -9,7 +9,7 @@ This consolidated front-end provides:
 - A single continuous **wizard** at `/biopsy-test-requests/[id]` (eight sections:
   requesting clinician, patient, requested procedure, indication & question,
   lesion, bleeding & coagulation, live risk review, triage & submit).
-- A **vetting dashboard** at `/biopsy-test-requests/` (SVAR DataGrid; client-only).
+- A **vetting dashboard** at `/biopsy-test-requests/` (Lily DataGrid).
 - An id-based **report** at `/biopsy-test-requests/[id]/report` with a
   **PDF** built in the browser.
 

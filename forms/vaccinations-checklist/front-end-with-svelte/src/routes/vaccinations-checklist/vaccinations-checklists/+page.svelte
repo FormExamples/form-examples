@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Compliance status and overall risk render through
+  // Lily DataGrid columns. Compliance status and overall risk render through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Checklist' },

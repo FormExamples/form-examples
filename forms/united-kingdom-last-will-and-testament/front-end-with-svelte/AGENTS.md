@@ -1,6 +1,6 @@
 # United Kingdom Last Will and Testament — SvelteKit front-end (form + dashboard)
 
-SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -29,7 +29,7 @@ is documentation support, **not legal advice**.
   dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/united-kingdom-last-will-and-testament/united-kingdom-last-will-and-testaments/`
-  — RESTful routes: `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]`
+  — RESTful routes: `/<plural>/` (dashboard) + `/<plural>/[id]`
   (wizard) + `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine

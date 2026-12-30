@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. PHQ-9 / GAD-7 scores and severity bands render
+  // Lily DataGrid columns. PHQ-9 / GAD-7 scores and severity bands render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

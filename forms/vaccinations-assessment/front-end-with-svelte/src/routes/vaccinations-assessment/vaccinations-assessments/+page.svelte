@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The vaccination level and completeness score render
+  // Lily DataGrid columns. The vaccination level and completeness score render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

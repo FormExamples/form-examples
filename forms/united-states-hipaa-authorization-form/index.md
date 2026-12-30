@@ -139,7 +139,7 @@ united-states-hipaa-authorization-form/
   front-end-with-html/                  # static single-page HTML wizard
   front-end-with-svelte/                # SvelteKit single-page wizard
   front-end-with-html/             # HTML review table
-  front-end-with-svelte/           # SVAR DataGrid review
+  front-end-with-svelte/           # Lily DataGrid review
   back-end-with-axum/     # Rust axum + axa + sqlx JSON API back-end
   back-end-with-axum-setup  # scaffold generator
 ```

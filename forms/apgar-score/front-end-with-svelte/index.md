@@ -11,7 +11,7 @@ System (Svelte headless) and powered by a pure Svelte 5 scoring engine.
   5-minute total is below 7. Each timepoint scores the five APGAR signs
   (Appearance, Pulse, Grimace, Activity, Respiration) with a live per-timepoint
   total and band.
-- **Dashboard** — `/apgar-scores`: SVAR DataGrid with the engine-derived lowest
+- **Dashboard** — `/apgar-scores`: Lily DataGrid with the engine-derived lowest
   total, 5-minute total, summary band, and trend; filter by care setting and
   band.
 - **Report** — `/apgar-scores/[id]/report` with a server-generated PDF
@@ -28,7 +28,7 @@ A missing sign contributes 0 and raises a data-completeness flag. Tests in
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

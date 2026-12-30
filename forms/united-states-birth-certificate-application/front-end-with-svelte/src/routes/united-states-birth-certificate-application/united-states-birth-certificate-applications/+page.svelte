@@ -20,7 +20,7 @@
     sampleApplicationRows.filter((r) => classFilter === '' || r.applicationClass === classFilter)
   );
 
-  // SVAR DataGrid columns. The application class renders through the shared
+  // Lily DataGrid columns. The application class renders through the shared
   // engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Application' },

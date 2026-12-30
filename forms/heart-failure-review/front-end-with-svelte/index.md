@@ -4,7 +4,7 @@ Consolidated SvelteKit front-end for the Heart Failure Annual Review. A single
 continuous single-page wizard captures functional status, fluid balance,
 monitoring bloods, and medication optimization; the shared pure engine derives
 the NYHA functional status, the four-pillar medication-optimization status, and
-the review-completeness grade, and raises safety flags; and a SVAR DataGrid
+the review-completeness grade, and raises safety flags; and a Lily DataGrid
 dashboard lists reviewed patients with their engine-computed statuses.
 
 This is a **documentation and status-classification** form, not a numeric score.
@@ -21,8 +21,8 @@ or band table.
 - **Report** (`/heart-failure-reviews/[id]/report`) — NYHA / optimization /
   completeness banners, interpretation, four-pillar table, domain-documentation
   table, and flagged issues; PDF built in the browser.
-- **Dashboard** (`/heart-failure-reviews`) — SVAR DataGrid of reviewed patients
-  (client-only, `ssr = false`), filterable by NYHA status, optimization status,
+- **Dashboard** (`/heart-failure-reviews`) — Lily DataGrid of reviewed patients,
+  filterable by NYHA status, optimization status,
   and completeness.
 
 ## Engine
@@ -65,7 +65,7 @@ It is a documentation aid, not a diagnosis or a prescribing instrument.
 ## Stack
 
 SvelteKit 2 + Svelte 5 runes, Tailwind CSS 4, Lily Design System (Svelte
-headless) component contract, SVAR DataGrid (dashboard), pdfmake (report),
+headless) component contract, Lily DataGrid (dashboard), pdfmake (report),
 Vitest (engine tests).
 
 ## Commands

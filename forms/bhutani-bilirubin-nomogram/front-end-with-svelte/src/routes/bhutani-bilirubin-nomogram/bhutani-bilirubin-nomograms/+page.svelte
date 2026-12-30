@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Risk zone and treatment-threshold signals render
+  // Lily DataGrid columns. Risk zone and treatment-threshold signals render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

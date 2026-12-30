@@ -1,6 +1,6 @@
 # Heart Health Check: Front End Patient Form With Svelte
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md
 
 Patient-facing 10-step Heart Health Check assessment form. Built with SvelteKit 2.x, Svelte 5 runes, and Tailwind CSS 4.
 

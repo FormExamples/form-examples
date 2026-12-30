@@ -8,7 +8,7 @@ Combined depression and anxiety screening using PHQ-9 (Patient Health Questionna
 - ./AGENTS.md - Agent instructions (this file, referenced by CLAUDE.md)
 - ./plan.md - Development roadmap
 - ./tasks.md - Task tracking
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - ./back-end-with-axum/ - Back-end JSON API; Rust + axum + axa + sqlx
 
 ## Scoring system
@@ -43,7 +43,7 @@ Combined depression and anxiety screening using PHQ-9 (Patient Health Questionna
 
 ## Dashboard
 
-- SVAR DataGrid (@svar-ui/svelte-grid) with Willow theme
+- Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns and dropdown filters
 - Backend API client with sample data fallback
 

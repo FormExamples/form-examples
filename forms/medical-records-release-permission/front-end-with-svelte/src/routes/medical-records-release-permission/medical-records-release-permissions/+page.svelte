@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The completeness status, validation status and flag
+  // Lily DataGrid columns. The completeness status, validation status and flag
   // count render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

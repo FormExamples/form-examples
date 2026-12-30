@@ -13,8 +13,7 @@ there is no numeric score.
 ## Routes
 
 - `/` — welcome page with links to the form and the dashboard.
-- `/chronic-kidney-disease-reviews` — clinician dashboard (SVAR DataGrid,
-  `ssr = false`), one row per reviewed patient with the engine-computed G-stage,
+- `/chronic-kidney-disease-reviews` — clinician dashboard (Lily DataGrid), one row per reviewed patient with the engine-computed G-stage,
   albuminuria stage, KDIGO risk zone, review completeness, referral indicator,
   and flag counts. Filterable by risk zone and completeness.
 - `/chronic-kidney-disease-reviews/[id]` — the eight-section wizard

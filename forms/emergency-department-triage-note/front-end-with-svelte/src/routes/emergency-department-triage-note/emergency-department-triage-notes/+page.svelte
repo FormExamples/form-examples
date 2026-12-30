@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Priority level, name, target time, supporting NEWS2,
+  // Lily DataGrid columns. Priority level, name, target time, supporting NEWS2,
   // and flag count render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

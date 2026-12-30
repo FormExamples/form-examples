@@ -4,7 +4,7 @@ Consolidated SvelteKit front-end for the Breast Screening Record (NHS Breast
 Screening Programme). A single continuous single-page wizard captures
 eligibility, consent, the mammogram, the radiological reading outcome, and — where
 the woman is recalled — a five-point breast imaging classification; the shared
-pure engine derives the screening outcome and next action; and a SVAR DataGrid
+pure engine derives the screening outcome and next action; and a Lily DataGrid
 dashboard lists screening records with their engine-computed outcome.
 
 This is a result-**classification** form, not a scored screen and not a
@@ -20,8 +20,8 @@ score, cut-off, or total.
   classifies on submit.
 - **Report** (`/breast-screenings/[id]/report`) — outcome banner, recommended
   action, classification table, and flagged issues; PDF built in the browser.
-- **Dashboard** (`/breast-screenings`) — SVAR DataGrid of screening records
-  (client-only, `ssr = false`), filterable by screening unit and outcome band.
+- **Dashboard** (`/breast-screenings`) — Lily DataGrid of screening records,
+  filterable by screening unit and outcome band.
 
 ## Algorithm
 
@@ -56,7 +56,7 @@ incomplete record (low).
 
 ## Stack
 
-SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, SVAR Svelte DataGrid,
+SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, Lily DataGrid,
 pdfmake, Vitest, and the Lily Design System (Svelte headless) component
 contract. See [`AGENTS.md`](AGENTS.md) for the directory layout and conventions.
 

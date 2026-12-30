@@ -22,10 +22,10 @@ clinician's gestalt pre-test probability. When the pre-test probability is
 - **Report** (`/pulmonary-embolism-rule-out-criterias/[id]/report`) — the
   classification banner, interpretation, per-criterion results, flagged issues,
   and an assessment summary, with a server-generated PDF download.
-- **Dashboard** (`/pulmonary-embolism-rule-out-criterias`) — a SVAR DataGrid of
+- **Dashboard** (`/pulmonary-embolism-rule-out-criterias`) — a Lily DataGrid of
   assessed patients with their engine-derived classification, applicability,
   failed-criteria count, and flag count; filterable by care setting and
-  classification. Rendered client-only (`ssr = false`).
+  classification.
 
 ## Engine
 

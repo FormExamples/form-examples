@@ -30,7 +30,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Worst-eye grades, outcome, and referral render
+  // Lily DataGrid columns. Worst-eye grades, outcome, and referral render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Screening' },

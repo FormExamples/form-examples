@@ -8,7 +8,7 @@ Svelte 5 calculation engine.
 - **Wizard** — `/body-mass-index-and-body-surface-area-calculators/[id]`: five
   sections (context, patient identification, measured height, measured weight,
   summary). Live BMI, WHO category badge, and BSA readout.
-- **Dashboard** — `/body-mass-index-and-body-surface-area-calculators`: SVAR
+- **Dashboard** — `/body-mass-index-and-body-surface-area-calculators`: Lily
   DataGrid with the engine-derived BMI, WHO category, BSA, and severe flag;
   filter by care setting and WHO category.
 - **Report** — `/body-mass-index-and-body-surface-area-calculators/[id]/report`
@@ -31,7 +31,7 @@ ancestry is Asian. Tests in `bmi-bsa-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

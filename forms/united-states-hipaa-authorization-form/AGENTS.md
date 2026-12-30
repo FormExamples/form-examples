@@ -28,7 +28,7 @@ reference form on which the schema is modelled.
 - `./front-end-with-svelte/` — SvelteKit single-page authorization
   wizard (primary data-entry UI)
 - `./front-end-with-html/` — HTML review table
-- `./front-end-with-svelte/` — SvelteKit + SVAR DataGrid review
+- `./front-end-with-svelte/` — SvelteKit + Lily DataGrid review
   dashboard
 - `./back-end-with-axum/` — Rust backend with
   a JSON API
@@ -106,7 +106,7 @@ core-element check:
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns; dropdown filters for validity status, purpose, and
   sensitive-category coverage
 - Backend API client with sample-data fallback for standalone dev

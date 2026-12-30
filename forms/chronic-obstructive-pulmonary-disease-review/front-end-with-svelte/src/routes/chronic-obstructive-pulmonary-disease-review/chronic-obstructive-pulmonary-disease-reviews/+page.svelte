@@ -32,7 +32,7 @@
     )
   );
 
-  // SVAR DataGrid columns. GOLD grade, ABE group, and review completeness
+  // Lily DataGrid columns. GOLD grade, ABE group, and review completeness
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

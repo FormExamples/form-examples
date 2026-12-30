@@ -9,5 +9,5 @@ score for BRCA1/2, Revised Bethesda criteria for Lynch syndrome, Tyrer-Cuzick
 and PREMM5), prior genetic testing, patient understanding, and the clinician's
 recommendation and referral plan. The shared pure engine grades overall genetic
 risk (Low / Moderate / High) and flags issues for the clinical geneticist. A
-SVAR DataGrid dashboard lists assessed patients with their engine-derived
+Lily DataGrid dashboard lists assessed patients with their engine-derived
 scores.

@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Per-foot risk, overall risk, review pathway, and
+  // Lily DataGrid columns. Per-foot risk, overall risk, review pathway, and
   // referral render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

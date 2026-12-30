@@ -3,7 +3,7 @@
 Consolidated SvelteKit front-end for the Confusion Assessment Method (CAM)
 bedside delirium screen. A single continuous single-page wizard captures the
 four CAM features; the shared pure engine applies the validated boolean
-diagnostic algorithm and produces a classification report; and a SVAR
+diagnostic algorithm and produces a classification report; and a Lily
 DataGrid dashboard lists assessed patients with their engine-computed
 classification.
 
@@ -18,8 +18,8 @@ positive features. There is no numeric score, cut-off, or band table.
   screen; classifies on submit.
 - **Report** (`/confusion-assessment-methods/[id]/report`) — classification
   banner, interpretation, feature table, and flagged issues; PDF built in the browser.
-- **Dashboard** (`/confusion-assessment-methods`) — SVAR DataGrid of assessed
-  patients (client-only, `ssr = false`), filterable by CAM variant and
+- **Dashboard** (`/confusion-assessment-methods`) — Lily DataGrid of assessed
+  patients, filterable by CAM variant and
   classification.
 
 ## Algorithm
@@ -39,7 +39,7 @@ For the CAM-ICU variant, an unrousable patient (RASS -4/-5) yields
 
 ## Stack
 
-SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, SVAR Svelte DataGrid,
+SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, Lily DataGrid,
 pdfmake, Vitest, and the Lily Design System (Svelte headless) component
 contract. See [`AGENTS.md`](AGENTS.md) for the directory layout and conventions.
 

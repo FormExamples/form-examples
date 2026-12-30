@@ -18,7 +18,7 @@
     )
   );
 
-  // SVAR DataGrid columns. PCL-5 total score, cut-off result, the DSM-5
+  // Lily DataGrid columns. PCL-5 total score, cut-off result, the DSM-5
   // provisional-diagnosis flag, and per-cluster subscores all render through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

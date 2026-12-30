@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Overall outcome, completeness, and referral / flag
+  // Lily DataGrid columns. Overall outcome, completeness, and referral / flag
   // counts render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

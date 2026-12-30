@@ -32,7 +32,7 @@ heart-health-check/
   front-end-with-html/                         # Patient form (HTML/CSS/JS)
   front-end-with-html/                    # Dashboard (HTML/CSS/JS)
   front-end-with-svelte/                       # Patient form (SvelteKit + Tailwind)
-  front-end-with-svelte/                  # Dashboard (SvelteKit + SVAR)
+  front-end-with-svelte/                  # Dashboard (SvelteKit + Lily)
   back-end-with-axum/  # Backend (Rust + Axum JSON API)
   sql/                               # PostgreSQL schema migrations
 ```

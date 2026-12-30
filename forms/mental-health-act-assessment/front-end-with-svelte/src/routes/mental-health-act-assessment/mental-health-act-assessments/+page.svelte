@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Completeness, recommended-section class, and urgency
+  // Lily DataGrid columns. Completeness, recommended-section class, and urgency
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

@@ -8,7 +8,7 @@ International Patient Summary (IPS) — a standardized, minimal, specialty-agnos
 - ./AGENTS.md - Agent instructions (this file, referenced by CLAUDE.md)
 - ./plan.md - Development roadmap
 - ./tasks.md - Task tracking
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - ./back-end-with-axum/ - Full-stack Rust backend
 
 ## Scoring system
@@ -45,7 +45,7 @@ International Patient Summary (IPS) — a standardized, minimal, specialty-agnos
 
 ## Dashboard
 
-- SVAR DataGrid (@svar-ui/svelte-grid) with Willow theme
+- Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns and dropdown filters
 - Backend API client with sample data fallback
 

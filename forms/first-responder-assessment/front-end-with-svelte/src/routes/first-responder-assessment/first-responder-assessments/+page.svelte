@@ -34,7 +34,7 @@
     other: 'Other'
   };
 
-  // SVAR DataGrid columns. Overall competency, fitness decision, and risk
+  // Lily DataGrid columns. Overall competency, fitness decision, and risk
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

@@ -2,7 +2,7 @@
 
 Single-page, nine-step wizard and dashboard for the medical device
 risk-class assessment (EU MDR 2017/745 Annex VIII / UK MDR 2002), built with
-SvelteKit, the Lily Design System Svelte headless components and the SVAR
+SvelteKit, the Lily Design System Svelte headless components and the Lily
 DataGrid. It is a port of [`../front-end-with-html/`](../front-end-with-html/).
 
 ## Routes
@@ -12,7 +12,7 @@ Served under `/medical-device-assessment/` (the root `/` redirects there):
 | URL                                                              | Purpose                          |
 | ---------------------------------------------------------------- | -------------------------------- |
 | `/medical-device-assessment/`                                    | Welcome page                     |
-| `/medical-device-assessment/medical-device-assessments/`         | Dashboard (SVAR DataGrid)        |
+| `/medical-device-assessment/medical-device-assessments/`         | Dashboard (Lily DataGrid)        |
 | `/medical-device-assessment/medical-device-assessments/[id]`     | Wizard (`new` creates a draft)   |
 | `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 

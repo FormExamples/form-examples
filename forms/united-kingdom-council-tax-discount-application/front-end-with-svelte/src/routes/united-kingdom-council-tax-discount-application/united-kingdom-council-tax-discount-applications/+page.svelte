@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Eligibility class and the indicative outcome render
+  // Lily DataGrid columns. Eligibility class and the indicative outcome render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Application' },

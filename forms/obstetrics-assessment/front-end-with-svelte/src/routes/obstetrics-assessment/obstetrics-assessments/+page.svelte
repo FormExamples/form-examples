@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The risk level and care pathway render through the
+  // Lily DataGrid columns. The risk level and care pathway render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

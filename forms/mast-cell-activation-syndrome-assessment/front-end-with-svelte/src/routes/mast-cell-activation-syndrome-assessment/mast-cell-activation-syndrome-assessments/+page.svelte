@@ -24,7 +24,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The MCAS Symptom Score, burden category, and organ
+  // Lily DataGrid columns. The MCAS Symptom Score, burden category, and organ
   // systems affected render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

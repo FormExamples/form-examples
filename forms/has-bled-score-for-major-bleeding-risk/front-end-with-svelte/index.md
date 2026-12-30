@@ -9,7 +9,7 @@ engine.
   (context, patient identification, hypertension, renal and liver function,
   stroke, bleeding, labile INR, drugs and alcohol, summary). Live per-criterion
   point pills and running HAS-BLED score.
-- **Dashboard** — `/has-bled-score-for-major-bleeding-risks`: SVAR DataGrid with
+- **Dashboard** — `/has-bled-score-for-major-bleeding-risks`: Lily DataGrid with
   the engine-derived HAS-BLED score, risk band, and high-bleeding-risk flag;
   filter by care setting and risk band.
 - **Report** — `/has-bled-score-for-major-bleeding-risks/[id]/report` with a
@@ -26,7 +26,7 @@ L, E, D×2), each 1 point; total 0-9; risk band low (0), moderate (1-2), high
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

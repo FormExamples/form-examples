@@ -9,7 +9,7 @@ Svelte 5 scoring engine.
   (recovery context, patient identification, the five Modified Aldrete
   parameters, airway/pain/PONV, optional PADSS, summary). Live per-parameter
   sub-score pills, running Aldrete total, and live PADSS total.
-- **Dashboard** — `/post-anaesthesia-care-unit-records`: SVAR DataGrid with the
+- **Dashboard** — `/post-anaesthesia-care-unit-records`: Lily DataGrid with the
   engine-derived Aldrete total, readiness band, and not-ready flag; filter by
   anaesthetic technique and readiness band.
 - **Report** — `/post-anaesthesia-care-unit-records/[id]/report` with a
@@ -28,7 +28,7 @@ parameter levels, and the PADSS >= 9 boundary.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

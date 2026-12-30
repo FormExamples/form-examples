@@ -37,7 +37,7 @@
             ? 'Died'
             : '—';
 
-  // SVAR DataGrid columns. Triage classification, completeness status, and flag
+  // Lily DataGrid columns. Triage classification, completeness status, and flag
   // counts render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

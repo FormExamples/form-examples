@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Eligibility, risk level, HLA match, and collection
+  // Lily DataGrid columns. Eligibility, risk level, HLA match, and collection
   // method render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

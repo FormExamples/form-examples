@@ -8,7 +8,7 @@ Patient encounter satisfaction survey for collecting feedback on healthcare expe
 - ./AGENTS.md - Agent instructions (this file, referenced by CLAUDE.md)
 - ./plan.md - Development roadmap
 - ./tasks.md - Task tracking
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - ./back-end-with-axum/ - Full-stack option (to be built)
 
 ## Scoring system

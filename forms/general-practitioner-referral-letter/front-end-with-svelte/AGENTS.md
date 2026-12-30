@@ -1,6 +1,6 @@
 # General Practitioner Referral Letter — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -28,7 +28,7 @@ score. Urgency is always echoed, even for an incomplete referral.
 - `src/lib/data/sample-reports.ts` — sample referrals + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/general-practitioner-referral-letters/` — RESTful routes:
-  `/general-practitioner-referral-letters` (dashboard, `ssr = false`) +
+  `/general-practitioner-referral-letters` (dashboard) +
   `/general-practitioner-referral-letters/[id]` (wizard) +
   `/general-practitioner-referral-letters/[id]/report` (with a PDF built in the browser).
 

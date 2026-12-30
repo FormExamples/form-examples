@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Progress classification, latest dilatation, elapsed
+  // Lily DataGrid columns. Progress classification, latest dilatation, elapsed
   // hours, and flag count render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

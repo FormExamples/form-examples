@@ -1,7 +1,7 @@
 # Allergy Skin Test Request — consolidated front-end (SvelteKit)
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 (Lily Design System tokens) +
-SVAR DataGrid. Vitest for unit tests.
+Lily DataGrid. Vitest for unit tests.
 
 A single continuous seven-step wizard collects the allergy testing referral and
 the shared pure engine computes a four-axis grade (appropriateness, validity and

@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The GAF score, its bracket, and the violence risk
+  // Lily DataGrid columns. The GAF score, its bracket, and the violence risk
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

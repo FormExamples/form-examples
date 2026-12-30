@@ -31,7 +31,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Graded axes render through the shared engine label
+  // Lily DataGrid columns. Graded axes render through the shared engine label
   // helpers so the dashboard and the report stay in lock-step.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Response' },

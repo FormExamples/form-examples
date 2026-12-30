@@ -8,7 +8,7 @@ powered by a pure Svelte 5 scoring engine.
 - **Wizard** — `/four-a-test-for-deliriums/[id]`: six sections (patient and
   assessment identification, item 1 alertness, item 2 AMT4, item 3 attention,
   item 4 acute change, summary). Live per-item score pills and running 4AT total.
-- **Dashboard** — `/four-a-test-for-deliriums`: SVAR DataGrid with the
+- **Dashboard** — `/four-a-test-for-deliriums`: Lily DataGrid with the
   engine-derived 4AT total, interpretation band, and delirium flag; filter by
   setting and interpretation band.
 - **Report** — `/four-a-test-for-deliriums/[id]/report` with a server-generated
@@ -24,7 +24,7 @@ unlikely. Tests in `fourat-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Completion status and the overall risk render
+  // Lily DataGrid columns. Completion status and the overall risk render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Checklist' },

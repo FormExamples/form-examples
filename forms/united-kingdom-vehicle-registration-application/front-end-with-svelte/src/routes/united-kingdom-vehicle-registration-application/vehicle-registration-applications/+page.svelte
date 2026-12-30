@@ -20,7 +20,7 @@
     sampleApplicationRows.filter((r) => validityFilter === '' || r.validityClass === validityFilter)
   );
 
-  // SVAR DataGrid columns. Validity class and the fee render through the shared
+  // Lily DataGrid columns. Validity class and the fee render through the shared
   // engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Application' },

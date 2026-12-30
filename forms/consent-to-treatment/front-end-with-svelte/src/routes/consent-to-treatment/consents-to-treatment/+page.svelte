@@ -30,7 +30,7 @@
     pending: 'Pending'
   };
 
-  // SVAR DataGrid columns. The completeness status, percentage and consent
+  // Lily DataGrid columns. The completeness status, percentage and consent
   // decision render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

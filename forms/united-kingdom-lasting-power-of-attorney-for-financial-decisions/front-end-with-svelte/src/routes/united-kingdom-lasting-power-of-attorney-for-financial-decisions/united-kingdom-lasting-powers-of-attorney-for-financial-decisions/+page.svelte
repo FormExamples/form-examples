@@ -32,7 +32,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Validity band and composite risk render through the
+  // Lily DataGrid columns. Validity band and composite risk render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'donorName', header: 'Donor', sortable: true },

@@ -25,7 +25,7 @@ See [`seed.md`](./seed.md) for the source brief.
 - `./protobuf/` — generated Protocol Buffers .proto schemas
 - `./typespec/` — TypeSpec API definitions
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end
 - `./back-end-with-axum-setup` — scaffold generator script
 
@@ -113,7 +113,7 @@ may override on step 11 with a documented reason. Both the **computed** and
 
 ## Front-end dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns: issue date, patient name, complexity, flags, expiry
 - Dropdown filters: complexity grade, lens type, expired-only
 

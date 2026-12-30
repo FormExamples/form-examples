@@ -1,7 +1,7 @@
 # Meeting — consolidated front-end (SvelteKit)
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily Design System Svelte
-headless. Vitest for the validation engine. SVAR DataGrid for the dashboard.
+headless. Vitest for the validation engine. Lily DataGrid for the dashboard.
 
 This is the gold consolidated front-end: a single-page wizard at
 `/meetings/[id]` plus a dashboard at `/meetings/`, a welcome page, a themed
@@ -23,8 +23,8 @@ See parent [`../index.md`](../index.md) for the full form specification.
 - `src/lib/components/steps/` — `StepNName.svelte` (1–10).
 - `src/lib/components/ui/` — Lily Svelte headless components.
 - `src/lib/report/pdf-builder.ts` — pdfmake document.
-- `src/routes/meetings/` — `+page.svelte` (SVAR dashboard) + `+page.ts`
-  (`ssr = false`), `[id]/+page.svelte` (wizard), `[id]/report/+page.svelte`,
+- `src/routes/meetings/` — `+page.svelte` (DataGrid dashboard),
+  `[id]/+page.svelte` (wizard), `[id]/report/+page.svelte`,
   `src/lib/report/pdf-client.ts`.
 
 ## Validation engine
@@ -35,4 +35,4 @@ open actions, outputs, outcomes), a `completionStatus`
 (planned / in-progress / complete / incomplete), an `overallHealth`
 (green / amber / red), a list of fired rules, and non-blocking flags.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

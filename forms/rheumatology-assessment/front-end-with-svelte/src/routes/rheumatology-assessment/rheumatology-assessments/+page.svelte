@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The DAS28 score and disease activity render through
+  // Lily DataGrid columns. The DAS28 score and disease activity render through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

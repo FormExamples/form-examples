@@ -9,7 +9,7 @@ Svelte 5 scoring engine.
   (context, patient identification, blood-glucose precondition, mimic exclusions,
   neurological signs, summary). Live per-criterion signed point pills and a
   running signed ROSIER score.
-- **Dashboard** — `/recognition-of-stroke-in-the-emergency-rooms`: SVAR DataGrid
+- **Dashboard** — `/recognition-of-stroke-in-the-emergency-rooms`: Lily DataGrid
   with the engine-derived ROSIER score, band, and pathway-activation flag; filter
   by care setting and band.
 - **Report** — `/recognition-of-stroke-in-the-emergency-rooms/[id]/report` with a
@@ -27,7 +27,7 @@ positive screen (`stroke-likely`). Blood glucose is a precondition — a value
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

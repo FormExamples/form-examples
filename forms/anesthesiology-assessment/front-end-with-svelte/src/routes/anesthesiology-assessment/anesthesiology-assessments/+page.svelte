@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The ASA / Mallampati classes, RCRI and STOP-BANG
+  // Lily DataGrid columns. The ASA / Mallampati classes, RCRI and STOP-BANG
   // scores, and the composite risk all render through the shared engine output
   // so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

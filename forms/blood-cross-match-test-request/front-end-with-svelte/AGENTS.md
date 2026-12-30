@@ -1,6 +1,6 @@
 # Blood Cross-Match Test Request — consolidated front-end (SvelteKit)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + SVAR DataGrid. Vitest for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily DataGrid. Vitest for the
 engine unit tests.
 
 Single-page, seven-step clinician wizard plus a transfusion-laboratory vetting
@@ -15,4 +15,4 @@ RESTful routes: `/blood-cross-match-test-requests/` (dashboard) and
 See the form root [`../index.md`](../index.md) and [`../AGENTS.md`](../AGENTS.md)
 for the clinical specification.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

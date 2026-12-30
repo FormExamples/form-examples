@@ -1,7 +1,7 @@
 # Return to Work — consolidated front-end (SvelteKit)
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily Design System Svelte
-headless. Vitest for unit tests; SVAR DataGrid for the dashboard.
+headless. Vitest for unit tests; Lily DataGrid for the dashboard.
 
 A single project holding the clinician wizard, the review dashboard, the
 *Statement of Fitness for Work* report, and the PDF. The shared
@@ -12,7 +12,7 @@ the max-grade rule, and safety flags for the occupational-health team.
 ## Routes
 
 - `/` — welcome page.
-- `/return-to-work-records` — clinician dashboard (SVAR DataGrid; `ssr = false`).
+- `/return-to-work-records` — clinician dashboard (Lily DataGrid).
 - `/return-to-work-records/[id]` — 12-step single-page wizard.
 - `/return-to-work-records/[id]/report` — Statement of Fitness for Work.
 - The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).

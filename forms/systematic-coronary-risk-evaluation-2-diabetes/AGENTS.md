@@ -8,7 +8,7 @@ SCORE2-Diabetes estimates the 10-year risk of fatal and non-fatal cardiovascular
 - ./AGENTS.md - Agent instructions (this file, referenced by CLAUDE.md)
 - ./plan.md - Development roadmap
 - ./tasks.md - Task tracking
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - ./back-end-with-axum/ - Full-stack Rust backend
 
 ## Scoring system
@@ -49,7 +49,7 @@ SCORE2-Diabetes estimates the 10-year risk of fatal and non-fatal cardiovascular
 
 ## Dashboard
 
-- SVAR DataGrid (@svar-ui/svelte-grid) with Willow theme
+- Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns and dropdown filters
 - Backend API client with sample data fallback
 

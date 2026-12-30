@@ -9,7 +9,7 @@ engine.
   identification, total bilirubin, serum albumin, coagulation, ascites, hepatic
   encephalopathy, summary). Live per-parameter points and a live score / class
   readout.
-- **Dashboard** — `/child-pugh-scores`: SVAR DataGrid with the engine-derived
+- **Dashboard** — `/child-pugh-scores`: Lily DataGrid with the engine-derived
   Child-Pugh score, class, surgical risk, and flag count; filter by care setting
   and class.
 - **Report** — `/child-pugh-scores/[id]/report` with a server-generated PDF
@@ -28,7 +28,7 @@ Tests in `child-pugh-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

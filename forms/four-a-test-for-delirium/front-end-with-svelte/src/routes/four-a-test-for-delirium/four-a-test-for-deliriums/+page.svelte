@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Total score, interpretation band, and the delirium
+  // Lily DataGrid columns. Total score, interpretation band, and the delirium
   // flag render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

@@ -24,7 +24,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Tinetti score, fall-risk category, TUG time and the
+  // Lily DataGrid columns. Tinetti score, fall-risk category, TUG time and the
   // flag count render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

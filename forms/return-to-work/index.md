@@ -124,7 +124,7 @@ return-to-work/
   front-end-with-html/                         # static single-page HTML wizard
   front-end-with-svelte/                       # SvelteKit single-page wizard
   front-end-with-html/                    # review dashboard (HTML table)
-  front-end-with-svelte/                  # review dashboard (SVAR Grid)
+  front-end-with-svelte/                  # review dashboard (Lily DataGrid)
   back-end-with-axum/            # Rust backend + server-rendered UI
   back-end-with-axum-new/        # scaffold generator
 ```

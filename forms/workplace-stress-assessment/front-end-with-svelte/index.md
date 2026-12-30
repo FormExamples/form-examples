@@ -1,6 +1,6 @@
 # Workplace Stress Assessment — consolidated front-end (SvelteKit)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + SVAR DataGrid. Vitest for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily DataGrid. Vitest for the
 grading engine.
 
 An anonymous employee survey using the UK HSE Management Standards Indicator
@@ -14,7 +14,7 @@ overall concern level, and raises flagged issues.
 ## Routes
 
 - `/` — welcome page
-- `/workplace-stress-assessments` — occupational-health dashboard (SVAR DataGrid)
+- `/workplace-stress-assessments` — occupational-health dashboard (Lily DataGrid)
 - `/workplace-stress-assessments/[id]` — single-page wizard (9 steps)
 - `/workplace-stress-assessments/[id]/report` — id-based report
 - The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).

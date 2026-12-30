@@ -9,7 +9,7 @@ pure Svelte 5 scoring engine.
   sections (context, patient identification, age and risk factors, cardiac
   history and medication, presentation, investigations, summary). Live
   per-criterion point pills and a running TIMI score.
-- **Dashboard** — `/timi-risk-score-for-acute-coronary-syndromes`: SVAR DataGrid
+- **Dashboard** — `/timi-risk-score-for-acute-coronary-syndromes`: Lily DataGrid
   with the engine-derived TIMI score, risk band, and 14-day event risk; filter
   by care setting and risk band.
 - **Report** — `/timi-risk-score-for-acute-coronary-syndromes/[id]/report` with
@@ -28,7 +28,7 @@ This is the UA/NSTEMI instrument only; a separate TIMI STEMI score exists.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

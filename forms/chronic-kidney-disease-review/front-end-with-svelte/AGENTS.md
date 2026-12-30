@@ -1,6 +1,6 @@
 # Chronic Kidney Disease Annual Review — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -30,7 +30,7 @@ score.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (KDIGO classification +
   completeness, not a score).
 - `src/routes/chronic-kidney-disease-reviews/` — RESTful routes: `/<plural>/`
-  (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
+  (dashboard) + `/<plural>/[id]` (wizard) +
   `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine

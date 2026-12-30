@@ -57,7 +57,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Approval, adjustments, period and flags all render
+  // Lily DataGrid columns. Approval, adjustments, period and flags all render
   // from the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Fit note' },

@@ -31,7 +31,7 @@
     'cardiovascular-risk-reduction': 'CV risk reduction'
   };
 
-  // SVAR DataGrid columns. Eligibility status, BMI / category, indication and
+  // Lily DataGrid columns. Eligibility status, BMI / category, indication and
   // contraindication / flag counts render through the shared engine output so
   // the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

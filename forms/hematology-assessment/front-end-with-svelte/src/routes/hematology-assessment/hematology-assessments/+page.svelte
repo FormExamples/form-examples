@@ -34,7 +34,7 @@
     other: 'Other'
   };
 
-  // SVAR DataGrid columns. The abnormality classification and composite score
+  // Lily DataGrid columns. The abnormality classification and composite score
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

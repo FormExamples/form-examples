@@ -1,6 +1,6 @@
 # Bowel Cancer Screening with FIT — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -20,8 +20,7 @@ conventions: [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.
 - `src/lib/config/` — `steps.ts`, `themes.ts`.
 - `src/lib/data/sample-reports.ts` — sample records + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
-- `src/routes/fit-screenings/` — RESTful routes: `/fit-screenings` (dashboard,
-  `ssr = false`) + `/fit-screenings/[id]` (wizard) + `/fit-screenings/[id]/report`
+- `src/routes/fit-screenings/` — RESTful routes: `/fit-screenings` (dashboard) + `/fit-screenings/[id]` (wizard) + `/fit-screenings/[id]/report`
   (with a PDF built in the browser).
 
 ## Classification engine

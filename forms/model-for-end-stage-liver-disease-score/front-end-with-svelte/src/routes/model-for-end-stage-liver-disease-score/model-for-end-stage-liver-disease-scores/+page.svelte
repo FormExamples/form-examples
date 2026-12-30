@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. MELD score, mortality band, and the dialysis flag
+  // Lily DataGrid columns. MELD score, mortality band, and the dialysis flag
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

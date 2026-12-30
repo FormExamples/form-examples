@@ -1,6 +1,6 @@
 # United Kingdom Marriage Certificate Application — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -29,7 +29,7 @@ gives **no legal advice**: the register office decides each notice.
 - `src/lib/data/sample-reports.ts` — sample applications + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/united-kingdom-marriage-certificate-applications/` — RESTful routes:
-  `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
+  `/<plural>/` (dashboard) + `/<plural>/[id]` (wizard) +
   `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine

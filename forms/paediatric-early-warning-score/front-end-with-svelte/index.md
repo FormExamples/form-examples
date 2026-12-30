@@ -10,7 +10,7 @@ Svelte 5 scoring engine.
   concern, review). The age band is selected first — it sets the normal ranges
   for the two rate parameters. Live per-parameter subscore pills and a running
   aggregate PEWS total.
-- **Dashboard** — `/paediatric-early-warning-scores`: SVAR DataGrid with the
+- **Dashboard** — `/paediatric-early-warning-scores`: Lily DataGrid with the
   engine-derived aggregate, escalation band, single-parameter trigger, and
   monitoring frequency; filter by escalation band and age band.
 - **Report** — `/paediatric-early-warning-scores/[id]/report` with a
@@ -33,7 +33,7 @@ override, the concern triggers, and each escalation-band boundary.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 
