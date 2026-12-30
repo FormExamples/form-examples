@@ -25,18 +25,13 @@ export function calculateDevelopmentalScreen(data: AssessmentData): {
   const firedRules: FiredRule[] = [];
 
   for (const rule of devScreenRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          domain: rule.domain,
-          description: rule.description,
-          result: rule.result
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue screening
-      console.warn(`Dev screen rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        domain: rule.domain,
+        description: rule.description,
+        result: rule.result
+      });
     }
   }
 
