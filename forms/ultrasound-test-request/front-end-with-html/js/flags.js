@@ -1,3 +1,5 @@
+import { scoreCompleteness } from './rules.js';
+
 // Safety-flag detection for the Ultrasound Test Request engine
 // (general, non-obstetric diagnostic ultrasound).
 //
@@ -83,6 +85,23 @@ function detectFlags(data, context) {
       suggestedAction: 'Query the referrer for the specific question the scan should answer.'
     });
   }
+
+  const completeness = scoreCompleteness(data);
+  if (completeness.missing.length > 0) {
+    const missingNames = completeness.missing
+      .map((m) => m.description.replace(/^Missing /, '').replace(/\.$/, ''))
+      .join(', ');
+    flags.push({
+      flagId: 'F-INCOMPLETE-REQUEST-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Incomplete referral: missing ${missingNames}.`,
+      suggestedAction: 'Query the referrer to supply all mandatory referral fields before accepting.'
+    });
+  }
+
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
+  flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;
 }

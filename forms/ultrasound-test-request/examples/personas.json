@@ -231,8 +231,8 @@
         "suitabilityBand": "limited",
         "prepRequirements": "Fasting 6 hours for upper-abdominal / biliary views. Fasting required.",
         "completenessPercent": 64,
-        "triageTier": "routine",
-        "targetTimeframe": "Within 4-6 weeks",
+        "triageTier": "",
+        "targetTimeframe": "",
         "recommendation": "redirect",
         "recommendationLabel": "Redirect / amend preparation",
         "firedRules": [
@@ -267,10 +267,10 @@
             "description": "Missing requested urgency."
           },
           {
-            "ruleId": "R-TRIAGE-REQUESTED",
+            "ruleId": "R-TRIAGE-UNSPECIFIED",
             "axis": "triage",
-            "category": "requested",
-            "description": "No red flags; triage follows the requested urgency (routine)."
+            "category": "unspecified",
+            "description": "No red flags and no requested urgency recorded; triage tier withheld until urgency is specified."
           }
         ],
         "flags": [
@@ -287,6 +287,13 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the scan should answer."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REQUEST-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Incomplete referral: missing clinical question, NHS number, requested urgency.",
+            "suggestedAction": "Query the referrer to supply all mandatory referral fields before accepting."
           }
         ]
       }

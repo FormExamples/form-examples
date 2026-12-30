@@ -108,13 +108,6 @@ function scoreAppropriateness(indication, bodyRegion) {
   };
 }
 
-/** Map a 1-9 appropriateness score to its band. */
-function appropriatenessBand(score) {
-  if (score >= 7) return 'usually-appropriate';
-  if (score >= 4) return 'may-be-appropriate';
-  return 'usually-not-appropriate';
-}
-
 // ----------------------------------------------------------------------
 // Axis B — Preparation / technical suitability (BMUS / AIUM)
 // ----------------------------------------------------------------------
@@ -318,8 +311,8 @@ const TRIAGE_RULES = [
  * @returns {{ tier:string, targetTimeframe:string, firedRules:object[] }}
  */
 function scoreTriage(data) {
-  const requested = data.triage.urgency || 'routine';
-  let tier = TRIAGE_ORDER.includes(requested) ? requested : 'routine';
+  const requested = data.triage.urgency;
+  let tier = TRIAGE_ORDER.includes(requested) ? requested : '';
   const firedRules = [];
 
   for (const rule of TRIAGE_RULES) {
@@ -335,12 +328,21 @@ function scoreTriage(data) {
   }
 
   if (firedRules.length === 0) {
-    firedRules.push({
-      ruleId: 'R-TRIAGE-REQUESTED',
-      axis: 'triage',
-      category: 'requested',
-      description: `No red flags; triage follows the requested urgency (${tier}).`
-    });
+    if (tier === '') {
+      firedRules.push({
+        ruleId: 'R-TRIAGE-UNSPECIFIED',
+        axis: 'triage',
+        category: 'unspecified',
+        description: 'No red flags and no requested urgency recorded; triage tier withheld until urgency is specified.'
+      });
+    } else {
+      firedRules.push({
+        ruleId: 'R-TRIAGE-REQUESTED',
+        axis: 'triage',
+        category: 'requested',
+        description: `No red flags; triage follows the requested urgency (${tier}).`
+      });
+    }
   }
 
   return {
@@ -350,4 +352,4 @@ function scoreTriage(data) {
   };
 }
 
-export { scoreAppropriateness, appropriatenessBand, evaluateSuitability, scoreCompleteness, scoreTriage, maxTier, TRIAGE_ORDER, TARGET_TIMEFRAMES, REGION_PREP, INDICATION_REGION_MAP };
+export { scoreAppropriateness, evaluateSuitability, scoreCompleteness, scoreTriage, maxTier, TRIAGE_ORDER, TARGET_TIMEFRAMES, REGION_PREP, INDICATION_REGION_MAP };

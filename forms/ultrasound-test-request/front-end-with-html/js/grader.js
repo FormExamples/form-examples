@@ -15,8 +15,8 @@ import { evaluateSuitability, scoreAppropriateness, scoreCompleteness, scoreTria
  */
 function deriveRecommendation(appropriatenessBand, suitabilityBand, completenessPercent, triageTier) {
   if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
   if (suitabilityBand === 'limited') return 'redirect';
+  if (completenessPercent < 100) return 'query-referrer';
   return 'accept';
 }
 

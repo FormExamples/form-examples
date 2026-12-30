@@ -23,8 +23,8 @@ export function deriveRecommendation(
   _triageTier: TriageTier
 ): Recommendation {
   if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
   if (suitabilityBand === 'limited') return 'redirect';
+  if (completenessPercent < 100) return 'query-referrer';
   return 'accept';
 }
 

@@ -113,8 +113,36 @@ describe('Ultrasound request four-axis vetting engine', () => {
     const g = calculateGrade(d);
     // indication (3) + clinical question (3) of 14 total weight missing → 8/14 ≈ 57%.
     expect(g.completenessPercent).toBe(57);
+    expect(g.recommendation).toBe('query-referrer');
     expect(g.firedRules.some((r) => r.ruleId === 'R-COMPLETE-INDICATION')).toBe(true);
     expect(g.firedRules.some((r) => r.ruleId === 'R-COMPLETE-CLINICAL-QUESTION')).toBe(true);
+    expect(g.flags.some((f) => f.flagId === 'F-INCOMPLETE-REQUEST-001')).toBe(true);
+  });
+
+  it('withholds triageTier when urgency is blank and no red flag fires, but preserves red-flag escalation', () => {
+    const d = createCompleteRequest();
+    d.triage.urgency = '';
+    const g = calculateGrade(d);
+    expect(g.triageTier).toBe('');
+    expect(g.targetTimeframe).toBe('');
+    expect(g.recommendation).toBe('query-referrer');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-TRIAGE-UNSPECIFIED')).toBe(true);
+    expect(g.flags.some((f) => f.flagId === 'F-INCOMPLETE-REQUEST-001')).toBe(true);
+
+    d.redFlags.suspectedDvt = true;
+    const gRed = calculateGrade(d);
+    expect(gRed.triageTier).toBe('urgent');
+  });
+
+  it('preserves redirect on limited suitability even when mandatory fields are missing', () => {
+    const d = createCompleteRequest();
+    d.request.bodyRegion = 'abdomen';
+    d.request.primaryIndication = 'abdominal-pain';
+    d.patient.bodyMassIndex = 38;
+    d.patient.nhsNumber = '';
+    const g = calculateGrade(d);
+    expect(g.suitabilityBand).toBe('limited');
+    expect(g.recommendation).toBe('redirect');
   });
 
   it('produces stable, unique rule IDs', () => {

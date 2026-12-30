@@ -1,4 +1,5 @@
 import type { Flag, FlagPriority, SuitabilityBand, UltrasoundRequest } from './types';
+import { scoreCompleteness } from './completeness-rules';
 
 /** Optional engine context passed from the grader. */
 export interface FlagContext {
@@ -81,6 +82,21 @@ export function detectFlags(data: UltrasoundRequest, context: FlagContext = {}):
       priority: 'medium',
       description: 'No specific clinical question recorded.',
       suggestedAction: 'Query the referrer for the specific question the scan should answer.'
+    });
+  }
+
+  const completeness = scoreCompleteness(data);
+  if (completeness.missing.length > 0) {
+    const missingNames = completeness.missing
+      .map((m) => m.description.replace(/^Missing /, '').replace(/\.$/, ''))
+      .join(', ');
+    flags.push({
+      flagId: 'F-INCOMPLETE-REQUEST-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Incomplete referral: missing ${missingNames}.`,
+      suggestedAction:
+        'Query the referrer to supply all mandatory referral fields before accepting.'
     });
   }
 

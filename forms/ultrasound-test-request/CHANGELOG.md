@@ -13,8 +13,7 @@ file only records changes scoped to the **Ultrasound Test Request** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering unspecified, plausible, `other`, and mismatched appropriateness pairings, bladder prep cautions, red flags, and incomplete-request triage/recommendation paths to 100.0% line coverage on both engines.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +26,7 @@ file only records changes scoped to the **Ultrasound Test Request** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `completenessPercent === 100` before returning `accept`, preserve `redirect` on `limited` suitability when incomplete, raise `F-INCOMPLETE-REQUEST-001` (medium) naming missing mandatory fields, withhold `triageTier` / `targetTimeframe` (`R-TRIAGE-UNSPECIFIED`) when `triage.urgency` is blank and no red flag fires, align HTML flag priority sorting with Svelte, and remove the unused `appropriatenessBand` / `appropriatenessBandFromScore` helper.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

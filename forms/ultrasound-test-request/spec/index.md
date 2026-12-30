@@ -46,6 +46,14 @@ incomplete, technically limited, or urgent.
 A red-flag (suspected DVT, suspected testicular torsion, suspected AAA)
 **auto-escalates** the triage tier regardless of the other axes.
 
+### Incomplete requests
+
+Per [`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an incomplete referral must not be accepted as ready to book or silently assigned `routine` triage:
+
+- `recommendation: 'accept'` requires `completenessPercent === 100` (all nine mandatory weighted fields recorded: primary indication, clinical question, body region, patient name, NHS number, date of birth, requesting clinician, referral date, and requested urgency). When any mandatory field is missing and suitability is not `limited`, the recommendation is `'query-referrer'` and `F-INCOMPLETE-REQUEST-001` (medium) names the missing items.
+- Raised findings are preserved: `suitabilityBand === 'limited'` keeps `'redirect'` even when mandatory fields are missing, and red flags (`suspectedTesticularTorsion`, `suspectedAaa`, `suspectedDvt`) still auto-escalate `triageTier` to `'emergency'` or `'urgent'` even when `triage.urgency` is unanswered.
+- When `triage.urgency` is unanswered and no red flag is present, `triageTier` and `targetTimeframe` are withheld (`''`, rule `R-TRIAGE-UNSPECIFIED`) rather than defaulting to `'routine'`.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.
@@ -63,8 +71,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 

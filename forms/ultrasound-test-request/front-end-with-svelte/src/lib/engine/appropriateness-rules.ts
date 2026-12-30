@@ -116,10 +116,3 @@ export function scoreAppropriateness(
     }
   };
 }
-
-/** Map a 1–9 appropriateness score to its band. */
-export function appropriatenessBandFromScore(score: number): AppropriatenessBand {
-  if (score >= 7) return 'usually-appropriate';
-  if (score >= 4) return 'may-be-appropriate';
-  return 'usually-not-appropriate';
-}

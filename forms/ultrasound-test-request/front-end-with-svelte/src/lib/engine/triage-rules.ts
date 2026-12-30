@@ -58,10 +58,10 @@ export function scoreTriage(data: UltrasoundRequest): {
   targetTimeframe: string;
   firedRules: FiredRule[];
 } {
-  const requested = data.triage.urgency || 'routine';
+  const requested = data.triage.urgency;
   let tier: TriageTier = TRIAGE_ORDER.includes(requested as TriageTier)
     ? (requested as TriageTier)
-    : 'routine';
+    : '';
   const firedRules: FiredRule[] = [];
 
   for (const rule of TRIAGE_RULES) {
@@ -77,12 +77,22 @@ export function scoreTriage(data: UltrasoundRequest): {
   }
 
   if (firedRules.length === 0) {
-    firedRules.push({
-      ruleId: 'R-TRIAGE-REQUESTED',
-      axis: 'triage',
-      category: 'requested',
-      description: `No red flags; triage follows the requested urgency (${tier}).`
-    });
+    if (tier === '') {
+      firedRules.push({
+        ruleId: 'R-TRIAGE-UNSPECIFIED',
+        axis: 'triage',
+        category: 'unspecified',
+        description:
+          'No red flags and no requested urgency recorded; triage tier withheld until urgency is specified.'
+      });
+    } else {
+      firedRules.push({
+        ruleId: 'R-TRIAGE-REQUESTED',
+        axis: 'triage',
+        category: 'requested',
+        description: `No red flags; triage follows the requested urgency (${tier}).`
+      });
+    }
   }
 
   return {
