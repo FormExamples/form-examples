@@ -27,6 +27,7 @@ file only records changes scoped to the **Pre-operative Assessment by Clinician*
 - Frailty x GLP-1 intersecting-risk safety flags: `cognitive-assessment-indicated`,
   `sarcopenia-risk`, `dehydration-aki-risk`, `rebound-glycaemic-risk`.
 - New reference doc [`doc/glp1-frailty-perioperative-management.md`](doc/glp1-frailty-perioperative-management.md).
+- `examples/engine-checks.cjs` covering all clinical safety flags, GLP-1/frailty intersection flags, and `resultText` for 100% scoring-engine line coverage on both stacks.
 - _Pending -- record further new fields, fired-rule categories, schema
   columns, front-end steps, clinical references, and examples._
 
