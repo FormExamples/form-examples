@@ -17,6 +17,12 @@ the repo.
   how the HTML, Svelte, and Rust implementations stay in agreement.
 - [Questions for clinical review](clinical-review.md) — what a clinician or the
   maintainer still needs to decide about the scores.
+- [Published clinical instruments](instruments.md) — catalogue of forms named
+  after published clinical instruments, reference-case status, and reuse terms.
+- [Clinical and engineering glossary](glossary.md) — shared clinical,
+  regulatory, and monorepo terminology.
+- [Foreign-key audit](audits/foreign-keys.md) — fleet-wide audit of `*_id`
+  columns across all 383 SQL schemas.
 - [Lily Design System](lily.md) — the headless HTML and Svelte UI contracts and
   the sync/refactor/status tooling.
 - [Back end](back-end.md) — the Rust + axum + axa + sqlx JSON API, one crate per form.
