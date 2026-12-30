@@ -348,7 +348,7 @@ pub async fn auth_and_audit_middleware(
     req.extensions_mut().insert(principal);
 
     let response = next.run(req).await;
-    if path.starts_with("/api/") {
+    if path.starts_with("/api/qrisk3-cardiovascular-disease-risk-score/") {
         let (resource_type, resource_id) = parse_resource_from_path(&path);
         record_audit_event(
             &db(&ctx),
