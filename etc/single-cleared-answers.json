@@ -1371,5 +1371,116 @@
         "$": ["scanType", "examinationAdequacy", "findingsNarrative", "impression"]
       }
     }
+  ],
+  "plastic-surgery-assessment": [
+    {
+      "persona": "elective-minor-low",
+      "before": {"overallRisk": "low", "provisional": false},
+      "after": {"overallRisk": "", "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "demographics": ["dateOfBirth", "bmi"],
+        "reasonForReferral": ["referralType", "urgency"],
+        "medicalSurgicalHistory": [
+          "diabetes",
+          "woundHealingProblems",
+          "keloidScarring",
+          "bleedingDisorder",
+          "immunosuppressed",
+          "cancerHistory",
+          "cardiacDisease",
+          "autoimmuneDisease"
+        ],
+        "currentCondition": ["functionalImpairment", "tissueLoss", "painLevel"],
+        "woundTissueAssessment": ["hasOpenWound", "woundClassification"],
+        "psychologicalAssessment": ["bodyDysmorphicConcern", "realisticExpectations", "anxietyLevel"],
+        "anaestheticRisk": [
+          "asaClass",
+          "anaestheticComplications",
+          "difficultAirway",
+          "malignantHyperthermiaRisk",
+          "obstructiveSleepApnoea",
+          "smokingStatus",
+          "alcoholConsumption"
+        ],
+        "procedurePlanningConsent": ["procedureComplexity", "vteRisk"]
+      }
+    }
+  ],
+  "pre-anaesthesia-assessment": [
+    {
+      "persona": "asa-1-low",
+      "before": {"compositeRisk": "low"},
+      "after": {"compositeRisk": ""},
+      "flag": "F-INCOMPLETE",
+      "required": {
+        "vitals": ["systolicBp", "diastolicBp", "spo2Percent"],
+        "patient": ["weightKg", "heightCm"],
+        "cardiovascular": [
+          "historyIhd",
+          "recentMiWithin3Months",
+          "activeAngina",
+          "severeValveDysfunction",
+          "pacemakerOrIcd",
+          "historyStrokeTia",
+          "historyChf"
+        ],
+        "neurological": ["recentStrokeTia"],
+        "respiratory": ["asthma", "copd", "smokingStatus"],
+        "endocrine": ["diabetesType"],
+        "renalHepatic": ["dialysisStatus", "chronicLiverDisease", "creatinineUmolL"],
+        "functionalCapacity": ["clinicalFrailtyScale"],
+        "surgery": ["surgicalSeverity"],
+        "airway": [
+          "mallampatiClass",
+          "stopbangSnoring",
+          "stopbangTired",
+          "stopbangObservedApnoea",
+          "stopbangPressure",
+          "stopbangBmiGt35",
+          "stopbangAgeGt50",
+          "stopbangNeckGt40",
+          "stopbangMale"
+        ]
+      }
+    }
+  ],
+  "pre-operative-assessment-by-clinician": [
+    {
+      "persona": "asa-1-low",
+      "before": {"compositeRisk": "low"},
+      "after": {"compositeRisk": ""},
+      "flag": "F-INCOMPLETE",
+      "required": {
+        "vitals": ["systolicBp", "diastolicBp", "spo2Percent"],
+        "patient": ["weightKg", "heightCm"],
+        "cardiovascular": [
+          "historyIhd",
+          "recentMiWithin3Months",
+          "activeAngina",
+          "severeValveDysfunction",
+          "pacemakerOrIcd",
+          "historyStrokeTia",
+          "historyChf"
+        ],
+        "neurological": ["recentStrokeTia"],
+        "respiratory": ["asthma", "copd", "smokingStatus"],
+        "endocrine": ["diabetesType"],
+        "renalHepatic": ["dialysisStatus", "chronicLiverDisease", "creatinineUmolL"],
+        "functionalCapacity": ["clinicalFrailtyScale"],
+        "surgery": ["surgicalSeverity"],
+        "airway": [
+          "mallampatiClass",
+          "stopbangSnoring",
+          "stopbangTired",
+          "stopbangObservedApnoea",
+          "stopbangPressure",
+          "stopbangBmiGt35",
+          "stopbangAgeGt50",
+          "stopbangNeckGt40",
+          "stopbangMale"
+        ]
+      }
+    }
   ]
 }

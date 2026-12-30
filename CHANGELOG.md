@@ -18,6 +18,11 @@ for them.
 
 ### Fixed
 
+- Remove the unreachable `low` fallback in `plastic-surgery-assessment`, add 91
+  single-cleared-answer omission checks, Playwright edited-report tests, and
+  `examples/engine-checks.cjs` for `plastic-surgery-assessment`,
+  `pre-anaesthesia-assessment`, and `pre-operative-assessment-by-clinician`,
+  covering all three engines to 100.0% on both stacks (104 forms fleet-wide).
 - Require `scanType` before reporting `normal` and withhold
   `abnormalitySeverity` on `inconclusive` reports in `pet-scan-test-result`;
   remove unreachable `try/catch` in `pediatric-assessment` and unused `rule`

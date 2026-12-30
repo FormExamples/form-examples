@@ -5,6 +5,52 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['plastic-surgery-assessment', 'pre-anaesthesia-assessment', 'pre-operative-assessment-by-clinician']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const plastic = slug === 'plastic-surgery-assessment';
+      const name = plastic ? 'elective-minor-low' : 'asa-1-low';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      if (!plastic) {
+        state.clinician.clinicianName = 'Dr Test';
+        state.patient.givenName = 'Test';
+        state.patient.familyName = 'Patient';
+      }
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (plastic) {
+        const badge = report.locator('.risk-badge').first();
+        await expect(badge).toContainText('Low');
+        await page.selectOption('#anaestheticRisk-asaClass', '');
+        await submit.click();
+        await expect(badge).toContainText('Incomplete');
+        await page.selectOption('#anaestheticRisk-asaClass', '4');
+        await submit.click();
+        await expect(badge).toContainText('Critical');
+      } else {
+        const risk = report.locator('.risk-pill').first();
+        await expect(risk).toContainText(/low/i);
+        await page.fill('#vitals-systolicBp', '');
+        await submit.click();
+        await expect(risk).toContainText(/incomplete/i);
+        await page.fill('#vitals-systolicBp', '195');
+        await submit.click();
+        await expect(risk).toContainText(/high/i);
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['pediatric-assessment', 'perioperative-optimization', 'pet-scan-test-result']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
