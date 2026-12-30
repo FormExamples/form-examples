@@ -263,10 +263,10 @@ patient-intake	82.5	83.0
 patient-reported-outcome-measures	97.4	98.5
 patient-room-readiness	100.0	100.0
 patient-satisfaction-survey	98.5	98.5
-pediatric-assessment	99.7	96.8
-perioperative-optimization	87.5	84.5
+pediatric-assessment	100.0	100.0
+perioperative-optimization	99.2	99.0
 pet-scan-test-request	76.5	86.0
-pet-scan-test-result	73.0	74.8
+pet-scan-test-result	100.0	100.0
 pharmacology-waiting-list-card	67.4	75.4
 physical-medicine-and-rehabilitation-waiting-list-card	67.4	75.4
 plastic-surgery-assessment	77.6	87.2

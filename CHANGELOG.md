@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Require `scanType` before reporting `normal` and withhold
+  `abnormalitySeverity` on `inconclusive` reports in `pet-scan-test-result`;
+  remove unreachable `try/catch` in `pediatric-assessment` and unused `rule`
+  helper in `perioperative-optimization`; add 39 single-cleared-answer omission
+  checks and Playwright edited-report tests, covering all three engines to
+  >=99% on both stacks (101 forms fleet-wide).
 - Remove unreachable `try/catch` blocks in
   `newborn-and-infant-physical-examination` and `obstetrics-assessment`, add 55
   single-cleared-answer omission checks and Playwright edited-report tests for

@@ -149,6 +149,9 @@ record the decision in that form's spec.
   dialysis status (`dialysisSessionsPastWeek` and `cvvhd24h` when neither
   confirms dialysis), and `sex` (`female` or `male`) for MELD 3.0 before
   computing a score, while retaining independent safety flags.
+- Review [PET scan results](../forms/pet-scan-test-result/spec/index.md)
+  requirement for `scanType` before reporting `normal`, and withholding
+  `abnormalitySeverity` (`indeterminate`) on `inconclusive` reports.
 - Review [lumbar puncture requests](../forms/lumbar-puncture-test-request/spec/index.md)
   requirement for all Axis C mandatory booking fields (`completenessPercent === 100`)
   before recommending `accept`, contraindicating suspected raised ICP whenever

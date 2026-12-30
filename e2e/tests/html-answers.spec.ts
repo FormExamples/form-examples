@@ -5,6 +5,69 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['pediatric-assessment', 'perioperative-optimization', 'pet-scan-test-result']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const name =
+        slug === 'pediatric-assessment'
+          ? 'Healthy 3-year-old - routine development review, nothing fires'
+          : slug === 'perioperative-optimization'
+            ? 'Fit 52-year-old for elective hernia repair - every domain optimized, 12 weeks to go'
+            : 'normal-fdg-pet-ct-complete-response-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      if (slug === 'perioperative-optimization') {
+        state.assessment.role = 'anaesthetist';
+      }
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (slug === 'pediatric-assessment') {
+        await expect(report).toContainText('Normal');
+        await page.fill('#growthNutrition-weightPercentile', '');
+        await submit.click();
+        await expect(report).toContainText('Incomplete');
+        await page.fill('#growthNutrition-weightPercentile', '2');
+        await submit.click();
+        await expect(report).toContainText('Developmental Concern');
+      } else if (slug === 'perioperative-optimization') {
+        const badge = report.locator('.band-badge').first();
+        await expect(badge).toContainText('Ready');
+        await page.fill('#anaemia-haemoglobinGPerL', '');
+        await submit.click();
+        await expect(badge).toContainText('Incomplete');
+        await page.fill('#anaemia-haemoglobinGPerL', '75');
+        await page.selectOption('#signoff-gateDecision', 'defer-and-optimize');
+        await submit.click();
+        await expect(badge).toContainText('Defer');
+      } else {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.fill('#findingsNarrative', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('findings narrative');
+        await page.fill('#findingsNarrative', 'No uptake.');
+        await page.selectOption('#examinationAdequacy', 'non-diagnostic');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.selectOption('#examinationAdequacy', 'adequate');
+        await page.check('#distantMetastasis');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['neurodiversity-adjustment-review', 'obstetrics-assessment']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

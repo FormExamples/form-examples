@@ -39,15 +39,17 @@ Resume B10 and B14 together. Completed in this session:
 `medical-operation-note` (`d5b20f5433`), `microbiology-culture-test-result`
 (`f81665c8a8`), `model-for-end-stage-liver-disease-score` (`f433e2c478`),
 `neurodiversity-adjustment-review` (`096c29bd3a`),
-`newborn-and-infant-physical-examination` (`d840225501`), and
-`obstetrics-assessment` (`c9af04c2e4`),
-all at >=99% HTML and Svelte line coverage, with 415 new single-cleared-answer
-checks (768 total across 54 forms), Playwright edited-report browser tests, and
-updated `etc/engine-coverage-baseline.tsv` (98 forms at >=99% on both stacks).
+`newborn-and-infant-physical-examination` (`d840225501`),
+`obstetrics-assessment` (`c9af04c2e4`), `pediatric-assessment` (`3369ebd3a4`),
+`perioperative-optimization` (`c6ac1d75cc`), and `pet-scan-test-result`
+(`b7772231ae`),
+all at >=99% HTML and Svelte line coverage, with 454 new single-cleared-answer
+checks (807 total across 57 forms), Playwright edited-report browser tests, and
+updated `etc/engine-coverage-baseline.tsv` (101 forms at >=99% on both stacks).
 
-Of the 16 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with `pediatric-assessment`,
-`perioperative-optimization`, and `pet-scan-test-result`.
+Of the 13 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, continue alphabetically with `plastic-surgery-assessment`,
+`pre-anaesthesia-assessment`, and `pre-operative-assessment-by-clinician`.
 
 - [ ] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec

@@ -1290,5 +1290,86 @@
         "fetalAssessment": ["reducedFetalMovements", "growthConcern"]
       }
     }
+  ],
+  "pediatric-assessment": [
+    {
+      "persona": "Healthy 3-year-old - routine development review, nothing fires",
+      "before": {"overallResult": "normal", "provisional": false},
+      "after": {"overallResult": "", "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "developmentalMilestones": ["grossMotor", "fineMotor", "language", "socialEmotional", "cognitive"],
+        "growthNutrition": ["failureToThrive", "weightPercentile"],
+        "birthHistory": ["gestationalAge", "nicuStay"],
+        "familyHistory": ["developmentalDisorders", "consanguinity"],
+        "immunizationStatus": ["upToDate"],
+        "socialEnvironmental": ["behaviouralConcerns"],
+        "medicalHistory": ["chronicConditions", "recurringInfections"]
+      }
+    }
+  ],
+  "perioperative-optimization": [
+    {
+      "persona": "Fit 52-year-old for elective hernia repair - every domain optimized, 12 weeks to go",
+      "before": {"computedReadiness": "ready", "finalReadiness": "ready", "provisional": false},
+      "after": {"computedReadiness": "", "finalReadiness": "", "provisional": false},
+      "flag": "F-DOMAIN-NOT-ASSESSED-001",
+      "required": {
+        "anaemia": ["haemoglobinGPerL", "ferritinUgPerL"],
+        "glycaemic": ["diabetesType"],
+        "smoking": ["smokingStatus"],
+        "alcohol": ["auditCFrequency"],
+        "nutrition": ["heightAsCm", "weightAsKg", "usualWeightAsKg"],
+        "medication": [
+          "takesAnticoagulant",
+          "takesAntiplatelet",
+          "takesAceInhibitorOrArb",
+          "takesSglt2Inhibitor",
+          "takesGlp1Agonist",
+          "takesCorticosteroid",
+          "takesImmunosuppressant",
+          "takesHormoneTherapy"
+        ],
+        "cardioresp": ["systolicBp", "diastolicBp"],
+        "history": ["conditionRespiratory"]
+      }
+    },
+    {
+      "persona": "Fit 52-year-old for elective hernia repair - every domain optimized, 12 weeks to go",
+      "set": {
+        "fitness": {
+          "dukeActivityStatusIndex": null,
+          "sixMinuteWalkMetres": null,
+          "cpetAnaerobicThreshold": null
+        }
+      },
+      "before": {"computedReadiness": "ready", "finalReadiness": "ready"},
+      "after": {"computedReadiness": "", "finalReadiness": ""},
+      "flag": "F-DOMAIN-NOT-ASSESSED-001",
+      "required": {"fitness": ["metabolicEquivalents"]}
+    }
+  ],
+  "pet-scan-test-result": [
+    {
+      "persona": "normal-fdg-pet-ct-complete-response-complete",
+      "before": {
+        "resultClassification": "normal",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "normal",
+        "followUpUrgency": "routine",
+        "recommendation": "no-action"
+      },
+      "after": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "followUpUrgency": "",
+        "recommendation": ""
+      },
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {
+        "$": ["scanType", "examinationAdequacy", "findingsNarrative", "impression"]
+      }
+    }
   ]
 }
