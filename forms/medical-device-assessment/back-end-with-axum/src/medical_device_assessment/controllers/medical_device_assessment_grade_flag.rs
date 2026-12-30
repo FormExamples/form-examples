@@ -87,19 +87,26 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Medical device assessment grade ID.
     #[serde(default)]
     pub medical_device_assessment_grade_id: PatchValue<Uuid>,
+    /// Flag ID.
     #[serde(default)]
     pub flag_id: PatchValue<String>,
+    /// Category.
     #[serde(default)]
     pub category: PatchValue<String>,
+    /// Priority.
     #[serde(default)]
     pub priority: PatchValue<String>,
+    /// Description.
     #[serde(default)]
     pub description: PatchValue<String>,
+    /// Suggested action.
     #[serde(default)]
     pub suggested_action: PatchValue<String>,
 }
@@ -117,6 +124,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

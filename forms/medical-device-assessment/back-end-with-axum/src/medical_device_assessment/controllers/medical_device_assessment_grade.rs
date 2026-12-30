@@ -126,33 +126,47 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Medical device assessment ID.
     #[serde(default)]
     pub medical_device_assessment_id: PatchValue<Uuid>,
+    /// Computed device class.
     #[serde(default)]
     pub computed_device_class: PatchValue<String>,
+    /// Final device class.
     #[serde(default)]
     pub final_device_class: PatchValue<String>,
+    /// Class suffix.
     #[serde(default)]
     pub class_suffix: PatchValue<String>,
+    /// Override reason.
     #[serde(default)]
     pub override_reason: PatchValue<String>,
+    /// Conformity route.
     #[serde(default)]
     pub conformity_route: PatchValue<String>,
+    /// Determining rule.
     #[serde(default)]
     pub determining_rule: PatchValue<String>,
+    /// Regulatory readiness.
     #[serde(default)]
     pub regulatory_readiness: PatchValue<String>,
+    /// Assessor notes.
     #[serde(default)]
     pub assessor_notes: PatchValue<String>,
+    /// Signed at.
     #[serde(default)]
     pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Graded at.
     #[serde(default)]
     pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    /// Provisional.
     #[serde(default)]
     pub provisional: PatchValue<bool>,
+    /// Missing items.
     #[serde(default)]
     pub missing_items: PatchValue<serde_json::Value>,
 }
@@ -177,6 +191,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

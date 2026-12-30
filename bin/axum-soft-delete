@@ -382,6 +382,8 @@ def main():
     for path in ac.crates(args.root, args.slugs, args.all):
         crate = path if path.name == "back-end-with-axum" else path / "back-end-with-axum"
         tables = ac.migration_tables(crate)
+        # An audit trail is append-only: its rows are never deleted, softly or not.
+        tables.pop("audit_logs", None)
         edits, notes, grouped, target = plan(crate, tables)
         noted += [f"{crate.parent.name}: {note}" for note in notes]
         for file, text in edits.items():

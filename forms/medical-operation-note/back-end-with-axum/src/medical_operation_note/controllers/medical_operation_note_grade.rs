@@ -135,37 +135,53 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Computed composite risk.
     #[serde(default)]
     pub computed_composite_risk: PatchValue<String>,
+    /// Final composite risk.
     #[serde(default)]
     pub final_composite_risk: PatchValue<String>,
+    /// Override reason.
     #[serde(default)]
     pub override_reason: PatchValue<String>,
+    /// Worst clavien dindo grade.
     #[serde(default)]
     pub worst_clavien_dindo_grade: PatchValue<String>,
+    /// Asa physical status.
     #[serde(default)]
     pub asa_physical_status: PatchValue<String>,
+    /// Blood loss band.
     #[serde(default)]
     pub blood_loss_band: PatchValue<String>,
+    /// Counts agreed.
     #[serde(default)]
     pub counts_agreed: PatchValue<String>,
+    /// Never event suspected.
     #[serde(default)]
     pub never_event_suspected: PatchValue<String>,
+    /// Recommendation.
     #[serde(default)]
     pub recommendation: PatchValue<String>,
+    /// Surgeon notes.
     #[serde(default)]
     pub surgeon_notes: PatchValue<String>,
+    /// Signed at.
     #[serde(default)]
     pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Graded at.
     #[serde(default)]
     pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    /// Medical operation note ID.
     #[serde(default)]
     pub medical_operation_note_id: PatchValue<Uuid>,
+    /// Provisional.
     #[serde(default)]
     pub provisional: PatchValue<bool>,
+    /// Missing items.
     #[serde(default)]
     pub missing_items: PatchValue<serde_json::Value>,
 }
@@ -192,6 +208,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

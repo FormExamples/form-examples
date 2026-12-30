@@ -111,29 +111,41 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Label.
     #[serde(default)]
     pub label: PatchValue<String>,
+    /// Specimen type.
     #[serde(default)]
     pub specimen_type: PatchValue<String>,
+    /// Anatomical site.
     #[serde(default)]
     pub anatomical_site: PatchValue<String>,
+    /// Container.
     #[serde(default)]
     pub container: PatchValue<String>,
+    /// Fixative.
     #[serde(default)]
     pub fixative: PatchValue<String>,
+    /// Destination.
     #[serde(default)]
     pub destination: PatchValue<String>,
+    /// Urgency.
     #[serde(default)]
     pub urgency: PatchValue<String>,
+    /// Label verified.
     #[serde(default)]
     pub label_verified: PatchValue<String>,
+    /// Chain of custody documented.
     #[serde(default)]
     pub chain_of_custody_documented: PatchValue<String>,
+    /// Notes.
     #[serde(default)]
     pub notes: PatchValue<String>,
+    /// Medical operation note ID.
     #[serde(default)]
     pub medical_operation_note_id: PatchValue<Uuid>,
 }
@@ -156,6 +168,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

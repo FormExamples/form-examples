@@ -130,35 +130,50 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Name.
     #[serde(default)]
     pub name: PatchValue<String>,
+    /// Birth date.
     #[serde(default)]
     pub birth_date: PatchValue<Date>,
+    /// Sex.
     #[serde(default)]
     pub sex: PatchValue<String>,
+    /// Email.
     #[serde(default)]
     pub email: PatchNullable<String>,
+    /// Phone.
     #[serde(default)]
     pub phone: PatchNullable<String>,
+    /// Postal address as full text.
     #[serde(default)]
     pub postal_address_as_full_text: PatchNullable<String>,
+    /// Country as iso 3166 1 alpha 2.
     #[serde(default)]
     pub country_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    /// Postcode.
     #[serde(default)]
     pub postcode: PatchNullable<String>,
+    /// United kingdom NHS number.
     #[serde(default)]
     pub united_kingdom_nhs_number: PatchNullable<String>,
+    /// Hospital mrn.
     #[serde(default)]
     pub hospital_mrn: PatchNullable<String>,
+    /// Height as cm.
     #[serde(default)]
     pub height_as_cm: PatchNullable<Decimal>,
+    /// Weight as kg.
     #[serde(default)]
     pub weight_as_kg: PatchNullable<Decimal>,
+    /// Body mass index.
     #[serde(default)]
     pub body_mass_index: PatchNullable<Decimal>,
+    /// Allergies summary.
     #[serde(default)]
     pub allergies_summary: PatchValue<String>,
 }
@@ -184,6 +199,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

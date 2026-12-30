@@ -171,53 +171,77 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Status.
     #[serde(default)]
     pub status: PatchValue<String>,
+    /// Completeness percent.
     #[serde(default)]
     pub completeness_percent: PatchNullable<i32>,
+    /// Required component count.
     #[serde(default)]
     pub required_component_count: PatchNullable<i32>,
+    /// Documented component count.
     #[serde(default)]
     pub documented_component_count: PatchNullable<i32>,
+    /// Acuity band.
     #[serde(default)]
     pub acuity_band: PatchValue<String>,
+    /// Computed acuity band.
     #[serde(default)]
     pub computed_acuity_band: PatchValue<String>,
+    /// News2 total.
     #[serde(default)]
     pub news2_total: PatchNullable<i32>,
+    /// Header documented.
     #[serde(default)]
     pub header_documented: PatchValue<String>,
+    /// Interval history documented.
     #[serde(default)]
     pub interval_history_documented: PatchValue<String>,
+    /// Observations documented.
     #[serde(default)]
     pub observations_documented: PatchValue<String>,
+    /// Examination documented.
     #[serde(default)]
     pub examination_documented: PatchValue<String>,
+    /// Investigations documented.
     #[serde(default)]
     pub investigations_documented: PatchValue<String>,
+    /// Problems documented.
     #[serde(default)]
     pub problems_documented: PatchValue<String>,
+    /// Medications documented.
     #[serde(default)]
     pub medications_documented: PatchValue<String>,
+    /// Risk assessments documented.
     #[serde(default)]
     pub risk_assessments_documented: PatchValue<String>,
+    /// Impression documented.
     #[serde(default)]
     pub impression_documented: PatchValue<String>,
+    /// Plan documented.
     #[serde(default)]
     pub plan_documented: PatchValue<String>,
+    /// Escalation documented.
     #[serde(default)]
     pub escalation_documented: PatchValue<String>,
+    /// Communication documented.
     #[serde(default)]
     pub communication_documented: PatchValue<String>,
+    /// Graded at.
     #[serde(default)]
     pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    /// Inpatient clinical note ID.
     #[serde(default)]
     pub inpatient_clinical_note_id: PatchValue<Uuid>,
+    /// Provisional.
     #[serde(default)]
     pub provisional: PatchValue<bool>,
+    /// Missing items.
     #[serde(default)]
     pub missing_items: PatchValue<serde_json::Value>,
 }
@@ -252,6 +276,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

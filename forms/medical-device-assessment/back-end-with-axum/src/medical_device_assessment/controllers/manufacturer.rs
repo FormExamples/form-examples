@@ -111,25 +111,35 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Name.
     #[serde(default)]
     pub name: PatchValue<String>,
+    /// Email.
     #[serde(default)]
     pub email: PatchNullable<String>,
+    /// Phone.
     #[serde(default)]
     pub phone: PatchNullable<String>,
+    /// Postal address as full text.
     #[serde(default)]
     pub postal_address_as_full_text: PatchNullable<String>,
+    /// Country as iso 3166 1 alpha 2.
     #[serde(default)]
     pub country_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    /// Postcode.
     #[serde(default)]
     pub postcode: PatchNullable<String>,
+    /// Single registration number.
     #[serde(default)]
     pub single_registration_number: PatchValue<String>,
+    /// Authorized representative name.
     #[serde(default)]
     pub authorized_representative_name: PatchValue<String>,
+    /// United kingdom responsible person name.
     #[serde(default)]
     pub united_kingdom_responsible_person_name: PatchValue<String>,
 }
@@ -150,6 +160,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

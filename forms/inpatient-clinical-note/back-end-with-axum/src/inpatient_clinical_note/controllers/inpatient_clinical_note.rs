@@ -676,256 +676,380 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Status.
     #[serde(default)]
     pub status: PatchValue<String>,
+    /// Note type.
     #[serde(default)]
     pub note_type: PatchValue<String>,
+    /// Hospital name.
     #[serde(default)]
     pub hospital_name: PatchValue<String>,
+    /// Ward name.
     #[serde(default)]
     pub ward_name: PatchValue<String>,
+    /// Bed number.
     #[serde(default)]
     pub bed_number: PatchValue<String>,
+    /// Note at.
     #[serde(default)]
     pub note_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Author name.
     #[serde(default)]
     pub author_name: PatchValue<String>,
+    /// Author grade.
     #[serde(default)]
     pub author_grade: PatchValue<String>,
+    /// Author registration number.
     #[serde(default)]
     pub author_registration_number: PatchValue<String>,
+    /// Parent specialty.
     #[serde(default)]
     pub parent_specialty: PatchValue<String>,
+    /// Responsible consultant name.
     #[serde(default)]
     pub responsible_consultant_name: PatchValue<String>,
+    /// Consult question.
     #[serde(default)]
     pub consult_question: PatchValue<String>,
+    /// Consult requesting team.
     #[serde(default)]
     pub consult_requesting_team: PatchValue<String>,
+    /// Procedure performed.
     #[serde(default)]
     pub procedure_performed: PatchValue<String>,
+    /// Procedure detail.
     #[serde(default)]
     pub procedure_detail: PatchValue<String>,
+    /// Procedure consent.
     #[serde(default)]
     pub procedure_consent: PatchValue<String>,
+    /// Procedure complications.
     #[serde(default)]
     pub procedure_complications: PatchValue<String>,
+    /// Transfer from ward.
     #[serde(default)]
     pub transfer_from_ward: PatchValue<String>,
+    /// Transfer to ward.
     #[serde(default)]
     pub transfer_to_ward: PatchValue<String>,
+    /// Transfer reason.
     #[serde(default)]
     pub transfer_reason: PatchValue<String>,
+    /// Admission at.
     #[serde(default)]
     pub admission_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Admitting specialty.
     #[serde(default)]
     pub admitting_specialty: PatchValue<String>,
+    /// Admission method.
     #[serde(default)]
     pub admission_method: PatchValue<String>,
+    /// Admission reason.
     #[serde(default)]
     pub admission_reason: PatchValue<String>,
+    /// Interval history.
     #[serde(default)]
     pub interval_history: PatchValue<String>,
+    /// No interval events.
     #[serde(default)]
     pub no_interval_events: PatchValue<String>,
+    /// Overnight events.
     #[serde(default)]
     pub overnight_events: PatchValue<String>,
+    /// Patient reported symptoms.
     #[serde(default)]
     pub patient_reported_symptoms: PatchValue<String>,
+    /// Nursing concerns.
     #[serde(default)]
     pub nursing_concerns: PatchValue<String>,
+    /// Pain score.
     #[serde(default)]
     pub pain_score: PatchNullable<i32>,
+    /// Sleep quality.
     #[serde(default)]
     pub sleep_quality: PatchValue<String>,
+    /// Oral intake.
     #[serde(default)]
     pub oral_intake: PatchValue<String>,
+    /// Bowels last opened.
     #[serde(default)]
     pub bowels_last_opened: PatchNullable<Date>,
+    /// Mobility status.
     #[serde(default)]
     pub mobility_status: PatchValue<String>,
+    /// Observed at.
     #[serde(default)]
     pub observed_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Respiratory rate.
     #[serde(default)]
     pub respiratory_rate: PatchNullable<i32>,
+    /// Oxygen saturation.
     #[serde(default)]
     pub oxygen_saturation: PatchNullable<i32>,
+    /// `SpO2` scale.
     #[serde(default)]
     pub spo2_scale: PatchValue<String>,
+    /// Oxygen delivery.
     #[serde(default)]
     pub oxygen_delivery: PatchValue<String>,
+    /// Oxygen flow litres per minute.
     #[serde(default)]
     pub oxygen_flow_litres_per_minute: PatchNullable<Decimal>,
+    /// Systolic blood pressure.
     #[serde(default)]
     pub systolic_blood_pressure: PatchNullable<i32>,
+    /// Diastolic blood pressure.
     #[serde(default)]
     pub diastolic_blood_pressure: PatchNullable<i32>,
+    /// Pulse rate.
     #[serde(default)]
     pub pulse_rate: PatchNullable<i32>,
+    /// Acvpu.
     #[serde(default)]
     pub acvpu: PatchValue<String>,
+    /// Temperature celsius.
     #[serde(default)]
     pub temperature_celsius: PatchNullable<Decimal>,
+    /// News2 total.
     #[serde(default)]
     pub news2_total: PatchNullable<i32>,
+    /// News2 derived total.
     #[serde(default)]
     pub news2_derived_total: PatchNullable<i32>,
+    /// News2 trend.
     #[serde(default)]
     pub news2_trend: PatchValue<String>,
+    /// News2 applicable.
     #[serde(default)]
     pub news2_applicable: PatchValue<String>,
+    /// News2 not applicable reason.
     #[serde(default)]
     pub news2_not_applicable_reason: PatchValue<String>,
+    /// Examination general.
     #[serde(default)]
     pub examination_general: PatchValue<String>,
+    /// Examination cardiovascular.
     #[serde(default)]
     pub examination_cardiovascular: PatchValue<String>,
+    /// Examination respiratory.
     #[serde(default)]
     pub examination_respiratory: PatchValue<String>,
+    /// Examination abdominal.
     #[serde(default)]
     pub examination_abdominal: PatchValue<String>,
+    /// Examination neurological.
     #[serde(default)]
     pub examination_neurological: PatchValue<String>,
+    /// Examination musculoskeletal.
     #[serde(default)]
     pub examination_musculoskeletal: PatchValue<String>,
+    /// Examination skin and wounds.
     #[serde(default)]
     pub examination_skin_and_wounds: PatchValue<String>,
+    /// Examination lines and drains.
     #[serde(default)]
     pub examination_lines_and_drains: PatchValue<String>,
+    /// Examination other.
     #[serde(default)]
     pub examination_other: PatchValue<String>,
+    /// No investigations reviewed.
     #[serde(default)]
     pub no_investigations_reviewed: PatchValue<String>,
+    /// No medication changes.
     #[serde(default)]
     pub no_medication_changes: PatchValue<String>,
+    /// Allergy checked.
     #[serde(default)]
     pub allergy_checked: PatchValue<String>,
+    /// Medicines reconciliation status.
     #[serde(default)]
     pub medicines_reconciliation_status: PatchValue<String>,
+    /// Antimicrobial review status.
     #[serde(default)]
     pub antimicrobial_review_status: PatchValue<String>,
+    /// Antimicrobial review at.
     #[serde(default)]
     pub antimicrobial_review_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Vte status.
     #[serde(default)]
     pub vte_status: PatchValue<String>,
+    /// Vte prophylaxis.
     #[serde(default)]
     pub vte_prophylaxis: PatchValue<String>,
+    /// Vte assessed at.
     #[serde(default)]
     pub vte_assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Vte notes.
     #[serde(default)]
     pub vte_notes: PatchValue<String>,
+    /// Falls risk.
     #[serde(default)]
     pub falls_risk: PatchValue<String>,
+    /// Falls interventions.
     #[serde(default)]
     pub falls_interventions: PatchValue<String>,
+    /// Pressure ulcer risk.
     #[serde(default)]
     pub pressure_ulcer_risk: PatchValue<String>,
+    /// Skin integrity.
     #[serde(default)]
     pub skin_integrity: PatchValue<String>,
+    /// Pressure ulcer grade.
     #[serde(default)]
     pub pressure_ulcer_grade: PatchValue<String>,
+    /// Pressure ulcer sites.
     #[serde(default)]
     pub pressure_ulcer_sites: PatchValue<String>,
+    /// Delirium screen.
     #[serde(default)]
     pub delirium_screen: PatchValue<String>,
+    /// Delirium 4at score.
     #[serde(default)]
     pub delirium_4at_score: PatchNullable<i32>,
+    /// Delirium notes.
     #[serde(default)]
     pub delirium_notes: PatchValue<String>,
+    /// Nutrition screen.
     #[serde(default)]
     pub nutrition_screen: PatchValue<String>,
+    /// Must score.
     #[serde(default)]
     pub must_score: PatchNullable<i32>,
+    /// Nutrition plan.
     #[serde(default)]
     pub nutrition_plan: PatchValue<String>,
+    /// Infection status.
     #[serde(default)]
     pub infection_status: PatchValue<String>,
+    /// Isolation status.
     #[serde(default)]
     pub isolation_status: PatchValue<String>,
+    /// Organism.
     #[serde(default)]
     pub organism: PatchValue<String>,
+    /// Infection precautions.
     #[serde(default)]
     pub infection_precautions: PatchValue<String>,
+    /// Safeguarding concern.
     #[serde(default)]
     pub safeguarding_concern: PatchValue<String>,
+    /// Safeguarding notes.
     #[serde(default)]
     pub safeguarding_notes: PatchValue<String>,
+    /// Safeguarding referral made.
     #[serde(default)]
     pub safeguarding_referral_made: PatchValue<String>,
+    /// Clinical impression.
     #[serde(default)]
     pub clinical_impression: PatchValue<String>,
+    /// Differential diagnosis.
     #[serde(default)]
     pub differential_diagnosis: PatchValue<String>,
+    /// Response to treatment.
     #[serde(default)]
     pub response_to_treatment: PatchValue<String>,
+    /// New oxygen requirement.
     #[serde(default)]
     pub new_oxygen_requirement: PatchValue<String>,
+    /// New confusion.
     #[serde(default)]
     pub new_confusion: PatchValue<String>,
+    /// Sepsis screen.
     #[serde(default)]
     pub sepsis_screen: PatchValue<String>,
+    /// Arrest call.
     #[serde(default)]
     pub arrest_call: PatchValue<String>,
+    /// Critical care referral.
     #[serde(default)]
     pub critical_care_referral: PatchValue<String>,
+    /// New organ support.
     #[serde(default)]
     pub new_organ_support: PatchValue<String>,
+    /// Plan.
     #[serde(default)]
     pub plan: PatchValue<String>,
+    /// Escalation status.
     #[serde(default)]
     pub escalation_status: PatchValue<String>,
+    /// Escalation action.
     #[serde(default)]
     pub escalation_action: PatchValue<String>,
+    /// Ceiling of care.
     #[serde(default)]
     pub ceiling_of_care: PatchValue<String>,
+    /// Respect status.
     #[serde(default)]
     pub respect_status: PatchValue<String>,
+    /// DNACPR status.
     #[serde(default)]
     pub dnacpr_status: PatchValue<String>,
+    /// Senior review needed.
     #[serde(default)]
     pub senior_review_needed: PatchValue<String>,
+    /// Senior review by.
     #[serde(default)]
     pub senior_review_by: PatchValue<String>,
+    /// Senior review at.
     #[serde(default)]
     pub senior_review_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Estimated discharge date.
     #[serde(default)]
     pub estimated_discharge_date: PatchNullable<Date>,
+    /// Discharge planning notes.
     #[serde(default)]
     pub discharge_planning_notes: PatchValue<String>,
+    /// Family communication.
     #[serde(default)]
     pub family_communication: PatchValue<String>,
+    /// Patient communication.
     #[serde(default)]
     pub patient_communication: PatchValue<String>,
+    /// Team handover.
     #[serde(default)]
     pub team_handover: PatchValue<String>,
+    /// Consent status.
     #[serde(default)]
     pub consent_status: PatchValue<String>,
+    /// Capacity assessed.
     #[serde(default)]
     pub capacity_assessed: PatchValue<String>,
+    /// Capacity notes.
     #[serde(default)]
     pub capacity_notes: PatchValue<String>,
+    /// Author override acuity.
     #[serde(default)]
     pub author_override_acuity: PatchValue<String>,
+    /// Author override reason.
     #[serde(default)]
     pub author_override_reason: PatchValue<String>,
+    /// Attestation text.
     #[serde(default)]
     pub attestation_text: PatchValue<String>,
+    /// Electronic signature.
     #[serde(default)]
     pub electronic_signature: PatchValue<String>,
+    /// Signed at.
     #[serde(default)]
     pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Patient ID.
     #[serde(default)]
     pub patient_id: PatchValue<Uuid>,
+    /// Author ID.
     #[serde(default)]
     pub author_id: PatchValue<Uuid>,
+    /// Responsible consultant ID.
     #[serde(default)]
     pub responsible_consultant_id: PatchNullable<Uuid>,
 }
 
 impl PatchParams {
+    #[allow(clippy::too_many_lines)] // one line per column
     fn apply_to(self, current: Model) -> Params {
         Params {
             status: self.status.apply(current.status),
@@ -1054,6 +1178,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

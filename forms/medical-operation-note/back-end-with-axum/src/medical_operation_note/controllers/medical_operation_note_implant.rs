@@ -130,37 +130,53 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Category.
     #[serde(default)]
     pub category: PatchValue<String>,
+    /// Name.
     #[serde(default)]
     pub name: PatchValue<String>,
+    /// Size or gauge.
     #[serde(default)]
     pub size_or_gauge: PatchValue<String>,
+    /// Quantity.
     #[serde(default)]
     pub quantity: PatchValue<i32>,
+    /// Manufacturer.
     #[serde(default)]
     pub manufacturer: PatchValue<String>,
+    /// Lot number.
     #[serde(default)]
     pub lot_number: PatchValue<String>,
+    /// Serial number.
     #[serde(default)]
     pub serial_number: PatchValue<String>,
+    /// Batch number.
     #[serde(default)]
     pub batch_number: PatchValue<String>,
+    /// Expiry date.
     #[serde(default)]
     pub expiry_date: PatchNullable<Date>,
+    /// Udi di.
     #[serde(default)]
     pub udi_di: PatchValue<String>,
+    /// Implant site.
     #[serde(default)]
     pub implant_site: PatchValue<String>,
+    /// Registry required.
     #[serde(default)]
     pub registry_required: PatchValue<String>,
+    /// Registry submitted.
     #[serde(default)]
     pub registry_submitted: PatchValue<String>,
+    /// Notes.
     #[serde(default)]
     pub notes: PatchValue<String>,
+    /// Medical operation note ID.
     #[serde(default)]
     pub medical_operation_note_id: PatchValue<Uuid>,
 }
@@ -187,6 +203,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

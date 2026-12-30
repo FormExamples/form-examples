@@ -107,27 +107,38 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Device type.
     #[serde(default)]
     pub device_type: PatchValue<String>,
+    /// Name.
     #[serde(default)]
     pub name: PatchValue<String>,
+    /// Site.
     #[serde(default)]
     pub site: PatchValue<String>,
+    /// Size or gauge.
     #[serde(default)]
     pub size_or_gauge: PatchValue<String>,
+    /// Output target.
     #[serde(default)]
     pub output_target: PatchValue<String>,
+    /// Removal plan.
     #[serde(default)]
     pub removal_plan: PatchValue<String>,
+    /// Removal by date.
     #[serde(default)]
     pub removal_by_date: PatchNullable<Date>,
+    /// Quantity.
     #[serde(default)]
     pub quantity: PatchValue<i32>,
+    /// Notes.
     #[serde(default)]
     pub notes: PatchValue<String>,
+    /// Medical operation note ID.
     #[serde(default)]
     pub medical_operation_note_id: PatchValue<Uuid>,
 }
@@ -149,6 +160,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

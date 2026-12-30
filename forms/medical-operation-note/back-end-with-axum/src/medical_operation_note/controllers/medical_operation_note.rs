@@ -511,189 +511,281 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Status.
     #[serde(default)]
     pub status: PatchValue<String>,
+    /// Hospital name.
     #[serde(default)]
     pub hospital_name: PatchValue<String>,
+    /// Theatre number.
     #[serde(default)]
     pub theatre_number: PatchValue<String>,
+    /// List type.
     #[serde(default)]
     pub list_type: PatchValue<String>,
+    /// Case start at.
     #[serde(default)]
     pub case_start_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Anaesthesia start at.
     #[serde(default)]
     pub anaesthesia_start_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Knife to skin at.
     #[serde(default)]
     pub knife_to_skin_at: PatchNullable<DateTimeWithTimeZone>,
+    /// End of surgery at.
     #[serde(default)]
     pub end_of_surgery_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Case end at.
     #[serde(default)]
     pub case_end_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Consent status.
     #[serde(default)]
     pub consent_status: PatchValue<String>,
+    /// Side marked.
     #[serde(default)]
     pub side_marked: PatchValue<String>,
+    /// Sign in completed.
     #[serde(default)]
     pub sign_in_completed: PatchValue<String>,
+    /// Asa physical status.
     #[serde(default)]
     pub asa_physical_status: PatchValue<String>,
+    /// Pre operative diagnosis.
     #[serde(default)]
     pub pre_operative_diagnosis: PatchValue<String>,
+    /// Post operative diagnosis.
     #[serde(default)]
     pub post_operative_diagnosis: PatchValue<String>,
+    /// Indication.
     #[serde(default)]
     pub indication: PatchValue<String>,
+    /// Urgency.
     #[serde(default)]
     pub urgency: PatchValue<String>,
+    /// Laterality.
     #[serde(default)]
     pub laterality: PatchValue<String>,
+    /// Anaesthesia type.
     #[serde(default)]
     pub anaesthesia_type: PatchValue<String>,
+    /// Airway management.
     #[serde(default)]
     pub airway_management: PatchValue<String>,
+    /// Induction agent.
     #[serde(default)]
     pub induction_agent: PatchValue<String>,
+    /// Maintenance agent.
     #[serde(default)]
     pub maintenance_agent: PatchValue<String>,
+    /// Neuromuscular blockade.
     #[serde(default)]
     pub neuromuscular_blockade: PatchValue<String>,
+    /// Regional block description.
     #[serde(default)]
     pub regional_block_description: PatchValue<String>,
+    /// Invasive monitoring.
     #[serde(default)]
     pub invasive_monitoring: PatchValue<String>,
+    /// Intraop crystalloid ml.
     #[serde(default)]
     pub intraop_crystalloid_ml: PatchNullable<i32>,
+    /// Intraop colloid ml.
     #[serde(default)]
     pub intraop_colloid_ml: PatchNullable<i32>,
+    /// Intraop blood ml.
     #[serde(default)]
     pub intraop_blood_ml: PatchNullable<i32>,
+    /// Intraop urine ml.
     #[serde(default)]
     pub intraop_urine_ml: PatchNullable<i32>,
+    /// Anaesthetic event.
     #[serde(default)]
     pub anaesthetic_event: PatchValue<String>,
+    /// Anaesthetic event description.
     #[serde(default)]
     pub anaesthetic_event_description: PatchValue<String>,
+    /// Patient position.
     #[serde(default)]
     pub patient_position: PatchValue<String>,
+    /// Pressure area protection notes.
     #[serde(default)]
     pub pressure_area_protection_notes: PatchValue<String>,
+    /// Prep solution.
     #[serde(default)]
     pub prep_solution: PatchValue<String>,
+    /// Drape type.
     #[serde(default)]
     pub drape_type: PatchValue<String>,
+    /// Surgical approach.
     #[serde(default)]
     pub surgical_approach: PatchValue<String>,
+    /// Incision type.
     #[serde(default)]
     pub incision_type: PatchValue<String>,
+    /// Incision length cm.
     #[serde(default)]
     pub incision_length_cm: PatchNullable<f64>,
+    /// Table tilt.
     #[serde(default)]
     pub table_tilt: PatchValue<String>,
+    /// Tourniquet used.
     #[serde(default)]
     pub tourniquet_used: PatchValue<String>,
+    /// Tourniquet site.
     #[serde(default)]
     pub tourniquet_site: PatchValue<String>,
+    /// Tourniquet pressure mmhg.
     #[serde(default)]
     pub tourniquet_pressure_mmhg: PatchNullable<i32>,
+    /// Tourniquet on at.
     #[serde(default)]
     pub tourniquet_on_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Tourniquet off at.
     #[serde(default)]
     pub tourniquet_off_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Converted to open.
     #[serde(default)]
     pub converted_to_open: PatchValue<String>,
+    /// Conversion reason.
     #[serde(default)]
     pub conversion_reason: PatchValue<String>,
+    /// Operative findings summary.
     #[serde(default)]
     pub operative_findings_summary: PatchValue<String>,
+    /// Pathology found.
     #[serde(default)]
     pub pathology_found: PatchValue<String>,
+    /// Anatomical anomalies.
     #[serde(default)]
     pub anatomical_anomalies: PatchValue<String>,
+    /// Intraop photographs taken.
     #[serde(default)]
     pub intraop_photographs_taken: PatchValue<String>,
+    /// Frozen section requested.
     #[serde(default)]
     pub frozen_section_requested: PatchValue<String>,
+    /// Swab count first agreed.
     #[serde(default)]
     pub swab_count_first_agreed: PatchValue<String>,
+    /// Swab count final agreed.
     #[serde(default)]
     pub swab_count_final_agreed: PatchValue<String>,
+    /// Needle count first agreed.
     #[serde(default)]
     pub needle_count_first_agreed: PatchValue<String>,
+    /// Needle count final agreed.
     #[serde(default)]
     pub needle_count_final_agreed: PatchValue<String>,
+    /// Instrument count first agreed.
     #[serde(default)]
     pub instrument_count_first_agreed: PatchValue<String>,
+    /// Instrument count final agreed.
     #[serde(default)]
     pub instrument_count_final_agreed: PatchValue<String>,
+    /// Count discrepancy resolution.
     #[serde(default)]
     pub count_discrepancy_resolution: PatchValue<String>,
+    /// Estimated blood loss ml.
     #[serde(default)]
     pub estimated_blood_loss_ml: PatchNullable<i32>,
+    /// Transfusion given.
     #[serde(default)]
     pub transfusion_given: PatchValue<String>,
+    /// Prbc units.
     #[serde(default)]
     pub prbc_units: PatchNullable<i32>,
+    /// Ffp units.
     #[serde(default)]
     pub ffp_units: PatchNullable<i32>,
+    /// Platelet units.
     #[serde(default)]
     pub platelet_units: PatchNullable<i32>,
+    /// Cryoprecipitate units.
     #[serde(default)]
     pub cryoprecipitate_units: PatchNullable<i32>,
+    /// Cell salvage ml.
     #[serde(default)]
     pub cell_salvage_ml: PatchNullable<i32>,
+    /// Massive haemorrhage protocol activated.
     #[serde(default)]
     pub massive_haemorrhage_protocol_activated: PatchValue<String>,
+    /// Never event flagged.
     #[serde(default)]
     pub never_event_flagged: PatchValue<String>,
+    /// Never event description.
     #[serde(default)]
     pub never_event_description: PatchValue<String>,
+    /// Equipment problem.
     #[serde(default)]
     pub equipment_problem: PatchValue<String>,
+    /// Equipment problem description.
     #[serde(default)]
     pub equipment_problem_description: PatchValue<String>,
+    /// Recovery destination.
     #[serde(default)]
     pub recovery_destination: PatchValue<String>,
+    /// Monitoring frequency.
     #[serde(default)]
     pub monitoring_frequency: PatchValue<String>,
+    /// IV fluids plan.
     #[serde(default)]
     pub iv_fluids_plan: PatchValue<String>,
+    /// Analgesia plan.
     #[serde(default)]
     pub analgesia_plan: PatchValue<String>,
+    /// Antibiotic plan.
     #[serde(default)]
     pub antibiotic_plan: PatchValue<String>,
+    /// Vte prophylaxis plan.
     #[serde(default)]
     pub vte_prophylaxis_plan: PatchValue<String>,
+    /// Diet plan.
     #[serde(default)]
     pub diet_plan: PatchValue<String>,
+    /// Mobilisation plan.
     #[serde(default)]
     pub mobilisation_plan: PatchValue<String>,
+    /// Wound care plan.
     #[serde(default)]
     pub wound_care_plan: PatchValue<String>,
+    /// Follow up plan.
     #[serde(default)]
     pub follow_up_plan: PatchValue<String>,
+    /// Special instructions.
     #[serde(default)]
     pub special_instructions: PatchValue<String>,
+    /// Sign out completed.
     #[serde(default)]
     pub sign_out_completed: PatchValue<String>,
+    /// Debrief completed.
     #[serde(default)]
     pub debrief_completed: PatchValue<String>,
+    /// Surgeon override grade.
     #[serde(default)]
     pub surgeon_override_grade: PatchValue<String>,
+    /// Surgeon override reason.
     #[serde(default)]
     pub surgeon_override_reason: PatchValue<String>,
+    /// Attestation text.
     #[serde(default)]
     pub attestation_text: PatchValue<String>,
+    /// Electronic signature.
     #[serde(default)]
     pub electronic_signature: PatchValue<String>,
+    /// Dictated at.
     #[serde(default)]
     pub dictated_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Signed at.
     #[serde(default)]
     pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    /// Patient ID.
     #[serde(default)]
     pub patient_id: PatchValue<Uuid>,
+    /// Lead surgeon ID.
     #[serde(default)]
     pub lead_surgeon_id: PatchValue<Uuid>,
 }
@@ -796,6 +888,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

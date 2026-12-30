@@ -275,91 +275,134 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Manufacturer ID.
     #[serde(default)]
     pub manufacturer_id: PatchValue<Uuid>,
+    /// Assessor ID.
     #[serde(default)]
     pub assessor_id: PatchValue<Uuid>,
+    /// Status.
     #[serde(default)]
     pub status: PatchValue<String>,
+    /// Assessment date.
     #[serde(default)]
     pub assessment_date: PatchNullable<Date>,
+    /// Device name.
     #[serde(default)]
     pub device_name: PatchValue<String>,
+    /// Model or catalogue number.
     #[serde(default)]
     pub model_or_catalogue_number: PatchValue<String>,
+    /// Unique device identifier.
     #[serde(default)]
     pub unique_device_identifier: PatchValue<String>,
+    /// Intended purpose.
     #[serde(default)]
     pub intended_purpose: PatchValue<String>,
+    /// Intended user.
     #[serde(default)]
     pub intended_user: PatchValue<String>,
+    /// Target jurisdiction.
     #[serde(default)]
     pub target_jurisdiction: PatchValue<String>,
+    /// Is in vitro diagnostic.
     #[serde(default)]
     pub is_in_vitro_diagnostic: PatchValue<String>,
+    /// Device kind.
     #[serde(default)]
     pub device_kind: PatchValue<String>,
+    /// Contact duration.
     #[serde(default)]
     pub contact_duration: PatchValue<String>,
+    /// Body site.
     #[serde(default)]
     pub body_site: PatchValue<String>,
+    /// Channels or stores body substances.
     #[serde(default)]
     pub channels_or_stores_body_substances: PatchValue<String>,
+    /// Connected to active device class iia or higher.
     #[serde(default)]
     pub connected_to_active_device_class_iia_or_higher: PatchValue<String>,
+    /// Reusable surgical instrument.
     #[serde(default)]
     pub reusable_surgical_instrument: PatchValue<String>,
+    /// Active therapeutic.
     #[serde(default)]
     pub active_therapeutic: PatchValue<String>,
+    /// Active diagnostic.
     #[serde(default)]
     pub active_diagnostic: PatchValue<String>,
+    /// Administers or exchanges energy.
     #[serde(default)]
     pub administers_or_exchanges_energy: PatchValue<String>,
+    /// Energy potentially hazardous.
     #[serde(default)]
     pub energy_potentially_hazardous: PatchValue<String>,
+    /// Administers or removes medicinal substances.
     #[serde(default)]
     pub administers_or_removes_medicinal_substances: PatchValue<String>,
+    /// Administration potentially hazardous.
     #[serde(default)]
     pub administration_potentially_hazardous: PatchValue<String>,
+    /// Monitors vital physiological parameters.
     #[serde(default)]
     pub monitors_vital_physiological_parameters: PatchValue<String>,
+    /// Closed loop therapy.
     #[serde(default)]
     pub closed_loop_therapy: PatchValue<String>,
+    /// Software purpose.
     #[serde(default)]
     pub software_purpose: PatchValue<String>,
+    /// Software worst case harm.
     #[serde(default)]
     pub software_worst_case_harm: PatchValue<String>,
+    /// Contains medicinal substance.
     #[serde(default)]
     pub contains_medicinal_substance: PatchValue<String>,
+    /// Contains human or animal tissue.
     #[serde(default)]
     pub contains_human_or_animal_tissue: PatchValue<String>,
+    /// Contains nanomaterial with high exposure potential.
     #[serde(default)]
     pub contains_nanomaterial_with_high_exposure_potential: PatchValue<String>,
+    /// Composed of absorbed substances.
     #[serde(default)]
     pub composed_of_absorbed_substances: PatchValue<String>,
+    /// Contraception or sti prevention.
     #[serde(default)]
     pub contraception_or_sti_prevention: PatchValue<String>,
+    /// Disinfects or cleans devices.
     #[serde(default)]
     pub disinfects_or_cleans_devices: PatchValue<String>,
+    /// Supplied sterile.
     #[serde(default)]
     pub supplied_sterile: PatchValue<String>,
+    /// Has measuring function.
     #[serde(default)]
     pub has_measuring_function: PatchValue<String>,
+    /// Clinical evidence status.
     #[serde(default)]
     pub clinical_evidence_status: PatchValue<String>,
+    /// Risk management file iso 14971.
     #[serde(default)]
     pub risk_management_file_iso_14971: PatchValue<String>,
+    /// Quality management system iso 13485.
     #[serde(default)]
     pub quality_management_system_iso_13485: PatchValue<String>,
+    /// Cybersecurity assessment done.
     #[serde(default)]
     pub cybersecurity_assessment_done: PatchValue<String>,
+    /// Post market surveillance plan.
     #[serde(default)]
     pub post_market_surveillance_plan: PatchValue<String>,
+    /// Unique device identifier assigned.
     #[serde(default)]
     pub unique_device_identifier_assigned: PatchValue<String>,
+    /// Assessor notes.
     #[serde(default)]
     pub assessor_notes: PatchValue<String>,
 }
@@ -413,6 +456,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

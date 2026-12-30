@@ -103,25 +103,35 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Sort order.
     #[serde(default)]
     pub sort_order: PatchValue<i32>,
+    /// Problem.
     #[serde(default)]
     pub problem: PatchValue<String>,
+    /// Category.
     #[serde(default)]
     pub category: PatchValue<String>,
+    /// Status.
     #[serde(default)]
     pub status: PatchValue<String>,
+    /// Priority.
     #[serde(default)]
     pub priority: PatchValue<String>,
+    /// Onset date.
     #[serde(default)]
     pub onset_date: PatchNullable<Date>,
+    /// Snomed code.
     #[serde(default)]
     pub snomed_code: PatchValue<String>,
+    /// Progress commentary.
     #[serde(default)]
     pub progress_commentary: PatchValue<String>,
+    /// Inpatient clinical note ID.
     #[serde(default)]
     pub inpatient_clinical_note_id: PatchValue<Uuid>,
 }
@@ -142,6 +152,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,

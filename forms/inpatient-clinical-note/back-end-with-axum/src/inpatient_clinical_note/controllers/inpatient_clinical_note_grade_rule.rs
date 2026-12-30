@@ -90,21 +90,29 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+/// Patch params.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PatchParams {
+    /// Rule ID.
     #[serde(default)]
     pub rule_id: PatchValue<String>,
+    /// Engine.
     #[serde(default)]
     pub engine: PatchValue<String>,
+    /// Component.
     #[serde(default)]
     pub component: PatchValue<String>,
+    /// Band.
     #[serde(default)]
     pub band: PatchValue<String>,
+    /// Category.
     #[serde(default)]
     pub category: PatchValue<String>,
+    /// Description.
     #[serde(default)]
     pub description: PatchValue<String>,
+    /// Inpatient clinical note grade ID.
     #[serde(default)]
     pub inpatient_clinical_note_grade_id: PatchValue<Uuid>,
 }
@@ -123,6 +131,7 @@ impl PatchParams {
     }
 }
 
+/// Merge patch.
 #[debug_handler]
 pub async fn merge_patch(
     Path(id): Path<Uuid>,
