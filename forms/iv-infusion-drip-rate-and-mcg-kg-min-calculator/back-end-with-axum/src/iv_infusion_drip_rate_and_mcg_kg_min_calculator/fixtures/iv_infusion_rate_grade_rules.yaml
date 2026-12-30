@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3875578f-2603-55fc-8839-e5bf80594c98"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "iv-mcg-kg-min"
+  points: 1
+  band: "standard-infusion-rate"
+  category: "criterion"
+  description: "Sample grading rule"
+  ivInfusionRateGradeId: "12c40308-904e-5b5c-926f-9abb91e348fb"

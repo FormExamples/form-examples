@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5db15fa4-6b50-5d0b-a0dd-ff77e8424656"
+  deletedAt: null
+  score: 80.0
+  riskBand: "adequate-anticoagulation-control"
+  recommendedAction: "Continue warfarin."
+  gradedAt: "2026-01-01T00:00:00Z"
+  warfarinTtrCalcId: "c094df98-107c-54b1-af95-f874f461bddf"
+  provisional: false
+  missingItems: []

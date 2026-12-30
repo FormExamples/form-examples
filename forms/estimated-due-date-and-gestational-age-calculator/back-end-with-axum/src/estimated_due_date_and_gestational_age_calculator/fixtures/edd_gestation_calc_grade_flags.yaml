@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5a5865ea-9da1-5e99-92b4-390f3354450e"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "post-term-pregnancy-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  eddGestationCalcGradeId: "bdb54b34-f208-5f4a-aaf0-93101fd0cb1d"

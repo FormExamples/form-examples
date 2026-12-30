@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f5b3666e-9fea-5397-be0f-c7ccd20c2cc6"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "adrenal-suppression-steroid-card"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  steroidEquivCalcGradeId: "7fe3b8d3-4d42-5121-a5ae-eb35fad0f0f4"

@@ -1,0 +1,16 @@
+<!ELEMENT warfarin_ttr_calc (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,total_inr_tests,tests_in_range,latest_inr,clinical_notes)>
+<!ATTLIST warfarin_ttr_calc xmlns CDATA #FIXED "https://formexamples.github.io/warfarin-time-in-therapeutic-range-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT total_inr_tests (#PCDATA)>
+<!ELEMENT tests_in_range (#PCDATA)>
+<!ELEMENT latest_inr (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

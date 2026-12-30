@@ -1,0 +1,503 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: paed_weight_dose
+openapi: 3.1.0
+info:
+  title: Paediatric Weight Based Dose Calculator — PaedWeightDose
+  version: 1.0.0
+  description: Paediatric weight-based medication dose and liquid volume calculation record.
+x-namespace:
+  form: paediatric-weight-based-dose-calculator
+  apiPrefix: /api/paediatric-weight-based-dose-calculator/
+  sqlSchema: paediatric_weight_based_dose_calculator
+  xmlNamespace: https://formexamples.github.io/paediatric-weight-based-dose-calculator/xml
+tags:
+  - name: paediatric-weight-based-dose-calculator
+    description: Paediatric Weight Based Dose Calculator form
+paths:
+  /api/paediatric-weight-based-dose-calculator/paed_weight_doses:
+    get:
+      summary: List PaedWeightDose records
+      tags: [paediatric-weight-based-dose-calculator]
+      operationId: listPaedWeightDose
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of PaedWeightDose records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PaedWeightDose"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new PaedWeightDose
+      tags: [paediatric-weight-based-dose-calculator]
+      operationId: createPaedWeightDose
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaedWeightDoseCreate"
+      responses:
+        "200":
+          description: The newly created PaedWeightDose
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaedWeightDose"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/paediatric-weight-based-dose-calculator/paed_weight_doses/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one PaedWeightDose by id
+      tags: [paediatric-weight-based-dose-calculator]
+      operationId: getPaedWeightDose
+      responses:
+        "200":
+          description: The requested PaedWeightDose
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaedWeightDose"
+        "404":
+          description: PaedWeightDose not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing PaedWeightDose
+      tags: [paediatric-weight-based-dose-calculator]
+      operationId: updatePaedWeightDose
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaedWeightDosePatch"
+      responses:
+        "200":
+          description: The updated PaedWeightDose
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaedWeightDose"
+        "404":
+          description: PaedWeightDose not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing PaedWeightDose
+      tags: [paediatric-weight-based-dose-calculator]
+      operationId: replacePaedWeightDose
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaedWeightDoseCreate"
+      responses:
+        "200":
+          description: The updated PaedWeightDose
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaedWeightDose"
+        "404":
+          description: PaedWeightDose not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a PaedWeightDose
+      tags: [paediatric-weight-based-dose-calculator]
+      operationId: deletePaedWeightDose
+      responses:
+        "200":
+          description: PaedWeightDose deleted
+        "404":
+          description: PaedWeightDose not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    PaedWeightDose:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - paediatrics
+            - pharmacy
+            - primary-care
+            - ""
+          description: Care setting where assessment occurred.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Child weight (kg).
+        mg_per_kg_per_day:
+          type: [number, 'null']
+          format: double
+          description: Daily target dose (mg/kg/day).
+        doses_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Divided doses per day.
+        adult_max_single_dose_mg:
+          type: [number, 'null']
+          format: double
+          description: Adult maximum single dose cap (mg).
+        suspension_mg_per_5_ml:
+          type: [number, 'null']
+          format: double
+          description: Liquid strength (mg per 5 mL).
+        clinical_notes:
+          type: string
+          description: Paediatric prescribing notes.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - clinical_notes
+      description: Paediatric weight-based medication dose and liquid volume calculation record.
+    PaedWeightDoseCreate:
+      type: object
+      description: Writable fields to create or replace a PaedWeightDose (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - paediatrics
+            - pharmacy
+            - primary-care
+            - ""
+          description: Care setting where assessment occurred.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Child weight (kg).
+        mg_per_kg_per_day:
+          type: [number, 'null']
+          format: double
+          description: Daily target dose (mg/kg/day).
+        doses_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Divided doses per day.
+        adult_max_single_dose_mg:
+          type: [number, 'null']
+          format: double
+          description: Adult maximum single dose cap (mg).
+        suspension_mg_per_5_ml:
+          type: [number, 'null']
+          format: double
+          description: Liquid strength (mg per 5 mL).
+        clinical_notes:
+          type: string
+          description: Paediatric prescribing notes.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - clinical_notes
+    PaedWeightDosePatch:
+      type: object
+      description: Partial merge-patch fields for a PaedWeightDose (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - paediatrics
+            - pharmacy
+            - primary-care
+            - ""
+          description: Care setting where assessment occurred.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Child weight (kg).
+        mg_per_kg_per_day:
+          type: [number, 'null']
+          format: double
+          description: Daily target dose (mg/kg/day).
+        doses_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Divided doses per day.
+        adult_max_single_dose_mg:
+          type: [number, 'null']
+          format: double
+          description: Adult maximum single dose cap (mg).
+        suspension_mg_per_5_ml:
+          type: [number, 'null']
+          format: double
+          description: Liquid strength (mg per 5 mL).
+        clinical_notes:
+          type: string
+          description: Paediatric prescribing notes.

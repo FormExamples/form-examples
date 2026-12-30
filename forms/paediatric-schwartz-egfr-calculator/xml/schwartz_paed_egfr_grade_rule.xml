@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE schwartz_paed_egfr_grade_rule SYSTEM "schwartz_paed_egfr_grade_rule.dtd">
+<schwartz_paed_egfr_grade_rule xmlns="https://formexamples.github.io/paediatric-schwartz-egfr-calculator/xml">
+<id>797bd921-e52d-59ab-bc95-635351d4f40a</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<schwartz_paed_egfr_grade_id>763c80ed-b065-55fb-8571-e8966b56cb54</schwartz_paed_egfr_grade_id>
+<rule_id>5fcb92f6-085f-5070-bf8c-8e451ae98b14</rule_id>
+<instrument>bedside-schwartz</instrument>
+<points>1</points>
+<band>kdigo-g1-normal-paediatric</band>
+<category>General</category>
+<description>Example text.</description>
+</schwartz_paed_egfr_grade_rule>

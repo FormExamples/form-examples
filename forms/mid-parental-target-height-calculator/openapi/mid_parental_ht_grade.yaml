@@ -1,0 +1,421 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: mid_parental_ht_grade
+openapi: 3.1.0
+info:
+  title: Mid Parental Target Height Calculator — MidParentalHtGrade
+  version: 1.0.0
+  description: Computed Mid-Parental Target Height Calculator (Tanner Formula) grading result. One-to-one with the parent assessment.
+x-namespace:
+  form: mid-parental-target-height-calculator
+  apiPrefix: /api/mid-parental-target-height-calculator/
+  sqlSchema: mid_parental_target_height_calculator
+  xmlNamespace: https://formexamples.github.io/mid-parental-target-height-calculator/xml
+tags:
+  - name: mid-parental-target-height-calculator
+    description: Mid Parental Target Height Calculator form
+paths:
+  /api/mid-parental-target-height-calculator/mid_parental_ht_grades:
+    get:
+      summary: List MidParentalHtGrade records
+      tags: [mid-parental-target-height-calculator]
+      operationId: listMidParentalHtGrade
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of MidParentalHtGrade records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MidParentalHtGrade"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new MidParentalHtGrade
+      tags: [mid-parental-target-height-calculator]
+      operationId: createMidParentalHtGrade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MidParentalHtGradeCreate"
+      responses:
+        "200":
+          description: The newly created MidParentalHtGrade
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MidParentalHtGrade"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/mid-parental-target-height-calculator/mid_parental_ht_grades/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one MidParentalHtGrade by id
+      tags: [mid-parental-target-height-calculator]
+      operationId: getMidParentalHtGrade
+      responses:
+        "200":
+          description: The requested MidParentalHtGrade
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MidParentalHtGrade"
+        "404":
+          description: MidParentalHtGrade not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing MidParentalHtGrade
+      tags: [mid-parental-target-height-calculator]
+      operationId: updateMidParentalHtGrade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MidParentalHtGradePatch"
+      responses:
+        "200":
+          description: The updated MidParentalHtGrade
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MidParentalHtGrade"
+        "404":
+          description: MidParentalHtGrade not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing MidParentalHtGrade
+      tags: [mid-parental-target-height-calculator]
+      operationId: replaceMidParentalHtGrade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MidParentalHtGradeCreate"
+      responses:
+        "200":
+          description: The updated MidParentalHtGrade
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MidParentalHtGrade"
+        "404":
+          description: MidParentalHtGrade not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a MidParentalHtGrade
+      tags: [mid-parental-target-height-calculator]
+      operationId: deleteMidParentalHtGrade
+      responses:
+        "200":
+          description: MidParentalHtGrade deleted
+        "404":
+          description: MidParentalHtGrade not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    MidParentalHtGrade:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was most recently updated.
+        mid_parental_ht_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        score:
+          type: [number, 'null']
+          format: double
+          description: Tanner mid-parental target height (cm).
+        risk_band:
+          type: string
+          enum:
+            - standard-genetic-target-range
+            - extreme-familial-target-range
+            - ""
+          description: Familial target height band.
+        recommended_action:
+          type: string
+          description: Recommended growth chart follow-up.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
+      required:
+        - created_at
+        - updated_at
+        - mid_parental_ht_id
+        - risk_band
+        - recommended_action
+        - graded_at
+        - provisional
+        - missing_items
+      description: Computed Mid-Parental Target Height Calculator (Tanner Formula) grading result. One-to-one with the parent assessment.
+    MidParentalHtGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MidParentalHtGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        mid_parental_ht_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        score:
+          type: [number, 'null']
+          format: double
+          description: Tanner mid-parental target height (cm).
+        risk_band:
+          type: string
+          enum:
+            - standard-genetic-target-range
+            - extreme-familial-target-range
+            - ""
+          description: Familial target height band.
+        recommended_action:
+          type: string
+          description: Recommended growth chart follow-up.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.
+      required:
+        - mid_parental_ht_id
+        - risk_band
+        - recommended_action
+        - graded_at
+        - provisional
+        - missing_items
+    MidParentalHtGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MidParentalHtGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        mid_parental_ht_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        score:
+          type: [number, 'null']
+          format: double
+          description: Tanner mid-parental target height (cm).
+        risk_band:
+          type: string
+          enum:
+            - standard-genetic-target-range
+            - extreme-familial-target-range
+            - ""
+          description: Familial target height band.
+        recommended_action:
+          type: string
+          description: Recommended growth chart follow-up.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+        provisional:
+          type: boolean
+          description: True when the grade is provisional because one or more scored items are unanswered.
+        missing_items:
+          type: array
+          description: JSON array of unanswered scored item identifiers or labels when the assessment is incomplete.

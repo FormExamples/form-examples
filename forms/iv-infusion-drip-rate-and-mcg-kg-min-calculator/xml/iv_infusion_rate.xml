@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE iv_infusion_rate SYSTEM "iv_infusion_rate.dtd">
+<iv_infusion_rate xmlns="https://formexamples.github.io/iv-infusion-drip-rate-and-mcg-kg-min-calculator/xml">
+<id>58f619a8-ea0c-5ddf-96c0-4109644f644c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>9c0dd7f0-d403-50c7-8641-39306fc4f5ad</patient_id>
+<clinician_id>cedcb9eb-fa00-510a-91d4-6b215addcc30</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>icu</care_setting>
+<weight_kg>70.0</weight_kg>
+<target_mcg_kg_min>0.0</target_mcg_kg_min>
+<drug_amount_mg>0.0</drug_amount_mg>
+<diluent_volume_ml>0.0</diluent_volume_ml>
+<is_vasopressor_or_high_alert>yes</is_vasopressor_or_high_alert>
+<clinical_notes>Example text.</clinical_notes>
+</iv_infusion_rate>

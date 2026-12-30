@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c094df98-107c-54b1-af95-f874f461bddf"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "anticoagulation-clinic"
+  totalInrTests: 10
+  testsInRange: 8
+  latestInr: 2.4
+  clinicalNotes: "TTR 80%."
+  patientId: "ac5f5b02-b6a2-599c-9d69-f96c165489cc"
+  clinicianId: null

@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "72bd00cb-8267-5081-b074-ad57a55d6d40",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:morphine-milligram-equivalents-calculator",
+          "code": "grading-fired-rule",
+          "display": "General"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:morphine-milligram-equivalents-calculator:rules",
+        "code": "RULE-001",
+        "display": "Example grading rule"
+      }
+    ]
+  },
+  "severity": "moderate",
+  "subject": {
+    "reference": "Patient/2372a4e4-2306-5f4e-935c-d3172e4fa174"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Example text."
+}

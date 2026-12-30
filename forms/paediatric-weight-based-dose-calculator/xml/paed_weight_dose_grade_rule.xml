@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE paed_weight_dose_grade_rule SYSTEM "paed_weight_dose_grade_rule.dtd">
+<paed_weight_dose_grade_rule xmlns="https://formexamples.github.io/paediatric-weight-based-dose-calculator/xml">
+<id>dddcc1fd-719f-5104-a515-19a7cd6d2934</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<paed_weight_dose_grade_id>c2704a61-7d8b-550b-b41f-505db3074224</paed_weight_dose_grade_id>
+<rule_id>ed6777dc-855a-58e4-ac85-b660b35ff80e</rule_id>
+<instrument>paed-weight-dose</instrument>
+<points>1</points>
+<band>weight-based-dose-ready</band>
+<category>General</category>
+<description>Example text.</description>
+</paed_weight_dose_grade_rule>

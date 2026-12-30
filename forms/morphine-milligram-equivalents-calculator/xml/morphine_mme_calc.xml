@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE morphine_mme_calc SYSTEM "morphine_mme_calc.dtd">
+<morphine_mme_calc xmlns="https://formexamples.github.io/morphine-milligram-equivalents-calculator/xml">
+<id>290173c0-378d-507c-9f27-fdb7ce43f548</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>2372a4e4-2306-5f4e-935c-d3172e4fa174</patient_id>
+<clinician_id>6bfad152-f87a-5e36-911f-ad7bc3b61731</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>pain-clinic</care_setting>
+<opioid_agent>morphine-oral</opioid_agent>
+<daily_dose_amount>10.0</daily_dose_amount>
+<concurrent_benzodiazepine>yes</concurrent_benzodiazepine>
+<clinical_notes>Example text.</clinical_notes>
+</morphine_mme_calc>

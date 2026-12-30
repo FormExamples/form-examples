@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE warfarin_ttr_calc_grade_flag SYSTEM "warfarin_ttr_calc_grade_flag.dtd">
+<warfarin_ttr_calc_grade_flag xmlns="https://formexamples.github.io/warfarin-time-in-therapeutic-range-calculator/xml">
+<id>c2bf616d-cca1-5d8f-9226-e9f8c5fa8e1a</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<warfarin_ttr_calc_grade_id>1c06d7bd-4315-5d50-8669-a0c6abde45da</warfarin_ttr_calc_grade_id>
+<flag_id>c95d0fe3-65a0-502b-8e58-5ed8f864ecac</flag_id>
+<category>supratherapeutic-inr-reversal</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</warfarin_ttr_calc_grade_flag>

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "13f030b1-9db0-5a10-9ecc-c31df37a84f1"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "bedside-schwartz"
+  points: 1
+  band: "kdigo-g1-normal-paediatric"
+  category: "criterion"
+  description: "Sample grading rule"
+  schwartzPaedEgfrGradeId: "e10fd14e-cf4c-5681-845f-2cafd02dedca"

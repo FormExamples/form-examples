@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE schwartz_paed_egfr_grade_flag SYSTEM "schwartz_paed_egfr_grade_flag.dtd">
+<schwartz_paed_egfr_grade_flag xmlns="https://formexamples.github.io/paediatric-schwartz-egfr-calculator/xml">
+<id>4732a78e-c3ba-5874-8c45-5b4c127860c7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<schwartz_paed_egfr_grade_id>763c80ed-b065-55fb-8571-e8966b56cb54</schwartz_paed_egfr_grade_id>
+<flag_id>0395bfe3-44ea-5521-ba84-a6f8feceb6f6</flag_id>
+<category>paediatric-nephrology-urgent</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</schwartz_paed_egfr_grade_flag>

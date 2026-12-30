@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: steroid_equiv_calc_grade_rule
+
+syntax = "proto3";
+
+package form_examples.corticosteroid_equivalence_calculator;
+
+enum SteroidEquivCalcGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_STEROID_EQUIVALENCE = 1;  // steroid-equivalence
+}
+
+enum SteroidEquivCalcGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_PHYSIOLOGIC_OR_LOW_DOSE = 1;  // physiologic-or-low-dose
+  BAND_SHORT_COURSE_MODERATE_STEROID = 2;  // short-course-moderate-steroid
+  BAND_SUPRAPHYSIOLOGIC_ADRENAL_RISK = 3;  // supraphysiologic-adrenal-risk
+}
+
+message SteroidEquivCalcGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string steroid_equiv_calc_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  SteroidEquivCalcGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  SteroidEquivCalcGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

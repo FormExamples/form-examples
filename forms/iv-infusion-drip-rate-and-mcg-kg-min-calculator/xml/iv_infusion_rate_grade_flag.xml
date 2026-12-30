@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE iv_infusion_rate_grade_flag SYSTEM "iv_infusion_rate_grade_flag.dtd">
+<iv_infusion_rate_grade_flag xmlns="https://formexamples.github.io/iv-infusion-drip-rate-and-mcg-kg-min-calculator/xml">
+<id>bb6f9bb4-1faf-509c-950d-8be58b73ae33</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<iv_infusion_rate_grade_id>52d1384a-408d-5658-82c6-aded5c84eeec</iv_infusion_rate_grade_id>
+<flag_id>93573546-e904-5c79-ba08-a7ae95510bdd</flag_id>
+<category>smart-pump-double-check</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</iv_infusion_rate_grade_flag>

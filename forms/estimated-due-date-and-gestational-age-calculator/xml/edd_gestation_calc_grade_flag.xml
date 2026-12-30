@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE edd_gestation_calc_grade_flag SYSTEM "edd_gestation_calc_grade_flag.dtd">
+<edd_gestation_calc_grade_flag xmlns="https://formexamples.github.io/estimated-due-date-and-gestational-age-calculator/xml">
+<id>8304d686-3e10-5751-9745-573a1d0d61e7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<edd_gestation_calc_grade_id>7c017e63-8219-5d7c-a31a-9d6124997593</edd_gestation_calc_grade_id>
+<flag_id>2050b124-b60a-5d38-9126-02a1d51fcd1a</flag_id>
+<category>post-term-pregnancy-alert</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</edd_gestation_calc_grade_flag>

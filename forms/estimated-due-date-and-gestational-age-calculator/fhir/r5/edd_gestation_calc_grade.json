@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "7c017e63-8219-5d7c-a31a-9d6124997593",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/2e5c3c20-de80-5e20-98e5-05d14ac829d4"
+  },
+  "encounter": {
+    "reference": "Encounter/4cd4e11a-88d4-5c4e-afaa-e3c721564f11"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Estimated Due Date And Gestational Age Calculator grading result",
+  "summary": "Score: 5; Risk Band: first-trimester; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

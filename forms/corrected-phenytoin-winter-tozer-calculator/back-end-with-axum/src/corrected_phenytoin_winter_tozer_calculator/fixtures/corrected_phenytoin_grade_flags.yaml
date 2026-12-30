@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2da91c01-e98a-5700-9dd3-3334e6ecce22"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "phenytoin-toxicity-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  correctedPhenytoinGradeId: "3a065756-f36a-5dc4-8c36-51fba6be316b"

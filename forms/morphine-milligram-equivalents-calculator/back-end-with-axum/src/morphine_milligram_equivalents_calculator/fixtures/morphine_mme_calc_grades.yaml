@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8ebae926-adf4-59c9-b546-9904a8967b17"
+  deletedAt: null
+  score: 30.0
+  riskBand: "lower-opioid-burden"
+  recommendedAction: "Maintain lowest effective dose."
+  gradedAt: "2026-01-01T00:00:00Z"
+  morphineMmeCalcId: "7ac31b2e-d0d9-50f0-b5c3-17d3f5529f11"
+  provisional: false
+  missingItems: []

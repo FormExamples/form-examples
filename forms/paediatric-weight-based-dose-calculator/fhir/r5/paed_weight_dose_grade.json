@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "c2704a61-7d8b-550b-b41f-505db3074224",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/00b169ea-3b14-57a6-ac14-92bf6bd5f762"
+  },
+  "encounter": {
+    "reference": "Encounter/d524e19e-410a-5c69-8fa1-908a196f2d92"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Paediatric Weight Based Dose Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: weight-based-dose-ready; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

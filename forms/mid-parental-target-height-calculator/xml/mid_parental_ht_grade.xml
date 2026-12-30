@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mid_parental_ht_grade SYSTEM "mid_parental_ht_grade.dtd">
+<mid_parental_ht_grade xmlns="https://formexamples.github.io/mid-parental-target-height-calculator/xml">
+<id>90286521-55fc-5916-80a1-0eff5f910f92</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mid_parental_ht_id>da704631-650e-58e7-9390-af397c0fd3f4</mid_parental_ht_id>
+<score>5.0</score>
+<risk_band>standard-genetic-target-range</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</mid_parental_ht_grade>

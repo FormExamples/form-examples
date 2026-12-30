@@ -1,0 +1,16 @@
+<!ELEMENT morphine_mme_calc (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,opioid_agent,daily_dose_amount,concurrent_benzodiazepine,clinical_notes)>
+<!ATTLIST morphine_mme_calc xmlns CDATA #FIXED "https://formexamples.github.io/morphine-milligram-equivalents-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT opioid_agent (#PCDATA)>
+<!ELEMENT daily_dose_amount (#PCDATA)>
+<!ELEMENT concurrent_benzodiazepine (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

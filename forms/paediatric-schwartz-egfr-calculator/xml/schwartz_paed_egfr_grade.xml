@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE schwartz_paed_egfr_grade SYSTEM "schwartz_paed_egfr_grade.dtd">
+<schwartz_paed_egfr_grade xmlns="https://formexamples.github.io/paediatric-schwartz-egfr-calculator/xml">
+<id>763c80ed-b065-55fb-8571-e8966b56cb54</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<schwartz_paed_egfr_id>4beee962-9977-5d96-9dc6-5ef0bdc6a3e0</schwartz_paed_egfr_id>
+<score>5.0</score>
+<risk_band>kdigo-g1-normal-paediatric</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</schwartz_paed_egfr_grade>

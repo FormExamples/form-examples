@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "7fe3b8d3-4d42-5121-a5ae-eb35fad0f0f4"
+  deletedAt: null
+  score: 5.0
+  riskBand: "physiologic-or-low-dose"
+  recommendedAction: "Physiologic dose."
+  gradedAt: "2026-01-01T00:00:00Z"
+  steroidEquivCalcId: "57e4abe1-5aa4-5da9-af54-7b5a388f75c5"
+  provisional: false
+  missingItems: []

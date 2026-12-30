@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "c2bf616d-cca1-5d8f-9226-e9f8c5fa8e1a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:warfarin-time-in-therapeutic-range-calculator",
+          "code": "grading-additional-flag",
+          "display": "supratherapeutic-inr-reversal"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:warfarin-time-in-therapeutic-range-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/c65ac6bd-286c-5f26-8bdd-67e7223230d7"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d4554854-6d81-5924-ac5e-1df9eadc3ec4"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "adult-max-dose-cap-applied"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  paedWeightDoseGradeId: "29e73f05-7b38-5cb2-a85e-c0411755dc02"

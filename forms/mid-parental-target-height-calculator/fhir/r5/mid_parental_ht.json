@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "da704631-650e-58e7-9390-af397c0fd3f4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Mid Parental Target Height Calculator"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/43aec65c-2db8-51b3-83c7-a13d39d307d8"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

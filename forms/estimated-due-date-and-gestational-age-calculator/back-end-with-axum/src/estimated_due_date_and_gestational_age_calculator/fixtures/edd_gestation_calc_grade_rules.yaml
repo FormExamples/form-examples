@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d39a3b0f-2aec-54ed-8dbb-3cccd845d9de"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "naegele-edd"
+  points: 1
+  band: "first-trimester"
+  category: "criterion"
+  description: "Sample grading rule"
+  eddGestationCalcGradeId: "bdb54b34-f208-5f4a-aaf0-93101fd0cb1d"

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mid_parental_ht SYSTEM "mid_parental_ht.dtd">
+<mid_parental_ht xmlns="https://formexamples.github.io/mid-parental-target-height-calculator/xml">
+<id>da704631-650e-58e7-9390-af397c0fd3f4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>43aec65c-2db8-51b3-83c7-a13d39d307d8</patient_id>
+<clinician_id>070f716a-c84e-546f-9e2e-dc073a69f353</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>paediatric-endocrinology</care_setting>
+<mother_height_cm>170.0</mother_height_cm>
+<father_height_cm>170.0</father_height_cm>
+<child_sex>male</child_sex>
+<clinical_notes>Example text.</clinical_notes>
+</mid_parental_ht>

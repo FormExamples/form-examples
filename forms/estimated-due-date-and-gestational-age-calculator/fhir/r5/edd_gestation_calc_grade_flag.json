@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "8304d686-3e10-5751-9745-573a1d0d61e7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:estimated-due-date-and-gestational-age-calculator",
+          "code": "grading-additional-flag",
+          "display": "post-term-pregnancy-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:estimated-due-date-and-gestational-age-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/2e5c3c20-de80-5e20-98e5-05d14ac829d4"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "1c06d7bd-4315-5d50-8669-a0c6abde45da",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/c65ac6bd-286c-5f26-8bdd-67e7223230d7"
+  },
+  "encounter": {
+    "reference": "Encounter/30e3bb43-8731-5803-86a4-e9db0ebdb1cc"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Warfarin Time In Therapeutic Range Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: adequate-anticoagulation-control; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

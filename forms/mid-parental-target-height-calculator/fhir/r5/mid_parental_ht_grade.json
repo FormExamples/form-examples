@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "90286521-55fc-5916-80a1-0eff5f910f92",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/43aec65c-2db8-51b3-83c7-a13d39d307d8"
+  },
+  "encounter": {
+    "reference": "Encounter/da704631-650e-58e7-9390-af397c0fd3f4"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Mid Parental Target Height Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: standard-genetic-target-range; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

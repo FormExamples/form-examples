@@ -1,0 +1,16 @@
+<!ELEMENT mid_parental_ht (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,mother_height_cm,father_height_cm,child_sex,clinical_notes)>
+<!ATTLIST mid_parental_ht xmlns CDATA #FIXED "https://formexamples.github.io/mid-parental-target-height-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT mother_height_cm (#PCDATA)>
+<!ELEMENT father_height_cm (#PCDATA)>
+<!ELEMENT child_sex (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "40af7080-e60b-5b73-a43a-466fe934190c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Corticosteroid Equivalence Calculator"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/2480d2b7-795c-596b-940f-689ac8333310"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

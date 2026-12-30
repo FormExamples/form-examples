@@ -1,0 +1,144 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Mid-Parental Target Height Calculator (Tanner Formula). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "standard-boy",
+      "description": "Mother 164 cm, Father 178 cm, boy -> target 177.5 cm (169.0–186.0 cm).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "paediatric-endocrinology"
+        },
+        "identification": {
+          "patientIdentifier": "GRW-9701"
+        },
+        "growth": {
+          "motherHeightCm": 164,
+          "fatherHeightCm": 178,
+          "childSex": "male"
+        },
+        "note": {
+          "clinicalNotes": "Child tracking along 50th centile matching target."
+        }
+      },
+      "expected": {
+        "score": 177.5,
+        "riskBand": "standard-genetic-target-range",
+        "recommendedAction": "Genetic target height = 177.5 cm (95% range 169–186 cm) — compare child's current height centile against this mid-parental target band.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MPH-TANNER",
+            "instrument": "tanner-mph",
+            "points": 178,
+            "band": "",
+            "category": "genetic-target-height",
+            "description": "Tanner mid-parental target height = 177.5 cm (95% range 169–186 cm; sex=male)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "extreme-short-girl",
+      "description": "Mother 148 cm, Father 158 cm, girl -> target 146.5 cm (familial stature flag).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "paediatric-endocrinology"
+        },
+        "identification": {
+          "patientIdentifier": "GRW-9701"
+        },
+        "growth": {
+          "motherHeightCm": 148,
+          "fatherHeightCm": 158,
+          "childSex": "female"
+        },
+        "note": {
+          "clinicalNotes": "Child tracking along 50th centile matching target."
+        }
+      },
+      "expected": {
+        "score": 146.5,
+        "riskBand": "extreme-familial-target-range",
+        "recommendedAction": "Genetic target height = 146.5 cm (95% range 138–155 cm) — extreme familial stature; correlate with child's growth velocity and consider paediatric endocrinology review if crossing >= 2 centile lines.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MPH-TANNER",
+            "instrument": "tanner-mph",
+            "points": 147,
+            "band": "",
+            "category": "genetic-target-height",
+            "description": "Tanner mid-parental target height = 146.5 cm (95% range 138–155 cm; sex=female)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MPH-EXT-001",
+            "category": "extreme-familial-stature",
+            "priority": "medium",
+            "description": "Predicted genetic target height (146.5 cm) lies at extreme familial stature — consider familial short/tall stature vs skeletal dysplasia or endocrine workup.",
+            "suggestedAction": "Plot child height centile against mid-parental target range on UK-WHO / CDC growth chart and assess growth velocity & bone age."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank parental heights — withheld target height.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "paediatric-endocrinology"
+        },
+        "identification": {
+          "patientIdentifier": "GRW-9701"
+        },
+        "growth": {
+          "motherHeightCm": null,
+          "fatherHeightCm": null,
+          "childSex": ""
+        },
+        "note": {
+          "clinicalNotes": "Child tracking along 50th centile matching target."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Mother height (cm)",
+          "Father height (cm)",
+          "Child biological sex"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing mid-parental height input(s) (3): Mother height (cm), Father height (cm), Child biological sex.",
+            "suggestedAction": "Provide measured mother height (cm), father height (cm), and child sex."
+          }
+        ]
+      }
+    }
+  ]
+}

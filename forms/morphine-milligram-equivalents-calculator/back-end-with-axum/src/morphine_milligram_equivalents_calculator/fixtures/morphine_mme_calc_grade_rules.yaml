@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4b930ea4-987b-53fc-8551-724e4fa449b5"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "cdc-mme"
+  points: 1
+  band: "lower-opioid-burden"
+  category: "criterion"
+  description: "Sample grading rule"
+  morphineMmeCalcGradeId: "8ebae926-adf4-59c9-b546-9904a8967b17"

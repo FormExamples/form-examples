@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE edd_gestation_calc_grade_rule SYSTEM "edd_gestation_calc_grade_rule.dtd">
+<edd_gestation_calc_grade_rule xmlns="https://formexamples.github.io/estimated-due-date-and-gestational-age-calculator/xml">
+<id>04ccdb6e-144a-50d9-bb5e-6cf1947f1dbb</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<edd_gestation_calc_grade_id>7c017e63-8219-5d7c-a31a-9d6124997593</edd_gestation_calc_grade_id>
+<rule_id>347d1662-db4e-577c-9615-28bf25990b7e</rule_id>
+<instrument>naegele-edd</instrument>
+<points>1</points>
+<band>first-trimester</band>
+<category>General</category>
+<description>Example text.</description>
+</edd_gestation_calc_grade_rule>

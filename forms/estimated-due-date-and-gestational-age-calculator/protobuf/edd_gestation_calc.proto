@@ -1,0 +1,38 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: edd_gestation_calc
+
+syntax = "proto3";
+
+package form_examples.estimated_due_date_and_gestational_age_calculator;
+
+enum EddGestationCalcStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum EddGestationCalcCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ANTENATAL_CLINIC = 1;  // antenatal-clinic
+  CARESETTING_OBSTETRICS = 2;  // obstetrics
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+}
+
+message EddGestationCalc {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  EddGestationCalcStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  EddGestationCalcCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  string lmp_date = 11;  // DATE — iso 8601 date
+  string reference_date = 12;  // DATE — iso 8601 date
+  int32 cycle_length_days = 13;  // INTEGER
+  string clinical_notes = 14;  // TEXT
+}

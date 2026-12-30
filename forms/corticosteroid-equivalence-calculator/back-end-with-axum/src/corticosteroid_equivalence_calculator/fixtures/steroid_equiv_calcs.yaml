@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "57e4abe1-5aa4-5da9-af54-7b5a388f75c5"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "endocrinology"
+  corticosteroidAgent: "hydrocortisone"
+  dailyDoseMg: 20.0
+  durationWeeks: 1
+  clinicalNotes: "5 mg pred eq."
+  patientId: "5e94ae0b-8db3-52c3-a7fb-0d1969eb80c6"
+  clinicianId: null

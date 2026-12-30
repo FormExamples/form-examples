@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "d4141117-970e-545b-865d-42cf26840444",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:corrected-phenytoin-winter-tozer-calculator",
+          "code": "grading-additional-flag",
+          "display": "phenytoin-toxicity-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:corrected-phenytoin-winter-tozer-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/78c49699-aaf8-5f7e-a8d9-7001ec2964d6"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

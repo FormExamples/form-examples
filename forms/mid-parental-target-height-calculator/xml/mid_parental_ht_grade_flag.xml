@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mid_parental_ht_grade_flag SYSTEM "mid_parental_ht_grade_flag.dtd">
+<mid_parental_ht_grade_flag xmlns="https://formexamples.github.io/mid-parental-target-height-calculator/xml">
+<id>cf166d94-a0ee-51bc-9910-efbc768b35ce</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mid_parental_ht_grade_id>90286521-55fc-5916-80a1-0eff5f910f92</mid_parental_ht_grade_id>
+<flag_id>f650bba7-fe35-5319-87a8-70caa25a10f9</flag_id>
+<category>extreme-familial-stature</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</mid_parental_ht_grade_flag>

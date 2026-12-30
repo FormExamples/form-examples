@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mid_parental_ht_grade_rule SYSTEM "mid_parental_ht_grade_rule.dtd">
+<mid_parental_ht_grade_rule xmlns="https://formexamples.github.io/mid-parental-target-height-calculator/xml">
+<id>65183156-dacf-5776-b37d-e0193f691eac</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mid_parental_ht_grade_id>90286521-55fc-5916-80a1-0eff5f910f92</mid_parental_ht_grade_id>
+<rule_id>2ccb9995-0d8f-5d3e-bb54-53039895319d</rule_id>
+<instrument>tanner-mph</instrument>
+<points>1</points>
+<band>standard-genetic-target-range</band>
+<category>General</category>
+<description>Example text.</description>
+</mid_parental_ht_grade_rule>

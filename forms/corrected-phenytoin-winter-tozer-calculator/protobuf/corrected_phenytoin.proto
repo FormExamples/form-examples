@@ -1,0 +1,44 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: corrected_phenytoin
+
+syntax = "proto3";
+
+package form_examples.corrected_phenytoin_winter_tozer_calculator;
+
+enum CorrectedPhenytoinStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CorrectedPhenytoinCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_NEUROLOGY = 1;  // neurology
+  CARESETTING_PHARMACY = 2;  // pharmacy
+  CARESETTING_ICU = 3;  // icu
+}
+
+enum CorrectedPhenytoinCrclUnder10Enum {
+  CRCLUNDER10_UNSPECIFIED = 0;
+  CRCLUNDER10_YES = 1;  // yes
+  CRCLUNDER10_NO = 2;  // no
+}
+
+message CorrectedPhenytoin {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CorrectedPhenytoinStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CorrectedPhenytoinCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  double measured_phenytoin_mg_l = 11;  // NUMERIC(5,1) — numeric(5,1)
+  double serum_albumin_g_l = 12;  // NUMERIC(4,1) — numeric(4,1)
+  CorrectedPhenytoinCrclUnder10Enum crcl_under_10 = 13;  // VARCHAR(5)
+  string clinical_notes = 14;  // TEXT
+}

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "32789ccd-54ed-5148-a38b-027a34d5024f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/2372a4e4-2306-5f4e-935c-d3172e4fa174"
+  },
+  "encounter": {
+    "reference": "Encounter/290173c0-378d-507c-9f27-fdb7ce43f548"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Morphine Milligram Equivalents Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: lower-opioid-burden; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

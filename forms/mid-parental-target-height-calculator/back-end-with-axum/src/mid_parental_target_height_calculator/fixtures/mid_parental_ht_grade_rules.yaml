@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "03265808-2268-5eaa-b766-209dacbd2f67"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "tanner-mph"
+  points: 1
+  band: "standard-genetic-target-range"
+  category: "criterion"
+  description: "Sample grading rule"
+  midParentalHtGradeId: "4cf7b248-f8e7-51a7-b8d8-72d443e5ac9d"

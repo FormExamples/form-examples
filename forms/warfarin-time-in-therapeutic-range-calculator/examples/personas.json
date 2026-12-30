@@ -1,0 +1,201 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Warfarin Time in Therapeutic Range (TTR %) & INR Safety Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "adequate-80",
+      "description": "8 of 10 tests in range, latest INR 2.4 -> 80% TTR.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "anticoagulation-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "INR-9401"
+        },
+        "warfarin": {
+          "totalInrTests": 10,
+          "testsInRange": 8,
+          "latestInr": 2.4
+        },
+        "note": {
+          "clinicalNotes": "Stable target 2.0–3.0."
+        }
+      },
+      "expected": {
+        "score": 80,
+        "riskBand": "adequate-anticoagulation-control",
+        "recommendedAction": "Adequate anticoagulation control (TTR 80% >= 65%; latest INR 2.4) — continue warfarin and routine INR monitoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WARF-TTR",
+            "instrument": "warfarin-ttr",
+            "points": 80,
+            "band": "",
+            "category": "anticoagulation-quality",
+            "description": "Time in Therapeutic Range (TTR) = 80% (8 of 10 INR tests in range; NICE NG196 target >= 65%)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "poor-control-50",
+      "description": "5 of 10 tests in range, latest INR 1.7 -> 50% TTR (DOAC review flag).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "anticoagulation-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "INR-9401"
+        },
+        "warfarin": {
+          "totalInrTests": 10,
+          "testsInRange": 5,
+          "latestInr": 1.7
+        },
+        "note": {
+          "clinicalNotes": "Stable target 2.0–3.0."
+        }
+      },
+      "expected": {
+        "score": 50,
+        "riskBand": "poor-anticoagulation-control",
+        "recommendedAction": "Poor warfarin control (TTR 50% < 65%; NICE NG196) — address adherence/interactions and evaluate switch to DOAC if eligible.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WARF-TTR",
+            "instrument": "warfarin-ttr",
+            "points": 50,
+            "band": "",
+            "category": "anticoagulation-quality",
+            "description": "Time in Therapeutic Range (TTR) = 50% (5 of 10 INR tests in range; NICE NG196 target >= 65%)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WARF-DOAC-001",
+            "category": "poor-ttr-doac-review",
+            "priority": "medium",
+            "description": "Poor anticoagulation control (TTR 50% < 65%; NICE NG196 threshold) — increases stroke and major-bleeding risk.",
+            "suggestedAction": "Review adherence, drug/diet interactions, and consider switching from warfarin to a DOAC (unless mechanical valve / moderate-severe mitral stenosis / APS)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "critical-inr-7-4",
+      "description": "4 of 10 in range, latest INR 7.4 -> urgent vitamin K/withhold + poor TTR.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "anticoagulation-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "INR-9401"
+        },
+        "warfarin": {
+          "totalInrTests": 10,
+          "testsInRange": 4,
+          "latestInr": 7.4
+        },
+        "note": {
+          "clinicalNotes": "Stable target 2.0–3.0."
+        }
+      },
+      "expected": {
+        "score": 40,
+        "riskBand": "critical-supratherapeutic-inr",
+        "recommendedAction": "URGENT: Latest INR 7.4 (>= 5.0) — withhold warfarin, screen for bleeding, and follow BSH vitamin K / PCC reversal protocol.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WARF-TTR",
+            "instrument": "warfarin-ttr",
+            "points": 40,
+            "band": "",
+            "category": "anticoagulation-quality",
+            "description": "Time in Therapeutic Range (TTR) = 40% (4 of 10 INR tests in range; NICE NG196 target >= 65%)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WARF-INR-001",
+            "category": "supratherapeutic-inr-reversal",
+            "priority": "high",
+            "description": "Supratherapeutic INR (7.4 >= 5.0) — high haemorrhage risk (assess immediately for bleeding; BSH/NICE oral phytomenadione/vitamin K protocol if >= 8.0 or bleeding).",
+            "suggestedAction": "Withhold warfarin immediately, check for active bleeding (PCC + IV vitamin K if major bleed), and repeat INR in 24 hours."
+          },
+          {
+            "id": "F-WARF-DOAC-001",
+            "category": "poor-ttr-doac-review",
+            "priority": "medium",
+            "description": "Poor anticoagulation control (TTR 40% < 65%; NICE NG196 threshold) — increases stroke and major-bleeding risk.",
+            "suggestedAction": "Review adherence, drug/diet interactions, and consider switching from warfarin to a DOAC (unless mechanical valve / moderate-severe mitral stenosis / APS)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank INR inputs — withheld adequate control.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "anticoagulation-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "INR-9401"
+        },
+        "warfarin": {
+          "totalInrTests": null,
+          "testsInRange": null,
+          "latestInr": null
+        },
+        "note": {
+          "clinicalNotes": "Stable target 2.0–3.0."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Total INR tests over past 6 months",
+          "Number of INR tests in target range",
+          "Most recent INR reading"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing warfarin TTR input(s) (3): Total INR tests over past 6 months, Number of INR tests in target range, Most recent INR reading.",
+            "suggestedAction": "Provide total INR tests, tests in range, and latest INR."
+          }
+        ]
+      }
+    }
+  ]
+}

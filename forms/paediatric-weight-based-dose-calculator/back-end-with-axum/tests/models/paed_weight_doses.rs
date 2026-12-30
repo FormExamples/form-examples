@@ -1,0 +1,10 @@
+use paediatric_weight_based_dose_calculator::app::App;
+use axa_test::prelude::*;
+use serial_test::serial;
+
+#[tokio::test]
+#[serial]
+async fn can_seed_paed_weight_doses() {
+    let boot = boot_test::<App>().await.unwrap();
+    crate::seed::<App>(&boot.app_context).await.unwrap();
+}

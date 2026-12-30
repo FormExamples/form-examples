@@ -1,0 +1,44 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mid_parental_ht
+
+syntax = "proto3";
+
+package form_examples.mid_parental_target_height_calculator;
+
+enum MidParentalHtStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MidParentalHtCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PAEDIATRIC_ENDOCRINOLOGY = 1;  // paediatric-endocrinology
+  CARESETTING_PAEDIATRICS = 2;  // paediatrics
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+}
+
+enum MidParentalHtChildSexEnum {
+  CHILDSEX_UNSPECIFIED = 0;
+  CHILDSEX_MALE = 1;  // male
+  CHILDSEX_FEMALE = 2;  // female
+}
+
+message MidParentalHt {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MidParentalHtStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MidParentalHtCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  double mother_height_cm = 11;  // NUMERIC(5,1) — numeric(5,1)
+  double father_height_cm = 12;  // NUMERIC(5,1) — numeric(5,1)
+  MidParentalHtChildSexEnum child_sex = 13;  // VARCHAR(10)
+  string clinical_notes = 14;  // TEXT
+}

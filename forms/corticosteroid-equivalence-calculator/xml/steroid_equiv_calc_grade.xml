@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE steroid_equiv_calc_grade SYSTEM "steroid_equiv_calc_grade.dtd">
+<steroid_equiv_calc_grade xmlns="https://formexamples.github.io/corticosteroid-equivalence-calculator/xml">
+<id>89dc7b50-47e4-5719-937e-ed4906a03dfe</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<steroid_equiv_calc_id>40af7080-e60b-5b73-a43a-466fe934190c</steroid_equiv_calc_id>
+<score>5.0</score>
+<risk_band>physiologic-or-low-dose</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</steroid_equiv_calc_grade>

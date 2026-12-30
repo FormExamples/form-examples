@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "dca46f18-a81c-50b5-aac3-ecd3db7eee6b"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "extreme-familial-stature"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  midParentalHtGradeId: "4cf7b248-f8e7-51a7-b8d8-72d443e5ac9d"

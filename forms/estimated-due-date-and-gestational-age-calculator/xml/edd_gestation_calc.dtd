@@ -1,0 +1,16 @@
+<!ELEMENT edd_gestation_calc (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,lmp_date,reference_date,cycle_length_days,clinical_notes)>
+<!ATTLIST edd_gestation_calc xmlns CDATA #FIXED "https://formexamples.github.io/estimated-due-date-and-gestational-age-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT lmp_date (#PCDATA)>
+<!ELEMENT reference_date (#PCDATA)>
+<!ELEMENT cycle_length_days (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

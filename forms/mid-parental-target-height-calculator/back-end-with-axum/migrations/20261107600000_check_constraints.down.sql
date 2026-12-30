@@ -1,0 +1,13 @@
+ALTER TABLE "mid_parental_ht_grade_flags" DROP CONSTRAINT IF EXISTS "mid_parental_ht_grade_flags_priority_check";
+ALTER TABLE "mid_parental_ht_grade_flags" DROP CONSTRAINT IF EXISTS "mid_parental_ht_grade_flags_category_check";
+ALTER TABLE "mid_parental_ht_grade_rules" DROP CONSTRAINT IF EXISTS "mid_parental_ht_grade_rules_band_check";
+ALTER TABLE "mid_parental_ht_grade_rules" DROP CONSTRAINT IF EXISTS "mid_parental_ht_grade_rules_instrument_check";
+ALTER TABLE "mid_parental_ht_grades" DROP CONSTRAINT IF EXISTS "mid_parental_ht_grades_risk_band_check";
+ALTER TABLE "mid_parental_hts" DROP CONSTRAINT IF EXISTS "mid_parental_hts_child_sex_check";
+ALTER TABLE "mid_parental_hts" DROP CONSTRAINT IF EXISTS "mid_parental_hts_father_height_cm_check";
+ALTER TABLE "mid_parental_hts" DROP CONSTRAINT IF EXISTS "mid_parental_hts_mother_height_cm_check";
+ALTER TABLE "mid_parental_hts" DROP CONSTRAINT IF EXISTS "mid_parental_hts_care_setting_check";
+ALTER TABLE "mid_parental_hts" DROP CONSTRAINT IF EXISTS "mid_parental_hts_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

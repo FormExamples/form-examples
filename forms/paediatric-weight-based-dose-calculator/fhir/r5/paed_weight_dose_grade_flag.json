@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "566e79b7-24f4-540c-b2d9-b4711541db90",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:paediatric-weight-based-dose-calculator",
+          "code": "grading-additional-flag",
+          "display": "adult-max-dose-cap-applied"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:paediatric-weight-based-dose-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/00b169ea-3b14-57a6-ac14-92bf6bd5f762"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

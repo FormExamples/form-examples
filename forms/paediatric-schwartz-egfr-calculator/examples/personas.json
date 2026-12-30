@@ -1,0 +1,222 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Paediatric eGFR Calculator (Bedside Schwartz Equation). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-g1",
+      "description": "120 cm, SCr 40 umol/L -> eGFR 109.5 (G1).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9801"
+        },
+        "renal": {
+          "heightCm": 120,
+          "serumCreatinineUmolL": 40
+        },
+        "note": {
+          "clinicalNotes": "Normal paediatric renal screen."
+        }
+      },
+      "expected": {
+        "score": 109.5,
+        "riskBand": "kdigo-g1-normal-paediatric",
+        "recommendedAction": "Normal paediatric eGFR (>= 90 mL/min/1.73m² for children >= 2 years; note lower physiological GFR in infants < 2 years).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SCHW-EGFR",
+            "instrument": "bedside-schwartz",
+            "points": 110,
+            "band": "",
+            "category": "paediatric-egfr",
+            "description": "Bedside Schwartz eGFR = 109.5 mL/min/1.73m² (height 120 cm, SCr 40 µmol/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-g2",
+      "description": "120 cm, SCr 60 umol/L -> eGFR 73.0 (G2).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9801"
+        },
+        "renal": {
+          "heightCm": 120,
+          "serumCreatinineUmolL": 60
+        },
+        "note": {
+          "clinicalNotes": "Normal paediatric renal screen."
+        }
+      },
+      "expected": {
+        "score": 73,
+        "riskBand": "kdigo-g2-mildly-decreased",
+        "recommendedAction": "KDIGO G2 mildly decreased eGFR (73; 60–89) — evaluate urine ACR/PCR, BP centile, and renal ultrasound if persistent.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SCHW-EGFR",
+            "instrument": "bedside-schwartz",
+            "points": 73,
+            "band": "",
+            "category": "paediatric-egfr",
+            "description": "Bedside Schwartz eGFR = 73 mL/min/1.73m² (height 120 cm, SCr 60 µmol/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-g3",
+      "description": "120 cm, SCr 100 umol/L -> eGFR 43.8 (G3).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9801"
+        },
+        "renal": {
+          "heightCm": 120,
+          "serumCreatinineUmolL": 100
+        },
+        "note": {
+          "clinicalNotes": "Normal paediatric renal screen."
+        }
+      },
+      "expected": {
+        "score": 43.8,
+        "riskBand": "kdigo-g3-moderate-ckd",
+        "recommendedAction": "KDIGO G3 moderate reduction (eGFR 43.8; 30–59) — refer to Paediatric Nephrology, monitor BP/proteinuria/growth, and verify BNFc renal drug dosing.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SCHW-EGFR",
+            "instrument": "bedside-schwartz",
+            "points": 44,
+            "band": "",
+            "category": "paediatric-egfr",
+            "description": "Bedside Schwartz eGFR = 43.8 mL/min/1.73m² (height 120 cm, SCr 100 µmol/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-g4",
+      "description": "120 cm, SCr 200 umol/L -> eGFR 21.9 (G4 urgent nephrology).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9801"
+        },
+        "renal": {
+          "heightCm": 120,
+          "serumCreatinineUmolL": 200
+        },
+        "note": {
+          "clinicalNotes": "Normal paediatric renal screen."
+        }
+      },
+      "expected": {
+        "score": 21.9,
+        "riskBand": "kdigo-g4-g5-severe-ckd",
+        "recommendedAction": "KDIGO G4–G5 severe paediatric renal impairment (eGFR 21.9 < 30) — urgent Paediatric Nephrology management, anaemia/CKD-MBD workup, and strict renal dose adjustment.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SCHW-EGFR",
+            "instrument": "bedside-schwartz",
+            "points": 22,
+            "band": "",
+            "category": "paediatric-egfr",
+            "description": "Bedside Schwartz eGFR = 21.9 mL/min/1.73m² (height 120 cm, SCr 200 µmol/L)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SCHW-NEPH-001",
+            "category": "paediatric-nephrology-urgent",
+            "priority": "high",
+            "description": "Severe paediatric renal impairment (Schwartz eGFR 21.9 < 30 mL/min/1.73m²) — urgent paediatric nephrology review and strict renal drug dosing required.",
+            "suggestedAction": "Avoid NSAIDs/aminoglycosides/contrast where possible, review BNFc renal adjustments, check electrolytes/bicarbonate/BP/growth, and refer urgently to Paediatric Nephrology."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank Schwartz inputs — withheld G1 clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9801"
+        },
+        "renal": {
+          "heightCm": null,
+          "serumCreatinineUmolL": null
+        },
+        "note": {
+          "clinicalNotes": "Normal paediatric renal screen."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Child height (cm)",
+          "IDMS-traceable serum creatinine (µmol/L)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Schwartz eGFR input(s) (2): Child height (cm), IDMS-traceable serum creatinine (µmol/L).",
+            "suggestedAction": "Provide child height (cm) and IDMS-traceable serum creatinine (µmol/L)."
+          }
+        ]
+      }
+    }
+  ]
+}

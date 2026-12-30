@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: corrected_phenytoin_grade_rule
+
+syntax = "proto3";
+
+package form_examples.corrected_phenytoin_winter_tozer_calculator;
+
+enum CorrectedPhenytoinGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_WINTER_TOZER = 1;  // winter-tozer
+}
+
+enum CorrectedPhenytoinGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_SUBTHERAPEUTIC_PHENYTOIN = 1;  // subtherapeutic-phenytoin
+  BAND_THERAPEUTIC_PHENYTOIN = 2;  // therapeutic-phenytoin
+  BAND_TOXIC_PHENYTOIN = 3;  // toxic-phenytoin
+}
+
+message CorrectedPhenytoinGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string corrected_phenytoin_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  CorrectedPhenytoinGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  CorrectedPhenytoinGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

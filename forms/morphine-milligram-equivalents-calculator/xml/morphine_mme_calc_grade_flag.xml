@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE morphine_mme_calc_grade_flag SYSTEM "morphine_mme_calc_grade_flag.dtd">
+<morphine_mme_calc_grade_flag xmlns="https://formexamples.github.io/morphine-milligram-equivalents-calculator/xml">
+<id>4fa7a58c-e958-5539-bc9f-b411659c5a66</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<morphine_mme_calc_grade_id>32789ccd-54ed-5148-a38b-027a34d5024f</morphine_mme_calc_grade_id>
+<flag_id>ce592d50-b03c-577b-997a-d5d811098137</flag_id>
+<category>naloxone-and-overdose-review</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</morphine_mme_calc_grade_flag>

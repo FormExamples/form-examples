@@ -1,0 +1,54 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: morphine_mme_calc
+
+syntax = "proto3";
+
+package form_examples.morphine_milligram_equivalents_calculator;
+
+enum MorphineMmeCalcStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MorphineMmeCalcCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PAIN_CLINIC = 1;  // pain-clinic
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_PHARMACY = 3;  // pharmacy
+}
+
+enum MorphineMmeCalcOpioidAgentEnum {
+  OPIOIDAGENT_UNSPECIFIED = 0;
+  OPIOIDAGENT_MORPHINE_ORAL = 1;  // morphine-oral
+  OPIOIDAGENT_OXYCODONE_ORAL = 2;  // oxycodone-oral
+  OPIOIDAGENT_HYDROMORPHONE_ORAL = 3;  // hydromorphone-oral
+  OPIOIDAGENT_TRAMADOL_ORAL = 4;  // tramadol-oral
+  OPIOIDAGENT_CODEINE_ORAL = 5;  // codeine-oral
+  OPIOIDAGENT_FENTANYL_PATCH_MCG_HR = 6;  // fentanyl-patch-mcg-hr
+}
+
+enum MorphineMmeCalcConcurrentBenzodiazepineEnum {
+  CONCURRENTBENZODIAZEPINE_UNSPECIFIED = 0;
+  CONCURRENTBENZODIAZEPINE_YES = 1;  // yes
+  CONCURRENTBENZODIAZEPINE_NO = 2;  // no
+}
+
+message MorphineMmeCalc {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MorphineMmeCalcStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MorphineMmeCalcCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  MorphineMmeCalcOpioidAgentEnum opioid_agent = 11;  // VARCHAR(25)
+  double daily_dose_amount = 12;  // NUMERIC(7,1) — numeric(7,1)
+  MorphineMmeCalcConcurrentBenzodiazepineEnum concurrent_benzodiazepine = 13;  // VARCHAR(5)
+  string clinical_notes = 14;  // TEXT
+}

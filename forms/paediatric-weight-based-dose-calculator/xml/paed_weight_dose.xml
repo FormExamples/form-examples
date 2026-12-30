@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE paed_weight_dose SYSTEM "paed_weight_dose.dtd">
+<paed_weight_dose xmlns="https://formexamples.github.io/paediatric-weight-based-dose-calculator/xml">
+<id>d524e19e-410a-5c69-8fa1-908a196f2d92</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>00b169ea-3b14-57a6-ac14-92bf6bd5f762</patient_id>
+<clinician_id>c37d4460-8e18-5622-ba16-00d95c62134e</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>paediatrics</care_setting>
+<weight_kg>70.0</weight_kg>
+<mg_per_kg_per_day>0.0</mg_per_kg_per_day>
+<doses_per_day>1</doses_per_day>
+<adult_max_single_dose_mg>10.0</adult_max_single_dose_mg>
+<suspension_mg_per_5_ml>0.0</suspension_mg_per_5_ml>
+<clinical_notes>Example text.</clinical_notes>
+</paed_weight_dose>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE steroid_equiv_calc_grade_flag SYSTEM "steroid_equiv_calc_grade_flag.dtd">
+<steroid_equiv_calc_grade_flag xmlns="https://formexamples.github.io/corticosteroid-equivalence-calculator/xml">
+<id>88bf210d-dfc9-5f57-a23b-3fb79f36a26d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<steroid_equiv_calc_grade_id>89dc7b50-47e4-5719-937e-ed4906a03dfe</steroid_equiv_calc_grade_id>
+<flag_id>2f29dd9e-9473-5106-8896-23b5a6a18729</flag_id>
+<category>adrenal-suppression-steroid-card</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</steroid_equiv_calc_grade_flag>

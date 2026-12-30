@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "60f70eff-13dd-5e85-8322-6aa7de846ff0"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "icu"
+  weightKg: 75.0
+  targetMcgKgMin: 0.1
+  drugAmountMg: 4.0
+  diluentVolumeMl: 50.0
+  isVasopressorOrHighAlert: "yes"
+  clinicalNotes: "5.63 mL/hr."
+  patientId: "48a8df49-4fd6-527b-8378-c84c4f7952cb"
+  clinicianId: null

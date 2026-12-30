@@ -1,0 +1,270 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Estimated Due Date (Naegele's Rule) & Gestational Age Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "first-trimester-9w",
+      "description": "LMP 2026-06-20, ref 2026-08-22 -> 9w+0d first trimester.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "antenatal-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "MAT-9601"
+        },
+        "dating": {
+          "lmpDate": "2026-06-20",
+          "referenceDate": "2026-08-22",
+          "cycleLengthDays": 28
+        },
+        "note": {
+          "clinicalNotes": "Booking appointment at 9 weeks."
+        }
+      },
+      "expected": {
+        "score": 9,
+        "riskBand": "first-trimester",
+        "recommendedAction": "First trimester (9w+0d; EDD 2027-03-27) — book 11–14 week dating/CRL ultrasound (CRL supersedes LMP for final EDD per NICE NG201) and folic acid/vitamin D.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-EDD-NAEGELE",
+            "instrument": "naegele-edd",
+            "points": 9,
+            "band": "",
+            "category": "gestational-age",
+            "description": "Gestational age = 9w + 0d; Naegele EDD = 2027-03-27 (cycle length 28 days)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "second-trimester-20w",
+      "description": "LMP 2026-04-04, ref 2026-08-22 -> 20w+0d anomaly scan window.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "antenatal-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "MAT-9601"
+        },
+        "dating": {
+          "lmpDate": "2026-04-04",
+          "referenceDate": "2026-08-22",
+          "cycleLengthDays": 28
+        },
+        "note": {
+          "clinicalNotes": "Booking appointment at 9 weeks."
+        }
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "second-trimester",
+        "recommendedAction": "Second trimester (20w+0d; EDD 2027-01-09) — arrange 18–20+6 week anomaly ultrasound scan and GDM risk screening.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-EDD-NAEGELE",
+            "instrument": "naegele-edd",
+            "points": 20,
+            "band": "",
+            "category": "gestational-age",
+            "description": "Gestational age = 20w + 0d; Naegele EDD = 2027-01-09 (cycle length 28 days)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "third-trimester-30w",
+      "description": "LMP 2026-01-24, ref 2026-08-22 -> 30w+0d third trimester.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "antenatal-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "MAT-9601"
+        },
+        "dating": {
+          "lmpDate": "2026-01-24",
+          "referenceDate": "2026-08-22",
+          "cycleLengthDays": 28
+        },
+        "note": {
+          "clinicalNotes": "Booking appointment at 9 weeks."
+        }
+      },
+      "expected": {
+        "score": 30,
+        "riskBand": "third-trimester",
+        "recommendedAction": "Third trimester (30w+0d; EDD 2026-10-31) — 28w FBC/antibodies/anti-D if RhD-negative, pertussis/RSV vaccines, and symphysis-fundal growth tracking.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-EDD-NAEGELE",
+            "instrument": "naegele-edd",
+            "points": 30,
+            "band": "",
+            "category": "gestational-age",
+            "description": "Gestational age = 30w + 0d; Naegele EDD = 2026-10-31 (cycle length 28 days)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "term-38w",
+      "description": "LMP 2025-11-29, ref 2026-08-22 -> 38w+0d term.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "antenatal-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "MAT-9601"
+        },
+        "dating": {
+          "lmpDate": "2025-11-29",
+          "referenceDate": "2026-08-22",
+          "cycleLengthDays": 28
+        },
+        "note": {
+          "clinicalNotes": "Booking appointment at 9 weeks."
+        }
+      },
+      "expected": {
+        "score": 38,
+        "riskBand": "term-pregnancy",
+        "recommendedAction": "Term pregnancy (38w+0d; EDD 2026-09-05) — verify fetal presentation, birth plan, and weekly antenatal checks.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-EDD-NAEGELE",
+            "instrument": "naegele-edd",
+            "points": 38,
+            "band": "",
+            "category": "gestational-age",
+            "description": "Gestational age = 38w + 0d; Naegele EDD = 2026-09-05 (cycle length 28 days)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "post-term-41w",
+      "description": "LMP 2025-11-08, ref 2026-08-22 -> 41w+0d post-term induction alert.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "antenatal-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "MAT-9601"
+        },
+        "dating": {
+          "lmpDate": "2025-11-08",
+          "referenceDate": "2026-08-22",
+          "cycleLengthDays": 28
+        },
+        "note": {
+          "clinicalNotes": "Booking appointment at 9 weeks."
+        }
+      },
+      "expected": {
+        "score": 41,
+        "riskBand": "post-term-induction-review",
+        "recommendedAction": "Late-/post-term (41w+0d; EDD 2026-08-15) — offer induction of labour and increased fetal monitoring per NICE NG207.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-EDD-NAEGELE",
+            "instrument": "naegele-edd",
+            "points": 41,
+            "band": "",
+            "category": "gestational-age",
+            "description": "Gestational age = 41w + 0d; Naegele EDD = 2026-08-15 (cycle length 28 days)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-EDD-POST-001",
+            "category": "post-term-pregnancy-alert",
+            "priority": "high",
+            "description": "Gestational age 41w+0d (>= 41 weeks) — increased stillbirth and meconium risk (NICE NG207).",
+            "suggestedAction": "Offer membrane sweeping and discuss induction of labour (41+0 to 42+0 weeks) with fetal surveillance."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank dating fields — withheld gestational age.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "antenatal-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "MAT-9601"
+        },
+        "dating": {
+          "lmpDate": "",
+          "referenceDate": "",
+          "cycleLengthDays": null
+        },
+        "note": {
+          "clinicalNotes": "Booking appointment at 9 weeks."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "First day of last menstrual period (LMP)",
+          "Assessment reference date",
+          "Typical menstrual cycle length (days)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing pregnancy-dating input(s) (3): First day of last menstrual period (LMP), Assessment reference date, Typical menstrual cycle length (days).",
+            "suggestedAction": "Provide LMP date, assessment date, and typical cycle length (days)."
+          }
+        ]
+      }
+    }
+  ]
+}

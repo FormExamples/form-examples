@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "cf166d94-a0ee-51bc-9910-efbc768b35ce",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:mid-parental-target-height-calculator",
+          "code": "grading-additional-flag",
+          "display": "extreme-familial-stature"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:mid-parental-target-height-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/43aec65c-2db8-51b3-83c7-a13d39d307d8"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE edd_gestation_calc_grade SYSTEM "edd_gestation_calc_grade.dtd">
+<edd_gestation_calc_grade xmlns="https://formexamples.github.io/estimated-due-date-and-gestational-age-calculator/xml">
+<id>7c017e63-8219-5d7c-a31a-9d6124997593</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<edd_gestation_calc_id>4cd4e11a-88d4-5c4e-afaa-e3c721564f11</edd_gestation_calc_id>
+<score>5</score>
+<risk_band>first-trimester</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</edd_gestation_calc_grade>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE iv_infusion_rate_grade SYSTEM "iv_infusion_rate_grade.dtd">
+<iv_infusion_rate_grade xmlns="https://formexamples.github.io/iv-infusion-drip-rate-and-mcg-kg-min-calculator/xml">
+<id>52d1384a-408d-5658-82c6-aded5c84eeec</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<iv_infusion_rate_id>58f619a8-ea0c-5ddf-96c0-4109644f644c</iv_infusion_rate_id>
+<score>5.0</score>
+<risk_band>standard-infusion-rate</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</iv_infusion_rate_grade>

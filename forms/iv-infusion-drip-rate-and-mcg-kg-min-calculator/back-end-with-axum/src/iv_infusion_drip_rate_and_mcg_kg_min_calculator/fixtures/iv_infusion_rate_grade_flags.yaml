@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "835d3eda-dfe9-5bcb-81ee-5afbad88493a"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "smart-pump-double-check"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ivInfusionRateGradeId: "12c40308-904e-5b5c-926f-9abb91e348fb"

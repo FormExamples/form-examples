@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e10fd14e-cf4c-5681-845f-2cafd02dedca"
+  deletedAt: null
+  score: 109.5
+  riskBand: "kdigo-g1-normal-paediatric"
+  recommendedAction: "Normal paediatric eGFR."
+  gradedAt: "2026-01-01T00:00:00Z"
+  schwartzPaedEgfrId: "4ea8d860-8762-576b-ad9e-a4d0b962a2d9"
+  provisional: false
+  missingItems: []

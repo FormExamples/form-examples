@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4ea8d860-8762-576b-ad9e-a4d0b962a2d9"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "paediatric-nephrology"
+  heightCm: 120.0
+  serumCreatinineUmolL: 40.0
+  clinicalNotes: "Normal eGFR."
+  patientId: "b1bf01a1-8e62-550a-b690-cdd6499f1038"
+  clinicianId: null

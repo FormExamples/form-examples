@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "12c40308-904e-5b5c-926f-9abb91e348fb"
+  deletedAt: null
+  score: 5.63
+  riskBand: "high-alert-double-check-required"
+  recommendedAction: "Verify with second clinician."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ivInfusionRateId: "60f70eff-13dd-5e85-8322-6aa7de846ff0"
+  provisional: false
+  missingItems: []

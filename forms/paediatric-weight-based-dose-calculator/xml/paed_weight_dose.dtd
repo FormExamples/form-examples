@@ -1,0 +1,18 @@
+<!ELEMENT paed_weight_dose (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,weight_kg,mg_per_kg_per_day,doses_per_day,adult_max_single_dose_mg,suspension_mg_per_5_ml,clinical_notes)>
+<!ATTLIST paed_weight_dose xmlns CDATA #FIXED "https://formexamples.github.io/paediatric-weight-based-dose-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT weight_kg (#PCDATA)>
+<!ELEMENT mg_per_kg_per_day (#PCDATA)>
+<!ELEMENT doses_per_day (#PCDATA)>
+<!ELEMENT adult_max_single_dose_mg (#PCDATA)>
+<!ELEMENT suspension_mg_per_5_ml (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

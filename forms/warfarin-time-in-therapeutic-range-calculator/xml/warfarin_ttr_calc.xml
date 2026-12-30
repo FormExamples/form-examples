@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE warfarin_ttr_calc SYSTEM "warfarin_ttr_calc.dtd">
+<warfarin_ttr_calc xmlns="https://formexamples.github.io/warfarin-time-in-therapeutic-range-calculator/xml">
+<id>30e3bb43-8731-5803-86a4-e9db0ebdb1cc</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>c65ac6bd-286c-5f26-8bdd-67e7223230d7</patient_id>
+<clinician_id>9c8bfcbe-0085-5655-9eae-bcf2a3396147</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>anticoagulation-clinic</care_setting>
+<total_inr_tests>1</total_inr_tests>
+<tests_in_range>1</tests_in_range>
+<latest_inr>0.0</latest_inr>
+<clinical_notes>Example text.</clinical_notes>
+</warfarin_ttr_calc>

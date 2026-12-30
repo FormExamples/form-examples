@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE paed_weight_dose_grade_flag SYSTEM "paed_weight_dose_grade_flag.dtd">
+<paed_weight_dose_grade_flag xmlns="https://formexamples.github.io/paediatric-weight-based-dose-calculator/xml">
+<id>566e79b7-24f4-540c-b2d9-b4711541db90</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<paed_weight_dose_grade_id>c2704a61-7d8b-550b-b41f-505db3074224</paed_weight_dose_grade_id>
+<flag_id>f95c523b-8d33-526a-87e8-f9a16464f629</flag_id>
+<category>adult-max-dose-cap-applied</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</paed_weight_dose_grade_flag>

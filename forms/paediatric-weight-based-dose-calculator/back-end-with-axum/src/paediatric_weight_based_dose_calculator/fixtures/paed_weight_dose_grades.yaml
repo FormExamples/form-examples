@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "29e73f05-7b38-5cb2-a85e-c0411755dc02"
+  deletedAt: null
+  score: 4.5
+  riskBand: "weight-based-dose-ready"
+  recommendedAction: "Give 225 mg (4.5 mL) per dose."
+  gradedAt: "2026-01-01T00:00:00Z"
+  paedWeightDoseId: "936741bf-1b8d-5c87-b1f9-49e55d2bb230"
+  provisional: false
+  missingItems: []

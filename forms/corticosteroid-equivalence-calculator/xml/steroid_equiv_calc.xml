@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE steroid_equiv_calc SYSTEM "steroid_equiv_calc.dtd">
+<steroid_equiv_calc xmlns="https://formexamples.github.io/corticosteroid-equivalence-calculator/xml">
+<id>40af7080-e60b-5b73-a43a-466fe934190c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>2480d2b7-795c-596b-940f-689ac8333310</patient_id>
+<clinician_id>05664e1d-9a04-52e8-b9a6-b6ea2c49d496</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>endocrinology</care_setting>
+<corticosteroid_agent>hydrocortisone</corticosteroid_agent>
+<daily_dose_mg>10.0</daily_dose_mg>
+<duration_weeks>1</duration_weeks>
+<clinical_notes>Example text.</clinical_notes>
+</steroid_equiv_calc>

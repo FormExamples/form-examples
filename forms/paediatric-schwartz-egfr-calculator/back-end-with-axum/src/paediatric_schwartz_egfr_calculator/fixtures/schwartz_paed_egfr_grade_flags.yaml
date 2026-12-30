@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a0501ce2-401f-58f6-8a44-78de11461eb0"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "paediatric-nephrology-urgent"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  schwartzPaedEgfrGradeId: "e10fd14e-cf4c-5681-845f-2cafd02dedca"

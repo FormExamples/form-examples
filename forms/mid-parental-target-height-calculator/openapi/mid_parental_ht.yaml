@@ -1,0 +1,490 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: mid_parental_ht
+openapi: 3.1.0
+info:
+  title: Mid Parental Target Height Calculator — MidParentalHt
+  version: 1.0.0
+  description: Tanner mid-parental genetic target height calculation record.
+x-namespace:
+  form: mid-parental-target-height-calculator
+  apiPrefix: /api/mid-parental-target-height-calculator/
+  sqlSchema: mid_parental_target_height_calculator
+  xmlNamespace: https://formexamples.github.io/mid-parental-target-height-calculator/xml
+tags:
+  - name: mid-parental-target-height-calculator
+    description: Mid Parental Target Height Calculator form
+paths:
+  /api/mid-parental-target-height-calculator/mid_parental_hts:
+    get:
+      summary: List MidParentalHt records
+      tags: [mid-parental-target-height-calculator]
+      operationId: listMidParentalHt
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of MidParentalHt records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MidParentalHt"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new MidParentalHt
+      tags: [mid-parental-target-height-calculator]
+      operationId: createMidParentalHt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MidParentalHtCreate"
+      responses:
+        "200":
+          description: The newly created MidParentalHt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MidParentalHt"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/mid-parental-target-height-calculator/mid_parental_hts/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one MidParentalHt by id
+      tags: [mid-parental-target-height-calculator]
+      operationId: getMidParentalHt
+      responses:
+        "200":
+          description: The requested MidParentalHt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MidParentalHt"
+        "404":
+          description: MidParentalHt not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing MidParentalHt
+      tags: [mid-parental-target-height-calculator]
+      operationId: updateMidParentalHt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MidParentalHtPatch"
+      responses:
+        "200":
+          description: The updated MidParentalHt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MidParentalHt"
+        "404":
+          description: MidParentalHt not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing MidParentalHt
+      tags: [mid-parental-target-height-calculator]
+      operationId: replaceMidParentalHt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MidParentalHtCreate"
+      responses:
+        "200":
+          description: The updated MidParentalHt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MidParentalHt"
+        "404":
+          description: MidParentalHt not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a MidParentalHt
+      tags: [mid-parental-target-height-calculator]
+      operationId: deleteMidParentalHt
+      responses:
+        "200":
+          description: MidParentalHt deleted
+        "404":
+          description: MidParentalHt not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    MidParentalHt:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - paediatric-endocrinology
+            - paediatrics
+            - primary-care
+            - ""
+          description: Care setting where assessment occurred.
+        mother_height_cm:
+          type: [number, 'null']
+          format: double
+          description: Mother height (cm).
+        father_height_cm:
+          type: [number, 'null']
+          format: double
+          description: Father height (cm).
+        child_sex:
+          type: string
+          enum:
+            - male
+            - female
+            - ""
+          description: Child biological sex.
+        clinical_notes:
+          type: string
+          description: Growth clinic notes.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - child_sex
+        - clinical_notes
+      description: Tanner mid-parental genetic target height calculation record.
+    MidParentalHtCreate:
+      type: object
+      description: Writable fields to create or replace a MidParentalHt (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - paediatric-endocrinology
+            - paediatrics
+            - primary-care
+            - ""
+          description: Care setting where assessment occurred.
+        mother_height_cm:
+          type: [number, 'null']
+          format: double
+          description: Mother height (cm).
+        father_height_cm:
+          type: [number, 'null']
+          format: double
+          description: Father height (cm).
+        child_sex:
+          type: string
+          enum:
+            - male
+            - female
+            - ""
+          description: Child biological sex.
+        clinical_notes:
+          type: string
+          description: Growth clinic notes.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - child_sex
+        - clinical_notes
+    MidParentalHtPatch:
+      type: object
+      description: Partial merge-patch fields for a MidParentalHt (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - paediatric-endocrinology
+            - paediatrics
+            - primary-care
+            - ""
+          description: Care setting where assessment occurred.
+        mother_height_cm:
+          type: [number, 'null']
+          format: double
+          description: Mother height (cm).
+        father_height_cm:
+          type: [number, 'null']
+          format: double
+          description: Father height (cm).
+        child_sex:
+          type: string
+          enum:
+            - male
+            - female
+            - ""
+          description: Child biological sex.
+        clinical_notes:
+          type: string
+          description: Growth clinic notes.

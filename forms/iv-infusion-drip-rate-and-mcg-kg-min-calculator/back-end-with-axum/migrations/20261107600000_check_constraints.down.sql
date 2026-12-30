@@ -1,0 +1,15 @@
+ALTER TABLE "iv_infusion_rate_grade_flags" DROP CONSTRAINT IF EXISTS "iv_infusion_rate_grade_flags_priority_check";
+ALTER TABLE "iv_infusion_rate_grade_flags" DROP CONSTRAINT IF EXISTS "iv_infusion_rate_grade_flags_category_check";
+ALTER TABLE "iv_infusion_rate_grade_rules" DROP CONSTRAINT IF EXISTS "iv_infusion_rate_grade_rules_band_check";
+ALTER TABLE "iv_infusion_rate_grade_rules" DROP CONSTRAINT IF EXISTS "iv_infusion_rate_grade_rules_instrument_check";
+ALTER TABLE "iv_infusion_rate_grades" DROP CONSTRAINT IF EXISTS "iv_infusion_rate_grades_risk_band_check";
+ALTER TABLE "iv_infusion_rates" DROP CONSTRAINT IF EXISTS "iv_infusion_rates_is_vasopressor_or_high_alert_check";
+ALTER TABLE "iv_infusion_rates" DROP CONSTRAINT IF EXISTS "iv_infusion_rates_diluent_volume_ml_check";
+ALTER TABLE "iv_infusion_rates" DROP CONSTRAINT IF EXISTS "iv_infusion_rates_drug_amount_mg_check";
+ALTER TABLE "iv_infusion_rates" DROP CONSTRAINT IF EXISTS "iv_infusion_rates_target_mcg_kg_min_check";
+ALTER TABLE "iv_infusion_rates" DROP CONSTRAINT IF EXISTS "iv_infusion_rates_weight_kg_check";
+ALTER TABLE "iv_infusion_rates" DROP CONSTRAINT IF EXISTS "iv_infusion_rates_care_setting_check";
+ALTER TABLE "iv_infusion_rates" DROP CONSTRAINT IF EXISTS "iv_infusion_rates_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

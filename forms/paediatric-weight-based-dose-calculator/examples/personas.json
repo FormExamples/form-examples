@@ -1,0 +1,152 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Paediatric Weight-Based Dose & Liquid Volume Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "standard-15kg-child",
+      "description": "15 kg, 45 mg/kg/day TDS, 250 mg/5 mL -> 225 mg = 4.5 mL.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201"
+        },
+        "dose": {
+          "weightKg": 15,
+          "mgPerKgPerDay": 45,
+          "dosesPerDay": 3,
+          "adultMaxSingleDoseMg": 500,
+          "suspensionMgPer5Ml": 250
+        },
+        "note": {
+          "clinicalNotes": "Amoxicillin 250 mg/5 mL oral suspension."
+        }
+      },
+      "expected": {
+        "score": 4.5,
+        "riskBand": "weight-based-dose-ready",
+        "recommendedAction": "Prescribe 225 mg (4.5 mL per dose) — state both mg and mL on the prescription and supply an oral syringe.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PED-DOSE",
+            "instrument": "paed-weight-dose",
+            "points": 225,
+            "band": "",
+            "category": "paediatric-dosing",
+            "description": "Single dose = 225 mg (4.5 mL of 250 mg/5 mL suspension, 3×/day; capped at adult max: no)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "adolescent-adult-cap",
+      "description": "55 kg adolescent, 45 mg/kg/day TDS -> capped at 500 mg (10.0 mL).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201"
+        },
+        "dose": {
+          "weightKg": 55,
+          "mgPerKgPerDay": 45,
+          "dosesPerDay": 3,
+          "adultMaxSingleDoseMg": 500,
+          "suspensionMgPer5Ml": 250
+        },
+        "note": {
+          "clinicalNotes": "Amoxicillin 250 mg/5 mL oral suspension."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "capped-at-adult-maximum",
+        "recommendedAction": "Adult ceiling cap applied: prescribe 500 mg (10 mL per dose) — verify against BNFc and double-check units (mg vs mL) with a second practitioner.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PED-DOSE",
+            "instrument": "paed-weight-dose",
+            "points": 500,
+            "band": "",
+            "category": "paediatric-dosing",
+            "description": "Single dose = 500 mg (10 mL of 250 mg/5 mL suspension, 3×/day; capped at adult max: YES)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PED-CAP-001",
+            "category": "adult-max-dose-cap-applied",
+            "priority": "high",
+            "description": "Weight-based calculation exceeded adult maximum single-dose ceiling — dose automatically capped at 500 mg (10 mL).",
+            "suggestedAction": "Confirm adult ceiling dose in BNFc / Lexicomp and consider solid oral formulation if volume is large."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank dosing inputs — withheld dose volume.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201"
+        },
+        "dose": {
+          "weightKg": null,
+          "mgPerKgPerDay": null,
+          "dosesPerDay": null,
+          "adultMaxSingleDoseMg": null,
+          "suspensionMgPer5Ml": null
+        },
+        "note": {
+          "clinicalNotes": "Amoxicillin 250 mg/5 mL oral suspension."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Child weight (kg)",
+          "Target dose (mg/kg/day)",
+          "Doses per day (1–6)",
+          "Adult maximum single dose cap (mg)",
+          "Liquid concentration (mg per 5 mL)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing paediatric dosing input(s) (5): Child weight (kg), Target dose (mg/kg/day), Doses per day (1–6), Adult maximum single dose cap (mg), Liquid concentration (mg per 5 mL).",
+            "suggestedAction": "Provide verified child weight (kg), mg/kg/day, frequency, adult cap, and suspension strength."
+          }
+        ]
+      }
+    }
+  ]
+}

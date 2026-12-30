@@ -1,0 +1,28 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: schwartz_paed_egfr_grade
+
+syntax = "proto3";
+
+package form_examples.paediatric_schwartz_egfr_calculator;
+
+enum SchwartzPaedEgfrGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_KDIGO_G1_NORMAL_PAEDIATRIC = 1;  // kdigo-g1-normal-paediatric
+  RISKBAND_KDIGO_G2_MILDLY_DECREASED = 2;  // kdigo-g2-mildly-decreased
+  RISKBAND_KDIGO_G3_MODERATE_CKD = 3;  // kdigo-g3-moderate-ckd
+  RISKBAND_KDIGO_G4_G5_SEVERE_CKD = 4;  // kdigo-g4-g5-severe-ckd
+}
+
+message SchwartzPaedEgfrGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string schwartz_paed_egfr_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(6,1) — numeric(6,1)
+  SchwartzPaedEgfrGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

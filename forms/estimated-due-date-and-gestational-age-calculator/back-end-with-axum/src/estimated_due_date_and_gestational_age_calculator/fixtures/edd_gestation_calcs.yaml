@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "18b77e24-daf5-52c1-997a-1b09817f28ea"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "antenatal-clinic"
+  lmpDate: "2026-06-20"
+  referenceDate: "2026-08-22"
+  cycleLengthDays: 28
+  clinicalNotes: "First trimester booking."
+  patientId: "74437a05-6a8c-55f1-bcc2-4f59587c71bf"
+  clinicianId: null

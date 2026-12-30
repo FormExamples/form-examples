@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "52d1384a-408d-5658-82c6-aded5c84eeec",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/9c0dd7f0-d403-50c7-8641-39306fc4f5ad"
+  },
+  "encounter": {
+    "reference": "Encounter/58f619a8-ea0c-5ddf-96c0-4109644f644c"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Iv Infusion Drip Rate And Mcg Kg Min Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: standard-infusion-rate; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

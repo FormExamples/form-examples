@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3a065756-f36a-5dc4-8c36-51fba6be316b"
+  deletedAt: null
+  score: 15.2
+  riskBand: "therapeutic-phenytoin"
+  recommendedAction: "Maintain dose."
+  gradedAt: "2026-01-01T00:00:00Z"
+  correctedPhenytoinId: "c52b96d3-4539-5272-810c-e34dd8bb8d10"
+  provisional: false
+  missingItems: []

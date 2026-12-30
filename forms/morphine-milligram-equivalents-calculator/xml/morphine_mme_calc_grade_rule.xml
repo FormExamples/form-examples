@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE morphine_mme_calc_grade_rule SYSTEM "morphine_mme_calc_grade_rule.dtd">
+<morphine_mme_calc_grade_rule xmlns="https://formexamples.github.io/morphine-milligram-equivalents-calculator/xml">
+<id>72bd00cb-8267-5081-b074-ad57a55d6d40</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<morphine_mme_calc_grade_id>32789ccd-54ed-5148-a38b-027a34d5024f</morphine_mme_calc_grade_id>
+<rule_id>0b813df7-9e73-5ddf-93cb-19dd659e9e27</rule_id>
+<instrument>cdc-mme</instrument>
+<points>1</points>
+<band>lower-opioid-burden</band>
+<category>General</category>
+<description>Example text.</description>
+</morphine_mme_calc_grade_rule>

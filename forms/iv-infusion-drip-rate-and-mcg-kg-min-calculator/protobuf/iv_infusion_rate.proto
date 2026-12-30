@@ -1,0 +1,46 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: iv_infusion_rate
+
+syntax = "proto3";
+
+package form_examples.iv_infusion_drip_rate_and_mcg_kg_min_calculator;
+
+enum IvInfusionRateStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum IvInfusionRateCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ICU = 1;  // icu
+  CARESETTING_EMERGENCY = 2;  // emergency
+  CARESETTING_ANAESTHETICS = 3;  // anaesthetics
+}
+
+enum IvInfusionRateIsVasopressorOrHighAlertEnum {
+  ISVASOPRESSORORHIGHALERT_UNSPECIFIED = 0;
+  ISVASOPRESSORORHIGHALERT_YES = 1;  // yes
+  ISVASOPRESSORORHIGHALERT_NO = 2;  // no
+}
+
+message IvInfusionRate {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  IvInfusionRateStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  IvInfusionRateCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  double weight_kg = 11;  // NUMERIC(5,1) — numeric(5,1)
+  double target_mcg_kg_min = 12;  // NUMERIC(6,2) — numeric(6,2)
+  double drug_amount_mg = 13;  // NUMERIC(7,2) — numeric(7,2)
+  double diluent_volume_ml = 14;  // NUMERIC(6,1) — numeric(6,1)
+  IvInfusionRateIsVasopressorOrHighAlertEnum is_vasopressor_or_high_alert = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "49f4a833-d004-528f-81a6-dc5b419ee738"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "paediatric-endocrinology"
+  motherHeightCm: 164.0
+  fatherHeightCm: 178.0
+  childSex: "male"
+  clinicalNotes: "Target 177.5 cm."
+  patientId: "f482e2bf-3e3a-5024-92c3-cba5271e4bed"
+  clinicianId: null

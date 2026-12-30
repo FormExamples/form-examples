@@ -1,0 +1,16 @@
+<!ELEMENT corrected_phenytoin (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,measured_phenytoin_mg_l,serum_albumin_g_l,crcl_under_10,clinical_notes)>
+<!ATTLIST corrected_phenytoin xmlns CDATA #FIXED "https://formexamples.github.io/corrected-phenytoin-winter-tozer-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT measured_phenytoin_mg_l (#PCDATA)>
+<!ELEMENT serum_albumin_g_l (#PCDATA)>
+<!ELEMENT crcl_under_10 (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

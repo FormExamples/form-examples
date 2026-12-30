@@ -1,0 +1,22 @@
+export function detectFlaggedIssues(_data, ev, riskBand) {
+  const flags = [];
+  if (riskBand === 'post-term-induction-review') {
+    flags.push({
+      id: 'F-EDD-POST-001',
+      category: 'post-term-pregnancy-alert',
+      priority: 'high',
+      description: `Gestational age ${ev.gaWeeks}w+${ev.gaRemDays}d (>= 41 weeks) — increased stillbirth and meconium risk (NICE NG207).`,
+      suggestedAction: 'Offer membrane sweeping and discuss induction of labour (41+0 to 42+0 weeks) with fetal surveillance.'
+    });
+  }
+  if (ev.missingItems.length > 0) {
+    flags.push({
+      id: 'F-INCOMPLETE-001',
+      category: 'incomplete-assessment',
+      priority: 'low',
+      description: `Missing pregnancy-dating input(s) (${ev.missingItems.length}): ${ev.missingItems.join(', ').slice(0, 420)}.`,
+      suggestedAction: 'Provide LMP date, assessment date, and typical cycle length (days).'
+    });
+  }
+  return flags;
+}

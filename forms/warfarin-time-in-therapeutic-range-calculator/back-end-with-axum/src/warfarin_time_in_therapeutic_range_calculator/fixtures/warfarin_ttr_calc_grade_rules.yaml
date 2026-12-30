@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4084b036-e87d-5ca5-a10c-b760b9e46a31"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "warfarin-ttr"
+  points: 1
+  band: "adequate-anticoagulation-control"
+  category: "criterion"
+  description: "Sample grading rule"
+  warfarinTtrCalcGradeId: "5db15fa4-6b50-5d0b-a0dd-ff77e8424656"

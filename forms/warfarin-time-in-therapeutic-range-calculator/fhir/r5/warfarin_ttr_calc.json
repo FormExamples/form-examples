@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "30e3bb43-8731-5803-86a4-e9db0ebdb1cc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Warfarin Time In Therapeutic Range Calculator"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/c65ac6bd-286c-5f26-8bdd-67e7223230d7"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

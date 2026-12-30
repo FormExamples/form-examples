@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "bdb54b34-f208-5f4a-aaf0-93101fd0cb1d"
+  deletedAt: null
+  score: 9
+  riskBand: "first-trimester"
+  recommendedAction: "Book CRL dating scan."
+  gradedAt: "2026-01-01T00:00:00Z"
+  eddGestationCalcId: "18b77e24-daf5-52c1-997a-1b09817f28ea"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "0870108c-e585-5a3f-a9f7-3060333e6101",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/78c49699-aaf8-5f7e-a8d9-7001ec2964d6"
+  },
+  "encounter": {
+    "reference": "Encounter/d87df9b1-4ae0-5906-a3c0-a43ee92967b4"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Corrected Phenytoin Winter Tozer Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: subtherapeutic-phenytoin; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

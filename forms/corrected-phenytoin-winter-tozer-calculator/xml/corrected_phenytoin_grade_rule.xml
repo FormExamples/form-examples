@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE corrected_phenytoin_grade_rule SYSTEM "corrected_phenytoin_grade_rule.dtd">
+<corrected_phenytoin_grade_rule xmlns="https://formexamples.github.io/corrected-phenytoin-winter-tozer-calculator/xml">
+<id>9866b752-6683-525f-8d97-215548c56498</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<corrected_phenytoin_grade_id>0870108c-e585-5a3f-a9f7-3060333e6101</corrected_phenytoin_grade_id>
+<rule_id>7963dc51-59ef-55eb-b3e3-f576072e6b59</rule_id>
+<instrument>winter-tozer</instrument>
+<points>1</points>
+<band>subtherapeutic-phenytoin</band>
+<category>General</category>
+<description>Example text.</description>
+</corrected_phenytoin_grade_rule>

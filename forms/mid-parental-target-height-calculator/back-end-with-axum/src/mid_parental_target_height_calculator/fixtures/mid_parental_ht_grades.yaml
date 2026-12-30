@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4cf7b248-f8e7-51a7-b8d8-72d443e5ac9d"
+  deletedAt: null
+  score: 177.5
+  riskBand: "standard-genetic-target-range"
+  recommendedAction: "Plot on UK-WHO chart."
+  gradedAt: "2026-01-01T00:00:00Z"
+  midParentalHtId: "49f4a833-d004-528f-81a6-dc5b419ee738"
+  provisional: false
+  missingItems: []

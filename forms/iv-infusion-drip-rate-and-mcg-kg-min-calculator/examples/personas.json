@@ -1,0 +1,152 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for IV Infusion Pump Rate (mL/hr) & mcg/kg/min Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "noradrenaline-high-alert",
+      "description": "75 kg, 0.1 mcg/kg/min of 4 mg/50 mL noradrenaline -> 5.63 mL/hr (high-alert).",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "INF-9301"
+        },
+        "infusion": {
+          "weightKg": 75,
+          "targetMcgKgMin": 0.1,
+          "drugAmountMg": 4,
+          "diluentVolumeMl": 50,
+          "isVasopressorOrHighAlert": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Noradrenaline single-strength 4 mg in 50 mL via central line."
+        }
+      },
+      "expected": {
+        "score": 5.63,
+        "riskBand": "high-alert-double-check-required",
+        "recommendedAction": "Program smart pump at 5.63 mL/hr (80 mcg/mL) ONLY after independent second-practitioner verification and DERS limit check.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-INF-RATE",
+            "instrument": "iv-mcg-kg-min",
+            "points": 56,
+            "band": "",
+            "category": "infusion-rate",
+            "description": "Pump rate = 5.63 mL/hr (0.1 mcg/kg/min × 75 kg at 80 mcg/mL)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INF-HA-001",
+            "category": "smart-pump-double-check",
+            "priority": "high",
+            "description": "Vasopressor / high-alert continuous infusion — independent two-clinician calculation and smart-pump DERS guardrail verification mandatory.",
+            "suggestedAction": "Confirm central venous access (or validated dilute peripheral protocol), dedicated lumen, and smart-pump drug library limits."
+          }
+        ]
+      }
+    },
+    {
+      "name": "standard-infusion",
+      "description": "60 kg, 5 mcg/kg/min of 300 mg/250 mL -> 15.0 mL/hr (standard).",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "INF-9301"
+        },
+        "infusion": {
+          "weightKg": 60,
+          "targetMcgKgMin": 5,
+          "drugAmountMg": 300,
+          "diluentVolumeMl": 250,
+          "isVasopressorOrHighAlert": "no"
+        },
+        "note": {
+          "clinicalNotes": "Noradrenaline single-strength 4 mg in 50 mL via central line."
+        }
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "standard-infusion-rate",
+        "recommendedAction": "Standard continuous infusion rate = 15 mL/hr (1200 mcg/mL) — confirm pump concentration and line patency.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-INF-RATE",
+            "instrument": "iv-mcg-kg-min",
+            "points": 150,
+            "band": "",
+            "category": "infusion-rate",
+            "description": "Pump rate = 15 mL/hr (5 mcg/kg/min × 60 kg at 1200 mcg/mL)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank infusion inputs — withheld pump rate.",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "INF-9301"
+        },
+        "infusion": {
+          "weightKg": null,
+          "targetMcgKgMin": null,
+          "drugAmountMg": null,
+          "diluentVolumeMl": null,
+          "isVasopressorOrHighAlert": ""
+        },
+        "note": {
+          "clinicalNotes": "Noradrenaline single-strength 4 mg in 50 mL via central line."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Patient weight (kg)",
+          "Target dose (mcg/kg/min)",
+          "Total drug amount in bag/syringe (mg)",
+          "Total diluent volume (mL)",
+          "High-alert / vasopressor status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing IV infusion input(s) (5): Patient weight (kg), Target dose (mcg/kg/min), Total drug amount in bag/syringe (mg), Total diluent volume (mL), High-alert / vasopressor status.",
+            "suggestedAction": "Provide weight (kg), target mcg/kg/min, total drug (mg), diluent volume (mL), and high-alert status."
+          }
+        ]
+      }
+    }
+  ]
+}

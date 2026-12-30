@@ -1,0 +1,201 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Morphine Milligram Equivalents (MME/day) Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "lower-morphine-30",
+      "description": "Oral morphine 30 mg/day, no benzo -> 30 MME/day.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "morphine-oral",
+          "dailyDoseAmount": 30,
+          "concurrentBenzodiazepine": "no"
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": 30,
+        "riskBand": "lower-opioid-burden",
+        "recommendedAction": "Lower daily opioid exposure (30 < 50 MME/day) — maintain lowest effective dose for shortest necessary duration and review regularly.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MME-CALC",
+            "instrument": "cdc-mme",
+            "points": 30,
+            "band": "",
+            "category": "opioid-equivalence",
+            "description": "Oral MME/day = 30 mg/day (30 × Oral morphine (×1.0))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "elevated-oxycodone-60",
+      "description": "Oral oxycodone 40 mg/day -> 60 MME/day (naloxone alert).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "oxycodone-oral",
+          "dailyDoseAmount": 40,
+          "concurrentBenzodiazepine": "no"
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": 60,
+        "riskBand": "elevated-risk-50-to-89",
+        "recommendedAction": "Elevated opioid burden (60 MME/day; 50–89) — reassess benefit vs harm, co-prescribe naloxone, and optimize non-opioid analgesia.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MME-CALC",
+            "instrument": "cdc-mme",
+            "points": 60,
+            "band": "",
+            "category": "opioid-equivalence",
+            "description": "Oral MME/day = 60 mg/day (40 × Oral oxycodone (×1.5))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MME-NALOX-001",
+            "category": "naloxone-and-overdose-review",
+            "priority": "high",
+            "description": "Daily opioid exposure (60 MME/day >= 50) — markedly increased respiratory depression and overdose risk (CDC 2022).",
+            "suggestedAction": "Co-prescribe take-home naloxone, educate patient/carers, and evaluate multimodal non-opioid tapering plan (never use MME directly for opioid rotation without cross-tolerance reduction)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-fentanyl-benzo-120",
+      "description": "Fentanyl 50 mcg/hr patch + diazepam -> 120 MME/day (both high alerts).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "fentanyl-patch-mcg-hr",
+          "dailyDoseAmount": 50,
+          "concurrentBenzodiazepine": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": 120,
+        "riskBand": "high-overdose-risk-90-plus",
+        "recommendedAction": "High daily opioid burden (120 >= 90 MME/day) — specialist pain review, take-home naloxone, and collaborative slow tapering; avoid abrupt cessation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MME-CALC",
+            "instrument": "cdc-mme",
+            "points": 120,
+            "band": "",
+            "category": "opioid-equivalence",
+            "description": "Oral MME/day = 120 mg/day (50 × Transdermal fentanyl mcg/hr (×2.4))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MME-NALOX-001",
+            "category": "naloxone-and-overdose-review",
+            "priority": "high",
+            "description": "Daily opioid exposure (120 MME/day >= 50) — markedly increased respiratory depression and overdose risk (CDC 2022).",
+            "suggestedAction": "Co-prescribe take-home naloxone, educate patient/carers, and evaluate multimodal non-opioid tapering plan (never use MME directly for opioid rotation without cross-tolerance reduction)."
+          },
+          {
+            "id": "F-MME-BENZO-001",
+            "category": "sedative-co-prescription-alert",
+            "priority": "high",
+            "description": "Concurrent benzodiazepine / CNS depressant with opioid therapy — FDA Boxed Warning for fatal respiratory depression.",
+            "suggestedAction": "Review urgent deprescribing/tapering of concurrent benzodiazepine and supply take-home naloxone."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank opioid inputs — withheld lower-burden clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "",
+          "dailyDoseAmount": null,
+          "concurrentBenzodiazepine": ""
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Primary opioid agent",
+          "Total 24-hour dose (mg/day or mcg/hr for fentanyl patch)",
+          "Concurrent benzodiazepine/gabapentinoid status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing MME input(s) (3): Primary opioid agent, Total 24-hour dose (mg/day or mcg/hr for fentanyl patch), Concurrent benzodiazepine/gabapentinoid status.",
+            "suggestedAction": "Provide opioid agent, 24-hour dose, and concurrent CNS depressant status."
+          }
+        ]
+      }
+    }
+  ]
+}

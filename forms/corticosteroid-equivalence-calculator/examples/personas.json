@@ -1,0 +1,186 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Systemic Corticosteroid Dose Equivalence & Adrenal Safety Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "physiologic-hydrocortisone",
+      "description": "Hydrocortisone 20 mg/day for 1 week -> 5 mg pred eq.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "STR-9101"
+        },
+        "steroid": {
+          "corticosteroidAgent": "hydrocortisone",
+          "dailyDoseMg": 20,
+          "durationWeeks": 1
+        },
+        "note": {
+          "clinicalNotes": "Physiologic glucocorticoid equivalence check."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "physiologic-or-low-dose",
+        "recommendedAction": "Physiologic / low-dose glucocorticoid (5 mg/day pred eq) — if prescribed for primary/secondary adrenal insufficiency, maintain Sick Day Rules and Steroid Emergency Card.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-STR-EQ",
+            "instrument": "steroid-equivalence",
+            "points": 5,
+            "band": "",
+            "category": "glucocorticoid-potency",
+            "description": "Equivalent to 5 mg/day prednisolone (~20 mg hydrocortisone, ~0.75 mg dexamethasone; Hydrocortisone (20 mg = 5 mg pred))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "short-course-asthma-pred",
+      "description": "Prednisolone 30 mg/day for 1 week -> short-course moderate.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "STR-9101"
+        },
+        "steroid": {
+          "corticosteroidAgent": "prednisolone",
+          "dailyDoseMg": 30,
+          "durationWeeks": 1
+        },
+        "note": {
+          "clinicalNotes": "Physiologic glucocorticoid equivalence check."
+        }
+      },
+      "expected": {
+        "score": 30,
+        "riskBand": "short-course-moderate-steroid",
+        "recommendedAction": "Short-course anti-inflammatory steroid (30 mg/day pred eq for 1 weeks) — typically safe to stop after < 3 weeks if no prior recent courses; monitor blood glucose.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-STR-EQ",
+            "instrument": "steroid-equivalence",
+            "points": 30,
+            "band": "",
+            "category": "glucocorticoid-potency",
+            "description": "Equivalent to 30 mg/day prednisolone (~120 mg hydrocortisone, ~4.5 mg dexamethasone; Prednisolone / Prednisone (5 mg = 5 mg pred))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "prolonged-dexamethasone",
+      "description": "Dexamethasone 6 mg/day for 6 weeks -> 40 mg pred eq + Steroid Emergency Card alert.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "STR-9101"
+        },
+        "steroid": {
+          "corticosteroidAgent": "dexamethasone",
+          "dailyDoseMg": 6,
+          "durationWeeks": 6
+        },
+        "note": {
+          "clinicalNotes": "Physiologic glucocorticoid equivalence check."
+        }
+      },
+      "expected": {
+        "score": 40,
+        "riskBand": "supraphysiologic-adrenal-risk",
+        "recommendedAction": "High-dose or prolonged systemic steroid (40 mg/day pred eq for 6 weeks) — issue Steroid Emergency Card, require structured taper, monitor glucose/BP, and review GI/bone prophylaxis.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-STR-EQ",
+            "instrument": "steroid-equivalence",
+            "points": 40,
+            "band": "",
+            "category": "glucocorticoid-potency",
+            "description": "Equivalent to 40 mg/day prednisolone (~160 mg hydrocortisone, ~6 mg dexamethasone; Dexamethasone (0.75 mg = 5 mg pred))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-STR-HPA-001",
+            "category": "adrenal-suppression-steroid-card",
+            "priority": "high",
+            "description": ">= 4 weeks at >= 5 mg/day prednisolone equivalent (40 mg/day for 6 weeks) — high risk of HPA-axis adrenal suppression (NHS Steroid Emergency Card criterion).",
+            "suggestedAction": "Do NOT stop abruptly; taper gradually, issue NHS Steroid Emergency Card, counsel on Sick Day Rules, and assess bone protection (DEXA/bisphosphonate)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank steroid inputs — withheld physiologic clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "STR-9101"
+        },
+        "steroid": {
+          "corticosteroidAgent": "",
+          "dailyDoseMg": null,
+          "durationWeeks": null
+        },
+        "note": {
+          "clinicalNotes": "Physiologic glucocorticoid equivalence check."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Systemic corticosteroid agent",
+          "Daily dose (mg/day)",
+          "Course duration (weeks)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing corticosteroid input(s) (3): Systemic corticosteroid agent, Daily dose (mg/day), Course duration (weeks).",
+            "suggestedAction": "Provide corticosteroid agent, daily dose (mg), and duration (weeks)."
+          }
+        ]
+      }
+    }
+  ]
+}

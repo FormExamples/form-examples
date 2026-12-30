@@ -1,0 +1,26 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mid_parental_ht_grade
+
+syntax = "proto3";
+
+package form_examples.mid_parental_target_height_calculator;
+
+enum MidParentalHtGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_STANDARD_GENETIC_TARGET_RANGE = 1;  // standard-genetic-target-range
+  RISKBAND_EXTREME_FAMILIAL_TARGET_RANGE = 2;  // extreme-familial-target-range
+}
+
+message MidParentalHtGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string mid_parental_ht_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(5,1) — numeric(5,1)
+  MidParentalHtGradeRiskBandEnum risk_band = 7;  // VARCHAR(35)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

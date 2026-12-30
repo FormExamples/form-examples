@@ -1,0 +1,16 @@
+<!ELEMENT steroid_equiv_calc (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,corticosteroid_agent,daily_dose_mg,duration_weeks,clinical_notes)>
+<!ATTLIST steroid_equiv_calc xmlns CDATA #FIXED "https://formexamples.github.io/corticosteroid-equivalence-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT corticosteroid_agent (#PCDATA)>
+<!ELEMENT daily_dose_mg (#PCDATA)>
+<!ELEMENT duration_weeks (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

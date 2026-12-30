@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "7ac31b2e-d0d9-50f0-b5c3-17d3f5529f11"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "pain-clinic"
+  opioidAgent: "morphine-oral"
+  dailyDoseAmount: 30.0
+  concurrentBenzodiazepine: "no"
+  clinicalNotes: "30 MME/day."
+  patientId: "f849423d-67b6-51f9-b3a9-162da05e792c"
+  clinicianId: null

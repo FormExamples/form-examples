@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "921b831e-934f-553e-8c44-cbf81a321c4b"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "paed-weight-dose"
+  points: 1
+  band: "weight-based-dose-ready"
+  category: "criterion"
+  description: "Sample grading rule"
+  paedWeightDoseGradeId: "29e73f05-7b38-5cb2-a85e-c0411755dc02"

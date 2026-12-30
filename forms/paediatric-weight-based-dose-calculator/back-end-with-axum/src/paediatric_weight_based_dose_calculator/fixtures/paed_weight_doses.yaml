@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "936741bf-1b8d-5c87-b1f9-49e55d2bb230"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "paediatrics"
+  weightKg: 15.0
+  mgPerKgPerDay: 45.0
+  dosesPerDay: 3
+  adultMaxSingleDoseMg: 500.0
+  suspensionMgPer5Ml: 250.0
+  clinicalNotes: "4.5 mL TDS."
+  patientId: "9b674232-80f3-5a1c-a1c0-f4528d906cdb"
+  clinicianId: null

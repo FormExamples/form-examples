@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4fa1bfe0-bdfc-53a7-b397-faf8c5e14332"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "winter-tozer"
+  points: 1
+  band: "subtherapeutic-phenytoin"
+  category: "criterion"
+  description: "Sample grading rule"
+  correctedPhenytoinGradeId: "3a065756-f36a-5dc4-8c36-51fba6be316b"

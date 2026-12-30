@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e537fc38-eb07-56e8-ad0e-ca0ec387d445"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "supratherapeutic-inr-reversal"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  warfarinTtrCalcGradeId: "5db15fa4-6b50-5d0b-a0dd-ff77e8424656"

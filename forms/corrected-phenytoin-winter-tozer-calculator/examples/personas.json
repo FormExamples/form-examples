@@ -1,0 +1,193 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Corrected Phenytoin Calculator (Winter-Tozer / Sheiner-Tozer). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "therapeutic-hypoalbumin",
+      "description": "Measured 10 mg/L, albumin 28 g/L -> corrected 15.2 mg/L (therapeutic).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "TDM-9501"
+        },
+        "tdm": {
+          "measuredPhenytoinMgL": 10,
+          "serumAlbuminGL": 28,
+          "crclUnder10": "no"
+        },
+        "note": {
+          "clinicalNotes": "Hypoalbuminaemic ICU trough phenytoin check."
+        }
+      },
+      "expected": {
+        "score": 15.2,
+        "riskBand": "therapeutic-phenytoin",
+        "recommendedAction": "Therapeutic corrected phenytoin (15.2 mg/L; target 10–20 mg/L) — maintain current dose if seizure-free without side effects.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PHEN-WT",
+            "instrument": "winter-tozer",
+            "points": 15,
+            "band": "",
+            "category": "corrected-phenytoin",
+            "description": "Winter-Tozer corrected phenytoin = 15.2 mg/L (measured 10 mg/L, albumin 28 g/L, CrCl < 10 coeff 0.2; therapeutic 10–20 mg/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "subtherapeutic-6-7",
+      "description": "Measured 6 mg/L, albumin 40 g/L -> corrected 6.7 mg/L.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "TDM-9501"
+        },
+        "tdm": {
+          "measuredPhenytoinMgL": 6,
+          "serumAlbuminGL": 40,
+          "crclUnder10": "no"
+        },
+        "note": {
+          "clinicalNotes": "Hypoalbuminaemic ICU trough phenytoin check."
+        }
+      },
+      "expected": {
+        "score": 6.7,
+        "riskBand": "subtherapeutic-phenytoin",
+        "recommendedAction": "Subtherapeutic corrected phenytoin (6.7 < 10 mg/L) — assess adherence and seizure control; titrate cautiously in small increments (nonlinear kinetics).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PHEN-WT",
+            "instrument": "winter-tozer",
+            "points": 7,
+            "band": "",
+            "category": "corrected-phenytoin",
+            "description": "Winter-Tozer corrected phenytoin = 6.7 mg/L (measured 6 mg/L, albumin 40 g/L, CrCl < 10 coeff 0.2; therapeutic 10–20 mg/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "toxic-esrd-33-3",
+      "description": "Measured 12 mg/L, albumin 26 g/L, CrCl < 10 -> corrected 33.3 mg/L (toxic + free-level alert).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "TDM-9501"
+        },
+        "tdm": {
+          "measuredPhenytoinMgL": 12,
+          "serumAlbuminGL": 26,
+          "crclUnder10": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Hypoalbuminaemic ICU trough phenytoin check."
+        }
+      },
+      "expected": {
+        "score": 33.3,
+        "riskBand": "toxic-phenytoin",
+        "recommendedAction": "Supratherapeutic / TOXIC corrected phenytoin (33.3 > 20 mg/L) — withhold doses, examine for cerebellar toxicity, and order free phenytoin level.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PHEN-WT",
+            "instrument": "winter-tozer",
+            "points": 33,
+            "band": "",
+            "category": "corrected-phenytoin",
+            "description": "Winter-Tozer corrected phenytoin = 33.3 mg/L (measured 12 mg/L, albumin 26 g/L, CrCl < 10 coeff 0.1; therapeutic 10–20 mg/L)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PHEN-TOX-001",
+            "category": "phenytoin-toxicity-alert",
+            "priority": "high",
+            "description": "Corrected phenytoin (33.3 > 20 mg/L) is in the TOXIC range — assess for nystagmus, ataxia, dysarthria, lethargy, and arrhythmia.",
+            "suggestedAction": "Hold next phenytoin dose(s), request direct FREE phenytoin level if available, and review nonlinear zero-order kinetics with pharmacy."
+          },
+          {
+            "id": "F-PHEN-FREE-001",
+            "category": "free-level-recommended",
+            "priority": "medium",
+            "description": "Severe renal failure (CrCl < 10 mL/min) alters phenytoin protein binding (0.1 × Albumin coefficient used).",
+            "suggestedAction": "Order direct serum FREE phenytoin level (target 1–2 mg/L) rather than relying solely on Winter-Tozer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank TDM inputs — withheld therapeutic clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "TDM-9501"
+        },
+        "tdm": {
+          "measuredPhenytoinMgL": null,
+          "serumAlbuminGL": null,
+          "crclUnder10": ""
+        },
+        "note": {
+          "clinicalNotes": "Hypoalbuminaemic ICU trough phenytoin check."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Measured total phenytoin (mg/L)",
+          "Serum albumin (g/L)",
+          "Severe renal failure (CrCl < 10 mL/min) status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing phenytoin TDM input(s) (3): Measured total phenytoin (mg/L), Serum albumin (g/L), Severe renal failure (CrCl < 10 mL/min) status.",
+            "suggestedAction": "Provide total phenytoin (mg/L), serum albumin (g/L), and CrCl < 10 status."
+          }
+        ]
+      }
+    }
+  ]
+}
