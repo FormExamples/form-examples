@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "a3767bbf-0ae9-5df8-99ca-ebcad2a169c7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+          "code": "grading-additional-flag",
+          "display": "critical-result-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:pregnancy-ultrasound-test-result:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/79c45e9a-4385-5723-b50b-5f4f5e10d544"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

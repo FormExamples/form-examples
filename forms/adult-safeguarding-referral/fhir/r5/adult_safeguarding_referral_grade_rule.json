@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "1c80ef4e-0209-5e9d-85f4-f20bbece46dc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:adult-safeguarding-referral",
+          "code": "grading-fired-rule",
+          "display": "General"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:adult-safeguarding-referral:rules",
+        "code": "RULE-001",
+        "display": "Example grading rule"
+      }
+    ]
+  },
+  "severity": "moderate",
+  "subject": {
+    "reference": "Patient/0fbc6d49-4560-5439-bd7a-3e80ec4cc530"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Example text."
+}

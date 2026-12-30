@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c9b330ee-8c4b-5539-b1a1-26753c6283bb"
+  deletedAt: null
+  score: 3
+  riskBand: "section-42-referral"
+  recommendedAction: "Submit s.42 referral."
+  gradedAt: "2026-01-01T00:00:00Z"
+  adultSafeguardingReferralId: "185007fa-278c-52ac-a5a1-3a591a52543e"
+  provisional: false
+  missingItems: []

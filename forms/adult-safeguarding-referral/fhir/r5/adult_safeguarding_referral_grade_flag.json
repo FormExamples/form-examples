@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "cbd7dd4d-dc55-503e-9fc4-c5dd03afa62f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:adult-safeguarding-referral",
+          "code": "grading-additional-flag",
+          "display": "immediate-danger"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:adult-safeguarding-referral:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/0fbc6d49-4560-5439-bd7a-3e80ec4cc530"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

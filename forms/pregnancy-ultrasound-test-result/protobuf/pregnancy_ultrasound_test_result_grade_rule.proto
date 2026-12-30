@@ -1,0 +1,44 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: pregnancy_ultrasound_test_result_grade_rule
+
+syntax = "proto3";
+
+package form_examples.pregnancy_ultrasound_test_result;
+
+enum PregnancyUltrasoundTestResultGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_RESULT_CLASSIFICATION = 1;  // result-classification
+  INSTRUMENT_ABNORMALITY_SEVERITY = 2;  // abnormality-severity
+  INSTRUMENT_REPORT_COMPLETENESS = 3;  // report-completeness
+  INSTRUMENT_FOLLOW_UP_URGENCY = 4;  // follow-up-urgency
+}
+
+enum PregnancyUltrasoundTestResultGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_NORMAL = 1;  // normal
+  BAND_ABNORMAL = 2;  // abnormal
+  BAND_CRITICAL = 3;  // critical
+  BAND_INCONCLUSIVE = 4;  // inconclusive
+  BAND_NONE = 5;  // none
+  BAND_MINOR = 6;  // minor
+  BAND_MODERATE = 7;  // moderate
+  BAND_MAJOR = 8;  // major
+  BAND_ROUTINE = 9;  // routine
+  BAND_RECOMMENDED = 10;  // recommended
+  BAND_URGENT = 11;  // urgent
+  BAND_CRITICAL_ALERT = 12;  // critical-alert
+}
+
+message PregnancyUltrasoundTestResultGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string pregnancy_ultrasound_test_result_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  PregnancyUltrasoundTestResultGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  PregnancyUltrasoundTestResultGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

@@ -1,0 +1,34 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mental_capacity_assessment_grade_rule
+
+syntax = "proto3";
+
+package form_examples.mental_capacity_assessment;
+
+enum MentalCapacityAssessmentGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_FUNCTIONAL_TEST = 1;  // functional-test
+  INSTRUMENT_DIAGNOSTIC_TEST = 2;  // diagnostic-test
+  INSTRUMENT_CAUSATIVE_NEXUS = 3;  // causative-nexus
+}
+
+enum MentalCapacityAssessmentGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_HAS_CAPACITY = 1;  // has-capacity
+  BAND_LACKS_CAPACITY = 2;  // lacks-capacity
+  BAND_DEFER_SUPPORT_NEEDED = 3;  // defer-support-needed
+}
+
+message MentalCapacityAssessmentGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string mental_capacity_assessment_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  MentalCapacityAssessmentGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  MentalCapacityAssessmentGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

@@ -1,0 +1,24 @@
+<!ELEMENT mental_capacity_assessment (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,specific_decision,practicable_steps_taken,can_understand,can_retain,can_use_or_weigh,can_communicate,impairment_present,causative_nexus,best_interests_considered,valid_lpa_or_adrt,imca_required,clinical_notes)>
+<!ATTLIST mental_capacity_assessment xmlns CDATA #FIXED "https://formexamples.github.io/mental-capacity-assessment/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT specific_decision (#PCDATA)>
+<!ELEMENT practicable_steps_taken (#PCDATA)>
+<!ELEMENT can_understand (#PCDATA)>
+<!ELEMENT can_retain (#PCDATA)>
+<!ELEMENT can_use_or_weigh (#PCDATA)>
+<!ELEMENT can_communicate (#PCDATA)>
+<!ELEMENT impairment_present (#PCDATA)>
+<!ELEMENT causative_nexus (#PCDATA)>
+<!ELEMENT best_interests_considered (#PCDATA)>
+<!ELEMENT valid_lpa_or_adrt (#PCDATA)>
+<!ELEMENT imca_required (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

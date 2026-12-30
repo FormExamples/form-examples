@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE endoscopy_test_result SYSTEM "endoscopy_test_result.dtd">
+<endoscopy_test_result xmlns="https://formexamples.github.io/endoscopy-test-result/xml">
+<id>abe1a6ce-fe17-5d5e-88f1-4bb91db7c1d9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>0850d72c-b952-59a1-99c3-7d0d5eff3b19</patient_id>
+<clinician_id>c05e7753-0a95-52e2-80a1-448587ac9320</clinician_id>
+<status>draft</status>
+<originating_request_reference></originating_request_reference>
+<report_status>preliminary</report_status>
+<performed_date>2026-01-15</performed_date>
+<reported_date>2026-01-15</reported_date>
+<procedure>ogd</procedure>
+<extent_reached>d2-duodenum</extent_reached>
+<preparation_quality>excellent</preparation_quality>
+<sedation_used>true</sedation_used>
+<clinical_history>Example text.</clinical_history>
+<mass_or_malignancy>true</mass_or_malignancy>
+<active_bleeding>true</active_bleeding>
+<varices_found>true</varices_found>
+<stricture_found>true</stricture_found>
+<ulcer_found>true</ulcer_found>
+<barretts_oesophagus>true</barretts_oesophagus>
+<polyps_found>true</polyps_found>
+<inflammation_found>true</inflammation_found>
+<biopsy_taken>true</biopsy_taken>
+<complication>none</complication>
+<findings_narrative>Example text.</findings_narrative>
+<impression>Example text.</impression>
+<reporting_category>General</reporting_category>
+<recommended_follow_up></recommended_follow_up>
+<critical_result_communicated>true</critical_result_communicated>
+<reported_to></reported_to>
+</endoscopy_test_result>

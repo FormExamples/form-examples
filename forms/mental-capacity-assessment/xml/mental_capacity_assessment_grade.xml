@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mental_capacity_assessment_grade SYSTEM "mental_capacity_assessment_grade.dtd">
+<mental_capacity_assessment_grade xmlns="https://formexamples.github.io/mental-capacity-assessment/xml">
+<id>5c064d5c-75c5-5811-93a1-e1b3482e10cc</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mental_capacity_assessment_id>8dcb05ff-a6bc-577c-b6d4-f35e12c74210</mental_capacity_assessment_id>
+<score>5</score>
+<risk_band>has-capacity</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</mental_capacity_assessment_grade>

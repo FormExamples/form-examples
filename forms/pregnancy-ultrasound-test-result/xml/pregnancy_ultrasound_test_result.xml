@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pregnancy_ultrasound_test_result SYSTEM "pregnancy_ultrasound_test_result.dtd">
+<pregnancy_ultrasound_test_result xmlns="https://formexamples.github.io/pregnancy-ultrasound-test-result/xml">
+<id>017c05c3-fa10-53cf-ae24-3ae67a0cf27e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>79c45e9a-4385-5723-b50b-5f4f5e10d544</patient_id>
+<clinician_id>fcaa7adc-39ba-57d7-9600-75f974e6988a</clinician_id>
+<status>draft</status>
+<originating_request_reference></originating_request_reference>
+<report_status>preliminary</report_status>
+<performed_date>2026-01-15</performed_date>
+<reported_date>2026-01-15</reported_date>
+<scan_type>viability</scan_type>
+<gestation_weeks>1</gestation_weeks>
+<fetal_count>2</fetal_count>
+<scan_adequacy>adequate</scan_adequacy>
+<clinical_history>Example text.</clinical_history>
+<ectopic_pregnancy>true</ectopic_pregnancy>
+<absent_cardiac_activity>true</absent_cardiac_activity>
+<vasa_praevia>true</vasa_praevia>
+<absent_reversed_doppler>true</absent_reversed_doppler>
+<placenta_praevia>true</placenta_praevia>
+<fetal_growth_restriction>true</fetal_growth_restriction>
+<structural_anomaly>true</structural_anomaly>
+<oligohydramnios>true</oligohydramnios>
+<shortened_cervix>true</shortened_cervix>
+<breech_presentation>true</breech_presentation>
+<findings_narrative>Example text.</findings_narrative>
+<impression>Example text.</impression>
+<reporting_category>General</reporting_category>
+<recommended_follow_up></recommended_follow_up>
+<critical_result_communicated>true</critical_result_communicated>
+<reported_to></reported_to>
+</pregnancy_ultrasound_test_result>

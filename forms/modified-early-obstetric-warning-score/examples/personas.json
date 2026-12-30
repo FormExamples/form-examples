@@ -1,0 +1,507 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Modified Early Obstetric Warning Score (MEOWS). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "routine-green",
+      "description": "All maternal vital signs and obstetric checks in normal green zone.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife A. Patel",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "antenatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-4401",
+          "gestationPhase": "antenatal"
+        },
+        "obs": {
+          "respiratoryRate": 16,
+          "oxygenSaturation": 99,
+          "temperatureC": 36.7,
+          "heartRate": 82,
+          "systolicBp": 118,
+          "diastolicBp": 74
+        },
+        "neuro": {
+          "neuroResponse": "alert"
+        },
+        "obstetric": {
+          "proteinuria": "none-or-trace",
+          "painScore": "0-1-mild",
+          "lochiaAbnormal": "no",
+          "looksUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable and normotensive."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "redTriggers": 0,
+        "yellowTriggers": 0,
+        "riskBand": "routine",
+        "recommendedAction": "All MEOWS parameters in normal green zone; continue routine maternal observations.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "single-yellow-tachycardia",
+      "description": "Single YELLOW trigger (HR 108 bpm) — repeat observations in 30 minutes.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife A. Patel",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "antenatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-4401",
+          "gestationPhase": "antenatal"
+        },
+        "obs": {
+          "respiratoryRate": 16,
+          "oxygenSaturation": 99,
+          "temperatureC": 36.7,
+          "heartRate": 108,
+          "systolicBp": 118,
+          "diastolicBp": 74
+        },
+        "neuro": {
+          "neuroResponse": "alert"
+        },
+        "obstetric": {
+          "proteinuria": "none-or-trace",
+          "painScore": "0-1-mild",
+          "lochiaAbnormal": "no",
+          "looksUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable and normotensive."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "redTriggers": 0,
+        "yellowTriggers": 1,
+        "riskBand": "repeat-observations",
+        "recommendedAction": "Inform midwife-in-charge and repeat full MEOWS observations within 30 minutes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MEOWS-HR-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "circulation",
+            "description": "Heart rate 108 bpm in YELLOW zone."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MEOWS-YELLOW-001",
+            "category": "single-yellow-trigger",
+            "priority": "medium",
+            "description": "Single YELLOW MEOWS trigger recorded.",
+            "suggestedAction": "Repeat full maternal observations within 30 minutes and inform midwife-in-charge."
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-yellow-preeclampsia",
+      "description": "BP 154/94 with ++ proteinuria — multiple YELLOW triggers escalating to urgent obstetric review.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife A. Patel",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "antenatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-4401",
+          "gestationPhase": "antenatal"
+        },
+        "obs": {
+          "respiratoryRate": 22,
+          "oxygenSaturation": 99,
+          "temperatureC": 37.6,
+          "heartRate": 82,
+          "systolicBp": 154,
+          "diastolicBp": 94
+        },
+        "neuro": {
+          "neuroResponse": "voice"
+        },
+        "obstetric": {
+          "proteinuria": "2-plus-or-more",
+          "painScore": "2-3-severe",
+          "lochiaAbnormal": "yes",
+          "looksUnwell": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable and normotensive."
+        }
+      },
+      "expected": {
+        "score": 9,
+        "redTriggers": 0,
+        "yellowTriggers": 9,
+        "riskBand": "urgent-review",
+        "recommendedAction": "Urgent medical/obstetric review within 30 minutes and 15-30 minute repeat observations.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MEOWS-RR-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "respiration",
+            "description": "Respiratory rate 22/min in YELLOW zone (21-29)."
+          },
+          {
+            "id": "R-MEOWS-TEMP-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "temperature",
+            "description": "Temperature 37.6 C in YELLOW zone."
+          },
+          {
+            "id": "R-MEOWS-SBP-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "blood-pressure",
+            "description": "Systolic BP 154 mmHg in YELLOW zone (150-159)."
+          },
+          {
+            "id": "R-MEOWS-DBP-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "blood-pressure",
+            "description": "Diastolic BP 94 mmHg in YELLOW zone (90-99)."
+          },
+          {
+            "id": "R-MEOWS-AVPU-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "neurology",
+            "description": "Neurological response (voice) in YELLOW zone."
+          },
+          {
+            "id": "R-MEOWS-PROT-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "pre-eclampsia",
+            "description": "Proteinuria ++ or greater in YELLOW zone."
+          },
+          {
+            "id": "R-MEOWS-PAIN-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "maternal-symptom",
+            "description": "Moderate-to-severe pain (2-3) in YELLOW zone."
+          },
+          {
+            "id": "R-MEOWS-LOCHIA-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "maternal-symptom",
+            "description": "Abnormal or offensive lochia / heavy bleeding in YELLOW zone."
+          },
+          {
+            "id": "R-MEOWS-UNWELL-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "maternal-symptom",
+            "description": "Woman looks clinically unwell in YELLOW zone."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MEOWS-URGENT-001",
+            "category": "urgent-obstetric-review",
+            "priority": "high",
+            "description": "MEOWS escalation threshold met (0 RED, 9 YELLOW triggers).",
+            "suggestedAction": "Request urgent medical/obstetric review within 30 minutes and increase observation frequency to every 15-30 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "single-red-severe-htn",
+      "description": "Severe hypertension (168/108 mmHg) — RED trigger + severe hypertension flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife A. Patel",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "antenatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-4401",
+          "gestationPhase": "antenatal"
+        },
+        "obs": {
+          "respiratoryRate": 16,
+          "oxygenSaturation": 99,
+          "temperatureC": 36.7,
+          "heartRate": 82,
+          "systolicBp": 168,
+          "diastolicBp": 108
+        },
+        "neuro": {
+          "neuroResponse": "alert"
+        },
+        "obstetric": {
+          "proteinuria": "none-or-trace",
+          "painScore": "0-1-mild",
+          "lochiaAbnormal": "no",
+          "looksUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable and normotensive."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "redTriggers": 2,
+        "yellowTriggers": 0,
+        "riskBand": "emergency",
+        "recommendedAction": "Immediate emergency obstetric and anaesthetic team activation (2222) with continuous monitoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MEOWS-SBP-RED",
+            "instrument": "meows-parameter",
+            "points": 2,
+            "band": "red",
+            "category": "blood-pressure",
+            "description": "Systolic BP 168 mmHg in RED zone (<90 or >=160)."
+          },
+          {
+            "id": "R-MEOWS-DBP-RED",
+            "instrument": "meows-parameter",
+            "points": 2,
+            "band": "red",
+            "category": "blood-pressure",
+            "description": "Diastolic BP 108 mmHg in RED zone (>=100)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MEOWS-EMERGENCY-001",
+            "category": "maternal-emergency",
+            "priority": "high",
+            "description": "Critical maternal deterioration: 2 RED triggers recorded.",
+            "suggestedAction": "Activate emergency obstetric / 2222 team immediately, administer high-flow oxygen if hypoxic, and obtain senior obstetric + anaesthetic review."
+          },
+          {
+            "id": "F-MEOWS-SEVERE-HTN-001",
+            "category": "severe-hypertension",
+            "priority": "high",
+            "description": "Severe maternal hypertension (>=160/110 mmHg) — risk of eclampsia or stroke.",
+            "suggestedAction": "Follow local severe pre-eclampsia protocol: urgent antihypertensive therapy and magnesium sulfate assessment."
+          }
+        ]
+      }
+    },
+    {
+      "name": "emergency-sepsis-collapse",
+      "description": "Maternal sepsis with pyrexia 38.9 C, RR 32, SpO2 92%, HR 132, BP 84/52, responsive only to pain — emergency 2222.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife A. Patel",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "antenatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-4401",
+          "gestationPhase": "antenatal"
+        },
+        "obs": {
+          "respiratoryRate": 32,
+          "oxygenSaturation": 92,
+          "temperatureC": 38.9,
+          "heartRate": 132,
+          "systolicBp": 84,
+          "diastolicBp": 52
+        },
+        "neuro": {
+          "neuroResponse": "pain"
+        },
+        "obstetric": {
+          "proteinuria": "none-or-trace",
+          "painScore": "0-1-mild",
+          "lochiaAbnormal": "no",
+          "looksUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable and normotensive."
+        }
+      },
+      "expected": {
+        "score": 12,
+        "redTriggers": 6,
+        "yellowTriggers": 0,
+        "riskBand": "emergency",
+        "recommendedAction": "Immediate emergency obstetric and anaesthetic team activation (2222) with continuous monitoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MEOWS-RR-RED",
+            "instrument": "meows-parameter",
+            "points": 2,
+            "band": "red",
+            "category": "respiration",
+            "description": "Respiratory rate 32/min in RED zone (<10 or >=30)."
+          },
+          {
+            "id": "R-MEOWS-SPO2-RED",
+            "instrument": "meows-parameter",
+            "points": 2,
+            "band": "red",
+            "category": "oxygenation",
+            "description": "SpO2 92% in RED zone (<95%)."
+          },
+          {
+            "id": "R-MEOWS-TEMP-RED",
+            "instrument": "meows-parameter",
+            "points": 2,
+            "band": "red",
+            "category": "temperature",
+            "description": "Temperature 38.9 C in RED zone (<35.0 or >=38.0)."
+          },
+          {
+            "id": "R-MEOWS-HR-RED",
+            "instrument": "meows-parameter",
+            "points": 2,
+            "band": "red",
+            "category": "circulation",
+            "description": "Heart rate 132 bpm in RED zone (<40 or >=120)."
+          },
+          {
+            "id": "R-MEOWS-SBP-RED",
+            "instrument": "meows-parameter",
+            "points": 2,
+            "band": "red",
+            "category": "blood-pressure",
+            "description": "Systolic BP 84 mmHg in RED zone (<90 or >=160)."
+          },
+          {
+            "id": "R-MEOWS-AVPU-RED",
+            "instrument": "meows-parameter",
+            "points": 2,
+            "band": "red",
+            "category": "neurology",
+            "description": "Neurological response (pain) in RED zone."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MEOWS-EMERGENCY-001",
+            "category": "maternal-emergency",
+            "priority": "high",
+            "description": "Critical maternal deterioration: 6 RED triggers recorded.",
+            "suggestedAction": "Activate emergency obstetric / 2222 team immediately, administer high-flow oxygen if hypoxic, and obtain senior obstetric + anaesthetic review."
+          },
+          {
+            "id": "F-MEOWS-SEPSIS-001",
+            "category": "suspected-maternal-sepsis",
+            "priority": "high",
+            "description": "Maternal pyrexia (>=38.0 C) — screen immediately for maternal sepsis.",
+            "suggestedAction": "Screen for sepsis and initiate Sepsis Six bundle within 1 hour if suspected."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-missing-obs",
+      "description": "Missing vital signs — withheld routine band and incomplete-assessment flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife A. Patel",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "antenatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-4401",
+          "gestationPhase": "antenatal"
+        },
+        "obs": {
+          "respiratoryRate": null,
+          "oxygenSaturation": null,
+          "temperatureC": null,
+          "heartRate": null,
+          "systolicBp": null,
+          "diastolicBp": null
+        },
+        "neuro": {
+          "neuroResponse": ""
+        },
+        "obstetric": {
+          "proteinuria": "",
+          "painScore": "",
+          "lochiaAbnormal": "",
+          "looksUnwell": ""
+        },
+        "note": {
+          "clinicalNotes": "Comfortable and normotensive."
+        }
+      },
+      "expected": {
+        "score": null,
+        "redTriggers": 0,
+        "yellowTriggers": 0,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "respiratory rate",
+          "oxygen saturation",
+          "temperature",
+          "heart rate",
+          "systolic BP",
+          "diastolic BP",
+          "neurological response",
+          "proteinuria",
+          "pain score"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing core MEOWS observation(s): respiratory rate, oxygen saturation, temperature, heart rate, systolic BP, diastolic BP, neurological response, proteinuria, pain score.",
+            "suggestedAction": "Record all core physiological observations to confirm maternal stability."
+          }
+        ]
+      }
+    }
+  ]
+}

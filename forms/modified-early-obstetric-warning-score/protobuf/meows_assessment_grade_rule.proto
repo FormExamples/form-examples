@@ -1,0 +1,36 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: meows_assessment_grade_rule
+
+syntax = "proto3";
+
+package form_examples.modified_early_obstetric_warning_score;
+
+enum MeowsAssessmentGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_MEOWS_PARAMETER = 1;  // meows-parameter
+  INSTRUMENT_COMPOSITE = 2;  // composite
+}
+
+enum MeowsAssessmentGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_YELLOW = 1;  // yellow
+  BAND_RED = 2;  // red
+  BAND_ROUTINE = 3;  // routine
+  BAND_REPEAT_OBSERVATIONS = 4;  // repeat-observations
+  BAND_URGENT_REVIEW = 5;  // urgent-review
+  BAND_EMERGENCY = 6;  // emergency
+}
+
+message MeowsAssessmentGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string meows_assessment_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  MeowsAssessmentGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  MeowsAssessmentGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

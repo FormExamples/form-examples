@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE adult_safeguarding_referral SYSTEM "adult_safeguarding_referral.dtd">
+<adult_safeguarding_referral xmlns="https://formexamples.github.io/adult-safeguarding-referral/xml">
+<id>88fb2152-5892-5b6e-bc6d-86c3d8586f08</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>0fbc6d49-4560-5439-bd7a-3e80ec4cc530</patient_id>
+<clinician_id>74ebec0b-e740-54a2-9d8b-993d07f3bf4b</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>acute-hospital</care_setting>
+<has_care_needs>yes</has_care_needs>
+<experiencing_abuse_or_neglect>yes</experiencing_abuse_or_neglect>
+<unable_to_protect_self>yes</unable_to_protect_self>
+<abuse_type>physical</abuse_type>
+<immediate_danger>yes</immediate_danger>
+<suspected_crime>yes</suspected_crime>
+<others_at_risk>yes</others_at_risk>
+<coercion_or_duress>yes</coercion_or_duress>
+<adult_consent_given>yes</adult_consent_given>
+<desired_outcome></desired_outcome>
+<clinical_notes>Example text.</clinical_notes>
+</adult_safeguarding_referral>

@@ -1,0 +1,882 @@
+{
+  "resourceType": "Bundle",
+  "id": "df759c25-65fc-5f8a-bf1b-ccffcbbb3227",
+  "type": "collection",
+  "timestamp": "2026-04-09T10:00:00+00:00",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Bundle"
+    ],
+    "tag": [
+      {
+        "system": "https://github.com/joelparkerhenderson/form-examples",
+        "code": "example",
+        "display": "Pregnancy Ultrasound Test Result \u2014 critical-reversed-doppler-uncommunicated persona bundle"
+      }
+    ]
+  },
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "1a8fb162-dc01-5055-a764-5a08c030df47",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "name": [
+          {
+            "use": "official",
+            "family": "Doe",
+            "given": [
+              "Jane"
+            ]
+          }
+        ],
+        "birthDate": "1965-06-15",
+        "gender": "female",
+        "telecom": [
+          {
+            "system": "email",
+            "value": "jane.doe@example.com"
+          },
+          {
+            "system": "phone",
+            "value": "07700900000"
+          }
+        ],
+        "address": [
+          {
+            "postalCode": "SW1A 1AA"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d14b3f4a-be0e-508c-8e4b-7a2834570650",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d14b3f4a-be0e-508c-8e4b-7a2834570650",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Observation"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+              "code": "clinician",
+              "display": "Clinician"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "name",
+                  "display": "Name"
+                }
+              ]
+            },
+            "valueString": "Example"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "email",
+                  "display": "Email"
+                }
+              ]
+            },
+            "valueString": "jane.doe@example.com"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "phone",
+                  "display": "Phone"
+                }
+              ]
+            },
+            "valueString": "07700900000"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "postal_address_as_full_text",
+                  "display": "Postal Address As Full Text"
+                }
+              ]
+            },
+            "valueString": "Example text."
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "country_as_iso_3166_1_alpha_2",
+                  "display": "Country As Iso 3166 1 Alpha 2"
+                }
+              ]
+            },
+            "valueString": "Example Country As Iso 3166 1 Alpha 2"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "postcode",
+                  "display": "Postcode"
+                }
+              ]
+            },
+            "valueString": "SW1A 1AA"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "role",
+                  "display": "Role"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result:role",
+                  "code": "doctor",
+                  "display": "Doctor"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "registration_body",
+                  "display": "Registration Body"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result:registration_body",
+                  "code": "GMC",
+                  "display": "Gmc"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "registration_number",
+                  "display": "Registration Number"
+                }
+              ]
+            },
+            "valueString": "Example Registration Number"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e3ca9a8a-6ad0-5a84-90c2-79f1f85321a5",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e3ca9a8a-6ad0-5a84-90c2-79f1f85321a5",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Observation"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+              "code": "pregnancy_ultrasound_test_result",
+              "display": "Pregnancy Ultrasound Test Result Result"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "originating_request_reference",
+                  "display": "Originating Request Reference"
+                }
+              ]
+            },
+            "valueString": "OBS-US-2026-001"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "report_status",
+                  "display": "Report Status"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "code": "final",
+                  "display": "Final"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "performed_date",
+                  "display": "Performed Date"
+                }
+              ]
+            },
+            "valueDateTime": "2026-08-22"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "reported_date",
+                  "display": "Reported Date"
+                }
+              ]
+            },
+            "valueDateTime": "2026-08-22"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "scan_type",
+                  "display": "Scan Type"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "code": "doppler",
+                  "display": "Doppler"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "gestation_weeks",
+                  "display": "Gestation Weeks"
+                }
+              ]
+            },
+            "valueInteger": 30
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "fetal_count",
+                  "display": "Fetal Count"
+                }
+              ]
+            },
+            "valueInteger": 1
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "scan_adequacy",
+                  "display": "Scan Adequacy"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "code": "adequate",
+                  "display": "Adequate"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "clinical_history",
+                  "display": "Clinical History"
+                }
+              ]
+            },
+            "valueString": "Routine NHS FASP mid-trimester anomaly scan at 20+0 weeks."
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "ectopic_pregnancy",
+                  "display": "Ectopic Pregnancy"
+                }
+              ]
+            },
+            "valueBoolean": false
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "absent_cardiac_activity",
+                  "display": "Absent Cardiac Activity"
+                }
+              ]
+            },
+            "valueBoolean": false
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "vasa_praevia",
+                  "display": "Vasa Praevia"
+                }
+              ]
+            },
+            "valueBoolean": false
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "absent_reversed_doppler",
+                  "display": "Absent Reversed Doppler"
+                }
+              ]
+            },
+            "valueBoolean": true
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "placenta_praevia",
+                  "display": "Placenta Praevia"
+                }
+              ]
+            },
+            "valueBoolean": false
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "fetal_growth_restriction",
+                  "display": "Fetal Growth Restriction"
+                }
+              ]
+            },
+            "valueBoolean": true
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "structural_anomaly",
+                  "display": "Structural Anomaly"
+                }
+              ]
+            },
+            "valueBoolean": false
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "oligohydramnios",
+                  "display": "Oligohydramnios"
+                }
+              ]
+            },
+            "valueBoolean": false
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "shortened_cervix",
+                  "display": "Shortened Cervix"
+                }
+              ]
+            },
+            "valueBoolean": false
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "breech_presentation",
+                  "display": "Breech Presentation"
+                }
+              ]
+            },
+            "valueBoolean": false
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "findings_narrative",
+                  "display": "Findings Narrative"
+                }
+              ]
+            },
+            "valueString": "Reversed end-diastolic flow in umbilical artery with severe FGR."
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "impression",
+                  "display": "Impression"
+                }
+              ]
+            },
+            "valueString": "Critical placental insufficiency."
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "recommended_follow_up",
+                  "display": "Recommended Follow Up"
+                }
+              ]
+            },
+            "valueString": "Continue routine midwifery antenatal care."
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                  "code": "critical_result_communicated",
+                  "display": "Critical Result Communicated"
+                }
+              ]
+            },
+            "valueBoolean": false
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:87e1d22a-8ebc-5044-ac45-82086f197c93",
+      "resource": {
+        "resourceType": "ClinicalImpression",
+        "id": "87e1d22a-8ebc-5044-ac45-82086f197c93",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "completed",
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+        "date": "2026-04-09T10:00:00+00:00",
+        "description": "Pregnancy Ultrasound Test Result grading result \u2014 critical-reversed-doppler-uncommunicated",
+        "summary": "Result Classification: critical; Abnormality Severity: major; Reporting Category: Major / critical finding; Report Completeness Percent: 100; Follow Up Urgency: critical-alert; Target Timeframe: Immediate (within 1 hour); Recommended Action: Communicate critical finding immediately to the responsible clinical team and document closed-loop receipt.; Recommendation: urgent-review; Provisional: False"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9bf82f22-4348-5dba-811b-be0e86f4ec40",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "9bf82f22-4348-5dba-811b-be0e86f4ec40",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                "code": "grading-fired-rule",
+                "display": "classification"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result:rules",
+              "code": "",
+              "display": "Grading rule"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Critical obstetric ultrasound finding (suspected ectopic pregnancy, absent fetal cardiac activity, vasa praevia, or absent/reversed end-diastolic Doppler flow)."
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e3aec4ba-29e4-56a4-a9cf-ef57b3b4eefb",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "e3aec4ba-29e4-56a4-a9cf-ef57b3b4eefb",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                "code": "grading-fired-rule",
+                "display": "severity"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result:rules",
+              "code": "",
+              "display": "Grading rule"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Critical obstetric ultrasound finding (suspected ectopic pregnancy, absent fetal cardiac activity, vasa praevia, or absent/reversed end-diastolic Doppler flow)."
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8d90f187-2fa8-5003-8464-7a0c0cca0b6f",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "8d90f187-2fa8-5003-8464-7a0c0cca0b6f",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                "code": "grading-fired-rule",
+                "display": "completeness"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result:rules",
+              "code": "",
+              "display": "Grading rule"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "All mandatory report sections are complete."
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9437f7f1-fda0-5343-b4dd-563acf163413",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "9437f7f1-fda0-5343-b4dd-563acf163413",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                "code": "grading-fired-rule",
+                "display": "follow-up"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result:rules",
+              "code": "",
+              "display": "Grading rule"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Critical finding auto-escalates follow-up urgency to critical-alert."
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:64e3e147-4a84-50bf-820b-4c61059c04b0",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "64e3e147-4a84-50bf-820b-4c61059c04b0",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                "code": "grading-additional-flag",
+                "display": "critical-result-alert"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result:flags",
+              "code": "F-CRITICAL-001",
+              "display": "critical-result-alert"
+            }
+          ]
+        },
+        "severity": "high",
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Critical obstetric ultrasound finding (suspected ectopic pregnancy, absent fetal cardiac activity, vasa praevia, or absent/reversed end-diastolic Doppler flow).",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Escalate immediately to the referring team and initiate emergency management."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b4fe5b0c-0053-5712-90a0-346340029a53",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "b4fe5b0c-0053-5712-90a0-346340029a53",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                "code": "grading-additional-flag",
+                "display": "critical-result-alert"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result:flags",
+              "code": "F-CRITICAL-UNCOMM-001",
+              "display": "critical-result-alert"
+            }
+          ]
+        },
+        "severity": "high",
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Critical finding has not yet been documented as communicated to the clinical team.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Contact the responsible clinician now and document name, date, and time."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:61935a46-2f1d-518a-b332-e126a368f156",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "61935a46-2f1d-518a-b332-e126a368f156",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                "code": "grading-additional-flag",
+                "display": "urgent-referral"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result:flags",
+              "code": "F-FGR-LIQUOR-001",
+              "display": "urgent-referral"
+            }
+          ]
+        },
+        "severity": "high",
+        "subject": {
+          "reference": "urn:uuid:1a8fb162-dc01-5055-a764-5a08c030df47"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Suspected fetal growth restriction or oligohydramnios requires timely obstetric review.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Arrange urgent obstetric clinic or fetal-medicine assessment with serial Doppler surveillance."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

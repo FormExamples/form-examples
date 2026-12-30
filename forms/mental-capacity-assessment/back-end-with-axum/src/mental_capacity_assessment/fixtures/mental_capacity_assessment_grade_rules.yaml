@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c7d4bc7a-bbc0-5bf6-a8a4-1c588ea3e3ee"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "functional-test"
+  points: 1
+  band: "has-capacity"
+  category: "criterion"
+  description: "Sample grading rule"
+  mentalCapacityAssessmentGradeId: "9936a334-914d-540f-86c5-6800e05f6800"

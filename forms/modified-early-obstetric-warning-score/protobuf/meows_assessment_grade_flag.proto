@@ -1,0 +1,37 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: meows_assessment_grade_flag
+
+syntax = "proto3";
+
+package form_examples.modified_early_obstetric_warning_score;
+
+enum MeowsAssessmentGradeFlagCategoryEnum {
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_MATERNAL_EMERGENCY = 1;  // maternal-emergency
+  CATEGORY_URGENT_OBSTETRIC_REVIEW = 2;  // urgent-obstetric-review
+  CATEGORY_SINGLE_YELLOW_TRIGGER = 3;  // single-yellow-trigger
+  CATEGORY_SEVERE_HYPERTENSION = 4;  // severe-hypertension
+  CATEGORY_SUSPECTED_MATERNAL_SEPSIS = 5;  // suspected-maternal-sepsis
+  CATEGORY_INCOMPLETE_ASSESSMENT = 6;  // incomplete-assessment
+  CATEGORY_OTHER = 7;  // other
+}
+
+enum MeowsAssessmentGradeFlagPriorityEnum {
+  PRIORITY_UNSPECIFIED = 0;
+  PRIORITY_LOW = 1;  // low
+  PRIORITY_MEDIUM = 2;  // medium
+  PRIORITY_HIGH = 3;  // high
+}
+
+message MeowsAssessmentGradeFlag {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string meows_assessment_grade_id = 5;  // UUID — uuid
+  string flag_id = 6;  // VARCHAR(60) — max 60 chars
+  MeowsAssessmentGradeFlagCategoryEnum category = 7;  // VARCHAR(60)
+  MeowsAssessmentGradeFlagPriorityEnum priority = 8;  // VARCHAR(15)
+  string description = 9;  // VARCHAR(500) — max 500 chars
+  string suggested_action = 10;  // VARCHAR(500) — max 500 chars
+}

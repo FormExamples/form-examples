@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e8f3774a-e789-56ef-9175-6dc54c49ff84"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "result-classification"
+  points: 1
+  band: "normal"
+  category: "criterion"
+  description: "Sample grading rule"
+  endoscopyTestResultGradeId: "819eae0c-06d3-532a-ba3c-fac2376e4bf9"

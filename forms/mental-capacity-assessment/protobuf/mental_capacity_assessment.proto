@@ -1,0 +1,108 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mental_capacity_assessment
+
+syntax = "proto3";
+
+package form_examples.mental_capacity_assessment;
+
+enum MentalCapacityAssessmentStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MentalCapacityAssessmentCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ACUTE_WARD = 1;  // acute-ward
+  CARESETTING_OUTPATIENT = 2;  // outpatient
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+  CARESETTING_COMMUNITY = 4;  // community
+  CARESETTING_EMERGENCY_DEPARTMENT = 5;  // emergency-department
+}
+
+enum MentalCapacityAssessmentPracticableStepsTakenEnum {
+  PRACTICABLESTEPSTAKEN_UNSPECIFIED = 0;
+  PRACTICABLESTEPSTAKEN_YES = 1;  // yes
+  PRACTICABLESTEPSTAKEN_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentCanUnderstandEnum {
+  CANUNDERSTAND_UNSPECIFIED = 0;
+  CANUNDERSTAND_YES = 1;  // yes
+  CANUNDERSTAND_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentCanRetainEnum {
+  CANRETAIN_UNSPECIFIED = 0;
+  CANRETAIN_YES = 1;  // yes
+  CANRETAIN_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentCanUseOrWeighEnum {
+  CANUSEORWEIGH_UNSPECIFIED = 0;
+  CANUSEORWEIGH_YES = 1;  // yes
+  CANUSEORWEIGH_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentCanCommunicateEnum {
+  CANCOMMUNICATE_UNSPECIFIED = 0;
+  CANCOMMUNICATE_YES = 1;  // yes
+  CANCOMMUNICATE_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentImpairmentPresentEnum {
+  IMPAIRMENTPRESENT_UNSPECIFIED = 0;
+  IMPAIRMENTPRESENT_YES = 1;  // yes
+  IMPAIRMENTPRESENT_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentCausativeNexusEnum {
+  CAUSATIVENEXUS_UNSPECIFIED = 0;
+  CAUSATIVENEXUS_YES = 1;  // yes
+  CAUSATIVENEXUS_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentBestInterestsConsideredEnum {
+  BESTINTERESTSCONSIDERED_UNSPECIFIED = 0;
+  BESTINTERESTSCONSIDERED_YES = 1;  // yes
+  BESTINTERESTSCONSIDERED_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentValidLpaOrAdrtEnum {
+  VALIDLPAORADRT_UNSPECIFIED = 0;
+  VALIDLPAORADRT_YES = 1;  // yes
+  VALIDLPAORADRT_NO = 2;  // no
+}
+
+enum MentalCapacityAssessmentImcaRequiredEnum {
+  IMCAREQUIRED_UNSPECIFIED = 0;
+  IMCAREQUIRED_YES = 1;  // yes
+  IMCAREQUIRED_NO = 2;  // no
+}
+
+message MentalCapacityAssessment {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MentalCapacityAssessmentStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MentalCapacityAssessmentCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  string specific_decision = 11;  // TEXT
+  MentalCapacityAssessmentPracticableStepsTakenEnum practicable_steps_taken = 12;  // VARCHAR(5)
+  MentalCapacityAssessmentCanUnderstandEnum can_understand = 13;  // VARCHAR(5)
+  MentalCapacityAssessmentCanRetainEnum can_retain = 14;  // VARCHAR(5)
+  MentalCapacityAssessmentCanUseOrWeighEnum can_use_or_weigh = 15;  // VARCHAR(5)
+  MentalCapacityAssessmentCanCommunicateEnum can_communicate = 16;  // VARCHAR(5)
+  MentalCapacityAssessmentImpairmentPresentEnum impairment_present = 17;  // VARCHAR(5)
+  MentalCapacityAssessmentCausativeNexusEnum causative_nexus = 18;  // VARCHAR(5)
+  MentalCapacityAssessmentBestInterestsConsideredEnum best_interests_considered = 19;  // VARCHAR(5)
+  MentalCapacityAssessmentValidLpaOrAdrtEnum valid_lpa_or_adrt = 20;  // VARCHAR(5)
+  MentalCapacityAssessmentImcaRequiredEnum imca_required = 21;  // VARCHAR(5)
+  string clinical_notes = 22;  // TEXT
+}

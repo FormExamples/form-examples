@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "83e2f40c-524c-5294-ab56-dbb9bfd91a68"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "critical-result-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  endoscopyTestResultGradeId: "819eae0c-06d3-532a-ba3c-fac2376e4bf9"

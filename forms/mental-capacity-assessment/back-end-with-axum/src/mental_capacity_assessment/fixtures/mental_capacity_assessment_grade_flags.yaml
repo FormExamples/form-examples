@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6812f0ff-d12a-53ef-acbf-c94546e7c7de"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "support-principle-breach"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  mentalCapacityAssessmentGradeId: "9936a334-914d-540f-86c5-6800e05f6800"

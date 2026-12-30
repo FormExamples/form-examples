@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE endoscopy_test_result_grade_flag SYSTEM "endoscopy_test_result_grade_flag.dtd">
+<endoscopy_test_result_grade_flag xmlns="https://formexamples.github.io/endoscopy-test-result/xml">
+<id>4c25823a-448a-55b3-84db-e8b17e935968</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<endoscopy_test_result_grade_id>9ee5ebe1-aafa-55c6-b7c5-53af39a22bbf</endoscopy_test_result_grade_id>
+<flag_id>612e4e39-c2f4-5913-a5a5-b8966b6f6e97</flag_id>
+<category>critical-result-alert</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</endoscopy_test_result_grade_flag>

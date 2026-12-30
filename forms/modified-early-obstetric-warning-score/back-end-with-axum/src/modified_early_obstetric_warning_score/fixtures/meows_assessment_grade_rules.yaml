@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0fac0c82-cd7c-5d60-a483-bc2c55f7c7e7"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "meows-parameter"
+  points: 1
+  band: "yellow"
+  category: "criterion"
+  description: "Sample grading rule"
+  meowsAssessmentGradeId: "2891ab72-fafb-5ae5-bdda-2d003e0768a9"

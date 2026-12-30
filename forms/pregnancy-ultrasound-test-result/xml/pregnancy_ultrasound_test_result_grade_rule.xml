@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pregnancy_ultrasound_test_result_grade_rule SYSTEM "pregnancy_ultrasound_test_result_grade_rule.dtd">
+<pregnancy_ultrasound_test_result_grade_rule xmlns="https://formexamples.github.io/pregnancy-ultrasound-test-result/xml">
+<id>93c7347b-4fd8-5582-a1e1-d99df71b256e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pregnancy_ultrasound_test_result_grade_id>88d929fd-05eb-550e-ba85-6db89c3861f4</pregnancy_ultrasound_test_result_grade_id>
+<rule_id>0e63fccd-99e2-5bb6-b158-116546b5f51c</rule_id>
+<instrument>result-classification</instrument>
+<points>1</points>
+<band>normal</band>
+<category>General</category>
+<description>Example text.</description>
+</pregnancy_ultrasound_test_result_grade_rule>

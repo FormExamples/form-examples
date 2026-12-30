@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c3d8212a-c4c0-5633-b50c-5c47301800f5"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "maternal-emergency"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  meowsAssessmentGradeId: "2891ab72-fafb-5ae5-bdda-2d003e0768a9"

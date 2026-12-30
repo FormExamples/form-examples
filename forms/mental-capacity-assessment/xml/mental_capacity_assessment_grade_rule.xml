@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mental_capacity_assessment_grade_rule SYSTEM "mental_capacity_assessment_grade_rule.dtd">
+<mental_capacity_assessment_grade_rule xmlns="https://formexamples.github.io/mental-capacity-assessment/xml">
+<id>4a1e833f-bd31-59e2-ab90-e1eced668858</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mental_capacity_assessment_grade_id>5c064d5c-75c5-5811-93a1-e1b3482e10cc</mental_capacity_assessment_grade_id>
+<rule_id>427b7959-65a0-5777-a259-3a356392e462</rule_id>
+<instrument>functional-test</instrument>
+<points>1</points>
+<band>has-capacity</band>
+<category>General</category>
+<description>Example text.</description>
+</mental_capacity_assessment_grade_rule>

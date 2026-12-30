@@ -1,0 +1,88 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: meows_assessment
+
+syntax = "proto3";
+
+package form_examples.modified_early_obstetric_warning_score;
+
+enum MeowsAssessmentStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MeowsAssessmentCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ANTENATAL_WARD = 1;  // antenatal-ward
+  CARESETTING_LABOUR_WARD = 2;  // labour-ward
+  CARESETTING_POSTNATAL_WARD = 3;  // postnatal-ward
+  CARESETTING_MATERNITY_TRIAGE = 4;  // maternity-triage
+  CARESETTING_COMMUNITY = 5;  // community
+}
+
+enum MeowsAssessmentGestationPhaseEnum {
+  GESTATIONPHASE_UNSPECIFIED = 0;
+  GESTATIONPHASE_ANTENATAL = 1;  // antenatal
+  GESTATIONPHASE_INTRAPARTUM = 2;  // intrapartum
+  GESTATIONPHASE_POSTNATAL = 3;  // postnatal
+}
+
+enum MeowsAssessmentNeuroResponseEnum {
+  NEURORESPONSE_UNSPECIFIED = 0;
+  NEURORESPONSE_ALERT = 1;  // alert
+  NEURORESPONSE_VOICE = 2;  // voice
+  NEURORESPONSE_PAIN = 3;  // pain
+  NEURORESPONSE_UNRESPONSIVE = 4;  // unresponsive
+}
+
+enum MeowsAssessmentProteinuriaEnum {
+  PROTEINURIA_UNSPECIFIED = 0;
+  PROTEINURIA_NONE_OR_TRACE = 1;  // none-or-trace
+  PROTEINURIA_V_2_PLUS_OR_MORE = 2;  // 2-plus-or-more
+}
+
+enum MeowsAssessmentPainScoreEnum {
+  PAINSCORE_UNSPECIFIED = 0;
+  PAINSCORE_V_0_1_MILD = 1;  // 0-1-mild
+  PAINSCORE_V_2_3_SEVERE = 2;  // 2-3-severe
+}
+
+enum MeowsAssessmentLochiaAbnormalEnum {
+  LOCHIAABNORMAL_UNSPECIFIED = 0;
+  LOCHIAABNORMAL_YES = 1;  // yes
+  LOCHIAABNORMAL_NO = 2;  // no
+}
+
+enum MeowsAssessmentLooksUnwellEnum {
+  LOOKSUNWELL_UNSPECIFIED = 0;
+  LOOKSUNWELL_YES = 1;  // yes
+  LOOKSUNWELL_NO = 2;  // no
+}
+
+message MeowsAssessment {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MeowsAssessmentStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MeowsAssessmentCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  MeowsAssessmentGestationPhaseEnum gestation_phase = 11;  // VARCHAR(20)
+  int32 respiratory_rate = 12;  // INTEGER
+  int32 oxygen_saturation = 13;  // INTEGER
+  double temperature_c = 14;  // NUMERIC(4,1) — numeric(4,1)
+  int32 heart_rate = 15;  // INTEGER
+  int32 systolic_bp = 16;  // INTEGER
+  int32 diastolic_bp = 17;  // INTEGER
+  MeowsAssessmentNeuroResponseEnum neuro_response = 18;  // VARCHAR(20)
+  MeowsAssessmentProteinuriaEnum proteinuria = 19;  // VARCHAR(25)
+  MeowsAssessmentPainScoreEnum pain_score = 20;  // VARCHAR(20)
+  MeowsAssessmentLochiaAbnormalEnum lochia_abnormal = 21;  // VARCHAR(5)
+  MeowsAssessmentLooksUnwellEnum looks_unwell = 22;  // VARCHAR(5)
+  string clinical_notes = 23;  // TEXT
+}

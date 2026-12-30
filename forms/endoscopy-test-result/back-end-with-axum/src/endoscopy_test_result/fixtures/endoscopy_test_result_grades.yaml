@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "819eae0c-06d3-532a-ba3c-fac2376e4bf9"
+  deletedAt: null
+  resultClassification: "normal"
+  abnormalitySeverity: "none"
+  reportingCategory: "Normal"
+  reportCompletenessPercent: 100
+  followUpUrgency: "routine"
+  targetTimeframe: "No urgent follow-up"
+  recommendedAction: "Routine discharge / standard follow-up."
+  recommendation: "no-action"
+  clinicianNotes: "Report signed."
+  signedAt: "2026-01-01T00:00:00Z"
+  gradedAt: "2026-01-01T00:00:00Z"
+  endoscopyTestResultId: "17e00f1f-9a73-5fca-bba6-97cd6487c91b"
+  provisional: false
+  missingItems: []

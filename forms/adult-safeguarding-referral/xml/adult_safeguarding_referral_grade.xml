@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE adult_safeguarding_referral_grade SYSTEM "adult_safeguarding_referral_grade.dtd">
+<adult_safeguarding_referral_grade xmlns="https://formexamples.github.io/adult-safeguarding-referral/xml">
+<id>e10b89bf-8947-5634-a343-eb053016bfbe</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<adult_safeguarding_referral_id>88fb2152-5892-5b6e-bc6d-86c3d8586f08</adult_safeguarding_referral_id>
+<score>5</score>
+<risk_band>no-safeguarding-action</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</adult_safeguarding_referral_grade>

@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "07223207-31ee-569f-a7ca-aff0237c223f"
+  deletedAt: null
+  resultClassification: "normal"
+  abnormalitySeverity: "none"
+  reportingCategory: "Normal"
+  reportCompletenessPercent: 100
+  followUpUrgency: "routine"
+  targetTimeframe: "No urgent follow-up"
+  recommendedAction: "Routine discharge / standard follow-up."
+  recommendation: "no-action"
+  clinicianNotes: "Report signed."
+  signedAt: "2026-01-01T00:00:00Z"
+  gradedAt: "2026-01-01T00:00:00Z"
+  pregnancyUltrasoundTestResultId: "4aa738bf-1941-537f-91ea-2b94a365ced0"
+  provisional: false
+  missingItems: []

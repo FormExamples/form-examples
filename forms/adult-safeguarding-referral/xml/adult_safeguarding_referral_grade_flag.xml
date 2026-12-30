@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE adult_safeguarding_referral_grade_flag SYSTEM "adult_safeguarding_referral_grade_flag.dtd">
+<adult_safeguarding_referral_grade_flag xmlns="https://formexamples.github.io/adult-safeguarding-referral/xml">
+<id>cbd7dd4d-dc55-503e-9fc4-c5dd03afa62f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<adult_safeguarding_referral_grade_id>e10b89bf-8947-5634-a343-eb053016bfbe</adult_safeguarding_referral_grade_id>
+<flag_id>f9fac4b9-f29a-5ef8-bb53-a696e748a93a</flag_id>
+<category>immediate-danger</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</adult_safeguarding_referral_grade_flag>

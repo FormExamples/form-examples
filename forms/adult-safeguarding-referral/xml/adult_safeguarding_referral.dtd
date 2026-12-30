@@ -1,0 +1,23 @@
+<!ELEMENT adult_safeguarding_referral (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,has_care_needs,experiencing_abuse_or_neglect,unable_to_protect_self,abuse_type,immediate_danger,suspected_crime,others_at_risk,coercion_or_duress,adult_consent_given,desired_outcome,clinical_notes)>
+<!ATTLIST adult_safeguarding_referral xmlns CDATA #FIXED "https://formexamples.github.io/adult-safeguarding-referral/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT has_care_needs (#PCDATA)>
+<!ELEMENT experiencing_abuse_or_neglect (#PCDATA)>
+<!ELEMENT unable_to_protect_self (#PCDATA)>
+<!ELEMENT abuse_type (#PCDATA)>
+<!ELEMENT immediate_danger (#PCDATA)>
+<!ELEMENT suspected_crime (#PCDATA)>
+<!ELEMENT others_at_risk (#PCDATA)>
+<!ELEMENT coercion_or_duress (#PCDATA)>
+<!ELEMENT adult_consent_given (#PCDATA)>
+<!ELEMENT desired_outcome (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

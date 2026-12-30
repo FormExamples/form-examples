@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE meows_assessment_grade_flag SYSTEM "meows_assessment_grade_flag.dtd">
+<meows_assessment_grade_flag xmlns="https://formexamples.github.io/modified-early-obstetric-warning-score/xml">
+<id>8eed3092-48cc-5ab4-932d-fbf151fad493</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<meows_assessment_grade_id>2b04929f-531f-57a2-9c19-62939868977e</meows_assessment_grade_id>
+<flag_id>9f1d4898-e261-5224-ba1a-5ab4045ee0d1</flag_id>
+<category>maternal-emergency</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</meows_assessment_grade_flag>

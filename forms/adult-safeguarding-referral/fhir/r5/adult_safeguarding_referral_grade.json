@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "e10b89bf-8947-5634-a343-eb053016bfbe",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/0fbc6d49-4560-5439-bd7a-3e80ec4cc530"
+  },
+  "encounter": {
+    "reference": "Encounter/88fb2152-5892-5b6e-bc6d-86c3d8586f08"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Adult Safeguarding Referral grading result",
+  "summary": "Score: 5; Risk Band: no-safeguarding-action; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

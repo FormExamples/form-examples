@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mental_capacity_assessment SYSTEM "mental_capacity_assessment.dtd">
+<mental_capacity_assessment xmlns="https://formexamples.github.io/mental-capacity-assessment/xml">
+<id>8dcb05ff-a6bc-577c-b6d4-f35e12c74210</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>5c9de4fe-69e8-58d8-bb4d-9a46f8712f44</patient_id>
+<clinician_id>22c7d847-f4d7-5264-a988-35bc2facfb7e</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>acute-ward</care_setting>
+<specific_decision></specific_decision>
+<practicable_steps_taken>yes</practicable_steps_taken>
+<can_understand>yes</can_understand>
+<can_retain>yes</can_retain>
+<can_use_or_weigh>yes</can_use_or_weigh>
+<can_communicate>yes</can_communicate>
+<impairment_present>yes</impairment_present>
+<causative_nexus>yes</causative_nexus>
+<best_interests_considered>yes</best_interests_considered>
+<valid_lpa_or_adrt>yes</valid_lpa_or_adrt>
+<imca_required>yes</imca_required>
+<clinical_notes>Example text.</clinical_notes>
+</mental_capacity_assessment>

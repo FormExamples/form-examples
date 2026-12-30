@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE meows_assessment SYSTEM "meows_assessment.dtd">
+<meows_assessment xmlns="https://formexamples.github.io/modified-early-obstetric-warning-score/xml">
+<id>27494859-02e2-51b0-96e7-b42f0d515519</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>c468a007-5c41-5d7d-a338-457890e26258</patient_id>
+<clinician_id>87e32c87-5d15-5e0f-8909-0ed06fd4aae9</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>antenatal-ward</care_setting>
+<gestation_phase>antenatal</gestation_phase>
+<respiratory_rate>1</respiratory_rate>
+<oxygen_saturation>1</oxygen_saturation>
+<temperature_c>0.0</temperature_c>
+<heart_rate>1</heart_rate>
+<systolic_bp>1</systolic_bp>
+<diastolic_bp>1</diastolic_bp>
+<neuro_response>alert</neuro_response>
+<proteinuria>none-or-trace</proteinuria>
+<pain_score>0-1-mild</pain_score>
+<lochia_abnormal>yes</lochia_abnormal>
+<looks_unwell>yes</looks_unwell>
+<clinical_notes>Example text.</clinical_notes>
+</meows_assessment>

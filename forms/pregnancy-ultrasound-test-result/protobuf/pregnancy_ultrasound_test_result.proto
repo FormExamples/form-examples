@@ -1,0 +1,77 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: pregnancy_ultrasound_test_result
+
+syntax = "proto3";
+
+package form_examples.pregnancy_ultrasound_test_result;
+
+enum PregnancyUltrasoundTestResultStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum PregnancyUltrasoundTestResultReportStatusEnum {
+  REPORTSTATUS_UNSPECIFIED = 0;
+  REPORTSTATUS_PRELIMINARY = 1;  // preliminary
+  REPORTSTATUS_FINAL = 2;  // final
+  REPORTSTATUS_AMENDED = 3;  // amended
+  REPORTSTATUS_CANCELLED = 4;  // cancelled
+}
+
+enum PregnancyUltrasoundTestResultScanTypeEnum {
+  SCANTYPE_UNSPECIFIED = 0;
+  SCANTYPE_VIABILITY = 1;  // viability
+  SCANTYPE_DATING = 2;  // dating
+  SCANTYPE_NUCHAL_TRANSLUCENCY = 3;  // nuchal-translucency
+  SCANTYPE_ANOMALY = 4;  // anomaly
+  SCANTYPE_GROWTH = 5;  // growth
+  SCANTYPE_DOPPLER = 6;  // doppler
+  SCANTYPE_CERVICAL_LENGTH = 7;  // cervical-length
+  SCANTYPE_PLACENTAL_LOCATION = 8;  // placental-location
+  SCANTYPE_OTHER = 9;  // other
+}
+
+enum PregnancyUltrasoundTestResultScanAdequacyEnum {
+  SCANADEQUACY_UNSPECIFIED = 0;
+  SCANADEQUACY_ADEQUATE = 1;  // adequate
+  SCANADEQUACY_LIMITED = 2;  // limited
+  SCANADEQUACY_NON_DIAGNOSTIC = 3;  // non-diagnostic
+}
+
+message PregnancyUltrasoundTestResult {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  PregnancyUltrasoundTestResultStatusEnum status = 7;  // VARCHAR(20)
+  string originating_request_reference = 8;  // VARCHAR(255) — max 255 chars
+  PregnancyUltrasoundTestResultReportStatusEnum report_status = 9;  // VARCHAR(15)
+  string performed_date = 10;  // DATE — iso 8601 date
+  string reported_date = 11;  // DATE — iso 8601 date
+  PregnancyUltrasoundTestResultScanTypeEnum scan_type = 12;  // VARCHAR(25)
+  int32 gestation_weeks = 13;  // INTEGER
+  int32 fetal_count = 14;  // INTEGER
+  PregnancyUltrasoundTestResultScanAdequacyEnum scan_adequacy = 15;  // VARCHAR(20)
+  string clinical_history = 16;  // VARCHAR(1000) — max 1000 chars
+  bool ectopic_pregnancy = 17;  // BOOLEAN
+  bool absent_cardiac_activity = 18;  // BOOLEAN
+  bool vasa_praevia = 19;  // BOOLEAN
+  bool absent_reversed_doppler = 20;  // BOOLEAN
+  bool placenta_praevia = 21;  // BOOLEAN
+  bool fetal_growth_restriction = 22;  // BOOLEAN
+  bool structural_anomaly = 23;  // BOOLEAN
+  bool oligohydramnios = 24;  // BOOLEAN
+  bool shortened_cervix = 25;  // BOOLEAN
+  bool breech_presentation = 26;  // BOOLEAN
+  string findings_narrative = 27;  // VARCHAR(2000) — max 2000 chars
+  string impression = 28;  // VARCHAR(2000) — max 2000 chars
+  string reporting_category = 29;  // VARCHAR(50) — max 50 chars
+  string recommended_follow_up = 30;  // VARCHAR(1000) — max 1000 chars
+  bool critical_result_communicated = 31;  // BOOLEAN
+  string reported_to = 32;  // VARCHAR(500) — max 500 chars
+}

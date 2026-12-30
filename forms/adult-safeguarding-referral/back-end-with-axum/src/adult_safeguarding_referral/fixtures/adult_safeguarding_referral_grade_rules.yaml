@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "9450e2b3-771f-52de-968c-741736d47969"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "care-act-s42"
+  points: 1
+  band: "no-safeguarding-action"
+  category: "criterion"
+  description: "Sample grading rule"
+  adultSafeguardingReferralGradeId: "c9b330ee-8c4b-5539-b1a1-26753c6283bb"

@@ -1,0 +1,16 @@
+#[allow(unused_imports)]
+use crate::{db, seed};
+use axa_test::prelude::*;
+use serial_test::serial;
+use endoscopy_test_result::app::App;
+
+#[tokio::test]
+#[serial]
+async fn can_get_endoscopy_test_result_grades() {
+    request::<App, _, _>(|request, _ctx| async move {
+        let res = request.get("/api/endoscopy-test-result/endoscopy_test_result_grades").await;
+        assert_eq!(res.status_code(), 200);
+        let content_type = res.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or("");
+        assert!(content_type.contains("json"), "expected JSON, got {content_type:?}");
+    }).await;
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE meows_assessment_grade SYSTEM "meows_assessment_grade.dtd">
+<meows_assessment_grade xmlns="https://formexamples.github.io/modified-early-obstetric-warning-score/xml">
+<id>2b04929f-531f-57a2-9c19-62939868977e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<meows_assessment_id>27494859-02e2-51b0-96e7-b42f0d515519</meows_assessment_id>
+<score>5</score>
+<red_triggers>1</red_triggers>
+<yellow_triggers>1</yellow_triggers>
+<risk_band>routine</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</meows_assessment_grade>

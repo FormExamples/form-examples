@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE endoscopy_test_result_grade_rule SYSTEM "endoscopy_test_result_grade_rule.dtd">
+<endoscopy_test_result_grade_rule xmlns="https://formexamples.github.io/endoscopy-test-result/xml">
+<id>f5646da3-b350-5260-b30b-9cd515a15b6b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<endoscopy_test_result_grade_id>9ee5ebe1-aafa-55c6-b7c5-53af39a22bbf</endoscopy_test_result_grade_id>
+<rule_id>6eb8cefd-87e4-5573-88ff-d6562711a906</rule_id>
+<instrument>result-classification</instrument>
+<points>1</points>
+<band>normal</band>
+<category>General</category>
+<description>Example text.</description>
+</endoscopy_test_result_grade_rule>

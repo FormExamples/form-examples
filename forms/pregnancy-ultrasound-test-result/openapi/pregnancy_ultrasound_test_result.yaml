@@ -1,0 +1,746 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: pregnancy_ultrasound_test_result
+openapi: 3.1.0
+info:
+  title: Pregnancy Ultrasound Test Result — PregnancyUltrasoundTestResult
+  version: 1.0.0
+  description: Obstetric ultrasound scan result (report) paired with pregnancy-ultrasound-test-request.
+x-namespace:
+  form: pregnancy-ultrasound-test-result
+  apiPrefix: /api/pregnancy-ultrasound-test-result/
+  sqlSchema: pregnancy_ultrasound_test_result
+  xmlNamespace: https://formexamples.github.io/pregnancy-ultrasound-test-result/xml
+tags:
+  - name: pregnancy-ultrasound-test-result
+    description: Pregnancy Ultrasound Test Result form
+paths:
+  /api/pregnancy-ultrasound-test-result/pregnancy_ultrasound_test_results:
+    get:
+      summary: List PregnancyUltrasoundTestResult records
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: listPregnancyUltrasoundTestResult
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of PregnancyUltrasoundTestResult records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PregnancyUltrasoundTestResult"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new PregnancyUltrasoundTestResult
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: createPregnancyUltrasoundTestResult
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyUltrasoundTestResultCreate"
+      responses:
+        "200":
+          description: The newly created PregnancyUltrasoundTestResult
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyUltrasoundTestResult"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/pregnancy-ultrasound-test-result/pregnancy_ultrasound_test_results/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one PregnancyUltrasoundTestResult by id
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: getPregnancyUltrasoundTestResult
+      responses:
+        "200":
+          description: The requested PregnancyUltrasoundTestResult
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyUltrasoundTestResult"
+        "404":
+          description: PregnancyUltrasoundTestResult not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing PregnancyUltrasoundTestResult
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: updatePregnancyUltrasoundTestResult
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyUltrasoundTestResultPatch"
+      responses:
+        "200":
+          description: The updated PregnancyUltrasoundTestResult
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyUltrasoundTestResult"
+        "404":
+          description: PregnancyUltrasoundTestResult not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing PregnancyUltrasoundTestResult
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: replacePregnancyUltrasoundTestResult
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyUltrasoundTestResultCreate"
+      responses:
+        "200":
+          description: The updated PregnancyUltrasoundTestResult
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyUltrasoundTestResult"
+        "404":
+          description: PregnancyUltrasoundTestResult not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a PregnancyUltrasoundTestResult
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: deletePregnancyUltrasoundTestResult
+      responses:
+        "200":
+          description: PregnancyUltrasoundTestResult deleted
+        "404":
+          description: PregnancyUltrasoundTestResult not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    PregnancyUltrasoundTestResult:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Reference linking back to pregnancy-ultrasound-test-request.
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: Report lifecycle status.
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date scan was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date report was signed.
+        scan_type:
+          type: string
+          enum:
+            - viability
+            - dating
+            - nuchal-translucency
+            - anomaly
+            - growth
+            - doppler
+            - cervical-length
+            - placental-location
+            - other
+            - ""
+          description: Obstetric ultrasound examination type.
+        gestation_weeks:
+          type: [integer, 'null']
+          format: int32
+          description: Completed gestational weeks.
+        fetal_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of fetuses.
+        scan_adequacy:
+          type: string
+          enum:
+            - adequate
+            - limited
+            - non-diagnostic
+            - ""
+          description: Technical adequacy of the ultrasound examination.
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and indication.
+        ectopic_pregnancy:
+          type: boolean
+          description: Suspected ectopic pregnancy.
+        absent_cardiac_activity:
+          type: boolean
+          description: Absent fetal cardiac activity.
+        vasa_praevia:
+          type: boolean
+          description: Suspected vasa praevia.
+        absent_reversed_doppler:
+          type: boolean
+          description: Absent or reversed end-diastolic umbilical Doppler flow.
+        placenta_praevia:
+          type: boolean
+          description: Low-lying placenta / placenta praevia.
+        fetal_growth_restriction:
+          type: boolean
+          description: Suspected fetal growth restriction.
+        structural_anomaly:
+          type: boolean
+          description: Suspected structural fetal anomaly.
+        oligohydramnios:
+          type: boolean
+          description: Reduced amniotic fluid volume.
+        shortened_cervix:
+          type: boolean
+          description: Cervical length below 25 mm.
+        breech_presentation:
+          type: boolean
+          description: Breech or non-cephalic presentation.
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Detailed ultrasound findings narrative.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Obstetric ultrasound impression.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Structured reporting label.
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended antenatal follow-up.
+        critical_result_communicated:
+          type: boolean
+          description: Whether critical result was communicated.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Clinician informed of critical finding.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - originating_request_reference
+        - report_status
+        - scan_type
+        - scan_adequacy
+        - clinical_history
+        - ectopic_pregnancy
+        - absent_cardiac_activity
+        - vasa_praevia
+        - absent_reversed_doppler
+        - placenta_praevia
+        - fetal_growth_restriction
+        - structural_anomaly
+        - oligohydramnios
+        - shortened_cervix
+        - breech_presentation
+        - findings_narrative
+        - impression
+        - reporting_category
+        - recommended_follow_up
+        - critical_result_communicated
+        - reported_to
+      description: Obstetric ultrasound scan result (report) paired with pregnancy-ultrasound-test-request.
+    PregnancyUltrasoundTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a PregnancyUltrasoundTestResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Reference linking back to pregnancy-ultrasound-test-request.
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: Report lifecycle status.
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date scan was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date report was signed.
+        scan_type:
+          type: string
+          enum:
+            - viability
+            - dating
+            - nuchal-translucency
+            - anomaly
+            - growth
+            - doppler
+            - cervical-length
+            - placental-location
+            - other
+            - ""
+          description: Obstetric ultrasound examination type.
+        gestation_weeks:
+          type: [integer, 'null']
+          format: int32
+          description: Completed gestational weeks.
+        fetal_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of fetuses.
+        scan_adequacy:
+          type: string
+          enum:
+            - adequate
+            - limited
+            - non-diagnostic
+            - ""
+          description: Technical adequacy of the ultrasound examination.
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and indication.
+        ectopic_pregnancy:
+          type: boolean
+          description: Suspected ectopic pregnancy.
+        absent_cardiac_activity:
+          type: boolean
+          description: Absent fetal cardiac activity.
+        vasa_praevia:
+          type: boolean
+          description: Suspected vasa praevia.
+        absent_reversed_doppler:
+          type: boolean
+          description: Absent or reversed end-diastolic umbilical Doppler flow.
+        placenta_praevia:
+          type: boolean
+          description: Low-lying placenta / placenta praevia.
+        fetal_growth_restriction:
+          type: boolean
+          description: Suspected fetal growth restriction.
+        structural_anomaly:
+          type: boolean
+          description: Suspected structural fetal anomaly.
+        oligohydramnios:
+          type: boolean
+          description: Reduced amniotic fluid volume.
+        shortened_cervix:
+          type: boolean
+          description: Cervical length below 25 mm.
+        breech_presentation:
+          type: boolean
+          description: Breech or non-cephalic presentation.
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Detailed ultrasound findings narrative.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Obstetric ultrasound impression.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Structured reporting label.
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended antenatal follow-up.
+        critical_result_communicated:
+          type: boolean
+          description: Whether critical result was communicated.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Clinician informed of critical finding.
+      required:
+        - patient_id
+        - status
+        - originating_request_reference
+        - report_status
+        - scan_type
+        - scan_adequacy
+        - clinical_history
+        - ectopic_pregnancy
+        - absent_cardiac_activity
+        - vasa_praevia
+        - absent_reversed_doppler
+        - placenta_praevia
+        - fetal_growth_restriction
+        - structural_anomaly
+        - oligohydramnios
+        - shortened_cervix
+        - breech_presentation
+        - findings_narrative
+        - impression
+        - reporting_category
+        - recommended_follow_up
+        - critical_result_communicated
+        - reported_to
+    PregnancyUltrasoundTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a PregnancyUltrasoundTestResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Reference linking back to pregnancy-ultrasound-test-request.
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: Report lifecycle status.
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date scan was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date report was signed.
+        scan_type:
+          type: string
+          enum:
+            - viability
+            - dating
+            - nuchal-translucency
+            - anomaly
+            - growth
+            - doppler
+            - cervical-length
+            - placental-location
+            - other
+            - ""
+          description: Obstetric ultrasound examination type.
+        gestation_weeks:
+          type: [integer, 'null']
+          format: int32
+          description: Completed gestational weeks.
+        fetal_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of fetuses.
+        scan_adequacy:
+          type: string
+          enum:
+            - adequate
+            - limited
+            - non-diagnostic
+            - ""
+          description: Technical adequacy of the ultrasound examination.
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and indication.
+        ectopic_pregnancy:
+          type: boolean
+          description: Suspected ectopic pregnancy.
+        absent_cardiac_activity:
+          type: boolean
+          description: Absent fetal cardiac activity.
+        vasa_praevia:
+          type: boolean
+          description: Suspected vasa praevia.
+        absent_reversed_doppler:
+          type: boolean
+          description: Absent or reversed end-diastolic umbilical Doppler flow.
+        placenta_praevia:
+          type: boolean
+          description: Low-lying placenta / placenta praevia.
+        fetal_growth_restriction:
+          type: boolean
+          description: Suspected fetal growth restriction.
+        structural_anomaly:
+          type: boolean
+          description: Suspected structural fetal anomaly.
+        oligohydramnios:
+          type: boolean
+          description: Reduced amniotic fluid volume.
+        shortened_cervix:
+          type: boolean
+          description: Cervical length below 25 mm.
+        breech_presentation:
+          type: boolean
+          description: Breech or non-cephalic presentation.
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Detailed ultrasound findings narrative.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Obstetric ultrasound impression.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Structured reporting label.
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended antenatal follow-up.
+        critical_result_communicated:
+          type: boolean
+          description: Whether critical result was communicated.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Clinician informed of critical finding.

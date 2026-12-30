@@ -1,0 +1,30 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: meows_assessment_grade
+
+syntax = "proto3";
+
+package form_examples.modified_early_obstetric_warning_score;
+
+enum MeowsAssessmentGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_ROUTINE = 1;  // routine
+  RISKBAND_REPEAT_OBSERVATIONS = 2;  // repeat-observations
+  RISKBAND_URGENT_REVIEW = 3;  // urgent-review
+  RISKBAND_EMERGENCY = 4;  // emergency
+}
+
+message MeowsAssessmentGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string meows_assessment_id = 5;  // UUID — uuid
+  int32 score = 6;  // INTEGER
+  int32 red_triggers = 7;  // INTEGER
+  int32 yellow_triggers = 8;  // INTEGER
+  MeowsAssessmentGradeRiskBandEnum risk_band = 9;  // VARCHAR(25)
+  string recommended_action = 10;  // TEXT
+  string graded_at = 11;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 12;  // BOOLEAN
+  string missing_items = 13;  // JSONB — json
+}

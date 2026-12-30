@@ -1,0 +1,32 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4aa738bf-1941-537f-91ea-2b94a365ced0"
+  deletedAt: null
+  status: "draft"
+  originatingRequestReference: "OBS-US-2026-001"
+  reportStatus: "final"
+  performedDate: "2026-08-22"
+  reportedDate: "2026-08-22"
+  scanType: "anomaly"
+  gestationWeeks: 20
+  fetalCount: 1
+  scanAdequacy: "adequate"
+  clinicalHistory: "Routine anomaly scan."
+  ectopicPregnancy: false
+  absentCardiacActivity: false
+  vasaPraevia: false
+  absentReversedDoppler: false
+  placentaPraevia: false
+  fetalGrowthRestriction: false
+  structuralAnomaly: false
+  oligohydramnios: false
+  shortenedCervix: false
+  breechPresentation: false
+  findingsNarrative: "Normal anatomy survey."
+  impression: "Normal 20-week scan."
+  reportingCategory: "FASP Normal"
+  recommendedFollowUp: "Routine antenatal care."
+  criticalResultCommunicated: false
+  reportedTo: ""
+  patientId: "9d288c97-909d-5409-aa25-0ee064144e1b"
+  clinicianId: null

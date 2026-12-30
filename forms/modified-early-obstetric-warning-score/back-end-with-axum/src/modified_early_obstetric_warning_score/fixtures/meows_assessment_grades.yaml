@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2891ab72-fafb-5ae5-bdda-2d003e0768a9"
+  deletedAt: null
+  score: 0
+  redTriggers: 0
+  yellowTriggers: 0
+  riskBand: "routine"
+  recommendedAction: "Continue routine observations."
+  gradedAt: "2026-01-01T00:00:00Z"
+  meowsAssessmentId: "393ac446-9c21-59de-b7a8-6ca6b30a686c"
+  provisional: false
+  missingItems: []

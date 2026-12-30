@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pregnancy_ultrasound_test_result_grade_flag SYSTEM "pregnancy_ultrasound_test_result_grade_flag.dtd">
+<pregnancy_ultrasound_test_result_grade_flag xmlns="https://formexamples.github.io/pregnancy-ultrasound-test-result/xml">
+<id>a3767bbf-0ae9-5df8-99ca-ebcad2a169c7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<pregnancy_ultrasound_test_result_grade_id>88d929fd-05eb-550e-ba85-6db89c3861f4</pregnancy_ultrasound_test_result_grade_id>
+<flag_id>ee049a3d-35a4-578d-83e4-3821613d0d4d</flag_id>
+<category>critical-result-alert</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</pregnancy_ultrasound_test_result_grade_flag>

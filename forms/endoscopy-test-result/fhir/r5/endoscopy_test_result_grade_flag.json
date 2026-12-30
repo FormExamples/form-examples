@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "4c25823a-448a-55b3-84db-e8b17e935968",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:endoscopy-test-result",
+          "code": "grading-additional-flag",
+          "display": "critical-result-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:endoscopy-test-result:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/0850d72c-b952-59a1-99c3-7d0d5eff3b19"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

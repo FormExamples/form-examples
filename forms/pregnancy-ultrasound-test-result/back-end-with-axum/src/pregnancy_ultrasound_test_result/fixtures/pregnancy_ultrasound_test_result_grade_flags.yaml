@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f8b662ea-3385-5772-a740-6f0e1192b76d"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "critical-result-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  pregnancyUltrasoundTestResultGradeId: "07223207-31ee-569f-a7ca-aff0237c223f"

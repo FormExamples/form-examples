@@ -1,0 +1,442 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: pregnancy_ultrasound_test_result_grade_flag
+openapi: 3.1.0
+info:
+  title: Pregnancy Ultrasound Test Result — PregnancyUltrasoundTestResultGradeFlag
+  version: 1.0.0
+  description: Clinical and completeness safety flags raised during Pregnancy Ultrasound Test Result grading.
+x-namespace:
+  form: pregnancy-ultrasound-test-result
+  apiPrefix: /api/pregnancy-ultrasound-test-result/
+  sqlSchema: pregnancy_ultrasound_test_result
+  xmlNamespace: https://formexamples.github.io/pregnancy-ultrasound-test-result/xml
+tags:
+  - name: pregnancy-ultrasound-test-result
+    description: Pregnancy Ultrasound Test Result form
+paths:
+  /api/pregnancy-ultrasound-test-result/pregnancy_ultrasound_test_result_grade_flags:
+    get:
+      summary: List PregnancyUltrasoundTestResultGradeFlag records
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: listPregnancyUltrasoundTestResultGradeFlag
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of PregnancyUltrasoundTestResultGradeFlag records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PregnancyUltrasoundTestResultGradeFlag"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new PregnancyUltrasoundTestResultGradeFlag
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: createPregnancyUltrasoundTestResultGradeFlag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyUltrasoundTestResultGradeFlagCreate"
+      responses:
+        "200":
+          description: The newly created PregnancyUltrasoundTestResultGradeFlag
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyUltrasoundTestResultGradeFlag"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/pregnancy-ultrasound-test-result/pregnancy_ultrasound_test_result_grade_flags/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one PregnancyUltrasoundTestResultGradeFlag by id
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: getPregnancyUltrasoundTestResultGradeFlag
+      responses:
+        "200":
+          description: The requested PregnancyUltrasoundTestResultGradeFlag
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyUltrasoundTestResultGradeFlag"
+        "404":
+          description: PregnancyUltrasoundTestResultGradeFlag not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing PregnancyUltrasoundTestResultGradeFlag
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: updatePregnancyUltrasoundTestResultGradeFlag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyUltrasoundTestResultGradeFlagPatch"
+      responses:
+        "200":
+          description: The updated PregnancyUltrasoundTestResultGradeFlag
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyUltrasoundTestResultGradeFlag"
+        "404":
+          description: PregnancyUltrasoundTestResultGradeFlag not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing PregnancyUltrasoundTestResultGradeFlag
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: replacePregnancyUltrasoundTestResultGradeFlag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyUltrasoundTestResultGradeFlagCreate"
+      responses:
+        "200":
+          description: The updated PregnancyUltrasoundTestResultGradeFlag
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyUltrasoundTestResultGradeFlag"
+        "404":
+          description: PregnancyUltrasoundTestResultGradeFlag not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a PregnancyUltrasoundTestResultGradeFlag
+      tags: [pregnancy-ultrasound-test-result]
+      operationId: deletePregnancyUltrasoundTestResultGradeFlag
+      responses:
+        "200":
+          description: PregnancyUltrasoundTestResultGradeFlag deleted
+        "404":
+          description: PregnancyUltrasoundTestResultGradeFlag not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    PregnancyUltrasoundTestResultGradeFlag:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was most recently updated.
+        pregnancy_ultrasound_test_result_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier.
+        category:
+          type: string
+          enum:
+            - critical-result-alert
+            - abnormal-requiring-action
+            - urgent-referral
+            - inadequate-technique
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category slug.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: Flag priority level.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or administrative follow-up action.
+      required:
+        - created_at
+        - updated_at
+        - pregnancy_ultrasound_test_result_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+      description: Clinical and completeness safety flags raised during Pregnancy Ultrasound Test Result grading.
+    PregnancyUltrasoundTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PregnancyUltrasoundTestResultGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        pregnancy_ultrasound_test_result_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier.
+        category:
+          type: string
+          enum:
+            - critical-result-alert
+            - abnormal-requiring-action
+            - urgent-referral
+            - inadequate-technique
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category slug.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: Flag priority level.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or administrative follow-up action.
+      required:
+        - pregnancy_ultrasound_test_result_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    PregnancyUltrasoundTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PregnancyUltrasoundTestResultGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        pregnancy_ultrasound_test_result_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier.
+        category:
+          type: string
+          enum:
+            - critical-result-alert
+            - abnormal-requiring-action
+            - urgent-referral
+            - inadequate-technique
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category slug.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: Flag priority level.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or administrative follow-up action.

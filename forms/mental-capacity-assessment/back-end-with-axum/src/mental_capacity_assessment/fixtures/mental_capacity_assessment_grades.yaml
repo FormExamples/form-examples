@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "9936a334-914d-540f-86c5-6800e05f6800"
+  deletedAt: null
+  score: 0
+  riskBand: "has-capacity"
+  recommendedAction: "Respect informed decision."
+  gradedAt: "2026-01-01T00:00:00Z"
+  mentalCapacityAssessmentId: "d3c228b7-3cd2-53c0-acf2-68b973089a93"
+  provisional: false
+  missingItems: []

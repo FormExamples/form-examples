@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE adult_safeguarding_referral_grade_rule SYSTEM "adult_safeguarding_referral_grade_rule.dtd">
+<adult_safeguarding_referral_grade_rule xmlns="https://formexamples.github.io/adult-safeguarding-referral/xml">
+<id>1c80ef4e-0209-5e9d-85f4-f20bbece46dc</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<adult_safeguarding_referral_grade_id>e10b89bf-8947-5634-a343-eb053016bfbe</adult_safeguarding_referral_grade_id>
+<rule_id>3babe756-6688-5750-bc6a-a13287fd9f0d</rule_id>
+<instrument>care-act-s42</instrument>
+<points>1</points>
+<band>no-safeguarding-action</band>
+<category>General</category>
+<description>Example text.</description>
+</adult_safeguarding_referral_grade_rule>

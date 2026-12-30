@@ -1,0 +1,421 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Mental Capacity Assessment (MCA 2005). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "has-capacity-full",
+      "description": "Demonstrates all four functional abilities with practicable support — has capacity.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Okafor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-5501"
+        },
+        "decision": {
+          "specificDecision": "Consent to elective hip arthroplasty",
+          "practicableStepsTaken": "yes"
+        },
+        "functional": {
+          "canUnderstand": "yes",
+          "canRetain": "yes",
+          "canUseOrWeigh": "yes",
+          "canCommunicate": "yes"
+        },
+        "diagnostic": {
+          "impairmentPresent": "no",
+          "causativeNexus": ""
+        },
+        "bestInterests": {
+          "bestInterestsConsidered": "no",
+          "validLpaOrAdrt": "no",
+          "imcaRequired": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient clearly explained risks, benefits, and alternatives."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "has-capacity",
+        "recommendedAction": "Person has capacity to make this specific decision (presumption of capacity upheld); respect their informed choice.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "has-capacity-no-nexus",
+      "description": "Has dementia (impairment present) but passes all four functional tests — presumption of capacity upheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Okafor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-5501"
+        },
+        "decision": {
+          "specificDecision": "Consent to elective hip arthroplasty",
+          "practicableStepsTaken": "yes"
+        },
+        "functional": {
+          "canUnderstand": "yes",
+          "canRetain": "yes",
+          "canUseOrWeigh": "yes",
+          "canCommunicate": "yes"
+        },
+        "diagnostic": {
+          "impairmentPresent": "yes",
+          "causativeNexus": "no"
+        },
+        "bestInterests": {
+          "bestInterestsConsidered": "no",
+          "validLpaOrAdrt": "no",
+          "imcaRequired": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient clearly explained risks, benefits, and alternatives."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "has-capacity",
+        "recommendedAction": "Person has capacity to make this specific decision (presumption of capacity upheld); respect their informed choice.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MCA-DIAG-01",
+            "instrument": "diagnostic-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "diagnostic-threshold",
+            "description": "Impairment or disturbance in the functioning of the mind or brain identified."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "lacks-capacity-with-lpa-imca",
+      "description": "Unable to retain or weigh discharge risks due to acute delirium (causative nexus met), with LPA and IMCA flags.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Okafor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-5501"
+        },
+        "decision": {
+          "specificDecision": "Consent to elective hip arthroplasty",
+          "practicableStepsTaken": "yes"
+        },
+        "functional": {
+          "canUnderstand": "yes",
+          "canRetain": "no",
+          "canUseOrWeigh": "no",
+          "canCommunicate": "yes"
+        },
+        "diagnostic": {
+          "impairmentPresent": "yes",
+          "causativeNexus": "yes"
+        },
+        "bestInterests": {
+          "bestInterestsConsidered": "yes",
+          "validLpaOrAdrt": "yes",
+          "imcaRequired": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Patient clearly explained risks, benefits, and alternatives."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "lacks-capacity",
+        "recommendedAction": "Person lacks capacity for this specific decision; proceed under MCA s.4 best-interests framework (and verify any valid ADRT/LPA).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MCA-FUNC-CANRETAIN",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to retain information despite practicable support."
+          },
+          {
+            "id": "R-MCA-FUNC-CANUSEORWEIGH",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to use or weigh information despite practicable support."
+          },
+          {
+            "id": "R-MCA-DIAG-01",
+            "instrument": "diagnostic-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "diagnostic-threshold",
+            "description": "Impairment or disturbance in the functioning of the mind or brain identified."
+          },
+          {
+            "id": "R-MCA-NEXUS-01",
+            "instrument": "causative-nexus",
+            "points": 2,
+            "band": "lacks-capacity",
+            "category": "causative-nexus",
+            "description": "Functional inability is caused by the identified impairment (MCA s.2(1) causative nexus met)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MCA-BEST-INT-001",
+            "category": "best-interests-required",
+            "priority": "high",
+            "description": "Person assessed as lacking capacity for this specific decision — MCA s.4 best-interests process applies.",
+            "suggestedAction": "Document wishes/feelings, consult relevant others, check for valid ADRT/LPA, and choose the least restrictive option."
+          },
+          {
+            "id": "F-MCA-LPA-ADRT-001",
+            "category": "lpa-or-adrt-present",
+            "priority": "high",
+            "description": "Relevant Lasting Power of Attorney (Health & Welfare) or Advance Decision to Refuse Treatment recorded.",
+            "suggestedAction": "Verify registration/validity immediately before making a best-interests decision."
+          },
+          {
+            "id": "F-MCA-IMCA-001",
+            "category": "imca-referral-required",
+            "priority": "medium",
+            "description": "Unbefriended person facing serious medical treatment or long-term accommodation change — IMCA duty applies.",
+            "suggestedAction": "Instruct an Independent Mental Capacity Advocate (IMCA) before proceeding unless emergency."
+          }
+        ]
+      }
+    },
+    {
+      "name": "defer-support-not-taken",
+      "description": "Interpreter not yet arranged — practicable steps not taken, determination deferred.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Okafor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-5501"
+        },
+        "decision": {
+          "specificDecision": "Consent to endoscopy",
+          "practicableStepsTaken": "no"
+        },
+        "functional": {
+          "canUnderstand": "no",
+          "canRetain": "yes",
+          "canUseOrWeigh": "yes",
+          "canCommunicate": "no"
+        },
+        "diagnostic": {
+          "impairmentPresent": "no",
+          "causativeNexus": ""
+        },
+        "bestInterests": {
+          "bestInterestsConsidered": "no",
+          "validLpaOrAdrt": "no",
+          "imcaRequired": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient clearly explained risks, benefits, and alternatives."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "defer-support-needed",
+        "recommendedAction": "Defer final determination until all practicable steps to support capacity have been taken (MCA s.1(3)).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MCA-FUNC-CANUNDERSTAND",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to understand relevant information despite practicable support."
+          },
+          {
+            "id": "R-MCA-FUNC-CANCOMMUNICATE",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to communicate decision despite practicable support."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MCA-SUPPORT-001",
+            "category": "support-principle-breach",
+            "priority": "high",
+            "description": "Practicable steps to help the person decide have not yet been taken (MCA Principle 2).",
+            "suggestedAction": "Provide communication aids, interpreter, timing adjustment, or simplified information before concluding lack of capacity."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-missing-nexus",
+      "description": "Functional inability and impairment present, but causative nexus left blank — incomplete.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Okafor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-5501"
+        },
+        "decision": {
+          "specificDecision": "Consent to elective hip arthroplasty",
+          "practicableStepsTaken": "yes"
+        },
+        "functional": {
+          "canUnderstand": "no",
+          "canRetain": "yes",
+          "canUseOrWeigh": "yes",
+          "canCommunicate": "yes"
+        },
+        "diagnostic": {
+          "impairmentPresent": "yes",
+          "causativeNexus": ""
+        },
+        "bestInterests": {
+          "bestInterestsConsidered": "no",
+          "validLpaOrAdrt": "no",
+          "imcaRequired": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient clearly explained risks, benefits, and alternatives."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "causative nexus"
+        ],
+        "firedRules": [
+          {
+            "id": "R-MCA-FUNC-CANUNDERSTAND",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to understand relevant information despite practicable support."
+          },
+          {
+            "id": "R-MCA-DIAG-01",
+            "instrument": "diagnostic-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "diagnostic-threshold",
+            "description": "Impairment or disturbance in the functioning of the mind or brain identified."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing MCA assessment item(s): causative nexus.",
+            "suggestedAction": "Complete both statutory stages and record supporting rationale."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Unanswered decision and functional fields — withheld capacity determination.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Okafor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-5501"
+        },
+        "decision": {
+          "specificDecision": "",
+          "practicableStepsTaken": ""
+        },
+        "functional": {
+          "canUnderstand": "",
+          "canRetain": "",
+          "canUseOrWeigh": "",
+          "canCommunicate": ""
+        },
+        "diagnostic": {
+          "impairmentPresent": "",
+          "causativeNexus": ""
+        },
+        "bestInterests": {
+          "bestInterestsConsidered": "no",
+          "validLpaOrAdrt": "no",
+          "imcaRequired": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient clearly explained risks, benefits, and alternatives."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "specific decision",
+          "practicable steps taken",
+          "ability to understand relevant information",
+          "ability to retain information",
+          "ability to use or weigh information",
+          "ability to communicate decision",
+          "impairment or disturbance of mind/brain"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing MCA assessment item(s): specific decision, practicable steps taken, ability to understand relevant information, ability to retain information, ability to use or weigh information, ability to communicate decision, impairment or disturbance of mind/brain.",
+            "suggestedAction": "Complete both statutory stages and record supporting rationale."
+          }
+        ]
+      }
+    }
+  ]
+}

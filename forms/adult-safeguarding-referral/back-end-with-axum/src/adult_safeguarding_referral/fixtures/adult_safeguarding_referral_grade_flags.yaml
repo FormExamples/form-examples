@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "aa3bf48c-3a7c-5550-bb4e-20169a962d86"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "immediate-danger"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  adultSafeguardingReferralGradeId: "c9b330ee-8c4b-5539-b1a1-26753c6283bb"

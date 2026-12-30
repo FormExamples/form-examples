@@ -1,0 +1,25 @@
+<!ELEMENT meows_assessment (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,gestation_phase,respiratory_rate,oxygen_saturation,temperature_c,heart_rate,systolic_bp,diastolic_bp,neuro_response,proteinuria,pain_score,lochia_abnormal,looks_unwell,clinical_notes)>
+<!ATTLIST meows_assessment xmlns CDATA #FIXED "https://formexamples.github.io/modified-early-obstetric-warning-score/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT gestation_phase (#PCDATA)>
+<!ELEMENT respiratory_rate (#PCDATA)>
+<!ELEMENT oxygen_saturation (#PCDATA)>
+<!ELEMENT temperature_c (#PCDATA)>
+<!ELEMENT heart_rate (#PCDATA)>
+<!ELEMENT systolic_bp (#PCDATA)>
+<!ELEMENT diastolic_bp (#PCDATA)>
+<!ELEMENT neuro_response (#PCDATA)>
+<!ELEMENT proteinuria (#PCDATA)>
+<!ELEMENT pain_score (#PCDATA)>
+<!ELEMENT lochia_abnormal (#PCDATA)>
+<!ELEMENT looks_unwell (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>
