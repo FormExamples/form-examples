@@ -224,8 +224,7 @@ function simplifyStatus(status) {
   switch (status) {
     case '':                    return '';
     case 'fully-immunised':     return 'compliant';
-    case 'partially-immunised': return 'partial';
-    case 'non-compliant':       return 'non-compliant';
+    case 'non-compliant':
     case 'contraindicated':     return 'non-compliant';
     default:                    return 'partial';
   }
@@ -243,17 +242,13 @@ function calculateVaccinationGrade(data) {
   const firedRules = [];
 
   for (const rule of vaccinationRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      console.warn(`Vaccination rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        grade: rule.grade
+      });
     }
   }
 

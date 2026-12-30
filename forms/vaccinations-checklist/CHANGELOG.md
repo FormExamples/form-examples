@@ -27,8 +27,7 @@ file only records changes scoped to the **Vaccinations Checklist** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Remove unreachable `try/catch` blocks around rule evaluation in both engines and the unreachable `default` branch in HTML `simplifyStatus` (100.0% HTML / 100.0% Svelte).
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access
