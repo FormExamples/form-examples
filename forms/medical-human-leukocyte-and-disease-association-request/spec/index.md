@@ -33,9 +33,10 @@ In scope: schema, scoring engine, form and dashboard front-ends (HTML and Svelte
 | R-ID-3PT-01 | B | Fewer than 3 identifiers on sample or form: reject-risk |
 | R-ID-MATCH-01 | B | Match between sample and form details not confirmed: caution |
 | R-ID-VOL-01 | B | Volume outside 5-10 mL: caution |
+| R-ID-VOL-02 | B | Sample volume not recorded: caution |
 | R-ID-RISK-01 | B | High-risk sample without description: caution |
 | R-ID-CONSENT-01 | B | Consent not confirmed: caution |
-| R-COMP-01 | C | Weighted mandatory fields |
+| R-COMP-01 | C | Weighted mandatory fields; completeness below 100% queries the referrer |
 | R-TRIAGE-01 | D | Pre-treatment drug-hypersensitivity test (indication, or HLA-B*57:01 with a planned drug): urgent |
 | R-TRIAGE-02 | D | Urgent tick: urgent |
 | R-TRIAGE-03 | D | Otherwise routine |

@@ -205,10 +205,10 @@ export function scoreIdentitySafety(data: Data): {
     );
     raise('caution');
   }
-  if (
-    s.sampleVolumeMl !== null &&
-    (s.sampleVolumeMl < VOLUME_RANGE_ML.min || s.sampleVolumeMl > VOLUME_RANGE_ML.max)
-  ) {
+  if (s.sampleVolumeMl === null) {
+    fired.push(rule('R-ID-VOL-02', 'identity', 'volume', 'EDTA sample volume not recorded.'));
+    raise('caution');
+  } else if (s.sampleVolumeMl < VOLUME_RANGE_ML.min || s.sampleVolumeMl > VOLUME_RANGE_ML.max) {
     fired.push(
       rule(
         'R-ID-VOL-01',

@@ -10,7 +10,7 @@ function deriveRecommendation(appropriatenessBand, identitySafetyBand, completen
   if (identitySafetyBand === 'reject-risk') return 'reject';
   if (!hasClinicalDetails) return 'query-referrer';
   if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
+  if (completenessPercent < 100) return 'query-referrer';
   if (identitySafetyBand === 'caution') return 'query-referrer';
   return 'accept';
 }

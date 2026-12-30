@@ -13,26 +13,11 @@ file only records changes scoped to the **Medical Human Leukocyte and Disease As
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
-
-### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
-
-### Deprecated
-- _Pending._
-
-### Removed
-- _Pending._
+- `examples/engine-checks.cjs` covering unspecified test selection (`R-APPROP-UNSPECIFIED`), `hlaB5701` without drug/indication (`R-APPROP-03`), missing identifier count (`R-ID-3PT-02`), missing consent (`R-ID-CONSENT-01`), missing sample volume (`R-ID-VOL-02`), `urgentTesting` with and without reason (`R-TRIAGE-02`, `F-URGENT-REASON-001`), high-risk sample with description, and Axis C mandatory-field omissions.
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
-
-### Security
-- _Pending — record fixes affecting PHI handling, audit logging, or access
-  control._
+- Raise `R-ID-VOL-02` (`caution`) when `sampleVolumeMl` is `null` instead of letting an unrecorded sample volume pass as `ok`.
+- Require `completenessPercent === 100` before recommending `accept` (yielding `query-referrer` when any mandatory Axis C field is missing while preserving `reject` and `urgent` escalations) on both HTML and Svelte engines.
 
 ## Versioning policy
 

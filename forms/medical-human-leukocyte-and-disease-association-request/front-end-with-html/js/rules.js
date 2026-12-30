@@ -113,7 +113,10 @@ function scoreIdentitySafety(data) {
     fired.push(rule('R-ID-MATCH-01', 'identity', 'match', 'Match between sample and form details not confirmed.'));
     raise('caution');
   }
-  if (s.sampleVolumeMl !== null && (s.sampleVolumeMl < VOLUME_RANGE_ML.min || s.sampleVolumeMl > VOLUME_RANGE_ML.max)) {
+  if (s.sampleVolumeMl === null) {
+    fired.push(rule('R-ID-VOL-02', 'identity', 'volume', 'EDTA sample volume not recorded.'));
+    raise('caution');
+  } else if (s.sampleVolumeMl < VOLUME_RANGE_ML.min || s.sampleVolumeMl > VOLUME_RANGE_ML.max) {
     fired.push(rule('R-ID-VOL-01', 'identity', 'volume', 'EDTA volume ' + s.sampleVolumeMl + ' mL is outside the expected ' + VOLUME_RANGE_ML.min + '-' + VOLUME_RANGE_ML.max + ' mL.'));
     raise('caution');
   }
