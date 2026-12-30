@@ -14,23 +14,8 @@
 //   - pyrexia-hypothermia (medium)    — temperature >= 38.5 or < 35.0
 //   - incomplete-observation (low)    — any of the five parameter inputs missing
 
-import type { AssessmentData, Subscores, FlaggedIssue, Avpu } from './types';
-
-/** AVPU level-of-consciousness label (local copy to keep this module standalone). */
-function avpuLabel(avpu: Avpu): string {
-  switch (avpu) {
-    case 'alert':
-      return 'Alert';
-    case 'voice':
-      return 'Responds to voice';
-    case 'pain':
-      return 'Responds to pain';
-    case 'unresponsive':
-      return 'Unresponsive';
-    default:
-      return '';
-  }
-}
+import type { AssessmentData, Subscores, FlaggedIssue } from './types';
+import { avpuLabel } from './utils';
 
 export function detectFlaggedIssues(
   data: AssessmentData,
