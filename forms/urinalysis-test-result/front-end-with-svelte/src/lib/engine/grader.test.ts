@@ -133,6 +133,7 @@ describe('Urinalysis four-axis grading engine', () => {
     r.specimenCondition = 'insufficient';
     const g = calculateGrade(r);
     expect(g.resultClassification).toBe('inconclusive');
+    expect(g.abnormalitySeverity).toBe('');
     expect(g.followUpUrgency).toBe('recommended');
     expect(g.recommendation).toBe('further-testing');
   });

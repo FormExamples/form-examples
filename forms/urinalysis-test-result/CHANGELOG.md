@@ -13,8 +13,7 @@ file only records changes scoped to the **Urinalysis Test Result** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering incidental-only casts/crystals, uncommunicated critical findings, missing colony count, unlinked abnormal discrepancy, and inconclusive severity withholding to 100.0% line coverage on both engines.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +26,7 @@ file only records changes scoped to the **Urinalysis Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold `abnormalitySeverity` (`''`) instead of `'none'` on `inconclusive` reports with no abnormal finding, and remove unreachable `severity === 'major'` follow-up and `deriveRecommendation` fallback branches in both engines.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

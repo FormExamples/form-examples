@@ -442,7 +442,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Urinalysis Test Result grading result \u2014 insufficient-specimen-inconclusive",
-        "summary": "Result Classification: inconclusive; Abnormality Severity: none; Reporting Category: indeterminate; Report Completeness Percent: 40; Follow Up Urgency: recommended; Target Timeframe: within 1 week; Recommended Action: Recommend a repeat midstream specimen to resolve the inconclusive study.; Recommendation: further-testing"
+        "summary": "Result Classification: inconclusive; Reporting Category: indeterminate; Report Completeness Percent: 40; Follow Up Urgency: recommended; Target Timeframe: within 1 week; Recommended Action: Recommend a repeat midstream specimen to resolve the inconclusive study.; Recommendation: further-testing"
       }
     },
     {

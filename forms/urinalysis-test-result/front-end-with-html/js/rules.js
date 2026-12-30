@@ -302,7 +302,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -456,22 +456,6 @@ function gradeFollowUp(r, classification, severity) {
       targetTimeframe: 'immediate',
       recommendedAction:
         'Communicate the critical result directly to the requester now and document the conversation.',
-      firedRules
-    };
-  }
-
-  // ─── urgent ───
-  if (severity === 'major') {
-    firedRules.push({
-      ruleId: 'R-FU-URGENT-01',
-      axis: 'follow-up',
-      category: 'major-abnormality',
-      description: 'Major abnormality present; follow-up urgency graded urgent.'
-    });
-    return {
-      followUpUrgency: 'urgent',
-      targetTimeframe: 'within 24 hours',
-      recommendedAction: 'Arrange urgent clinical review and expedite onward referral.',
       firedRules
     };
   }

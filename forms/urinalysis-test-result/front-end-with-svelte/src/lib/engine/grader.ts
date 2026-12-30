@@ -78,6 +78,5 @@ function deriveRecommendation(
   if (classification === 'inconclusive') return 'further-testing';
   if (severity === 'moderate') return 'further-testing';
   if (severity === 'minor') return 'routine-follow-up';
-  if (classification === 'normal') return 'no-action';
-  return 'routine-follow-up';
+  return 'no-action';
 }
