@@ -15,6 +15,7 @@ file only records changes scoped to the **Pre-Anaesthesia Assessment** form.
 ### Added
 - Accessible-UX toolbar (`front-end-with-html/js/a11y.js`): comfortable-reading mode, text-size, read-aloud, start-over.
 - Patient→clinician handoff consumer (`front-end-with-html/js/linkage.js`): when opened from the patient self-report form it pre-fills patient identity + anthropometrics and shows a patient-reported banner to verify against objective findings.
+- `examples/engine-checks.cjs` covering all clinical safety flags, recent stroke/COVID day-count edge cases, and `resultText` for 100% scoring-engine line coverage on both stacks.
 - _Pending — record new fields, new fired-rule categories, new schema columns,
   new front-end steps, new clinical references, new examples, etc._
 
