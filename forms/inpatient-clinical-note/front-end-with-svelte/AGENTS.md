@@ -1,6 +1,6 @@
 # Inpatient Clinical Note — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -32,8 +32,8 @@ Critical, overridable with a recorded reason). There is no single numeric score.
   engine would not produce.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document carrying both gradings.
 - `src/routes/inpatient-clinical-note/` — welcome page + RESTful routes under
-  `inpatient-clinical-notes/`: `/` (dashboard, `ssr = false`), `/[id]` (wizard),
-  `/[id]/report` (+ `report/pdf` server endpoint).
+  `inpatient-clinical-notes/`: `/` (dashboard), `/[id]` (wizard),
+  `/[id]/report` (with a PDF built in the browser).
 
 ## Engines
 

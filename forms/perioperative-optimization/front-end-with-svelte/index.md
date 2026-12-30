@@ -10,7 +10,7 @@ prehabilitation plan, and a signed PDF report.
 - SvelteKit 2.x, Svelte 5 runes (`$state`, `$derived`, `$props`, `$effect`)
 - TypeScript strict
 - Tailwind CSS 4 (`@import 'tailwindcss'`, `@theme`)
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - Lily Design System Svelte headless components in `src/lib/components/ui/`
 
@@ -23,7 +23,7 @@ prehabilitation plan, and a signed PDF report.
 | `/perioperative-optimization/perioperative-optimizations/` | waiting-list dashboard |
 | `/perioperative-optimization/perioperative-optimizations/[id]/` | the sixteen-step wizard (`new` for a fresh assessment) |
 | `/perioperative-optimization/perioperative-optimizations/[id]/report/` | the signed report |
-| `/perioperative-optimization/perioperative-optimizations/[id]/report/pdf` | `POST` endpoint returning the PDF |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Engine
 

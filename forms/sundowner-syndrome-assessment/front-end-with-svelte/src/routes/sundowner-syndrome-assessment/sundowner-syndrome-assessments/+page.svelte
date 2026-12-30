@@ -17,7 +17,7 @@
     )
   );
 
-  // SVAR DataGrid columns. CMAI / NPI totals, CMAI band, and flag counts
+  // Lily DataGrid columns. CMAI / NPI totals, CMAI band, and flag counts
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

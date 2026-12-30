@@ -4,7 +4,7 @@ Consolidated SvelteKit front-end for the Hypertension Annual Review (NICE
 NG136). A single continuous single-page wizard captures the review across twelve
 sections; the shared pure engine classifies blood-pressure control against an
 age- and comorbidity-specific target, assigns a hypertension stage, and grades
-review completeness; and a SVAR DataGrid dashboard lists reviewed patients with
+review completeness; and a Lily DataGrid dashboard lists reviewed patients with
 their engine-computed control class, stage, and completeness.
 
 This is a **documentation and control-classification** form, not a numeric
@@ -26,9 +26,9 @@ There is no total, cut-off, or band table.
   classifies control and grades completeness on submit.
 - **Report** (`/hypertension-reviews/[id]/report`) — control, completeness, and
   stage banners, blood-pressure target, interpretation, the review-completeness
-  table, and flagged issues; PDF via `report/pdf`.
-- **Dashboard** (`/hypertension-reviews`) — SVAR DataGrid of reviewed patients
-  (client-only, `ssr = false`), filterable by control and completeness.
+  table, and flagged issues; PDF built in the browser.
+- **Dashboard** (`/hypertension-reviews`) — Lily DataGrid of reviewed patients,
+  filterable by control and completeness.
 
 ## Engine
 
@@ -63,7 +63,7 @@ postural drop (medium), and incomplete review (low).
 ## Stack
 
 SvelteKit 2 + Svelte 5 runes, Tailwind CSS 4, Lily Design System (Svelte
-headless) component contract, SVAR DataGrid (dashboard), pdfmake (report),
+headless) component contract, Lily DataGrid (dashboard), pdfmake (report),
 Vitest (engine tests).
 
 ## Commands

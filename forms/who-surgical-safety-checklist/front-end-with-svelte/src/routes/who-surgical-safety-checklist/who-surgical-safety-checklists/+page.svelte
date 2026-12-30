@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Status and urgency render through the shared engine
+  // Lily DataGrid columns. Status and urgency render through the shared engine
   // labels so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Case' },

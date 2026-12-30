@@ -8,7 +8,7 @@ engine.
 - **Wizard** — `/bhutani-bilirubin-nomograms/[id]`: five sections (context,
   infant identification, bilirubin measurement, risk factors, summary). Live
   risk-zone badge and treatment-threshold comparison.
-- **Dashboard** — `/bhutani-bilirubin-nomograms`: SVAR DataGrid with the
+- **Dashboard** — `/bhutani-bilirubin-nomograms`: Lily DataGrid with the
   engine-derived risk zone, TSB, and treatment-threshold signals; filter by care
   setting and risk zone.
 - **Report** — `/bhutani-bilirubin-nomograms/[id]/report` with a
@@ -29,7 +29,7 @@ out-of-range or missing inputs yield a `null` zone plus a data flag. Tests in
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

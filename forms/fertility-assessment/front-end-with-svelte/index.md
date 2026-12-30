@@ -1,7 +1,7 @@
 # Fertility Assessment — consolidated front-end (SvelteKit)
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily Design System Svelte
-headless. SVAR DataGrid dashboard. Vitest for the grading engine.
+headless. Lily DataGrid dashboard. Vitest for the grading engine.
 
 This is the consolidated front-end: a single continuous wizard plus a
 clinician dashboard, served from RESTful routes.
@@ -9,11 +9,11 @@ clinician dashboard, served from RESTful routes.
 ## Routes
 
 - `/` — welcome page (purpose, spec, links to form and dashboard).
-- `/fertility-assessments` — clinician dashboard (SVAR DataGrid; client-only).
+- `/fertility-assessments` — clinician dashboard (Lily DataGrid).
 - `/fertility-assessments/new` — new assessment wizard.
 - `/fertility-assessments/[id]` — edit a seeded sample assessment.
 - `/fertility-assessments/[id]/report` — graded report view.
-- `/fertility-assessments/[id]/report/pdf` — server-rendered PDF (pdfmake).
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Scoring
 

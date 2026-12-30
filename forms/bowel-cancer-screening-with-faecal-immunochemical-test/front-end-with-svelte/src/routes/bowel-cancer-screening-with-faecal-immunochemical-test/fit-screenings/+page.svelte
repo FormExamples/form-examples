@@ -27,7 +27,7 @@
 
   const hubs = $derived([...new Set(sampleAssessmentRows.map((r) => r.screeningHub))].sort());
 
-  // SVAR DataGrid columns. Result class, management action, and the symptomatic
+  // Lily DataGrid columns. Result class, management action, and the symptomatic
   // flag render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

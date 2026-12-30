@@ -23,7 +23,7 @@ table. The 12 principles are sourced verbatim from
 - `./xml/` — generated XML + DTD per SQL table
 - `./fhir/r5/` — generated FHIR R5 JSON per SQL entity
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust backend with
   a JSON API
 
@@ -76,8 +76,7 @@ table. The 12 principles are sourced verbatim from
 
 ## Dashboard stack
 
-- SvelteKit + TypeScript table (no SVAR dependency required for this form;
-  the data shape is small).
+- Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns, dropdown filters (maturity level, role).
 - Backend API client with sample-data fallback for standalone development.
 

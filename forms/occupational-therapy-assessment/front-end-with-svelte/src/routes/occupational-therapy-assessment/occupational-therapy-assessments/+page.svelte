@@ -24,7 +24,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The COPM performance / satisfaction scores and their
+  // Lily DataGrid columns. The COPM performance / satisfaction scores and their
   // category labels render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

@@ -16,7 +16,7 @@ RAG thresholds, and risk flags. See the design spec at
 
 ## Per-stack documentation
 
-- [Front-end with SvelteKit / Tailwind / SVAR](../../AGENTS/front-end-with-sveltekit-tailwind-svar.md)
+- [Front-end with SvelteKit / Lily Design System Svelte headless](../AGENTS-front-end-svelte.md)
 - [Full-stack with Axum JSON API](../../AGENTS/back-end-with-axum.md)
 - [SQL migrations](../../AGENTS/sql.md)
 - [XML representations](../../AGENTS/xml-representations.md)

@@ -8,7 +8,7 @@ Autism spectrum screening using the AQ-10 questionnaire with sensory and develop
 - ./AGENTS.md - Agent instructions (this file, referenced by CLAUDE.md)
 - ./plan.md - Development roadmap
 - ./tasks.md - Task tracking
-- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- ./front-end-with-svelte/ - SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - ./back-end-with-axum/ - Back-end JSON API; Rust + axum + axa + sqlx
 
 ## Scoring system
@@ -38,12 +38,12 @@ Autism spectrum screening using the AQ-10 questionnaire with sensory and develop
 - Multi-step wizard with StepNavigation and ProgressBar components
 - Pure scoring engine with no side effects
 - Class-based reactive store (assessment.svelte.ts)
-- PDF report generation via /report/pdf server endpoint
+- PDF report generation in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for grading logic
 
 ## Dashboard
 
-- SVAR DataGrid (@svar-ui/svelte-grid) with Willow theme
+- Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns and dropdown filters
 - Backend API client with sample data fallback
 

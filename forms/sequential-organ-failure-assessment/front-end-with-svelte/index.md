@@ -1,13 +1,13 @@
 # SOFA — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
 This is the consolidated Svelte front-end for the **Sequential Organ Failure
 Assessment (SOFA)** score: a single continuous single-page wizard that records
 objective physiology and laboratory findings for six organ systems, plus a
-SVAR-powered clinician dashboard. Both surfaces share the same pure scoring
+Lily DataGrid clinician dashboard. Both surfaces share the same pure scoring
 engine.
 
 See the form root [`../index.md`](../index.md) and [`../AGENTS.md`](../AGENTS.md)
@@ -34,8 +34,8 @@ conventions: [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.
   bands + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/sequential-organ-failure-assessments/` — RESTful routes:
-  `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/` (dashboard) + `/<plural>/[id]` (wizard) +
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Scoring engine
 

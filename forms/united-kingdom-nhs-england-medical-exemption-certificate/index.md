@@ -132,7 +132,7 @@ united-kingdom-nhs-england-medical-exemption-certificate/
   front-end-with-html/                       # static single-page wizard
   front-end-with-svelte/                     # SvelteKit single-page wizard
   front-end-with-html/                  # static HTML review dashboard
-  front-end-with-svelte/                # SVAR DataGrid dashboard
+  front-end-with-svelte/                # Lily DataGrid dashboard
   back-end-with-axum/          # Rust axum + axa + sqlx JSON API
   back-end-with-axum-setup     # scaffold generator (shell script)
 ```

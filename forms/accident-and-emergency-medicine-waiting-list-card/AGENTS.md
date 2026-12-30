@@ -21,7 +21,7 @@ See [`index.md`](./index.md) for the full design and the 7-step wizard table.
 - `./protobuf/` — generated Protocol Buffers per SQL entity
 - `./openapi/` — generated OpenAPI 3.1 per SQL entity
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end
 
 ## Scoring engine
@@ -89,14 +89,14 @@ regardless of priority.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
 - Dynamic step route `/card/[step=step]/+page.svelte` with the `step`
   param matcher validating 1–7.
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns; dropdown filters on specialty, clinical priority, and
   Waiting Time Status.
 - Backend API client with sample-data fallback for standalone development.

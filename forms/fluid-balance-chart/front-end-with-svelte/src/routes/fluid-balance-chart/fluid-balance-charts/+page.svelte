@@ -29,7 +29,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Totals, net balance, urine rate, and fluid status all
+  // Lily DataGrid columns. Totals, net balance, urine rate, and fluid status all
   // render through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Chart' },

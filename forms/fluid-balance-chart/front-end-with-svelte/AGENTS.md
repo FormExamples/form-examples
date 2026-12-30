@@ -1,6 +1,6 @@
 # Fluid Balance Chart — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -34,9 +34,8 @@ for the specification and engine. Lily Svelte headless conventions:
   arrays spanning balanced / positive / negative / oliguria) + engine-derived
   dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
-- `src/routes/fluid-balance-charts/` — RESTful routes: `/<plural>/` (dashboard,
-  `ssr = false`) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
-  (+ `report/pdf` server endpoint).
+- `src/routes/fluid-balance-charts/` — RESTful routes: `/<plural>/` (dashboard) + `/<plural>/[id]` (wizard) + `/<plural>/[id]/report`
+  (with a PDF built in the browser).
 
 ## Reconciliation engine
 

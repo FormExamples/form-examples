@@ -22,7 +22,7 @@ the validation rules.
 - `./protobuf/` — generated Protocol Buffers schemas per SQL entity
 - `./typespec/` — TypeSpec API definitions
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end
 - `./back-end-with-axum-setup` — Axum scaffold generator
 
@@ -98,7 +98,7 @@ clinician professional status, centre stamp image, optional medical waiver.
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns, dropdown filters (disease, validity status, centre).
 - One row per certificate, with an expandable row revealing the entries.
 
@@ -109,7 +109,7 @@ clinician professional status, centre stamp image, optional medical waiver.
 - sqlx 1.1 with PostgreSQL
 - a JSON API (no server-rendered templates)
 - `serde(rename_all = "camelCase")` for front-end interop
-- `printpdf` or `pdfmake-rs` for server-side PDF rendering
+- `pdfmake` for in-browser PDF rendering
 
 ## Clinical and regulatory grounding
 

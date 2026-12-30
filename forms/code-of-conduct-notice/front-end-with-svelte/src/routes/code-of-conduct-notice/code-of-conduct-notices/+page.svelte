@@ -24,7 +24,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Completeness status, percentage, acknowledgement
+  // Lily DataGrid columns. Completeness status, percentage, acknowledgement
   // and flag count render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

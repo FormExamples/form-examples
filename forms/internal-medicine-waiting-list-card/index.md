@@ -111,7 +111,7 @@ internal-medicine-waiting-list-card/
   front-end-with-html/                         # static single-page practitioner wizard
   front-end-with-svelte/                       # SvelteKit single-page wizard
   front-end-with-html/                    # static dashboard
-  front-end-with-svelte/                  # SvelteKit + SVAR DataGrid
+  front-end-with-svelte/                  # SvelteKit + Lily DataGrid
   back-end-with-axum/            # Rust axum + axa + sqlx JSON API back-end
   back-end-with-axum-setup       # generated scaffold script
 ```

@@ -24,7 +24,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The overall concern level and worst domain render
+  // Lily DataGrid columns. The overall concern level and worst domain render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Response' },

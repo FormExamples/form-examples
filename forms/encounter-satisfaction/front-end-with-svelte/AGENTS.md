@@ -1,6 +1,6 @@
 # Encounter Satisfaction: Front End Patient Form With Svelte
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md
 
 ## Status
 
@@ -12,5 +12,5 @@ Implemented. SvelteKit 2.x + Svelte 5 patient satisfaction survey with 8-step wi
 - 19 Likert-scale questions across 6 domains
 - Pure scoring engine (`satisfaction-grader.ts`) with composite mean calculation
 - Flagged issues detection (`flagged-issues.ts`) with high/medium/low priority
-- PDF report via `/report/pdf` server endpoint
+- PDF report built in the browser (`src/lib/report/pdf-client.ts`)
 - Vitest unit tests for grading and flag detection

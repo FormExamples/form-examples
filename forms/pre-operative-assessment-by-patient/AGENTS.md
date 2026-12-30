@@ -19,7 +19,7 @@ form from this self-report.
 - `./spec/` — living domain spec
 - `./examples/` — filled-form JSON fixture + FHIR R5 Bundle
 - `./front-end-with-html/` — patient wizard (`index.html`) + dashboard (`dashboard.html`); Lily Design System, no build; includes accessible-UX toolbar (`js/a11y.js`) and the clinician handoff (`js/linkage.js`)
-- `./front-end-with-svelte/` — SvelteKit patient wizard + SVAR DataGrid dashboard; routes under `src/routes/<form-kebab-case>/`
+- `./front-end-with-svelte/` — SvelteKit patient wizard + Lily DataGrid dashboard; routes under `src/routes/<form-kebab-case>/`
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end; relational per-table schema; crate source under `src/<form_snake_case>/`
 
 ## Details
@@ -86,7 +86,7 @@ Patient intake questionnaire application:
 - 16-step patient questionnaire wizard
 - ASA grading engine (43 rules, 11 body systems)
 - Safety flag detection (20+ alert categories)
-- PDF report generation (server-side pdfmake)
+- PDF report generation (in-browser pdfmake)
 - Vitest unit tests
 - See ./front-end-with-svelte/AGENTS.md for specific instructions
 
@@ -97,7 +97,7 @@ Dashboard application:
 - SvelteKit with TypeScript
 - Svelte 5 runes ($state, $derived, $props)
 - Tailwind CSS 4 styling
-- SVAR DataGrid (@svar-ui/svelte-grid) for patient list
+- Lily DataGrid (@svar-ui/svelte-grid) for patient list
 - Column sorting (click headers, Ctrl+click for multi-sort)
 - Text search across NHS number, patient name, procedure
 - Dropdown filters for ASA grade, allergy flag, adverse incident flag

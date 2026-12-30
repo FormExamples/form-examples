@@ -35,7 +35,7 @@
           ? 'Medical + Trauma'
           : '—';
 
-  // SVAR DataGrid columns. Completeness status and flag counts render through
+  // Lily DataGrid columns. Completeness status and flag counts render through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Encounter' },

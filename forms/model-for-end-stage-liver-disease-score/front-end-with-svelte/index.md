@@ -10,7 +10,7 @@ pure Svelte 5 calculation engine.
   creatinine and dialysis, serum sodium, serum albumin, summary). The sodium and
   albumin sections appear only for the instruments that need them (MELD-Na and
   MELD 3.0). Live MELD readout and mortality-band badge.
-- **Dashboard** — `/model-for-end-stage-liver-disease-scores`: SVAR DataGrid
+- **Dashboard** — `/model-for-end-stage-liver-disease-scores`: Lily DataGrid
   with the engine-derived MELD score, mortality band, and dialysis flag; filter
   by care setting and mortality band.
 - **Report** — `/model-for-end-stage-liver-disease-scores/[id]/report` with a
@@ -34,7 +34,7 @@ creatinine cap 3.0), a final clamp to 6-40, and a mapping to an estimated
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

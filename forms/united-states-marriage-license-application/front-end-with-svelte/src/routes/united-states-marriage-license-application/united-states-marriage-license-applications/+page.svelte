@@ -20,7 +20,7 @@
     sampleApplicationRows.filter((r) => classFilter === '' || r.applicationClass === classFilter)
   );
 
-  // SVAR DataGrid columns. The class and the derived ceremony date render
+  // Lily DataGrid columns. The class and the derived ceremony date render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Application' },

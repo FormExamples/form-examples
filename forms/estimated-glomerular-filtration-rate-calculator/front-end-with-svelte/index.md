@@ -8,7 +8,7 @@ pure Svelte 5 calculation engine.
 - **Wizard** — `/estimated-glomerular-filtration-rate-calculators/[id]`: four
   sections (context, patient identification, serum creatinine, summary). Live
   eGFR readout and CKD G-stage badge.
-- **Dashboard** — `/estimated-glomerular-filtration-rate-calculators`: SVAR
+- **Dashboard** — `/estimated-glomerular-filtration-rate-calculators`: Lily
   DataGrid with the engine-derived eGFR, CKD G-stage, and nephrology-referral
   flag; filter by care setting and stage.
 - **Report** — `/estimated-glomerular-filtration-rate-calculators/[id]/report`
@@ -31,7 +31,7 @@ missing inputs raise flags. Tests in `egfr-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

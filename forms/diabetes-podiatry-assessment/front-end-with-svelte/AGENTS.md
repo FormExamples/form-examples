@@ -1,6 +1,6 @@
 # Diabetes Podiatry Assessment — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -28,8 +28,8 @@ score.
 - `src/lib/data/sample-reports.ts` — sample records + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/diabetes-podiatry-assessment/diabetes-podiatry-assessments/` —
-  RESTful routes: `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]`
-  (wizard) + `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  RESTful routes: `/<plural>/` (dashboard) + `/<plural>/[id]`
+  (wizard) + `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

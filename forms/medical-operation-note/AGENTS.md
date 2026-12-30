@@ -28,7 +28,7 @@ table.
 - `./protobuf/` — generated Protocol Buffers `.proto` per SQL entity
 - `./openapi/` — generated OpenAPI 3.1 `.yaml` per SQL entity
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
   dashboard
 - `./back-end-with-axum/` — Rust backend with
   a JSON API
@@ -120,7 +120,7 @@ the PDF report and FHIR Bundle.
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns, dropdown filters (composite risk, Clavien–Dindo,
   urgency, specialty, surgeon).
 - Backend API client with sample-data fallback for standalone

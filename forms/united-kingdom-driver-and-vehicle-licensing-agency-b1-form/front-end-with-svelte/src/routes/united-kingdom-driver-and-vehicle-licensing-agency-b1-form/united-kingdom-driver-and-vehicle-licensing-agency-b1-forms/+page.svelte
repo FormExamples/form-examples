@@ -28,7 +28,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Completeness status, declared conditions, epilepsy
+  // Lily DataGrid columns. Completeness status, declared conditions, epilepsy
   // declaration, and flag counts render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

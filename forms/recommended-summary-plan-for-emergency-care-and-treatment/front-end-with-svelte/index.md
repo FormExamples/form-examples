@@ -16,7 +16,7 @@ raises safety / governance flags. There is no numeric clinical score.
   sign-off, summary). The capacity section is conditional — proxy / consultee
   fields appear only when the person is recorded as lacking capacity. Live
   completeness status on the summary step.
-- **Dashboard** — `/plans`: SVAR DataGrid with the engine-derived completeness
+- **Dashboard** — `/plans`: Lily DataGrid with the engine-derived completeness
   status, completeness percentage, CPR recommendation, and flag count; filter by
   status and CPR recommendation.
 - **Report** — `/plans/[id]/report` with a server-generated PDF (`pdfmake`).
@@ -35,7 +35,7 @@ health summary). Tests in `respect-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

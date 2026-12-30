@@ -20,7 +20,7 @@ never hidden.
   the lawful-basis field appears when consent is not given, and the
   unsafe-to-inform reason appears when the family is unaware. Live completeness
   status and urgency on the summary step.
-- **Dashboard** — `/child-safeguarding-referrals`: SVAR DataGrid with the
+- **Dashboard** — `/child-safeguarding-referrals`: Lily DataGrid with the
   engine-derived urgency, completeness status, category, and flag count; filter
   by urgency and status.
 - **Report** — `/child-safeguarding-referrals/[id]/report` with a
@@ -43,7 +43,7 @@ Tests in `child-safeguarding-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

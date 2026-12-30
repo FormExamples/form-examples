@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The CFS score, cognitive status and flag count
+  // Lily DataGrid columns. The CFS score, cognitive status and flag count
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

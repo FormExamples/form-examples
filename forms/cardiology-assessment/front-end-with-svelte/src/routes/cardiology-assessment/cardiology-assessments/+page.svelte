@@ -27,7 +27,7 @@
 
   const roman = ['I', 'II', 'III', 'IV'];
 
-  // SVAR DataGrid columns. CCS / NYHA classes and the overall risk render
+  // Lily DataGrid columns. CCS / NYHA classes and the overall risk render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

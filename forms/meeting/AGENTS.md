@@ -22,7 +22,7 @@ See [`index.md`](./index.md) for the full design and the 10-step wizard table.
 - `./protobuf/` — generated Protocol Buffers `.proto` schemas
 - `./typespec/` — TypeSpec API surface definitions
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end
 
 ## Data model
@@ -108,7 +108,7 @@ emitted verbatim into the ICS export. Supported `frequency` values are
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns, dropdown filters (status, category, result).
 - Backend API client with sample-data fallback.
 

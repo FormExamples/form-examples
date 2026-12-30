@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Completeness status, transport mode, and flag counts
+  // Lily DataGrid columns. Completeness status, transport mode, and flag counts
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

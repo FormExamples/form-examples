@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. SPAQ GSS, PHQ-9 score, and the combined severity
+  // Lily DataGrid columns. SPAQ GSS, PHQ-9 score, and the combined severity
   // render through the shared engine output so dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

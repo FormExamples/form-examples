@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Padua score, risk band, and prophylaxis render
+  // Lily DataGrid columns. Padua score, risk band, and prophylaxis render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

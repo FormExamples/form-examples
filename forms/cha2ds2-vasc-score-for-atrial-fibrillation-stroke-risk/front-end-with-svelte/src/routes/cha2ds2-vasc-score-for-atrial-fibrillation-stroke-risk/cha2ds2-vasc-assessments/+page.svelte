@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. CHA2DS2-VASc score, risk band, and anticoagulation
+  // Lily DataGrid columns. CHA2DS2-VASc score, risk band, and anticoagulation
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

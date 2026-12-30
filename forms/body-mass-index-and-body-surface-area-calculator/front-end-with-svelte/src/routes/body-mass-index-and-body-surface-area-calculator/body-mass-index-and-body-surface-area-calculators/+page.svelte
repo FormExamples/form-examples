@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. BMI, WHO category, BSA, and the severe flag render
+  // Lily DataGrid columns. BMI, WHO category, BSA, and the severe flag render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

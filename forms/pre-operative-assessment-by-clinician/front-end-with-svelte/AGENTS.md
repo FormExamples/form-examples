@@ -37,7 +37,7 @@ catalogue. Every rule has a stable `rule_id` (`R-ASA-III-02`, `R-MP-III`,
 
 ## PDF report
 
-Server route `/report/pdf`. Uses `pdfmake`. Includes clinician
+Built in the browser with `pdfmake`. Includes clinician
 identification, patient identification, findings per body system, computed
 vs final ASA grade, fired rules, safety flags, anaesthesia plan, and
 electronic signature line.

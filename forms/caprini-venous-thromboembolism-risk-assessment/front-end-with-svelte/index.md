@@ -7,7 +7,7 @@ sharing one pure Svelte 5 scoring engine.
 - **Wizard** — eight sections (context, patient, the 1-/2-/3-/5-point risk
   factors, bleeding risk, and summary). The Caprini score, risk band, and
   recommended prophylaxis are computed live and on submit.
-- **Dashboard** — a SVAR DataGrid of assessed patients with their engine-derived
+- **Dashboard** — a Lily DataGrid of assessed patients with their engine-derived
   Caprini score, risk band, recommended prophylaxis, and flag count.
 - **Report** — a graded report with a printable / PDF export.
 
@@ -18,12 +18,11 @@ See the form root [`../index.md`](../index.md) and the living domain spec
 
 - `/` — welcome page.
 - `/caprini-venous-thromboembolism-risk-assessments` — clinician dashboard
-  (`ssr = false`; SVAR DataGrid).
+  (Lily DataGrid).
 - `/caprini-venous-thromboembolism-risk-assessments/[id]` — the wizard
   (`new` for a fresh draft, or a sample id).
 - `/caprini-venous-thromboembolism-risk-assessments/[id]/report` — the report.
-- `/caprini-venous-thromboembolism-risk-assessments/[id]/report/pdf` — the
-  server-side `pdfmake` PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Commands
 

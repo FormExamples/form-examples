@@ -118,7 +118,7 @@ eye-prescription/
   front-end-with-html/                         # static single-page HTML wizard
   front-end-with-svelte/                       # SvelteKit single-page wizard
   front-end-with-html/                    # HTML review table
-  front-end-with-svelte/                  # SvelteKit SVAR DataGrid
+  front-end-with-svelte/                  # SvelteKit Lily DataGrid
   back-end-with-axum/            # Rust backend + server-rendered UI
   back-end-with-axum-setup       # generator shell script
 ```

@@ -2,7 +2,7 @@
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for engine unit tests.
 
-Consolidated gold front-end: one continuous single-page wizard plus the SVAR
+Consolidated gold front-end: one continuous single-page wizard plus the Lily
 DataGrid clinician dashboard, with RESTful routes
 (`/who-surgical-safety-checklists/` list + `/who-surgical-safety-checklists/[id]`
 form). The reactive store is `src/lib/stores/checklist.svelte.ts` (exporting
@@ -10,4 +10,4 @@ form). The reactive store is `src/lib/stores/checklist.svelte.ts` (exporting
 
 See parent [`../index.md`](../index.md) for the form specification.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

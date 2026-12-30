@@ -15,13 +15,13 @@ Negative / Oliguria), and independently raises safety flags.
 ## Routes
 
 - `/` — welcome page (purpose, spec, docs, and links to the form and dashboard).
-- `/fluid-balance-charts` — clinician dashboard (SVAR DataGrid; `ssr = false`),
+- `/fluid-balance-charts` — clinician dashboard (Lily DataGrid),
   columns for totals, net balance, urine-output rate, and fluid status, with
   fluid-status and ward filters.
 - `/fluid-balance-charts/[id]` — the charting wizard (id-keyed; hydrates a saved
   draft, a sample seed, or a blank chart).
 - `/fluid-balance-charts/[id]/report` — the reconciliation report.
-- `/fluid-balance-charts/[id]/report/pdf` — server-side `pdfmake` PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Wizard steps
 

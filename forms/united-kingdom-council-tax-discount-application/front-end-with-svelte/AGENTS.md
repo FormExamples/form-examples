@@ -1,6 +1,6 @@
 # United Kingdom Council Tax Discount Application — SvelteKit front-end (form + dashboard)
 
-SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -27,8 +27,8 @@ score**, and **eligibility is decided by the billing authority**.
 - `src/lib/data/sample-reports.ts` — sample records + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/united-kingdom-council-tax-discount-application/united-kingdom-council-tax-discount-applications/`
-  — `/<plural>/` (dashboard, `ssr = false`), `/<plural>/[id]` (wizard),
-  `/<plural>/[id]/report` (+ `report/pdf`).
+  — `/<plural>/` (dashboard), `/<plural>/[id]` (wizard),
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Conventions
 

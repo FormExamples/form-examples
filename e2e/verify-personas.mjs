@@ -192,7 +192,12 @@ async function checkOnePersona(browser, serverUrl, persona) {
   const onPageError = (err) => pageErrors.push(err.message ?? String(err));
   page.on('pageerror', onPageError);
   try {
-    await page.clock.setFixedTime(new Date(persona.clock ?? '2026-09-03T12:00:00Z'));
+    // No back end here: refuse its requests, even if one is listening locally.
+    await page.route((url) => url.origin !== new URL(serverUrl).origin, (route) => route.abort('connectionrefused'));
+    // The browser runs in UTC, so a clock with no zone must too: Node would
+    // otherwise read it in the host's zone, and the pins would depend on it.
+    const clock = persona.clock ?? '2026-09-03T12:00:00Z';
+    await page.clock.setFixedTime(new Date(/(Z|[+-]\d\d:?\d\d)$/.test(clock) ? clock : clock + 'Z'));
     await page.goto(`${serverUrl}/index.html`, { waitUntil: 'load' });
     await setWizardState(page, persona.slug, persona.state);
     await page.evaluate(FILL_REQUIRED_FIELDS);
@@ -208,6 +213,8 @@ async function checkOnePersona(browser, serverUrl, persona) {
       '#error-summary:not([hidden]), #report:not(:empty):not(:has(> p.empty-message:only-child))',
     );
     await outcome.first().waitFor({ state: 'attached', timeout: 15000 });
+    // Read the report only after any attempt to save it has finished.
+    await page.locator('#save-status[data-type="info"]').waitFor({ state: 'detached', timeout: 15000 });
 
     if (pageErrors.length > 0) {
       hardFailures.push(`page error on submit: ${pageErrors[0]}`);

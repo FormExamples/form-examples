@@ -6,7 +6,7 @@ A single SvelteKit app combining the anonymous employee survey wizard and the
 HR dashboard:
 
 - `/` — welcome page with links to the survey and the dashboard.
-- `/employee-satisfaction-surveys` — HR dashboard (SVAR DataGrid), client-only.
+- `/employee-satisfaction-surveys` — HR dashboard (Lily DataGrid).
 - `/employee-satisfaction-surveys/[id]` — single-page survey wizard (ten steps).
 - `/employee-satisfaction-surveys/[id]/report` — graded report + PDF download.
 

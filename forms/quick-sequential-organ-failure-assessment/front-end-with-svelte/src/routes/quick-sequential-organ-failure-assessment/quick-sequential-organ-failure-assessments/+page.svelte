@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. qSOFA score, risk band, and escalation render
+  // Lily DataGrid columns. qSOFA score, risk band, and escalation render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

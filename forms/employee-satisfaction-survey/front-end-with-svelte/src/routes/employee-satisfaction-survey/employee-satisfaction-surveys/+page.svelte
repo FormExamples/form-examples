@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The composite score, satisfaction category and eNPS
+  // Lily DataGrid columns. The composite score, satisfaction category and eNPS
   // classification render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

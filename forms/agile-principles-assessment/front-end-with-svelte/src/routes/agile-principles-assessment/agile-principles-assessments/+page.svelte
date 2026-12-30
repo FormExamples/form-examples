@@ -41,7 +41,7 @@
     }
   }
 
-  // SVAR DataGrid columns. The composite maturity, mean score, weak-principle
+  // Lily DataGrid columns. The composite maturity, mean score, weak-principle
   // count, and flag count all render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

@@ -20,7 +20,7 @@
     sampleCertificateRows.filter((r) => validityFilter === '' || r.validityClass === validityFilter)
   );
 
-  // SVAR DataGrid columns. The validity class renders through the shared
+  // Lily DataGrid columns. The validity class renders through the shared
   // engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Reference' },

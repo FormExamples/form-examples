@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Diagnosis, condition count, highest clinical flag
+  // Lily DataGrid columns. Diagnosis, condition count, highest clinical flag
   // priority, flag count, and completeness all render through the shared engine
   // output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

@@ -34,7 +34,7 @@
     '': '—'
   };
 
-  // SVAR DataGrid columns. Outcome, points, percent, and critical-criteria
+  // Lily DataGrid columns. Outcome, points, percent, and critical-criteria
   // count render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

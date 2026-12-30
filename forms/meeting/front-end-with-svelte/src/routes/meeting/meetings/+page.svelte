@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Duration, acceptance, open actions, outcomes and
+  // Lily DataGrid columns. Duration, acceptance, open actions, outcomes and
   // overall health all render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

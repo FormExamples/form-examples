@@ -7,7 +7,7 @@ A single-page, ten-step wizard records a meeting (organizer, title, invitation,
 agenda, participants, resources, recurrence, summary, action items / outputs /
 outcomes, sign-off). The shared validation engine checks the record for
 structural problems and produces an overall health verdict with flagged issues.
-A SVAR DataGrid dashboard lists recorded meetings; a report view and PDF
+A Lily DataGrid dashboard lists recorded meetings; a report view and PDF
 endpoint produce a shareable record.
 
 See parent [`../index.md`](../index.md) for the full form specification.

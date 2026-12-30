@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The complexity grade and flag counts render through
+  // Lily DataGrid columns. The complexity grade and flag counts render through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Prescription' },

@@ -30,7 +30,7 @@
     [...new Set(sampleAssessmentRows.map((r) => r.destination))].sort()
   );
 
-  // SVAR DataGrid columns. Completeness, mandatory-missing count, follow-up and
+  // Lily DataGrid columns. Completeness, mandatory-missing count, follow-up and
   // flag totals render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

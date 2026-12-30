@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The completeness level, section counts, and flags
+  // Lily DataGrid columns. The completeness level, section counts, and flags
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

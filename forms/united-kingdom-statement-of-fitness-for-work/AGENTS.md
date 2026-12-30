@@ -22,7 +22,7 @@ table, and safety-flag catalogue.
 - `./protobuf/` — generated Protocol Buffers `.proto` per SQL table
 - `./typespec/` — generated TypeSpec definitions per SQL table
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust backend with
   a JSON API
 - `./back-end-with-axum-setup` — `cargo run -- scaffold`
@@ -99,14 +99,14 @@ table, and safety-flag catalogue.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF rendering matching the official DWP layout
+- `pdfmake` for in-browser PDF rendering matching the official DWP layout
 - Vitest for engine unit tests
 - Dynamic step route `/fit-note/[step=step]/+page.svelte` with the `step`
   param matcher validating 1–10
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns, dropdown filters (fitness category, period compliance,
   recommendation, issuer profession)
 - Backend API client with sample-data fallback for standalone development

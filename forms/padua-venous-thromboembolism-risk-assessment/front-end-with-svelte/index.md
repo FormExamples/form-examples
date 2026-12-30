@@ -10,7 +10,7 @@ powered by a pure Svelte 5 scoring engine.
   mobility and recent events, cardiorespiratory and acute illness, metabolic and
   treatment factors, bleeding-risk check, summary). Live per-section factor point
   pills and a running Padua score.
-- **Dashboard** — `/padua-venous-thromboembolism-risk-assessments`: SVAR DataGrid
+- **Dashboard** — `/padua-venous-thromboembolism-risk-assessments`: Lily DataGrid
   with the engine-derived Padua score, risk band, and prophylaxis recommendation;
   filter by care setting and risk band.
 - **Report** — `/padua-venous-thromboembolism-risk-assessments/[id]/report` with
@@ -29,7 +29,7 @@ score. Tests in `padua-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The Morse Fall Scale total and risk level render
+  // Lily DataGrid columns. The Morse Fall Scale total and risk level render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

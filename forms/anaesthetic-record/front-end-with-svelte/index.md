@@ -16,7 +16,7 @@ raises safety flags. It is not a numeric severity score.
   airway management, monitoring, timed observations [repeating], fluids & blood
   loss, regional / neuraxial, events & complications [repeating], recovery
   handover, summary & sign-off). Live completeness status and percent.
-- **Dashboard** — `/anaesthetic-records`: SVAR DataGrid with the engine-derived
+- **Dashboard** — `/anaesthetic-records`: Lily DataGrid with the engine-derived
   completeness status, completeness percent, and safety-flag count; filter by
   urgency and status.
 - **Report** — `/anaesthetic-records/[id]/report` with a server-generated PDF
@@ -35,7 +35,7 @@ Tests in `anaesthetic-record-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

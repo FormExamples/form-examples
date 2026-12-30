@@ -20,7 +20,7 @@
     sampleBillOfSaleRows.filter((r) => classFilter === '' || r.completenessClass === classFilter)
   );
 
-  // SVAR DataGrid columns. The completeness class renders through the shared
+  // Lily DataGrid columns. The completeness class renders through the shared
   // engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Bill of sale' },

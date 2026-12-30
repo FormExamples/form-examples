@@ -29,7 +29,7 @@ table.
 - `./front-end-with-svelte/` — SvelteKit single-page clinician
   wizard
 - `./front-end-with-html/` — HTML review table
-- `./front-end-with-svelte/` — SvelteKit SVAR DataGrid review
+- `./front-end-with-svelte/` — SvelteKit Lily DataGrid review
   dashboard
 - `./back-end-with-axum/` — Rust backend with
   a JSON API
@@ -97,15 +97,14 @@ PDF report and FHIR Bundle.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
 - Dynamic step route `/assessment/[step=step]/+page.svelte` with the
   `step` param matcher validating 1-12.
 
 ## Clinician-dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow
-  theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns, dropdown filters (fitness statement, restriction
   priority, follow-up status).
 - Backend API client with sample-data fallback for standalone

@@ -1,6 +1,6 @@
 # Cardiopulmonary Resuscitation Training — front-end (SvelteKit)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + SVAR DataGrid + Lily Design
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily DataGrid + Lily Design
 System (headless). Vitest for unit tests.
 
 Consolidated `front-end-with-svelte/`: single-page BLS skills-verification

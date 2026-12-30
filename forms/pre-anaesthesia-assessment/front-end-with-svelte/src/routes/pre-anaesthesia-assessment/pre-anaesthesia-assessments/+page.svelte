@@ -31,7 +31,7 @@
     critical: 'Critical'
   };
 
-  // SVAR DataGrid columns. The ASA grade, RCRI, STOP-BANG, CFS, composite risk,
+  // Lily DataGrid columns. The ASA grade, RCRI, STOP-BANG, CFS, composite risk,
   // and flag count all render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

@@ -42,8 +42,7 @@ src/
     ├── +page.svelte
     ├── certificate/[step=step]/+page.svelte
     └── report/
-        ├── +page.svelte
-        └── pdf/+server.ts
+        └── +page.svelte
 ```
 
 ## Running

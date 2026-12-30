@@ -34,8 +34,8 @@ STOPP/START criterion. The medicine list is edited through the generic
   dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/structured-medication-reviews/` — RESTful routes:
-  `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]` (wizard) +
-  `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  `/<plural>/` (dashboard) + `/<plural>/[id]` (wizard) +
+  `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

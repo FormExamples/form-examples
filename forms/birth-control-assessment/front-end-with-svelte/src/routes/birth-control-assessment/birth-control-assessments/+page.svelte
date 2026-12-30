@@ -30,7 +30,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Per-method UK MEC categories and the overall risk
+  // Lily DataGrid columns. Per-method UK MEC categories and the overall risk
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

@@ -31,7 +31,7 @@
 
   const units = $derived([...new Set(sampleAssessmentRows.map((r) => r.screeningUnit))].sort());
 
-  // SVAR DataGrid columns. The reading outcome, imaging classification,
+  // Lily DataGrid columns. The reading outcome, imaging classification,
   // screening outcome, outcome band, and flag count all render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

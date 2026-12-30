@@ -8,7 +8,7 @@ Design System (Svelte headless) and powered by a pure Svelte 5 scoring engine.
   patient identification, and the four lifetime CAGE items — cut down, annoyed,
   guilty, eye-opener — plus summary). Live per-criterion point pills and running
   CAGE score.
-- **Dashboard** — `/cage-alcohol-questionnaires`: SVAR DataGrid with the
+- **Dashboard** — `/cage-alcohol-questionnaires`: Lily DataGrid with the
   engine-derived CAGE score, result band, and positive-screen flag; filter by
   care setting and result band.
 - **Report** — `/cage-alcohol-questionnaires/[id]/report` with a
@@ -24,7 +24,7 @@ CAGE 0 is `negative`. Tests in `cage-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

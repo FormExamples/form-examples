@@ -6,4 +6,4 @@ grade (appropriateness 1–9, cancer-pathway urgency, request completeness,
 pre-procedure risk) plus the overall vetting recommendation and safety-critical
 flags. RESTful routes: a vetting dashboard at `/colonoscopy-test-requests` lists
 sample requests, and `/colonoscopy-test-requests/[id]` opens the wizard, with
-`/colonoscopy-test-requests/[id]/report` and `.../report/pdf` for the report.
+`/colonoscopy-test-requests/[id]/report` and a PDF built in the browser.

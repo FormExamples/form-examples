@@ -183,7 +183,7 @@ independently and are never filtered by the override.**
 ## Front-end SvelteKit stack
 
 - SvelteKit 2.x + TypeScript, Svelte 5 runes.
-- Tailwind CSS 4; `pdfmake` for the PDF report endpoint; Vitest for the engine.
+- Tailwind CSS 4; `pdfmake` for the in-browser PDF report; Vitest for the engine.
 - Routes nested under `src/routes/perioperative-optimization/`, RESTful
   dashboard at `/perioperative-optimizations/` and
   `/perioperative-optimizations/[id]/`.

@@ -28,7 +28,7 @@
 
   const domainKeys = Object.keys(DOMAIN_LABELS) as GradedDomainKey[];
 
-  // SVAR DataGrid columns. The composite index, category and worst domain
+  // Lily DataGrid columns. The composite index, category and worst domain
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

@@ -9,7 +9,7 @@ vanilla-JS engine in `../front-end-with-html/js/`.
 - **Wizard** — `/patient-reported-outcome-measure-visits/[id]`: 9 steps
   (visit details, SF-36v2 across 4 steps, NDI, mJOA, EQ-5D-3L, and a
   summary of all four independently-scored instruments).
-- **Dashboard** — `/patient-reported-outcome-measure-visits`: SVAR DataGrid
+- **Dashboard** — `/patient-reported-outcome-measure-visits`: Lily DataGrid
   with the engine-derived SF-36 approximate summaries, NDI band, mJOA band,
   and EQ-5D index; filter by visit and NDI band.
 - **Report** — `/patient-reported-outcome-measure-visits/[id]/report` with a
@@ -36,7 +36,7 @@ Tests: `sf36-rules.test.ts`, `ndi-rules.test.ts`, `mjoa-rules.test.ts`,
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for
 the dashboard. See
 [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md) for
 the Lily Svelte headless component contract.

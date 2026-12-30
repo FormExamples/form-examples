@@ -1,6 +1,6 @@
 # Workplace Stress Assessment — consolidated front-end (SvelteKit)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + SVAR DataGrid. Vitest for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily DataGrid. Vitest for the
 grading engine.
 
 This is the consolidated gold front-end: a single continuous wizard at
@@ -11,4 +11,4 @@ organizational domains.
 
 See parent [`../index.md`](../index.md) for the form specification.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

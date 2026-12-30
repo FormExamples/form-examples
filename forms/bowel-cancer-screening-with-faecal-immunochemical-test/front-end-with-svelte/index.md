@@ -9,7 +9,7 @@ Svelte 5 classification engine.
   participant identification, eligibility and invitation, kit return and
   adequacy, FIT result, symptoms, summary). Live result-class badge and
   management action.
-- **Dashboard** — `/fit-screenings`: SVAR DataGrid with the engine-derived
+- **Dashboard** — `/fit-screenings`: Lily DataGrid with the engine-derived
   faecal haemoglobin, result class, management action, and symptomatic flag;
   filter by screening hub and result.
 - **Report** — `/fit-screenings/[id]/report` with a server-generated PDF
@@ -28,7 +28,7 @@ result class, non-return, spoilt, incomplete, and the symptomatic override.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

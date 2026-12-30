@@ -30,7 +30,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The four axes, the recommendation, and the flag
+  // Lily DataGrid columns. The four axes, the recommendation, and the flag
   // count all render through the shared engine output so the dashboard and the
   // report stay aligned.
   const columns: DataGridColumn[] = [

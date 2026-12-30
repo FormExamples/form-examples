@@ -2,7 +2,7 @@
 
 SvelteKit TypeScript application for patient pre-operative assessment intake questionnaire.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md
 
 ## Commands
 
@@ -50,8 +50,7 @@ src/
     │   ├── +layout.svelte           # Assessment layout + progress bar
     │   └── [step=step]/+page.svelte # Dynamic step renderer
     └── report/
-        ├── +page.svelte             # Report preview
-        └── pdf/+server.ts           # PDF generation endpoint
+        └── +page.svelte             # Report preview
 ```
 
 ### ASA Grading Engine

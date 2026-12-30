@@ -7,6 +7,7 @@
 //! management plan, and recommended follow-up.
 
 use super::types::{CardiologyResponse, FiredRule};
+use super::utils::has_recognized_diagnosis;
 
 struct SectionCheck {
     rule_id: &'static str,
@@ -32,9 +33,7 @@ const SECTIONS: &[SectionCheck] = &[
         rule_id: "R-COMP-DIAGNOSIS-01",
         category: "diagnosis",
         label: "diagnosis",
-        present: |r| {
-            !r.primary_diagnosis_category.is_empty() || !r.diagnosis_narrative.trim().is_empty()
-        },
+        present: |r| has_recognized_diagnosis(r) || !r.diagnosis_narrative.trim().is_empty(),
     },
     SectionCheck {
         rule_id: "R-COMP-MANAGEMENT-01",

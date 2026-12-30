@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Aggregate, escalation band, single-parameter trigger,
+  // Lily DataGrid columns. Aggregate, escalation band, single-parameter trigger,
   // and monitoring frequency render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

@@ -111,7 +111,7 @@ meeting/
   front-end-with-html/                         # static single-page wizard
   front-end-with-svelte/                       # SvelteKit single-page wizard
   front-end-with-html/                    # review dashboard (HTML)
-  front-end-with-svelte/                  # review dashboard (SVAR Grid)
+  front-end-with-svelte/                  # review dashboard (Lily DataGrid)
   back-end-with-axum/            # Rust backend + server-rendered UI
 ```
 

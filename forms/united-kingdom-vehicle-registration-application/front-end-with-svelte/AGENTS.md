@@ -1,6 +1,6 @@
 # United Kingdom Vehicle Registration Application — SvelteKit front-end (form + dashboard)
 
-SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR DataGrid
+SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily DataGrid
 for the dashboard. Lily Design System (Svelte headless) component contract.
 
 See the form root [`../index.md`](../index.md) and [`../AGENTS.md`](../AGENTS.md)
@@ -28,8 +28,8 @@ only the DVLA decides.
 - `src/lib/data/sample-reports.ts` — sample records + engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (validity report).
 - `src/routes/united-kingdom-vehicle-registration-application/vehicle-registration-applications/`
-  — RESTful routes: `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]`
-  (wizard) + `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  — RESTful routes: `/<plural>/` (dashboard) + `/<plural>/[id]`
+  (wizard) + `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

@@ -34,7 +34,7 @@
     '': '—'
   };
 
-  // SVAR DataGrid columns. The 10-year risk percentage and risk category render
+  // Lily DataGrid columns. The 10-year risk percentage and risk category render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

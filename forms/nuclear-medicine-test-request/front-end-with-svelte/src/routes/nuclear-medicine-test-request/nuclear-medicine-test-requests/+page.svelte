@@ -33,7 +33,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The appropriateness band, prep-safety band,
+  // Lily DataGrid columns. The appropriateness band, prep-safety band,
   // radiation-dose band, triage tier, and recommendation all render through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

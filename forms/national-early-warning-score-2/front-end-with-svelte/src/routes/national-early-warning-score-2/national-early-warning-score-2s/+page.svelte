@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Aggregate, risk band, red score, and monitoring
+  // Lily DataGrid columns. Aggregate, risk band, red score, and monitoring
   // frequency render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

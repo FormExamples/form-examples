@@ -31,7 +31,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Every graded value renders through the shared engine
+  // Lily DataGrid columns. Every graded value renders through the shared engine
   // output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Request' },

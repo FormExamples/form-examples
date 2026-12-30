@@ -5,7 +5,7 @@ Rules)**: a single-page, step-by-step questionnaire wizard plus a clinician
 dashboard, both driven by the same pure decision engine.
 
 - **Framework:** SvelteKit 2, Svelte 5 runes, Tailwind CSS 4.
-- **Dashboard:** SVAR Svelte DataGrid (client-only route, `ssr = false`).
+- **Dashboard:** Lily DataGrid.
 - **PDF:** `pdfmake` via a SvelteKit server endpoint.
 - **Tests:** Vitest over the decision engine.
 - **Design system:** Lily Design System (Svelte headless) component contract.
@@ -15,10 +15,10 @@ dashboard, both driven by the same pure decision engine.
 | Path | Purpose |
 | --- | --- |
 | `/` | Welcome page linking to the form and dashboard |
-| `/ottawa-ankle-ruleses` | Clinician dashboard (SVAR DataGrid) |
+| `/ottawa-ankle-ruleses` | Clinician dashboard (Lily DataGrid) |
 | `/ottawa-ankle-ruleses/[id]` | Single-page assessment wizard |
 | `/ottawa-ankle-ruleses/[id]/report` | Graded report |
-| `/ottawa-ankle-ruleses/[id]/report/pdf` | PDF endpoint (POST) |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Wizard steps
 

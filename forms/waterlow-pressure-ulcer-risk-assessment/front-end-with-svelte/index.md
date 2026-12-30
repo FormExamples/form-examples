@@ -7,7 +7,7 @@ sharing one pure Svelte 5 scoring engine.
 - **Wizard** — five sections (context, patient, core risk categories,
   special-risk groups, and summary). The Waterlow score and risk band are
   computed live and on submit.
-- **Dashboard** — a SVAR DataGrid of assessed patients with their engine-derived
+- **Dashboard** — a Lily DataGrid of assessed patients with their engine-derived
   Waterlow score, risk band, existing-damage marker, and flag count.
 - **Report** — a graded report with a printable / PDF export.
 
@@ -18,12 +18,11 @@ See the form root [`../index.md`](../index.md) and the living domain spec
 
 - `/` — welcome page.
 - `/waterlow-pressure-ulcer-risk-assessments` — clinician dashboard
-  (`ssr = false`; SVAR DataGrid).
+  (Lily DataGrid).
 - `/waterlow-pressure-ulcer-risk-assessments/[id]` — the wizard
   (`new` for a fresh draft, or a sample id).
 - `/waterlow-pressure-ulcer-risk-assessments/[id]/report` — the report.
-- `/waterlow-pressure-ulcer-risk-assessments/[id]/report/pdf` — the
-  server-side `pdfmake` PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Commands
 

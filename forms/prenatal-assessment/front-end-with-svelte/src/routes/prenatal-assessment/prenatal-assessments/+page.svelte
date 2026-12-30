@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The risk score, risk level and flag count render
+  // Lily DataGrid columns. The risk score, risk level and flag count render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

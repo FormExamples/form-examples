@@ -9,7 +9,7 @@ engine.
   (context, patient identification, confusion, urea, respiratory rate, blood
   pressure, age, adjuncts, score and disposition). Live per-criterion point pills
   and running severity score.
-- **Dashboard** — `/curb-65-pneumonia-severity-scores`: SVAR DataGrid with the
+- **Dashboard** — `/curb-65-pneumonia-severity-scores`: Lily DataGrid with the
   engine-derived severity score, score variant (CURB-65 / CRB-65), risk band, and
   admit flag; filter by care setting and risk band.
 - **Report** — `/curb-65-pneumonia-severity-scores/[id]/report` with a
@@ -26,7 +26,7 @@ CRB-65 fallback (0-4, no urea) when serum urea is unavailable. Tests in
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

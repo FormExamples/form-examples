@@ -2,16 +2,16 @@
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests.
 
-A continuous single-page hospital discharge-summary wizard and a SVAR
+A continuous single-page hospital discharge-summary wizard and a Lily
 DataGrid clinician dashboard, sharing one pure validation engine.
 
 ## Routes
 
 - `/` — welcome page
-- `/hospital-discharges` — clinician dashboard (SVAR DataGrid; client-only)
+- `/hospital-discharges` — clinician dashboard (Lily DataGrid)
 - `/hospital-discharges/new` and `/hospital-discharges/[id]` — discharge wizard
 - `/hospital-discharges/[id]/report` — completeness report
-- `/hospital-discharges/[id]/report/pdf` — server-rendered PDF
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

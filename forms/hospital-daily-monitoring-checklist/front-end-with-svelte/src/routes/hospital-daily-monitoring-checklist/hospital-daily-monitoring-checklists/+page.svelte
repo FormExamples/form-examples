@@ -20,7 +20,7 @@
   );
   const hospitalOptions = Array.from(new Set(sampleAssessmentRows.map((r) => r.hospitalName)));
 
-  // SVAR DataGrid columns. Answered/needs-attention counts and affected areas
+  // Lily DataGrid columns. Answered/needs-attention counts and affected areas
   // all render through the shared engine output so the dashboard and report
   // stay aligned.
   const columns: DataGridColumn[] = [

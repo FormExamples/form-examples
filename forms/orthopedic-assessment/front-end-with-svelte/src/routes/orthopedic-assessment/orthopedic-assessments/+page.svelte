@@ -24,7 +24,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The DASH score, disability category and surgical
+  // Lily DataGrid columns. The DASH score, disability category and surgical
   // candidacy render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

@@ -2,7 +2,7 @@
 
 SvelteKit TypeScript application for Emergency Department casualty card documentation.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md
 
 ## Commands
 

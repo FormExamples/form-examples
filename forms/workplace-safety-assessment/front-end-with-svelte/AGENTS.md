@@ -1,6 +1,6 @@
 # Workplace Safety Assessment — front end (SvelteKit)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + SVAR DataGrid + Lily Design
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily DataGrid + Lily Design
 System Svelte headless. Vitest for unit tests.
 
 Consolidated `front-end-with-svelte/`: RESTful routes

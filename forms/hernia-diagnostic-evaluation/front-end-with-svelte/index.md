@@ -12,7 +12,7 @@ size grade) and a red-flag-first urgency band (`routine` / `soon` / `urgent` /
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - TypeScript strict
 - Tailwind CSS 4 (`@import 'tailwindcss'`, `@theme`)
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - Lily Design System Svelte headless components in `src/lib/components/ui/`
 
@@ -25,7 +25,7 @@ size grade) and a red-flag-first urgency band (`routine` / `soon` / `urgent` /
 | `/hernia-diagnostic-evaluation/hernia-diagnostic-evaluations/` | review dashboard: classification, urgency band, flags |
 | `/hernia-diagnostic-evaluation/hernia-diagnostic-evaluations/[id]/` | the fourteen-step wizard (`new` for a fresh evaluation) |
 | `/hernia-diagnostic-evaluation/hernia-diagnostic-evaluations/[id]/report/` | the signed report |
-| `/hernia-diagnostic-evaluation/hernia-diagnostic-evaluations/[id]/report/pdf` | `POST` endpoint returning the PDF |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Engine
 

@@ -57,7 +57,8 @@ page lists each gate, what it proves, and how it runs in CI
 - **browser** — nightly: `bin/verify-personas`, `bin/verify-blank-submit` and
   `bin/generate-export-samples --check`.
 - **e2e** — the HTML Playwright + axe-core sweep; full on the nightly schedule,
-  changed-forms subset per PR.
+  changed-forms subset per PR. A push or PR also runs
+  `bin/verify-personas` over all forms.
 - **e2e-svelte** — a 4-way sharded matrix that answers every question of each
   Svelte front-end (`e2e/tests/svelte-answers.spec.ts`); same scope.
 

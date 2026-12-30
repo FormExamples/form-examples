@@ -9,7 +9,7 @@ Svelte 5 scoring engine.
   patient identification, respiration rate, oxygen saturation, air or oxygen,
   systolic blood pressure, pulse, consciousness/ACVPU, temperature, review).
   Live per-parameter subscore pills and running aggregate NEWS2 total.
-- **Dashboard** — `/national-early-warning-score-2s`: SVAR DataGrid with the
+- **Dashboard** — `/national-early-warning-score-2s`: Lily DataGrid with the
   engine-derived aggregate, risk band, red-score flag, and monitoring frequency;
   filter by risk band and red score.
 - **Report** — `/national-early-warning-score-2s/[id]/report` with a
@@ -29,7 +29,7 @@ RCP-recommended monitoring frequency and clinical response. Tests in
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

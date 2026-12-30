@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Score and risk band render through the shared engine
+  // Lily DataGrid columns. Score and risk band render through the shared engine
   // output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

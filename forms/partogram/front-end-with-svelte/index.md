@@ -16,9 +16,9 @@ across the whole observation series. It is NOT a validated numeric score.
 ## Routes
 
 - `/` — welcome page (purpose, spec, docs, links to the form and dashboard).
-- `/partograms` — clinician dashboard (SVAR DataGrid, `ssr = false`).
+- `/partograms` — clinician dashboard (Lily DataGrid).
 - `/partograms/new` and `/partograms/[id]` — the record wizard.
-- `/partograms/[id]/report` — the report view (and `report/pdf` endpoint).
+- `/partograms/[id]/report` — the report view (with a PDF built in the browser).
 
 ## Wizard steps
 

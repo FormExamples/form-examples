@@ -148,7 +148,7 @@ report, the PDF, and the FHIR Bundle.
 - SvelteKit 2.x + TypeScript, Svelte 5 runes (`$state`, `$derived`,
   `$bindable`, `$props`).
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`.
-- `pdfmake` for the PDF report endpoint.
+- `pdfmake` for the in-browser PDF report.
 - Vitest for engine unit tests.
 - Routes nested under `src/routes/hip-replacement-surgery-evaluation/`
   (welcome page), with the RESTful dashboard and wizard further nested under

@@ -8,7 +8,7 @@
 use super::types::{
     CardiologyResponse, FiredRule, FollowUpUrgency, ResponseClassification, Severity,
 };
-use super::utils::{has_critical_finding, missing_for_conclusion};
+use super::utils::{has_critical_finding, missing_advice, missing_for_conclusion};
 
 /// The Axis-D outcome: urgency, target timeframe, recommended action, fired rules.
 pub struct FollowUp {
@@ -108,7 +108,7 @@ pub fn grade_follow_up(
     }
 
     // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
-    if !missing_for_conclusion(r).is_empty() {
+    if !missing_for_conclusion(r).is_empty() || !missing_advice(r).is_empty() {
         fired_rules.push(FiredRule {
             rule_id: "R-FOLLOWUP-INCOMPLETE-01".to_string(),
             axis: "follow-up".to_string(),

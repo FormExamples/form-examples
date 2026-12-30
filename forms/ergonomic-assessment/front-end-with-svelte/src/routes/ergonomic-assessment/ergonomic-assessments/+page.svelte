@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. REBA score, risk level and recommended action render
+  // Lily DataGrid columns. REBA score, risk level and recommended action render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

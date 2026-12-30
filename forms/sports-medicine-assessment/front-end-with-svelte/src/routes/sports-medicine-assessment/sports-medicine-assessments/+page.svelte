@@ -31,7 +31,7 @@
     high: 'High'
   };
 
-  // SVAR DataGrid columns. The PPE clearance decision and the safety flags
+  // Lily DataGrid columns. The PPE clearance decision and the safety flags
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

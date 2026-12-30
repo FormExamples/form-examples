@@ -32,7 +32,7 @@
 
   const roman = ['I', 'II', 'III', 'IV'];
 
-  // SVAR DataGrid columns. The GOLD stage and ABCD group render through the
+  // Lily DataGrid columns. The GOLD stage and ABCD group render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

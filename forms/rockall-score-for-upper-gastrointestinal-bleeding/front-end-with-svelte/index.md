@@ -9,7 +9,7 @@ styled with the Lily Design System (Svelte headless) and powered by a pure Svelt
   sections (context, patient identification, shock, comorbidity, endoscopy,
   summary). Live per-parameter points and a live clinical / full score with risk
   band readout.
-- **Dashboard** — `/rockall-scores-for-upper-gastrointestinal-bleeding`: SVAR
+- **Dashboard** — `/rockall-scores-for-upper-gastrointestinal-bleeding`: Lily
   DataGrid with the engine-derived clinical and full Rockall scores, risk band,
   and flag count; filter by care setting and risk band.
 - **Report** — `/rockall-scores-for-upper-gastrointestinal-bleeding/[id]/report`
@@ -31,7 +31,7 @@ is withheld until every scored item is answered. Tests in `rockall-grader.test.t
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

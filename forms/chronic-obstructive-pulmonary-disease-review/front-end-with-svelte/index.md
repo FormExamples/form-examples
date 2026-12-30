@@ -3,7 +3,7 @@
 Consolidated SvelteKit front-end for the Chronic Obstructive Pulmonary Disease
 Review (COPD annual review). A single continuous single-page wizard captures the
 annual-review data; the shared pure engine derives the four classification
-outputs plus the review-completeness grade; and a SVAR DataGrid dashboard lists
+outputs plus the review-completeness grade; and a Lily DataGrid dashboard lists
 reviewed patients with their engine-computed GOLD grade, ABE group, and
 completeness.
 
@@ -20,9 +20,9 @@ total, cut-off, or band table.
   eleven-section review; classifies on submit.
 - **Report** (`/chronic-obstructive-pulmonary-disease-reviews/[id]/report`) —
   GOLD + ABE banners, symptom / exacerbation / completeness tiles,
-  interpretation, and flagged issues; PDF via `report/pdf`.
-- **Dashboard** (`/chronic-obstructive-pulmonary-disease-reviews`) — SVAR
-  DataGrid of reviewed patients (client-only, `ssr = false`), filterable by GOLD
+  interpretation, and flagged issues; PDF built in the browser.
+- **Dashboard** (`/chronic-obstructive-pulmonary-disease-reviews`) — Lily
+  DataGrid of reviewed patients, filterable by GOLD
   grade and ABE group.
 
 ## Engine
@@ -57,7 +57,7 @@ priority. It is a documentation and severity-classification aid, not a diagnosis
 ## Stack
 
 SvelteKit 2 + Svelte 5 runes, Tailwind CSS 4, Lily Design System (Svelte
-headless) component contract, SVAR DataGrid (dashboard), pdfmake (report),
+headless) component contract, Lily DataGrid (dashboard), pdfmake (report),
 Vitest (engine tests).
 
 ## Commands

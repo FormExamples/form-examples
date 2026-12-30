@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The Pass/Fail outcome, critical-action failures,
+  // Lily DataGrid columns. The Pass/Fail outcome, critical-action failures,
   // and deficiency counts render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

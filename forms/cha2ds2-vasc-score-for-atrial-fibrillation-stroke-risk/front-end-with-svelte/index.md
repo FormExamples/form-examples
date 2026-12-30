@@ -13,18 +13,18 @@ clinician dashboard, sharing one pure scoring engine.
   estimated annual stroke rate, and an anticoagulation recommendation, and raises
   clinician-facing flagged issues.
 - Renders a printable report and a downloadable PDF.
-- Presents a SVAR DataGrid dashboard of assessed patients, computed by the same
+- Presents a Lily DataGrid dashboard of assessed patients, computed by the same
   engine so the form and dashboard never diverge.
 
 ## Routes
 
 - `/` — welcome page.
-- `/cha2ds2-vasc-assessments` — clinician dashboard (`ssr = false`).
+- `/cha2ds2-vasc-assessments` — clinician dashboard.
 - `/cha2ds2-vasc-assessments/new` — new assessment wizard.
 - `/cha2ds2-vasc-assessments/[id]` — edit an existing assessment (seeded from a
   sample or a saved draft).
 - `/cha2ds2-vasc-assessments/[id]/report` — graded report.
-- `/cha2ds2-vasc-assessments/[id]/report/pdf` — PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Develop
 

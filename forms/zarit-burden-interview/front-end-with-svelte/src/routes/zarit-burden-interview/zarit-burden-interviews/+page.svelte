@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Total score, band, and instrument form render
+  // Lily DataGrid columns. Total score, band, and instrument form render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

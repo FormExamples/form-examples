@@ -1,6 +1,6 @@
 # Workplace Climate Assessment — front-end (SvelteKit)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + SVAR DataGrid. Vitest for unit
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily DataGrid. Vitest for unit
 tests.
 
 Consolidated gold front-end: anonymous questionnaire wizard
@@ -11,4 +11,4 @@ Consolidated gold front-end: anonymous questionnaire wizard
 
 See parent [`../index.md`](../index.md) for the form specification.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

@@ -28,7 +28,7 @@
 
   const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '—');
 
-  // SVAR DataGrid columns. Composite maturity, overall percentage, and the
+  // Lily DataGrid columns. Composite maturity, overall percentage, and the
   // per-section bands all render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

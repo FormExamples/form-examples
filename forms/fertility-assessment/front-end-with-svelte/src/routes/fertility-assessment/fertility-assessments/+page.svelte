@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The concern level and score render through the
+  // Lily DataGrid columns. The concern level and score render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

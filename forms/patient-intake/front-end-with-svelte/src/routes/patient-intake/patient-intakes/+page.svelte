@@ -31,7 +31,7 @@
     emergency: 'Emergency'
   };
 
-  // SVAR DataGrid columns. The risk level and flag counts render through the
+  // Lily DataGrid columns. The risk level and flag counts render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Intake' },

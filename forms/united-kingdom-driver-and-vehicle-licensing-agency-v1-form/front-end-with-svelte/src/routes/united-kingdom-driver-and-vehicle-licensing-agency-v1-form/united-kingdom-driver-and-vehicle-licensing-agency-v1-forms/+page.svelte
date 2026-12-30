@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Completeness status, eyesight standard, declared
+  // Lily DataGrid columns. Completeness status, eyesight standard, declared
   // vision conditions, and flag counts render through the shared engine output
   // so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

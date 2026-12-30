@@ -24,7 +24,14 @@ pub fn has_any_cardiac_finding(r: &CardiologyResponse) -> bool {
         || r.significant_valve_disease
         || r.structural_abnormality
         || r.uncontrolled_hypertension
-        || matches!(r.lv_ejection_fraction_percent, Some(ef) if ef < 50.0)
+        || valid_lvef(r).is_some_and(|ef| ef < 50.0)
+}
+
+/// The LVEF, if one is recorded and is a percentage from 0 to 100.
+#[must_use]
+pub fn valid_lvef(r: &CardiologyResponse) -> Option<f64> {
+    r.lv_ejection_fraction_percent
+        .filter(|ef| (0.0..=100.0).contains(ef))
 }
 
 /// Whether the diagnosis category is a cardiac one.
@@ -44,12 +51,36 @@ pub fn has_cardiac_diagnosis(r: &CardiologyResponse) -> bool {
 /// Reduced ejection fraction is present if the flag is set or LVEF < 40 %.
 #[must_use]
 pub fn has_reduced_ejection_fraction(r: &CardiologyResponse) -> bool {
-    r.reduced_ejection_fraction || matches!(r.lv_ejection_fraction_percent, Some(ef) if ef < 40.0)
+    r.reduced_ejection_fraction || valid_lvef(r).is_some_and(|ef| ef < 40.0)
+}
+
+/// Whether the diagnosis category is one of the listed values.
+#[must_use]
+pub fn has_recognized_diagnosis(r: &CardiologyResponse) -> bool {
+    has_cardiac_diagnosis(r)
+        || matches!(
+            r.primary_diagnosis_category.as_str(),
+            "non-cardiac" | "no-abnormality" | "other"
+        )
+}
+
+/// Labels of the advice still to be recorded. Missing advice blocks a routine
+/// discharge, whatever the classification.
+#[must_use]
+pub fn missing_advice(r: &CardiologyResponse) -> Vec<&'static str> {
+    let mut missing = Vec::new();
+    if r.management_plan.trim().is_empty() {
+        missing.push("management plan");
+    }
+    if r.recommended_follow_up.trim().is_empty() {
+        missing.push("recommended follow-up");
+    }
+    missing
 }
 
 /// Labels of the items still to be recorded before the response can support no
 /// abnormality (spec section 3). The management plan and the recommended follow-up
-/// are advice, not evidence, so they are not on the list.
+/// are advice, not evidence, so they are in [`missing_advice`] instead.
 #[must_use]
 pub fn missing_for_conclusion(r: &CardiologyResponse) -> Vec<&'static str> {
     let mut missing = Vec::new();
@@ -59,12 +90,18 @@ pub fn missing_for_conclusion(r: &CardiologyResponse) -> Vec<&'static str> {
     if r.examination_findings.trim().is_empty() {
         missing.push("examination findings");
     }
-    if r.primary_diagnosis_category.is_empty() && r.diagnosis_narrative.trim().is_empty() {
+    if !has_recognized_diagnosis(r) && r.diagnosis_narrative.trim().is_empty() {
         missing.push("diagnosis");
     }
     // A cardiac diagnosis alone says that something is wrong, but not how severe it is.
     if has_cardiac_diagnosis(r) && !has_any_cardiac_finding(r) && !has_critical_finding(r) {
         missing.push("structured finding behind the cardiac diagnosis");
+    }
+    if !r.primary_diagnosis_category.trim().is_empty() && !has_recognized_diagnosis(r) {
+        missing.push("valid diagnosis category");
+    }
+    if r.lv_ejection_fraction_percent.is_some() && valid_lvef(r).is_none() {
+        missing.push("valid LVEF (0–100%)");
     }
     missing
 }

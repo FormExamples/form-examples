@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Status, counts, and flag count render through the
+  // Lily DataGrid columns. Status, counts, and flag count render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Reconciliation' },

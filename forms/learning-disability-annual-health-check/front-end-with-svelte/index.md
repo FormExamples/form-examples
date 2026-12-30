@@ -14,11 +14,11 @@ risk, and so on).
 ## Routes
 
 - `/` — welcome page (purpose, links to the form and dashboard).
-- `/learning-disability-annual-health-checks` — SVAR DataGrid dashboard
-  (`ssr = false`); filters on completeness and the Health Action Plan.
+- `/learning-disability-annual-health-checks` — Lily DataGrid dashboard;
+  filters on completeness and the Health Action Plan.
 - `/learning-disability-annual-health-checks/[id]` — the ten-step wizard.
 - `/learning-disability-annual-health-checks/[id]/report` — graded report.
-- `/learning-disability-annual-health-checks/[id]/report/pdf` — PDF endpoint.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Engine
 

@@ -13,7 +13,7 @@ Served at `/medical-fit-note/` (the root `/` redirects there):
 | URL                                              | Purpose                                             |
 | ------------------------------------------------ | --------------------------------------------------- |
 | `/medical-fit-note/`                             | Welcome page                                        |
-| `/medical-fit-note/medical-fit-notes/`           | Dashboard (SVAR DataGrid; sample rows from engine)  |
+| `/medical-fit-note/medical-fit-notes/`           | Dashboard (Lily DataGrid; sample rows from engine)  |
 | `/medical-fit-note/medical-fit-notes/[id]`       | Eight-step single-page wizard (`new` for a blank)   |
 | `/medical-fit-note/medical-fit-notes/[id]/report` | Report (approval status, fired rules, flags, PDF)   |
 

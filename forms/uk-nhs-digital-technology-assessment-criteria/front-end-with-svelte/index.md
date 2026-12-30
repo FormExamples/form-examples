@@ -13,7 +13,7 @@ Served at `/uk-nhs-digital-technology-assessment-criteria/`:
 | --- | --- |
 | `/` | Redirects to the welcome page |
 | `/uk-nhs-digital-technology-assessment-criteria/` | Welcome page |
-| `.../assessments` | Dashboard (SVAR DataGrid, sample rows from the engine) |
+| `.../assessments` | Dashboard (Lily DataGrid, sample rows from the engine) |
 | `.../assessments/[id]` | Single-page wizard (`new` to create) |
 | `.../assessments/[id]/report` | Report view (print) |
 

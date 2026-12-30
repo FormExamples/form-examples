@@ -21,7 +21,7 @@ per phase, safety flag definitions, and completion semantics.
 - `./protobuf/` — Protocol Buffers schemas
 - `./typespec/` — TypeSpec definitions
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end
 - `./back-end-with-axum-setup` — scaffold generator script
 
@@ -137,7 +137,7 @@ The form has four core tables:
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns, dropdown filters (status, urgency, surgical specialty,
   safety flag presence).
 - Backend API client with sample-data fallback for standalone development.

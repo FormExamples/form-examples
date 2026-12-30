@@ -20,7 +20,7 @@ the correct pathway is never hidden. It checks the *letter*, not the patient.
   section is conditional — the urgency-reason field appears for any non-routine
   urgency, and the NICE NG12 suspected-cancer criterion and pathway fields appear
   for two-week-wait referrals.
-- **Dashboard** — `/general-practitioner-referral-letters`: SVAR DataGrid with
+- **Dashboard** — `/general-practitioner-referral-letters`: Lily DataGrid with
   the engine-derived urgency, completeness status, specialty, and flag count;
   filter by urgency and status.
 - **Report** — `/general-practitioner-referral-letters/[id]/report` with a
@@ -44,7 +44,7 @@ Tests in `gp-referral-grader.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

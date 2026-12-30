@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Lowest total, summary band, and trend render through
+  // Lily DataGrid columns. Lowest total, summary band, and trend render through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

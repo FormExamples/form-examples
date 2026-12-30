@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Centor total, McIsaac score, risk band, and the
+  // Lily DataGrid columns. Centor total, McIsaac score, risk band, and the
   // airway red flag render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

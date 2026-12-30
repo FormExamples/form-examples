@@ -39,7 +39,7 @@
     return v === 'not-classified' ? 'Incomplete' : controlStatusLabel(v as never);
   }
 
-  // SVAR DataGrid columns. Control class, hypertension stage, and review
+  // Lily DataGrid columns. Control class, hypertension stage, and review
   // completeness render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

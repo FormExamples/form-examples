@@ -16,7 +16,7 @@ tallies checkpoints answered and lists needs-attention checkpoints by area.
 - Svelte 5 runes (`$state`, `$derived`, `$props`)
 - Tailwind CSS 4 (`@import 'tailwindcss'` + `@theme`)
 - `pdfmake` for PDF report generation
-- SVAR DataGrid for the review dashboard
+- Lily DataGrid for the review dashboard
 - Vitest for engine unit tests
 
 ## Directory layout
@@ -31,13 +31,11 @@ src/
       +layout.svelte                        # nav, theme/locale/text-size/share pickers
       +page.svelte                          # welcome page
       hospital-daily-monitoring-checklists/
-        +page.svelte                        # dashboard (SVAR DataGrid)
-        +page.ts                             # ssr = false
+        +page.svelte                        # dashboard (Lily DataGrid)
         [id]/
           +page.svelte                      # the 24-step wizard
           report/
-            +page.svelte                    # printable report
-            pdf/+server.ts                   # pdfmake PDF export
+            +page.svelte                    # printable report, PDF built in the browser
   lib/
     config/
       items.ts                              # the 97 checkpoints (id, section, sectionTitle, subsection?, text)

@@ -24,7 +24,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The MRS score / severity and HRT risk
+  // Lily DataGrid columns. The MRS score / severity and HRT risk
   // classification render through the shared engine output so the dashboard
   // and report stay aligned.
   const columns: DataGridColumn[] = [

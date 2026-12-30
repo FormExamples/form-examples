@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The overall UKMEC category and the preferred-method
+  // Lily DataGrid columns. The overall UKMEC category and the preferred-method
   // category render through the shared engine output so the dashboard and the
   // report stay aligned.
   const columns: DataGridColumn[] = [

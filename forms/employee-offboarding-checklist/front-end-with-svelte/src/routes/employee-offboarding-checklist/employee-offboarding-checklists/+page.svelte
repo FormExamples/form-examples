@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The outcome and completion percentage render through
+  // Lily DataGrid columns. The outcome and completion percentage render through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Checklist' },

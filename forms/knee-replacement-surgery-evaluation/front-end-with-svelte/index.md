@@ -12,7 +12,7 @@ flags, and a signed PDF report.
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - TypeScript strict
 - Tailwind CSS 4 (`@import 'tailwindcss'`, `@theme`)
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - Lily Design System Svelte headless components in `src/lib/components/ui/`
 
@@ -25,7 +25,7 @@ flags, and a signed PDF report.
 | `/knee-replacement-surgery-evaluation/knee-replacement-surgery-evaluations/` | review dashboard: OKS total/category, candidacy, flags |
 | `/knee-replacement-surgery-evaluation/knee-replacement-surgery-evaluations/[id]/` | the fifteen-step wizard (`new` for a fresh evaluation) |
 | `/knee-replacement-surgery-evaluation/knee-replacement-surgery-evaluations/[id]/report/` | the signed report |
-| `/knee-replacement-surgery-evaluation/knee-replacement-surgery-evaluations/[id]/report/pdf` | `POST` endpoint returning the PDF |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Engine
 

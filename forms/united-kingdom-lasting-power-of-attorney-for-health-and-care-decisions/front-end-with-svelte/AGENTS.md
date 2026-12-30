@@ -38,7 +38,7 @@ source (`R-MCA-S9-AGE`, `R-MCA-CP-FAM`, `R-MCA-ORDER`, `R-MCA-LST-CHOICE`,
 
 ## PDF report
 
-Server route `/report/pdf`. Uses `pdfmake`. Generates an LP1H-formatted
+Built in the browser with `pdfmake`. Generates an LP1H-formatted
 PDF mirroring the statutory paper form, with fired rules and flags
 appended as an annotated summary.
 

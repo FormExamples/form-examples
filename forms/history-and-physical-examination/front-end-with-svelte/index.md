@@ -4,7 +4,7 @@ Consolidated SvelteKit front-end for the History and Physical Examination (H&P)
 clerking document. A single continuous single-page wizard captures the full
 history, vital signs, examination by body system, investigations, impression,
 and management plan; the shared pure engine grades the record for documentation
-completeness; and a SVAR DataGrid dashboard lists clerked patients with their
+completeness; and a Lily DataGrid dashboard lists clerked patients with their
 engine-computed completeness status and blocking-flag indicator.
 
 This is a **documentation and completeness** form, not a numeric score. The
@@ -20,9 +20,9 @@ with a completeness percentage, and raises safety flags. Two flags are
   clerking; grades completeness on submit.
 - **Report** (`/history-and-physical-examinations/[id]/report`) — completeness
   and blocking-flag banners, interpretation, required-component documentation
-  table, and flagged issues; PDF via `report/pdf`.
-- **Dashboard** (`/history-and-physical-examinations`) — SVAR DataGrid of clerked
-  patients (client-only, `ssr = false`), filterable by completeness and care
+  table, and flagged issues; PDF built in the browser.
+- **Dashboard** (`/history-and-physical-examinations`) — Lily DataGrid of clerked
+  patients, filterable by completeness and care
   setting.
 
 ## Engine
@@ -69,7 +69,7 @@ signs (medium), incomplete systems examination (medium), and incomplete history
 ## Stack
 
 SvelteKit 2 + Svelte 5 runes, Tailwind CSS 4, Lily Design System (Svelte
-headless) component contract, SVAR DataGrid (dashboard), pdfmake (report),
+headless) component contract, Lily DataGrid (dashboard), pdfmake (report),
 Vitest (engine tests).
 
 ## Commands

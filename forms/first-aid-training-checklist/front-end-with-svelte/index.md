@@ -9,7 +9,7 @@ a Pass / Needs Development / Fail outcome with flagged issues.
 
 - Welcome page at `/`.
 - Examiner checklist wizard at `/first-aid-training-checklists/[id]` (and `/new`).
-- Training coordinator SVAR DataGrid dashboard at `/first-aid-training-checklists`.
+- Training coordinator Lily DataGrid dashboard at `/first-aid-training-checklists`.
 - Per-assessment report at `/first-aid-training-checklists/[id]/report` (+ PDF).
 
 The pure grading engine lives in `src/lib/engine/` (`types.ts`,

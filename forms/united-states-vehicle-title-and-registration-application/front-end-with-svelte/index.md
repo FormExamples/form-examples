@@ -1,6 +1,6 @@
 # United States Vehicle Title and Registration Application — SvelteKit front-end (form + dashboard)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -33,8 +33,8 @@ issuing state agency decides.
   engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document (classification, not score).
 - `src/routes/united-states-vehicle-title-and-registration-application/vehicle-title-applications/`
-  — RESTful routes: `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]`
-  (wizard) + `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  — RESTful routes: `/<plural>/` (dashboard) + `/<plural>/[id]`
+  (wizard) + `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Engine
 

@@ -3,7 +3,7 @@
 Consolidated SvelteKit front-end for the Mental State Examination (MSE). A
 single continuous single-page wizard captures the findings across the seven
 ASEPTIC domains; the shared pure engine grades the record for documentation
-completeness and derives a risk indicator from safety flags; and a SVAR
+completeness and derives a risk indicator from safety flags; and a Lily
 DataGrid dashboard lists assessed patients with their engine-computed
 completeness status and risk level.
 
@@ -20,9 +20,9 @@ safety flags raised. There is no total, cut-off, or band table.
   completeness and risk on submit.
 - **Report** (`/mental-state-examinations/[id]/report`) — completeness and risk
   banners, interpretation, ASEPTIC domain-documentation table, and flagged
-  issues; PDF via `report/pdf`.
-- **Dashboard** (`/mental-state-examinations`) — SVAR DataGrid of assessed
-  patients (client-only, `ssr = false`), filterable by risk level and
+  issues; PDF built in the browser.
+- **Dashboard** (`/mental-state-examinations`) — Lily DataGrid of assessed
+  patients, filterable by risk level and
   completeness.
 
 ## Engine
@@ -64,7 +64,7 @@ risk assessment.
 ## Stack
 
 SvelteKit 2 + Svelte 5 runes, Tailwind CSS 4, Lily Design System (Svelte
-headless) component contract, SVAR DataGrid (dashboard), pdfmake (report),
+headless) component contract, Lily DataGrid (dashboard), pdfmake (report),
 Vitest (engine tests).
 
 ## Commands

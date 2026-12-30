@@ -5,7 +5,7 @@ step-by-step questionnaire wizard plus a clinician dashboard, both driven by the
 same pure decision engine.
 
 - **Framework:** SvelteKit 2, Svelte 5 runes, Tailwind CSS 4.
-- **Dashboard:** SVAR Svelte DataGrid (client-only route, `ssr = false`).
+- **Dashboard:** Lily DataGrid.
 - **PDF:** `pdfmake` via a SvelteKit server endpoint.
 - **Tests:** Vitest over the decision engine.
 - **Design system:** Lily Design System (Svelte headless) component contract.
@@ -15,10 +15,10 @@ same pure decision engine.
 | Path | Purpose |
 | --- | --- |
 | `/` | Welcome page linking to the form and dashboard |
-| `/ottawa-knee-rules` | Clinician dashboard (SVAR DataGrid) |
+| `/ottawa-knee-rules` | Clinician dashboard (Lily DataGrid) |
 | `/ottawa-knee-rules/[id]` | Single-page assessment wizard |
 | `/ottawa-knee-rules/[id]/report` | Graded report |
-| `/ottawa-knee-rules/[id]/report/pdf` | PDF endpoint (POST) |
+| `src/lib/report/pdf-client.ts` | Builds the report PDF in the browser |
 
 ## Wizard steps
 

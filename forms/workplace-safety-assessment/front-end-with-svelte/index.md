@@ -1,6 +1,6 @@
 # Workplace Safety Assessment — front end (SvelteKit)
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + SVAR DataGrid + Lily Design
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily DataGrid + Lily Design
 System Svelte headless. Vitest for unit tests.
 
 Consolidated front end for the Workplace Safety Assessment: a single continuous
@@ -14,11 +14,11 @@ issues.
 ## Routes
 
 - `/` — welcome page (purpose, spec, links to the form and dashboard)
-- `/workplace-safety-assessments` — safety dashboard (SVAR DataGrid, engine-derived rows)
+- `/workplace-safety-assessments` — safety dashboard (Lily DataGrid, engine-derived rows)
 - `/workplace-safety-assessments/new` — start a new audit (wizard)
 - `/workplace-safety-assessments/[id]` — edit an audit (wizard, seeded from sample records)
 - `/workplace-safety-assessments/[id]/report` — graded audit report
-- `/workplace-safety-assessments/[id]/report/pdf` — server-rendered PDF (pdfmake)
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Structure
 

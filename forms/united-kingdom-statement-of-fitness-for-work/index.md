@@ -146,7 +146,7 @@ united-kingdom-statement-of-fitness-for-work/
   front-end-with-html/                       # static HTML wizard
   front-end-with-svelte/                     # SvelteKit wizard
   front-end-with-html/                  # HTML review table
-  front-end-with-svelte/                # SVAR DataGrid review dashboard
+  front-end-with-svelte/                # Lily DataGrid review dashboard
   back-end-with-axum/          # Rust backend (axum + axa + sqlx JSON API)
   back-end-with-axum-setup     # cargo run -- scaffold generator (shell script)
 ```

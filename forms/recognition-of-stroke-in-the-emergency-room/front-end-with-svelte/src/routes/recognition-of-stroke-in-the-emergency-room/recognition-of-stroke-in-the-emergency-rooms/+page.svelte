@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. ROSIER score, band, and activation render through the
+  // Lily DataGrid columns. ROSIER score, band, and activation render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

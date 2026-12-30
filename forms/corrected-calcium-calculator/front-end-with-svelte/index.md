@@ -8,7 +8,7 @@ engine.
 - **Wizard** — `/corrected-calcium-calculators/[id]`: six sections (context,
   patient identification, total calcium, serum albumin, symptoms, summary). Live
   corrected-calcium readout and classification badge.
-- **Dashboard** — `/corrected-calcium-calculators`: SVAR DataGrid with the
+- **Dashboard** — `/corrected-calcium-calculators`: Lily DataGrid with the
   engine-derived corrected calcium, classification, and severe flag; filter by
   care setting and classification.
 - **Report** — `/corrected-calcium-calculators/[id]/report` with a
@@ -25,7 +25,7 @@ mmol/L) are flagged. Tests in `calcium-calculator.test.ts`.
 
 ## Stack
 
-SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. SVAR DataGrid for the
+SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Vitest. Lily DataGrid for the
 dashboard. See [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md)
 for the Lily Svelte headless component contract.
 

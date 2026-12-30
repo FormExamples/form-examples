@@ -2,21 +2,20 @@
 
 SvelteKit single-page wizard for an organization's agile-consulting
 readiness self-assessment, with the canonical class-based reactive store,
-Tailwind CSS 4 styling, and a `pdfmake` PDF report endpoint at `/report/pdf`.
+Tailwind CSS 4 styling, and a `pdfmake` PDF built in the browser.
 
 ## Status
 
 Pure scoring engine and Vitest tests are authored and passing. The
-SvelteKit wizard, store, and PDF endpoint still need to be authored.
+SvelteKit wizard, store, and PDF report still need to be authored.
 
 ## Stack
 
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
-- SVAR Svelte Core for reusable UI primitives
 
 ## Conventions
 

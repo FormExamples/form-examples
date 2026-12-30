@@ -25,7 +25,7 @@ See [`index.md`](./index.md) for the full design and the 16-step wizard table.
 - `./fhir/r5/` — generated FHIR HL7 R5 JSON per SQL entity
 - `./front-end-with-html/` — static single-page clinician wizard (`index.html`)
   + review dashboard (`dashboard.html`); Lily Design System, no build
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + SVAR DataGrid
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + Lily DataGrid
   review dashboard; routes nested under `src/routes/<form-kebab-case>/`
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end; crate source
   under `src/<form_snake_case>/`
@@ -110,14 +110,14 @@ step 16 with a documented reason. Both the **computed** grade and the
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
 - Dynamic step route `/assessment/[step=step]/+page.svelte` with the `step`
   param matcher validating 1–16.
 
 ## Clinician-dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns, dropdown filters (ASA grade, composite risk, urgency).
 - Backend API client with sample-data fallback for standalone development.
 

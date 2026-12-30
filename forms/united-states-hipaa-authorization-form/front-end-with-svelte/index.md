@@ -4,7 +4,7 @@ SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests.
 
 A single continuous nine-step authorization wizard (patient identification,
 signer, disclosing source, recipient, records to disclose, purpose, expiration,
-patient-rights acknowledgements, signature & witness) plus a SVAR DataGrid
+patient-rights acknowledgements, signature & witness) plus a Lily DataGrid
 review dashboard. A pure rule-based engine validates every HIPAA core element
 (45 CFR § 164.508(c)(1)) and required statement (§ 164.508(c)(2)), applies the
 sensitive-category rules (42 CFR Part 2, HIV/AIDS, mental-health, psychotherapy

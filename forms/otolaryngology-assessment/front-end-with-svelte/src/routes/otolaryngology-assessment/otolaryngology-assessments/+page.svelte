@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The SNOT-22 total, severity band, and flag counts
+  // Lily DataGrid columns. The SNOT-22 total, severity band, and flag counts
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

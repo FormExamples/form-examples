@@ -22,7 +22,7 @@ table.
 - `./xml/` — generated XML + DTD per SQL table
 - `./fhir/r5/` — generated FHIR HL7 R5 JSON per SQL entity
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./back-end-with-axum/` — Rust axum + axa + sqlx JSON API back-end
 
 ## Scoring engine
@@ -99,13 +99,13 @@ rendered in the report and FHIR Bundle.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
 - Single-page wizard with `StepNavigation` and `ProgressBar`
 
 ## Reviewer-dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme.
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`).
 - Sortable columns; dropdown filters on composite priority, severity,
   harm grade, failure condition, environment, system, assignee.
 - Backend API client with sample-data fallback for standalone development.

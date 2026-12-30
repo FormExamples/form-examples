@@ -144,9 +144,9 @@ agile-consulting-scorecard-for-hiring-help/
   xml/                              # XML + DTD per SQL table
   fhir/r5/                                          # FHIR HL7 R5 JSON resources
   front-end-with-html/                         # static single-page wizard + printable report
-  front-end-with-svelte/                       # SvelteKit wizard + /report + /report/pdf + /diff
+  front-end-with-svelte/                       # SvelteKit wizard + /report (PDF in browser) + /diff
   front-end-with-html/                    # static reviewer table (11 columns)
-  front-end-with-svelte/                  # SVAR Grid dashboard + /report/[id] + /import + stats panel
+  front-end-with-svelte/                  # Lily DataGrid dashboard + /report/[id] + /import + stats panel
   back-end-with-axum/            # Rust JSON API over PostgreSQL (no scoring engine)
   back-end-with-axum-setup       # Axum scaffold-generator shell script
 ```

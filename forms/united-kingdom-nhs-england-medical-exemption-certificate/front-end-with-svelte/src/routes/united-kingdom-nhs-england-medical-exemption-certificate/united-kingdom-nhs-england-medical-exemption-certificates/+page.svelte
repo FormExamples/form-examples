@@ -29,7 +29,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The eligibility outcome, eligible-condition count,
+  // Lily DataGrid columns. The eligibility outcome, eligible-condition count,
   // and flag count render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

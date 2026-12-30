@@ -22,7 +22,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Readiness class and days since birth render
+  // Lily DataGrid columns. Readiness class and days since birth render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Application' },

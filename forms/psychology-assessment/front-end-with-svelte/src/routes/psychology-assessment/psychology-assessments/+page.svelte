@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The DASS-21 subscale severities and the suicidal
+  // Lily DataGrid columns. The DASS-21 subscale severities and the suicidal
   // ideation flag render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

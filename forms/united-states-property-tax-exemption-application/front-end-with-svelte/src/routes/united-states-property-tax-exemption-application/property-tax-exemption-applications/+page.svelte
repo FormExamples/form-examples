@@ -20,7 +20,7 @@
     sampleApplicationRows.filter((r) => classFilter === '' || r.eligibilityClass === classFilter)
   );
 
-  // SVAR DataGrid columns. The eligibility class renders through the shared engine output so the dashboard and report stay
+  // Lily DataGrid columns. The eligibility class renders through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [
     { id: 'parcelNumber', header: 'Parcel', sortable: true },

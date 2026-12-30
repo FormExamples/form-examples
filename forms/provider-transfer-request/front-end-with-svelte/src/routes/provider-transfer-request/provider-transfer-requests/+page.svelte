@@ -27,7 +27,7 @@
 
   const stableLabel: Record<string, string> = { yes: 'Yes', no: 'No', unknown: 'Unknown' };
 
-  // SVAR DataGrid columns. Completeness, urgency, mandatory-field counts, and
+  // Lily DataGrid columns. Completeness, urgency, mandatory-field counts, and
   // the flag total render through the shared engine output so the dashboard and
   // report stay aligned.
   const columns: DataGridColumn[] = [

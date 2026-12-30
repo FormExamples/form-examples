@@ -35,7 +35,7 @@ the notice.
 - Front-end patient form with HTML: single-page HTML/CSS/JS
 - Front-end patient form with SvelteKit: SvelteKit 2.x, Svelte 5, Tailwind CSS 4
 - Front-end clinician dashboard with HTML: single-page HTML/CSS/JS
-- Front-end clinician dashboard with SvelteKit: SvelteKit 2.x, Svelte 5, SVAR DataGrid
+- Front-end clinician dashboard with SvelteKit: SvelteKit 2.x, Svelte 5, Lily DataGrid
 
 ## Conventions
 

@@ -9,13 +9,12 @@ scoring engine.
 ## Routes
 
 - `/` — welcome page with links to the form and dashboard.
-- `/audio-vestibular-assessments` — SVAR DataGrid clinician dashboard
-  (`ssr = false`; client-only). Filter by WHO hearing grade and DHI handicap.
+- `/audio-vestibular-assessments` — Lily DataGrid clinician dashboard.
+  Filter by WHO hearing grade and DHI handicap.
 - `/audio-vestibular-assessments/[id]` — the nine-section wizard (use `new` for
   a fresh draft; sample ids `AV-2026-0001`…`AV-2026-0004` seed worked examples).
 - `/audio-vestibular-assessments/[id]/report` — the graded report.
-- `/audio-vestibular-assessments/[id]/report/pdf` — server endpoint emitting a
-  pdfmake PDF.
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Scoring engine (`src/lib/engine/`)
 

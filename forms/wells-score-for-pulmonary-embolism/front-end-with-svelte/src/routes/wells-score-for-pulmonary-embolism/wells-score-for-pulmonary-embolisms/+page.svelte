@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. Wells score, two-level band, and the likely flag
+  // Lily DataGrid columns. Wells score, two-level band, and the likely flag
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

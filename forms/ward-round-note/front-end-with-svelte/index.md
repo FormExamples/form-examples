@@ -7,7 +7,7 @@ examination and NEWS2, investigations reviewed, VTE assessment, medication
 changes, plan and jobs, escalation / ceiling-of-care status, and estimated
 discharge) plus patient identification and a free-text summary; the shared pure
 engine grades the entry for documentation completeness and raises safety flags;
-and a SVAR DataGrid dashboard lists documented reviews with their engine-computed
+and a Lily DataGrid dashboard lists documented reviews with their engine-computed
 completeness status and safety-flag counts.
 
 This is a **documentation and completeness** form, not a numeric score. The
@@ -21,10 +21,9 @@ independently — raises safety flags. There is no total, cut-off, or band table
 - **Wizard** (`/ward-round-notes/[id]`) — the eleven-section ward round note;
   grades completeness on submit.
 - **Report** (`/ward-round-notes/[id]/report`) — completeness banner,
-  interpretation, review-component presence table, and safety flags; PDF via
-  `report/pdf`.
-- **Dashboard** (`/ward-round-notes`) — SVAR DataGrid of documented reviews
-  (client-only, `ssr = false`), filterable by completeness and ward.
+  interpretation, review-component presence table, and safety flags; PDF built in the browser.
+- **Dashboard** (`/ward-round-notes`) — Lily DataGrid of documented reviews,
+  filterable by completeness and ward.
 
 ## Engine
 
@@ -66,7 +65,7 @@ and incomplete entry (low).
 ## Stack
 
 SvelteKit 2 + Svelte 5 runes, Tailwind CSS 4, Lily Design System (Svelte
-headless) component contract, SVAR DataGrid (dashboard), pdfmake (report),
+headless) component contract, Lily DataGrid (dashboard), pdfmake (report),
 Vitest (engine tests).
 
 ## Commands

@@ -30,7 +30,7 @@
 
   const gradeCell = (v: string) => (v ? v : '—');
 
-  // SVAR DataGrid columns. The four OOCG domain grades and the overall grade
+  // Lily DataGrid columns. The four OOCG domain grades and the overall grade
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

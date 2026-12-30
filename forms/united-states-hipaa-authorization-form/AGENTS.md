@@ -28,7 +28,7 @@ reference form on which the schema is modelled.
 - `./front-end-with-svelte/` — SvelteKit single-page authorization
   wizard (primary data-entry UI)
 - `./front-end-with-html/` — HTML review table
-- `./front-end-with-svelte/` — SvelteKit + SVAR DataGrid review
+- `./front-end-with-svelte/` — SvelteKit + Lily DataGrid review
   dashboard
 - `./back-end-with-axum/` — Rust backend with
   a JSON API
@@ -99,14 +99,14 @@ core-element check:
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`, `$effect`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF generation
+- `pdfmake` for in-browser PDF generation
 - Vitest for engine unit tests
 - Dynamic step route `/authorization/[step=step]/+page.svelte` with the
   `step` param matcher validating 1–9.
 
 ## Dashboard stack
 
-- SvelteKit + SVAR DataGrid (`@svar-ui/svelte-grid`) with the Willow theme
+- SvelteKit + Lily DataGrid (`@lilydesignsystem/svelte-data-grid`)
 - Sortable columns; dropdown filters for validity status, purpose, and
   sensitive-category coverage
 - Backend API client with sample-data fallback for standalone dev

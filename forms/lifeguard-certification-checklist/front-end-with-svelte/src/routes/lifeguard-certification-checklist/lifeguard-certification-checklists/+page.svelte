@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The outcome, critical-failure count, deficiency
+  // Lily DataGrid columns. The outcome, critical-failure count, deficiency
   // count, and answered tally render through the shared engine output so the
   // dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

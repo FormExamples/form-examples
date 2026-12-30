@@ -27,7 +27,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The risk category renders through the shared engine
+  // Lily DataGrid columns. The risk category renders through the shared engine
   // output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },

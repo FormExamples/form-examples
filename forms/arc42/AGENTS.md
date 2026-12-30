@@ -20,7 +20,7 @@ See [`index.md`](./index.md) for the full design and the 12-step wizard table.
 - `./sql/` — Liquibase-formatted Postgres schema
 - `./xml/` — generated XML + DTD per SQL table
 - `./fhir/r5/` — generated FHIR HL7 R5 JSON per SQL entity
-- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (SVAR DataGrid)
+- `./front-end-with-svelte/` — SvelteKit single-page wizard + dashboard (Lily DataGrid)
 - `./front-end-with-html/` — single-page HTML wizard (index.html) + dashboard (dashboard.html)
 - `./back-end-with-axum/` — placeholder
 
@@ -81,7 +81,7 @@ See [`index.md`](./index.md) for the full design and the 12-step wizard table.
 - SvelteKit 2.x + TypeScript
 - Svelte 5 runes (`$state`, `$derived`, `$bindable`, `$props`)
 - Tailwind CSS 4 with `@import 'tailwindcss'` and `@theme`
-- `pdfmake` for server-side PDF
+- `pdfmake` for in-browser PDF
 - Vitest for engine unit tests
 - Dynamic step route `/documentation/[step=step]/+page.svelte` with the `step`
   param matcher validating 1–12.

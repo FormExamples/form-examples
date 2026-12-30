@@ -3,17 +3,17 @@
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4, styled with the Lily Design
 System Svelte headless contract. Vitest for unit tests.
 
-This is the consolidated gold front-end: a single continuous wizard plus an
-SVAR DataGrid clinician dashboard.
+This is the consolidated gold front-end: a single continuous wizard plus a
+Lily DataGrid clinician dashboard.
 
 ## Routes
 
 - `/` — welcome page (purpose, spec, links to the form and dashboard)
-- `/fall-risk-assessments` — clinician dashboard (SVAR DataGrid; `ssr = false`)
+- `/fall-risk-assessments` — clinician dashboard (Lily DataGrid)
 - `/fall-risk-assessments/new` — new assessment wizard
 - `/fall-risk-assessments/[id]` — edit an existing (seeded) assessment
 - `/fall-risk-assessments/[id]/report` — graded report
-- `/fall-risk-assessments/[id]/report/pdf` — server-rendered PDF (pdfmake)
+- The report page builds its PDF in the browser (`src/lib/report/pdf-client.ts`).
 
 ## Scoring
 

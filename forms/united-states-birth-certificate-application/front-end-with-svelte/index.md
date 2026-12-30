@@ -4,7 +4,7 @@ SvelteKit wizard, report, and applications dashboard for requesting a certified
 copy of a US birth certificate, served under
 `/united-states-birth-certificate-application/` (RESTful
 `/united-states-birth-certificate-applications` list and `/[id]` form). Uses the
-Lily Design System headless components, a SVAR grid for the dashboard, and
+Lily Design System headless components, a Lily DataGrid for the dashboard, and
 pdfmake for the PDF report.
 
 This is a **documentation-support instrument**, not legal advice. The engine

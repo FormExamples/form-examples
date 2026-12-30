@@ -1,13 +1,11 @@
 # Return to Work — consolidated front-end (SvelteKit)
 
 SvelteKit 2 + Svelte 5 runes + Tailwind CSS 4 + Lily Design System Svelte
-headless. Vitest for the grading engine. SVAR DataGrid for the dashboard.
+headless. Vitest for the grading engine. Lily DataGrid for the dashboard.
 
 This is the gold consolidated `front-end-with-svelte/`: a single project
-holding the clinician wizard, the review dashboard, the report, and the PDF
-endpoint. RESTful routes: `/return-to-work-records/` (dashboard) and
-`/return-to-work-records/[id]` (wizard), plus `[id]/report` and
-`[id]/report/pdf`.
+holding the clinician wizard, the review dashboard, the report, and the PDF. RESTful routes: `/return-to-work-records/` (dashboard) and
+`/return-to-work-records/[id]` (wizard), plus `[id]/report` (with a PDF built in the browser).
 
 See parent [`../index.md`](../index.md) for the full form specification (the
 12-step wizard table, fitness determination, restriction-priority grade, and
@@ -26,4 +24,4 @@ safety flags).
 - `src/lib/engine/utils.ts` — label/colour helpers (Lily tokens only).
 - `src/lib/engine/rtw-grader.test.ts` — Vitest coverage of the engine.
 
-@../../../AGENTS/front-end-with-sveltekit-tailwind-svar.md
+@../../../forms/AGENTS-front-end-svelte.md

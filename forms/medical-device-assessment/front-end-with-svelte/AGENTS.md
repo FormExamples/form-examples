@@ -12,7 +12,6 @@ Follows [`forms/AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.md).
   The `StepNName.svelte` components only select a step definition.
 - The store merges loaded data in place with `deepAssign`; never reassign
   `assessment.data`.
-- The dashboard route sets `export const ssr = false` (SVAR is not SSR-safe).
 - `src/lib/data/sample-reports.ts` samples mirror `examples/personas.json`;
   update them if the personas change.
 - `src/lib/api/medical-device-assessments.ts` is the only back-end client

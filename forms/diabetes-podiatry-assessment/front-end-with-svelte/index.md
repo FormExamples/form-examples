@@ -8,7 +8,7 @@ status, pedal pulses, deformity, callus, skin breakdown, active ulceration
 and its severity, ulceration/amputation history, and a
 suspected-Charcot-foot marker); the shared pure engine classifies each
 foot's risk, applies patient-wide overrides, and derives an overall risk
-category and review pathway; and a SVAR DataGrid dashboard lists assessed
+category and review pathway; and a Lily DataGrid dashboard lists assessed
 patients with their engine-computed classification.
 
 This is a **risk-stratification** form. The engine resolves each record to
@@ -23,9 +23,9 @@ cut-off, or band table.
   assessment record; classifies on submit.
 - **Report** (`/diabetes-podiatry-assessments/[id]/report`) — outcome
   banner, interpretation, per-foot examination, outcome detail, and flagged
-  issues; PDF via `report/pdf`.
-- **Dashboard** (`/diabetes-podiatry-assessments`) — SVAR DataGrid of
-  assessed patients (client-only, `ssr = false`), filterable by overall risk
+  issues; PDF built in the browser.
+- **Dashboard** (`/diabetes-podiatry-assessments`) — Lily DataGrid of
+  assessed patients, filterable by overall risk
   and referral.
 
 ## Algorithm
@@ -54,8 +54,7 @@ independently of the pathway.
 
 ## Stack
 
-SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, SVAR Svelte
-DataGrid, pdfmake, Vitest, and the Lily Design System (Svelte headless)
+SvelteKit 2, Svelte 5 runes, TypeScript, Tailwind CSS 4, Lily DataGrid, pdfmake, Vitest, and the Lily Design System (Svelte headless)
 component contract. See [`AGENTS.md`](AGENTS.md) for the directory layout
 and conventions.
 

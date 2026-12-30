@@ -22,7 +22,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The readiness class renders through the shared engine output so
+  // Lily DataGrid columns. The readiness class renders through the shared engine output so
   // the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Directive' },

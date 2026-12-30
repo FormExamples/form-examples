@@ -1,6 +1,6 @@
 # United Kingdom Divorce Application — SvelteKit front-end (form + dashboard)
 
-SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. SVAR
+SvelteKit + Svelte 5 runes + Tailwind CSS 4. Vitest for unit tests. Lily
 DataGrid for the dashboard. Lily Design System (Svelte headless) component
 contract.
 
@@ -30,8 +30,8 @@ gives **no legal advice**.
   engine-derived dashboard rows.
 - `src/lib/report/pdf-builder.ts` — `pdfmake` document.
 - `src/routes/united-kingdom-divorce-application/united-kingdom-divorce-applications/`
-  — RESTful routes: `/<plural>/` (dashboard, `ssr = false`) + `/<plural>/[id]`
-  (wizard) + `/<plural>/[id]/report` (+ `report/pdf` server endpoint).
+  — RESTful routes: `/<plural>/` (dashboard) + `/<plural>/[id]`
+  (wizard) + `/<plural>/[id]/report` (with a PDF built in the browser).
 
 ## Verify
 

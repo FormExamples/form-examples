@@ -26,7 +26,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The ASRM stage, EHP-30 score, and overall severity
+  // Lily DataGrid columns. The ASRM stage, EHP-30 score, and overall severity
   // render through the shared engine output so the dashboard and report stay
   // aligned.
   const columns: DataGridColumn[] = [

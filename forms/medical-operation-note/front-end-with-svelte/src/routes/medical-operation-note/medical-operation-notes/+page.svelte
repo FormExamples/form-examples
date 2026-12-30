@@ -25,7 +25,7 @@
     )
   );
 
-  // SVAR DataGrid columns. The composite risk, Clavien–Dindo grade, blood-loss
+  // Lily DataGrid columns. The composite risk, Clavien–Dindo grade, blood-loss
   // band, counts state, never-event flag, and flag count all render through the
   // shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [

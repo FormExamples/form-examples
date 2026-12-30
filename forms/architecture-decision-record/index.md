@@ -130,7 +130,7 @@ architecture-decision-record/
   front-end-with-html/                      Static HTML + Alpine.js wizard
   front-end-with-svelte/                    SvelteKit 2 + Svelte 5 wizard
   front-end-with-html/                 Decision register (HTML table)
-  front-end-with-svelte/               Decision register (SVAR Grid)
+  front-end-with-svelte/               Decision register (Lily DataGrid)
   back-end-with-axum/         Rust + Axum JSON API
 ```
 
