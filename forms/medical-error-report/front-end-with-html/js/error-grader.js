@@ -26,17 +26,13 @@ function calculateErrorGrade(data) {
   const firedRules = [];
 
   for (const rule of errorRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      console.warn(`Error rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        grade: rule.grade
+      });
     }
   }
 

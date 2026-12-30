@@ -13,26 +13,10 @@ file only records changes scoped to the **Medical Error Report** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
-
-### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
-
-### Deprecated
-- _Pending._
-
-### Removed
-- _Pending._
+- `examples/engine-checks.cjs` covering all previously uncovered flags (`FLAG-DEATH-001`, `FLAG-DISABILITY-001`, `FLAG-PREVENT-001`, `FLAG-RECUR-001`, `FLAG-SIMILAR-001`, `FLAG-HANDOVER-001`, `FLAG-STAFF-001`, `FLAG-SAFEGUARD-001`, `FLAG-CORONER-001`, `FLAG-RCA-001`) and conditional outcome, duty-of-candour, and contributing-factor omissions.
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
-
-### Security
-- _Pending — record fixes affecting PHI handling, audit logging, or access
-  control._
+- Removed the unreachable `try/catch` around pure rule evaluation in `error-grader.js` and `error-grader.ts`; updated `spec/index.md` §5 artefact table.
 
 ## Versioning policy
 

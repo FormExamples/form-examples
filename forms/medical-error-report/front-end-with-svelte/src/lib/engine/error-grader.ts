@@ -17,18 +17,13 @@ export function calculateErrorGrade(data: AssessmentData): GradingResult {
   const firedRules: FiredRule[] = [];
 
   for (const rule of errorRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading
-      console.warn(`Error rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        grade: rule.grade
+      });
     }
   }
 
