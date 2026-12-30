@@ -14,6 +14,7 @@ file only records changes scoped to the **SCORE2-Diabetes** form.
 
 ### Added
 - Published-reference, partly answered, and type 1 personas; tests of all sixteen published examples.
+- `examples/engine-checks.cjs` covering out-of-range age/diagnosis eligibility checks, the `high` risk band, and remaining screening/medication/CVD-history flags to 100.0% line coverage on both engines.
 
 ### Changed
 - The 10-year risk now comes from the published SCORE2-Diabetes equation, recalibrated to the four European risk regions. Before, the category was the highest level among the fired rules, so a man at 22.4 % could be shown as low risk.
