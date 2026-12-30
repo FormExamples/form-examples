@@ -1,4 +1,4 @@
-<!ELEMENT assessment (id,created_at,updated_at,deleted_at,patient_id,status,neck_score,trunk_score,leg_score,upper_arm_score,lower_arm_score,wrist_score,load_weight_kg,shock_force,coupling_quality,static_posture,repeated_small_movements,rapid_posture_change)>
+<!ELEMENT assessment (id,created_at,updated_at,deleted_at?,patient_id,status,neck_score,trunk_score,leg_score,upper_arm_score,lower_arm_score,wrist_score,load_weight_kg,shock_force,coupling_quality,static_posture,repeated_small_movements,rapid_posture_change)>
 <!ATTLIST assessment xmlns CDATA #FIXED "https://formexamples.github.io/ergonomic-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>

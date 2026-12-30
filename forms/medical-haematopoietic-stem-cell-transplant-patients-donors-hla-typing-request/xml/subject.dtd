@@ -1,4 +1,4 @@
-<!ELEMENT subject (id,created_at,updated_at,deleted_at,family_name,given_name,previous_name,birth_date,sex,national_health_identifier,medical_record_number,email,phone,postal_address_as_full_text,country_as_iso_3166_1_alpha_2,postcode)>
+<!ELEMENT subject (id,created_at,updated_at,deleted_at?,family_name,given_name,previous_name,birth_date,sex,national_health_identifier,medical_record_number,email,phone,postal_address_as_full_text,country_as_iso_3166_1_alpha_2,postcode)>
 <!ATTLIST subject xmlns CDATA #FIXED "https://formexamples.github.io/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>

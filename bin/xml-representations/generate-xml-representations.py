@@ -315,7 +315,7 @@ def xml_namespace(slug):
 
 def generate_dtd(table_name, columns):
     """Generate DTD content for a table (external DTD format)."""
-    col_names = [c['name'] for c in columns]
+    col_names = [f"{c['name']}?" if c['name'] == 'deleted_at' else c['name'] for c in columns]
     elements = ",".join(col_names)
 
     lines = [
@@ -341,6 +341,8 @@ def generate_xml(table_name, columns, all_tables):
 
     for col in columns:
         name = col['name']
+        if name == 'deleted_at':
+            continue
         if name == 'id':
             value = table_uuid
         else:

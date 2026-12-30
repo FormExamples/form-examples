@@ -1,4 +1,4 @@
-<!ELEMENT hsct_hla_typing_request_grade (id,created_at,updated_at,deleted_at,request_id,appropriateness_score,appropriateness_band,identity_safety_band,completeness_percent,triage_tier,target_timeframe,required_samples_summary,recommendation,clinician_notes,signed_at,graded_at)>
+<!ELEMENT hsct_hla_typing_request_grade (id,created_at,updated_at,deleted_at?,request_id,appropriateness_score,appropriateness_band,identity_safety_band,completeness_percent,triage_tier,target_timeframe,required_samples_summary,recommendation,clinician_notes,signed_at,graded_at)>
 <!ATTLIST hsct_hla_typing_request_grade xmlns CDATA #FIXED "https://formexamples.github.io/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>

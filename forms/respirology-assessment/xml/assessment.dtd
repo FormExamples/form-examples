@@ -1,4 +1,4 @@
-<!ELEMENT assessment (id,created_at,updated_at,deleted_at,patient_id,status,fev1,fvc,fev1_fvc_ratio,dlco,tlc,oxygen_saturation,osa_screen_snoring,osa_screen_tired,osa_screen_observed_apnoea,osa_screen_hypertension,osa_screen_bmi_over35,osa_screen_age50_plus,osa_screen_neck_over40cm,osa_screen_male,stop_bang_score)>
+<!ELEMENT assessment (id,created_at,updated_at,deleted_at?,patient_id,status,fev1,fvc,fev1_fvc_ratio,dlco,tlc,oxygen_saturation,osa_screen_snoring,osa_screen_tired,osa_screen_observed_apnoea,osa_screen_hypertension,osa_screen_bmi_over35,osa_screen_age50_plus,osa_screen_neck_over40cm,osa_screen_male,stop_bang_score)>
 <!ATTLIST assessment xmlns CDATA #FIXED "https://formexamples.github.io/respirology-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>

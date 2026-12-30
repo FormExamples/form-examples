@@ -4,7 +4,6 @@
 <id>e710da28-29ce-51c5-a5c0-c4ab38b6d7d1</id>
 <created_at>2026-04-09T10:00:00Z</created_at>
 <updated_at>2026-04-09T10:00:00Z</updated_at>
-<deleted_at>2026-04-09T10:00:00Z</deleted_at>
 <medication_reconciliation_id>0929a43d-fa13-5027-b19b-efe010cceb45</medication_reconciliation_id>
 <list_source>bpmh</list_source>
 <drug_name>Example</drug_name>
