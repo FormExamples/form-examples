@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "17b2816e-7fc6-5e3c-bac7-b6c2b9a29be3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:winters-formula-metabolic-acidosis-calculator",
+          "code": "grading-additional-flag",
+          "display": "ventilatory-failure-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:winters-formula-metabolic-acidosis-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/6835f3aa-1a50-531b-a1cf-a4793673524d"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

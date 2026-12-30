@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "49ae5c9a-ddb4-5b9b-8e92-72364659a582"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "haematology"
+  weightKg: 65.0
+  targetHbGDl: 13.0
+  actualHbGDl: 13.0
+  clinicalNotes: "500 mg stores."
+  patientId: "da348bed-8ccf-58ea-bf59-2c879f8ccf30"
+  clinicianId: null

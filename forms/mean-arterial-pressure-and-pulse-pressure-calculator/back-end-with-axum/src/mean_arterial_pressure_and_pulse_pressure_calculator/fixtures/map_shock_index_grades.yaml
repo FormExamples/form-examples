@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5c80134a-ab9a-5d92-9e3d-7e1503d4409a"
+  deletedAt: null
+  score: 90
+  riskBand: "normal-perfusion"
+  recommendedAction: "Routine observation."
+  gradedAt: "2026-01-01T00:00:00Z"
+  mapShockIndexId: "58f16d19-41da-5c58-acc4-29b1730f183f"
+  provisional: false
+  missingItems: []

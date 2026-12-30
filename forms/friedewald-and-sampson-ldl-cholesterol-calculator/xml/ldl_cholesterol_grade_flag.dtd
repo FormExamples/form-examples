@@ -1,0 +1,12 @@
+<!ELEMENT ldl_cholesterol_grade_flag (id,created_at,updated_at,deleted_at?,ldl_cholesterol_grade_id,flag_id,category,priority,description,suggested_action)>
+<!ATTLIST ldl_cholesterol_grade_flag xmlns CDATA #FIXED "https://formexamples.github.io/friedewald-and-sampson-ldl-cholesterol-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT ldl_cholesterol_grade_id (#PCDATA)>
+<!ELEMENT flag_id (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT priority (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT suggested_action (#PCDATA)>

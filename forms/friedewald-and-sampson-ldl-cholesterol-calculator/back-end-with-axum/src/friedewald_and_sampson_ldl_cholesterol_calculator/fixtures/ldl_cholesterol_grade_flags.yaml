@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "9d236745-5935-528a-847c-0fe214b711e1"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "hypertriglyceridaemia-sampson-switch"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ldlCholesterolGradeId: "2b8ae1b0-57f3-561b-9ee2-d9a76c9e1de7"

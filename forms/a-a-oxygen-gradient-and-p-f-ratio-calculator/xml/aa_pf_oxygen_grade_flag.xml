@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE aa_pf_oxygen_grade_flag SYSTEM "aa_pf_oxygen_grade_flag.dtd">
+<aa_pf_oxygen_grade_flag xmlns="https://formexamples.github.io/a-a-oxygen-gradient-and-p-f-ratio-calculator/xml">
+<id>d3661090-f1f9-5734-afab-6580ece472b7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<aa_pf_oxygen_grade_id>823c3bb9-bd92-55da-8275-620d03e0444f</aa_pf_oxygen_grade_id>
+<flag_id>18135017-3820-5070-afca-1e46f85bcbef</flag_id>
+<category>severe-ards-alert</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</aa_pf_oxygen_grade_flag>

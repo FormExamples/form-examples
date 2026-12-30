@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "af9ffa30-fa92-5be9-883c-6d2df5913f92"
+  deletedAt: null
+  score: 109.3
+  riskBand: "normal-or-mild"
+  recommendedAction: "Standard adult dosing."
+  gradedAt: "2026-01-01T00:00:00Z"
+  cockcroftGaultId: "ddc7324a-0c8a-5627-877f-61dc3b79cfce"
+  provisional: false
+  missingItems: []

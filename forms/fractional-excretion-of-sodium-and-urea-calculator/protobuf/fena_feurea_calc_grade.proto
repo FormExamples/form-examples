@@ -1,0 +1,27 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: fena_feurea_calc_grade
+
+syntax = "proto3";
+
+package form_examples.fractional_excretion_of_sodium_and_urea_calculator;
+
+enum FenaFeureaCalcGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_PRE_RENAL_AZOTAEMIA = 1;  // pre-renal-azotaemia
+  RISKBAND_INDETERMINATE_AKI = 2;  // indeterminate-aki
+  RISKBAND_INTRINSIC_RENAL_ATN = 3;  // intrinsic-renal-atn
+}
+
+message FenaFeureaCalcGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string fena_feurea_calc_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(8,2) — numeric(8,2)
+  FenaFeureaCalcGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

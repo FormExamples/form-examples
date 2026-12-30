@@ -1,0 +1,17 @@
+<!ELEMENT aa_pf_oxygen (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_years,fio2_percent,pao2_mm_hg,paco2_mm_hg,clinical_notes)>
+<!ATTLIST aa_pf_oxygen xmlns CDATA #FIXED "https://formexamples.github.io/a-a-oxygen-gradient-and-p-f-ratio-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_years (#PCDATA)>
+<!ELEMENT fio2_percent (#PCDATA)>
+<!ELEMENT pao2_mm_hg (#PCDATA)>
+<!ELEMENT paco2_mm_hg (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

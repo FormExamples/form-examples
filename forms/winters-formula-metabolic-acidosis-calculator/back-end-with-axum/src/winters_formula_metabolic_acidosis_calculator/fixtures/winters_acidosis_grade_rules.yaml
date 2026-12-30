@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0811b503-1958-585b-94f9-87ee21eb8456"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "winters-formula"
+  points: 1
+  band: "appropriate-respiratory-compensation"
+  category: "criterion"
+  description: "Sample grading rule"
+  wintersAcidosisGradeId: "0e0c5bda-0c4f-581d-98ab-467a2c84b498"

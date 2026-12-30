@@ -1,0 +1,30 @@
+export function evaluateWinters(data) {
+  const d = data || {};
+  const abg = d.abg || ({});
+  const firedRules = [];
+  const missingItems = [];
+
+  const hco3 = typeof abg.bicarbonateMmolL === 'number' && Number.isFinite(abg.bicarbonateMmolL) && abg.bicarbonateMmolL > 0 ? abg.bicarbonateMmolL : null;
+  const paco2 = typeof abg.actualPaco2MmHg === 'number' && Number.isFinite(abg.actualPaco2MmHg) && abg.actualPaco2MmHg > 0 ? abg.actualPaco2MmHg : null;
+
+  if (hco3 === null) missingItems.push('Serum bicarbonate HCO3- (mmol/L)');
+  if (paco2 === null) missingItems.push('Measured arterial PaCO2 (mmHg)');
+
+  let expectedPaco2 = null;
+  let low = null;
+  let high = null;
+  if (hco3 !== null) {
+    expectedPaco2 = Math.round((1.5 * hco3 + 8) * 10) / 10;
+    low = Math.round((expectedPaco2 - 2) * 10) / 10;
+    high = Math.round((expectedPaco2 + 2) * 10) / 10;
+    firedRules.push({
+      id: 'R-WINT-EXP',
+      instrument: 'winters-formula',
+      points: Math.round(expectedPaco2),
+      band: '',
+      category: 'respiratory-compensation',
+      description: `Winter's expected PaCO2 = ${expectedPaco2} mmHg (acceptable range ${low}–${high} mmHg for HCO3- ${hco3} mmol/L).`
+    });
+  }
+  return { expectedPaco2, low, high, actualPaco2: paco2, firedRules, missingItems };
+}

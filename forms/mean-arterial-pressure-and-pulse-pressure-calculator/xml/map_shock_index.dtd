@@ -1,0 +1,16 @@
+<!ELEMENT map_shock_index (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,systolic_bp_mm_hg,diastolic_bp_mm_hg,heart_rate_bpm,clinical_notes)>
+<!ATTLIST map_shock_index xmlns CDATA #FIXED "https://formexamples.github.io/mean-arterial-pressure-and-pulse-pressure-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT systolic_bp_mm_hg (#PCDATA)>
+<!ELEMENT diastolic_bp_mm_hg (#PCDATA)>
+<!ELEMENT heart_rate_bpm (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

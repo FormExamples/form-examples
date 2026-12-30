@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e8a9be4c-df5a-52ae-ae4d-e7cb30c41b02"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  totalCholesterolMmolL: 4.4
+  hdlCholesterolMmolL: 1.5
+  triglyceridesMmolL: 1.1
+  clinicalNotes: "Optimal LDL-C."
+  patientId: "70dbab2e-7279-50a0-a49b-34aae5a5b477"
+  clinicianId: null

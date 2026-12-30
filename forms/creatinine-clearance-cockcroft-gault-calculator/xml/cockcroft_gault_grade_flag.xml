@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cockcroft_gault_grade_flag SYSTEM "cockcroft_gault_grade_flag.dtd">
+<cockcroft_gault_grade_flag xmlns="https://formexamples.github.io/creatinine-clearance-cockcroft-gault-calculator/xml">
+<id>c1381b97-b96b-58d1-9f9e-32182970385d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<cockcroft_gault_grade_id>ecf675c7-9a35-590f-b552-c62a4a9738d2</cockcroft_gault_grade_id>
+<flag_id>d3bc9398-52aa-59d6-b973-70cf049e9bd2</flag_id>
+<category>renal-drug-dosing-alert</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</cockcroft_gault_grade_flag>

@@ -1,0 +1,27 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: free_water_deficit_grade
+
+syntax = "proto3";
+
+package form_examples.free_water_deficit_calculator;
+
+enum FreeWaterDeficitGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_NO_FREE_WATER_DEFICIT = 1;  // no-free-water-deficit
+  RISKBAND_MILD_MODERATE_HYPERNATRAEMIA = 2;  // mild-moderate-hypernatraemia
+  RISKBAND_SEVERE_HYPERNATRAEMIA = 3;  // severe-hypernatraemia
+}
+
+message FreeWaterDeficitGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string free_water_deficit_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(6,2) — numeric(6,2)
+  FreeWaterDeficitGradeRiskBandEnum risk_band = 7;  // VARCHAR(35)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

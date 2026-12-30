@@ -1,0 +1,33 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: cockcroft_gault_grade_rule
+
+syntax = "proto3";
+
+package form_examples.creatinine_clearance_cockcroft_gault_calculator;
+
+enum CockcroftGaultGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_COCKCROFT_GAULT = 1;  // cockcroft-gault
+}
+
+enum CockcroftGaultGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_NORMAL_OR_MILD = 1;  // normal-or-mild
+  BAND_MODERATE_IMPAIRMENT = 2;  // moderate-impairment
+  BAND_SEVERE_IMPAIRMENT = 3;  // severe-impairment
+  BAND_KIDNEY_FAILURE = 4;  // kidney-failure
+}
+
+message CockcroftGaultGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string cockcroft_gault_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  CockcroftGaultGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  CockcroftGaultGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

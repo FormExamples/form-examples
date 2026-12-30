@@ -1,0 +1,15 @@
+<!ELEMENT holliday_segar_iv (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,weight_kg,fluid_restriction,clinical_notes)>
+<!ATTLIST holliday_segar_iv xmlns CDATA #FIXED "https://formexamples.github.io/maintenance-iv-fluids-holliday-segar-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT weight_kg (#PCDATA)>
+<!ELEMENT fluid_restriction (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

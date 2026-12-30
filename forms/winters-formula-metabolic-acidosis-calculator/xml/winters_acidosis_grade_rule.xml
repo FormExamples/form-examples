@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE winters_acidosis_grade_rule SYSTEM "winters_acidosis_grade_rule.dtd">
+<winters_acidosis_grade_rule xmlns="https://formexamples.github.io/winters-formula-metabolic-acidosis-calculator/xml">
+<id>8537cbfc-4cf7-5c98-bf87-2da1e665ce24</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<winters_acidosis_grade_id>0b438dc9-5aff-5a13-9c17-96dc46684de5</winters_acidosis_grade_id>
+<rule_id>0a53cd3f-aadd-5666-9280-4ef26b5453db</rule_id>
+<instrument>winters-formula</instrument>
+<points>1</points>
+<band>appropriate-respiratory-compensation</band>
+<category>General</category>
+<description>Example text.</description>
+</winters_acidosis_grade_rule>

@@ -1,0 +1,13 @@
+ALTER TABLE "free_water_deficit_grade_flags" DROP CONSTRAINT IF EXISTS "free_water_deficit_grade_flags_priority_check";
+ALTER TABLE "free_water_deficit_grade_flags" DROP CONSTRAINT IF EXISTS "free_water_deficit_grade_flags_category_check";
+ALTER TABLE "free_water_deficit_grade_rules" DROP CONSTRAINT IF EXISTS "free_water_deficit_grade_rules_band_check";
+ALTER TABLE "free_water_deficit_grade_rules" DROP CONSTRAINT IF EXISTS "free_water_deficit_grade_rules_instrument_check";
+ALTER TABLE "free_water_deficit_grades" DROP CONSTRAINT IF EXISTS "free_water_deficit_grades_risk_band_check";
+ALTER TABLE "free_water_deficits" DROP CONSTRAINT IF EXISTS "free_water_deficits_tbw_group_check";
+ALTER TABLE "free_water_deficits" DROP CONSTRAINT IF EXISTS "free_water_deficits_serum_sodium_mmol_l_check";
+ALTER TABLE "free_water_deficits" DROP CONSTRAINT IF EXISTS "free_water_deficits_weight_kg_check";
+ALTER TABLE "free_water_deficits" DROP CONSTRAINT IF EXISTS "free_water_deficits_care_setting_check";
+ALTER TABLE "free_water_deficits" DROP CONSTRAINT IF EXISTS "free_water_deficits_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

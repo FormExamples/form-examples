@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ldl_cholesterol_grade SYSTEM "ldl_cholesterol_grade.dtd">
+<ldl_cholesterol_grade xmlns="https://formexamples.github.io/friedewald-and-sampson-ldl-cholesterol-calculator/xml">
+<id>90a26611-22d9-5d29-9564-f9d624177ae1</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ldl_cholesterol_id>359ba44c-fe1c-5c2c-bc18-651fea353e1d</ldl_cholesterol_id>
+<score>5.0</score>
+<risk_band>optimal-or-near-optimal-ldl</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</ldl_cholesterol_grade>

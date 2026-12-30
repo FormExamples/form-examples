@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map_shock_index_grade_flag SYSTEM "map_shock_index_grade_flag.dtd">
+<map_shock_index_grade_flag xmlns="https://formexamples.github.io/mean-arterial-pressure-and-pulse-pressure-calculator/xml">
+<id>742b4c9a-c52e-5005-83ec-e578deda3c34</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<map_shock_index_grade_id>08f9b9df-963a-5c57-9aba-c6de299b8b59</map_shock_index_grade_id>
+<flag_id>269e53d9-ceb2-520b-aff9-0fad562ba377</flag_id>
+<category>hypoperfusion-map-low</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</map_shock_index_grade_flag>

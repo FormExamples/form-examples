@@ -1,0 +1,438 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: fena_feurea_calc_grade_rule
+openapi: 3.1.0
+info:
+  title: Fractional Excretion Of Sodium And Urea Calculator — FenaFeureaCalcGradeRule
+  version: 1.0.0
+  description: Audit trail of every grading rule that fired during Fractional Excretion of Sodium (FENa) & Urea (FEUrea) Calculator computation.
+x-namespace:
+  form: fractional-excretion-of-sodium-and-urea-calculator
+  apiPrefix: /api/fractional-excretion-of-sodium-and-urea-calculator/
+  sqlSchema: fractional_excretion_of_sodium_and_urea_calculator
+  xmlNamespace: https://formexamples.github.io/fractional-excretion-of-sodium-and-urea-calculator/xml
+tags:
+  - name: fractional-excretion-of-sodium-and-urea-calculator
+    description: Fractional Excretion Of Sodium And Urea Calculator form
+paths:
+  /api/fractional-excretion-of-sodium-and-urea-calculator/fena_feurea_calc_grade_rules:
+    get:
+      summary: List FenaFeureaCalcGradeRule records
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: listFenaFeureaCalcGradeRule
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of FenaFeureaCalcGradeRule records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FenaFeureaCalcGradeRule"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new FenaFeureaCalcGradeRule
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: createFenaFeureaCalcGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FenaFeureaCalcGradeRuleCreate"
+      responses:
+        "200":
+          description: The newly created FenaFeureaCalcGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FenaFeureaCalcGradeRule"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/fractional-excretion-of-sodium-and-urea-calculator/fena_feurea_calc_grade_rules/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one FenaFeureaCalcGradeRule by id
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: getFenaFeureaCalcGradeRule
+      responses:
+        "200":
+          description: The requested FenaFeureaCalcGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FenaFeureaCalcGradeRule"
+        "404":
+          description: FenaFeureaCalcGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing FenaFeureaCalcGradeRule
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: updateFenaFeureaCalcGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FenaFeureaCalcGradeRulePatch"
+      responses:
+        "200":
+          description: The updated FenaFeureaCalcGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FenaFeureaCalcGradeRule"
+        "404":
+          description: FenaFeureaCalcGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing FenaFeureaCalcGradeRule
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: replaceFenaFeureaCalcGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FenaFeureaCalcGradeRuleCreate"
+      responses:
+        "200":
+          description: The updated FenaFeureaCalcGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FenaFeureaCalcGradeRule"
+        "404":
+          description: FenaFeureaCalcGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a FenaFeureaCalcGradeRule
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: deleteFenaFeureaCalcGradeRule
+      responses:
+        "200":
+          description: FenaFeureaCalcGradeRule deleted
+        "404":
+          description: FenaFeureaCalcGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    FenaFeureaCalcGradeRule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was most recently updated.
+        fena_feurea_calc_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - fena-feurea
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - pre-renal-azotaemia
+            - indeterminate-aki
+            - intrinsic-renal-atn
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - created_at
+        - updated_at
+        - fena_feurea_calc_grade_id
+        - rule_id
+        - instrument
+        - points
+        - band
+        - category
+        - description
+      description: Audit trail of every grading rule that fired during Fractional Excretion of Sodium (FENa) & Urea (FEUrea) Calculator computation.
+    FenaFeureaCalcGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a FenaFeureaCalcGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        fena_feurea_calc_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - fena-feurea
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - pre-renal-azotaemia
+            - indeterminate-aki
+            - intrinsic-renal-atn
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - fena_feurea_calc_grade_id
+        - rule_id
+        - instrument
+        - points
+        - band
+        - category
+        - description
+    FenaFeureaCalcGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a FenaFeureaCalcGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        fena_feurea_calc_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - fena-feurea
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - pre-renal-azotaemia
+            - indeterminate-aki
+            - intrinsic-renal-atn
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

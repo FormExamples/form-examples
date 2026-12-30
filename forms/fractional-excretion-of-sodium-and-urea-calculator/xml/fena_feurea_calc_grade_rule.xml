@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fena_feurea_calc_grade_rule SYSTEM "fena_feurea_calc_grade_rule.dtd">
+<fena_feurea_calc_grade_rule xmlns="https://formexamples.github.io/fractional-excretion-of-sodium-and-urea-calculator/xml">
+<id>2edb85b4-3e3d-504c-87e6-32599c165adf</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<fena_feurea_calc_grade_id>d23987ec-08b1-5714-9e97-6d1ffb773ea2</fena_feurea_calc_grade_id>
+<rule_id>9f07f3a3-7d49-5cee-8a03-44f89f30ad1c</rule_id>
+<instrument>fena-feurea</instrument>
+<points>1</points>
+<band>pre-renal-azotaemia</band>
+<category>General</category>
+<description>Example text.</description>
+</fena_feurea_calc_grade_rule>

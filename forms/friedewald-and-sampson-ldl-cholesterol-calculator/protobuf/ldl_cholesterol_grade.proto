@@ -1,0 +1,27 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: ldl_cholesterol_grade
+
+syntax = "proto3";
+
+package form_examples.friedewald_and_sampson_ldl_cholesterol_calculator;
+
+enum LdlCholesterolGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_OPTIMAL_OR_NEAR_OPTIMAL_LDL = 1;  // optimal-or-near-optimal-ldl
+  RISKBAND_ELEVATED_LDL = 2;  // elevated-ldl
+  RISKBAND_VERY_HIGH_LDL_FH_SCREEN = 3;  // very-high-ldl-fh-screen
+}
+
+message LdlCholesterolGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string ldl_cholesterol_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(5,2) — numeric(5,2)
+  LdlCholesterolGradeRiskBandEnum risk_band = 7;  // VARCHAR(35)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ba9f53bd-4178-515c-803b-d6ca8ff68007"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "fluid-restriction-applied"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  hollidaySegarIvGradeId: "e0ab3604-8699-5879-8709-dbe1af346f95"

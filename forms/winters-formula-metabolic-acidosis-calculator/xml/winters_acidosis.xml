@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE winters_acidosis SYSTEM "winters_acidosis.dtd">
+<winters_acidosis xmlns="https://formexamples.github.io/winters-formula-metabolic-acidosis-calculator/xml">
+<id>d69e0830-5fd0-5757-aa8b-52531ddde6c2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>6835f3aa-1a50-531b-a1cf-a4793673524d</patient_id>
+<clinician_id>ce137fa1-c94a-5fef-b977-a606dd8f6635</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>icu</care_setting>
+<bicarbonate_mmol_l>0.0</bicarbonate_mmol_l>
+<actual_paco2_mm_hg>0.0</actual_paco2_mm_hg>
+<clinical_notes>Example text.</clinical_notes>
+</winters_acidosis>

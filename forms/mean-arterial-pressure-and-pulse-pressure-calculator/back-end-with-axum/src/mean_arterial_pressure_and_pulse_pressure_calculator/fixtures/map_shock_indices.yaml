@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "58f16d19-41da-5c58-acc4-29b1730f183f"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency"
+  systolicBpMmHg: 120
+  diastolicBpMmHg: 75
+  heartRateBpm: 72
+  clinicalNotes: "Normal perfusion."
+  patientId: "31d75788-33ad-5086-b7e1-4feadc0d9feb"
+  clinicianId: null

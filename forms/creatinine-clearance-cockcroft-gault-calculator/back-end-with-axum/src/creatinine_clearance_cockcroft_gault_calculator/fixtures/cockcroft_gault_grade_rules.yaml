@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "7f50b5d0-41b3-5480-ba6f-0e4c581c2043"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "cockcroft-gault"
+  points: 1
+  band: "normal-or-mild"
+  category: "criterion"
+  description: "Sample grading rule"
+  cockcroftGaultGradeId: "af9ffa30-fa92-5be9-883c-6d2df5913f92"

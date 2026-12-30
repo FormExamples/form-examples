@@ -1,0 +1,186 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Ganzoni Formula IV Iron Deficit Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "stores-only-500",
+      "description": "65 kg, Hb 13.0 vs target 13.0 -> 500 mg stores only.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "haematology"
+        },
+        "identification": {
+          "patientIdentifier": "IRN-7501"
+        },
+        "iron": {
+          "weightKg": 65,
+          "targetHbGDl": 13,
+          "actualHbGDl": 13
+        },
+        "note": {
+          "clinicalNotes": "Non-anaemic iron deficiency stores replenishment."
+        }
+      },
+      "expected": {
+        "score": 500,
+        "riskBand": "stores-repletion-only",
+        "recommendedAction": "Iron stores replenishment only (500 mg; Hb already at/above target) — consider oral iron or low-dose repletion if ferritin remains depleted.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GANZ-CALC",
+            "instrument": "ganzoni-formula",
+            "points": 500,
+            "band": "",
+            "category": "iron-deficit",
+            "description": "Ganzoni total elemental iron deficit = 500 mg (weight 65 kg, Hb gap 0.0 g/dL, iron stores 500 mg)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "paediatric-under-35kg",
+      "description": "25 kg child, Hb 10.0 vs 13.0 -> 375 mg stores + 180 = 555 mg single infusion.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "haematology"
+        },
+        "identification": {
+          "patientIdentifier": "IRN-7501"
+        },
+        "iron": {
+          "weightKg": 25,
+          "targetHbGDl": 13,
+          "actualHbGDl": 10
+        },
+        "note": {
+          "clinicalNotes": "Non-anaemic iron deficiency stores replenishment."
+        }
+      },
+      "expected": {
+        "score": 555,
+        "riskBand": "single-infusion-iv-iron",
+        "recommendedAction": "Total iron requirement 555 mg (501–1,000 mg) — eligible for single-infusion IV iron (verify weight-based max <= 20 mg/kg) or oral iron if tolerated.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GANZ-CALC",
+            "instrument": "ganzoni-formula",
+            "points": 555,
+            "band": "",
+            "category": "iron-deficit",
+            "description": "Ganzoni total elemental iron deficit = 555 mg (weight 25 kg, Hb gap 3.0 g/dL, iron stores 375 mg)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "multi-dose-1340",
+      "description": "70 kg, Hb 8.0 vs 13.0 -> 1,340 mg requiring split IV infusions.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "haematology"
+        },
+        "identification": {
+          "patientIdentifier": "IRN-7501"
+        },
+        "iron": {
+          "weightKg": 70,
+          "targetHbGDl": 13,
+          "actualHbGDl": 8
+        },
+        "note": {
+          "clinicalNotes": "Non-anaemic iron deficiency stores replenishment."
+        }
+      },
+      "expected": {
+        "score": 1340,
+        "riskBand": "multi-dose-iv-iron",
+        "recommendedAction": "Total iron requirement 1340 mg (> 1,000 mg) — schedule split IV iron infusions per product SmPC and investigate underlying blood loss.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GANZ-CALC",
+            "instrument": "ganzoni-formula",
+            "points": 1340,
+            "band": "",
+            "category": "iron-deficit",
+            "description": "Ganzoni total elemental iron deficit = 1340 mg (weight 70 kg, Hb gap 5.0 g/dL, iron stores 500 mg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GANZ-SPLIT-001",
+            "category": "split-infusion-required",
+            "priority": "high",
+            "description": "Total calculated iron deficit (1340 mg) exceeds 1,000 mg — exceeds single-dose ceiling for ferric carboxymaltose (max 1,000 mg/week or 20 mg/kg).",
+            "suggestedAction": "Split administration across >= 2 infusions spaced at least 1 week apart (or verify ferric derisomaltose 20 mg/kg max single dose) and monitor for hypophosphataemia."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank Ganzoni inputs — withheld repletion band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "haematology"
+        },
+        "identification": {
+          "patientIdentifier": "IRN-7501"
+        },
+        "iron": {
+          "weightKg": null,
+          "targetHbGDl": null,
+          "actualHbGDl": null
+        },
+        "note": {
+          "clinicalNotes": "Non-anaemic iron deficiency stores replenishment."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Body weight (kg)",
+          "Target haemoglobin (g/dL)",
+          "Actual haemoglobin (g/dL)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Ganzoni input(s) (3): Body weight (kg), Target haemoglobin (g/dL), Actual haemoglobin (g/dL).",
+            "suggestedAction": "Provide weight (kg), target Hb (g/dL), and actual Hb (g/dL)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ganzoni_iron SYSTEM "ganzoni_iron.dtd">
+<ganzoni_iron xmlns="https://formexamples.github.io/ganzoni-iron-deficit-calculator/xml">
+<id>c3fc34e6-23ba-5193-ae4b-a21ccd2d68a5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>0109aec8-d5de-56ad-8023-da1f29d9e9c1</patient_id>
+<clinician_id>badec1c9-218b-5fa3-92d7-fee5cb459c66</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>haematology</care_setting>
+<weight_kg>70.0</weight_kg>
+<target_hb_g_dl>0.0</target_hb_g_dl>
+<actual_hb_g_dl>0.0</actual_hb_g_dl>
+<clinical_notes>Example text.</clinical_notes>
+</ganzoni_iron>

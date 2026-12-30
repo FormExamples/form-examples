@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d90eb047-99bd-5610-b309-4337abc93f17"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "cerebral-oedema-rate-guard"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  freeWaterDeficitGradeId: "f1abd783-efb1-5f4a-a132-5f084aaaf17b"

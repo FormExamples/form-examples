@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "819c9a83-1639-520c-b513-9bea9caecaf2"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "free-water-deficit"
+  points: 1
+  band: "no-free-water-deficit"
+  category: "criterion"
+  description: "Sample grading rule"
+  freeWaterDeficitGradeId: "f1abd783-efb1-5f4a-a132-5f084aaaf17b"

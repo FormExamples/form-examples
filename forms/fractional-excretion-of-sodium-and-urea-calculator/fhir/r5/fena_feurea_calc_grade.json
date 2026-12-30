@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "d23987ec-08b1-5714-9e97-6d1ffb773ea2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/a5a59e6e-abb5-5939-97ca-460c8ba913ea"
+  },
+  "encounter": {
+    "reference": "Encounter/bd191465-15b4-5052-abc8-a1702affb6f4"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Fractional Excretion Of Sodium And Urea Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: pre-renal-azotaemia; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

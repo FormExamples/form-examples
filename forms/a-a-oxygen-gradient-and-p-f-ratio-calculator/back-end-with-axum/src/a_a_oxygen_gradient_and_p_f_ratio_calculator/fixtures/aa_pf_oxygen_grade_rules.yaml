@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "cf95143c-9a35-511f-9dc7-0c8a683d188b"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "aa-pf-calculator"
+  points: 1
+  band: "normal-oxygenation"
+  category: "criterion"
+  description: "Sample grading rule"
+  aaPfOxygenGradeId: "9862d6b4-537b-5c15-bea9-2f9071cf0898"

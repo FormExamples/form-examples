@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE free_water_deficit_grade_rule SYSTEM "free_water_deficit_grade_rule.dtd">
+<free_water_deficit_grade_rule xmlns="https://formexamples.github.io/free-water-deficit-calculator/xml">
+<id>094e25d0-99e1-5b8a-b0f5-f0e24e49a374</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<free_water_deficit_grade_id>509f28fc-b47a-52c3-aee7-10336713f30c</free_water_deficit_grade_id>
+<rule_id>fa452cae-ee1a-5b1d-83c7-d2bc8a9b5bed</rule_id>
+<instrument>free-water-deficit</instrument>
+<points>1</points>
+<band>no-free-water-deficit</band>
+<category>General</category>
+<description>Example text.</description>
+</free_water_deficit_grade_rule>

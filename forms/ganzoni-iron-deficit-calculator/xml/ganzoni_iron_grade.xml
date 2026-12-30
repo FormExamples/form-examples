@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ganzoni_iron_grade SYSTEM "ganzoni_iron_grade.dtd">
+<ganzoni_iron_grade xmlns="https://formexamples.github.io/ganzoni-iron-deficit-calculator/xml">
+<id>3b9dfd83-4f7c-5c75-8a1f-cb4899b73bbb</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ganzoni_iron_id>c3fc34e6-23ba-5193-ae4b-a21ccd2d68a5</ganzoni_iron_id>
+<score>5</score>
+<risk_band>stores-repletion-only</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</ganzoni_iron_grade>

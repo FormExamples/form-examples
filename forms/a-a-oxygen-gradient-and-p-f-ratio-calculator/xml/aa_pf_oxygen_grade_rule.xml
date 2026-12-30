@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE aa_pf_oxygen_grade_rule SYSTEM "aa_pf_oxygen_grade_rule.dtd">
+<aa_pf_oxygen_grade_rule xmlns="https://formexamples.github.io/a-a-oxygen-gradient-and-p-f-ratio-calculator/xml">
+<id>46283d27-25ca-5507-b00a-3fb6c434c5c0</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<aa_pf_oxygen_grade_id>823c3bb9-bd92-55da-8275-620d03e0444f</aa_pf_oxygen_grade_id>
+<rule_id>f22db1c0-c7a7-578d-8c61-a3fd3a5fa45a</rule_id>
+<instrument>aa-pf-calculator</instrument>
+<points>1</points>
+<band>normal-oxygenation</band>
+<category>General</category>
+<description>Example text.</description>
+</aa_pf_oxygen_grade_rule>

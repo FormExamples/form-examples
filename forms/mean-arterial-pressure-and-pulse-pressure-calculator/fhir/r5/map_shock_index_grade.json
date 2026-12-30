@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "08f9b9df-963a-5c57-9aba-c6de299b8b59",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/e9330691-6906-5739-a734-da75ee455ce8"
+  },
+  "encounter": {
+    "reference": "Encounter/3e48c836-5159-5790-8950-2b8da21db9e5"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Mean Arterial Pressure And Pulse Pressure Calculator grading result",
+  "summary": "Score: 5; Risk Band: normal-perfusion; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

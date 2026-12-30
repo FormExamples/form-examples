@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "0b438dc9-5aff-5a13-9c17-96dc46684de5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/6835f3aa-1a50-531b-a1cf-a4793673524d"
+  },
+  "encounter": {
+    "reference": "Encounter/d69e0830-5fd0-5757-aa8b-52531ddde6c2"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Winters Formula Metabolic Acidosis Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: appropriate-respiratory-compensation; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

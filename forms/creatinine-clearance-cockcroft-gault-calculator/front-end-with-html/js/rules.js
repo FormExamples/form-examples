@@ -1,0 +1,33 @@
+export function evaluateCrCl(data) {
+  const d = data || {};
+  const p = d.params || ({});
+  const firedRules = [];
+  const missingItems = [];
+
+  const age = typeof p.ageYears === 'number' && Number.isFinite(p.ageYears) && p.ageYears > 0 ? p.ageYears : null;
+  const wt = typeof p.dosingWeightKg === 'number' && Number.isFinite(p.dosingWeightKg) && p.dosingWeightKg > 0 ? p.dosingWeightKg : null;
+  const scrUmol = typeof p.serumCreatinineUmolL === 'number' && Number.isFinite(p.serumCreatinineUmolL) && p.serumCreatinineUmolL > 0 ? p.serumCreatinineUmolL : null;
+  const sex = p.sex || '';
+
+  if (age === null) missingItems.push('Age (years)');
+  if (wt === null) missingItems.push('Dosing body weight (kg)');
+  if (scrUmol === null) missingItems.push('Serum creatinine (µmol/L)');
+  if (!sex) missingItems.push('Biological sex');
+
+  let crcl = null;
+  if (age !== null && wt !== null && scrUmol !== null && sex) {
+    const scrMgDl = scrUmol / 88.4;
+    const sexFactor = sex === 'female' ? 0.85 : 1.0;
+    const raw = (((140 - age) * wt) / (72 * scrMgDl)) * sexFactor;
+    crcl = Math.max(0, Math.round(raw * 10) / 10);
+    firedRules.push({
+      id: 'R-CG-CRCL',
+      instrument: 'cockcroft-gault',
+      points: Math.round(crcl),
+      band: '',
+      category: 'creatinine-clearance',
+      description: `Cockcroft-Gault CrCl = ${crcl} mL/min (age ${age}, weight ${wt} kg, SCr ${scrUmol} µmol/L = ${scrMgDl.toFixed(2)} mg/dL, sex factor ${sexFactor}).`
+    });
+  }
+  return { crcl, age, firedRules, missingItems };
+}

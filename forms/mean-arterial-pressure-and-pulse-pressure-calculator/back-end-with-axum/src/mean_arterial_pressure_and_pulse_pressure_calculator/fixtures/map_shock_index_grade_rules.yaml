@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "bf4d43f2-bd2d-5063-b739-e46411eac0dc"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "map-shock-index"
+  points: 1
+  band: "normal-perfusion"
+  category: "criterion"
+  description: "Sample grading rule"
+  mapShockIndexGradeId: "5c80134a-ab9a-5d92-9e3d-7e1503d4409a"

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c5551efd-4233-5a18-b030-bc3853f05673"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "ventilatory-failure-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  wintersAcidosisGradeId: "0e0c5bda-0c4f-581d-98ab-467a2c84b498"

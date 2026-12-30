@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "9862d6b4-537b-5c15-bea9-2f9071cf0898"
+  deletedAt: null
+  score: 438
+  riskBand: "normal-oxygenation"
+  recommendedAction: "Normal oxygenation."
+  gradedAt: "2026-01-01T00:00:00Z"
+  aaPfOxygenId: "a64a0b0c-d7f7-56e7-8914-7ed638100b31"
+  provisional: false
+  missingItems: []

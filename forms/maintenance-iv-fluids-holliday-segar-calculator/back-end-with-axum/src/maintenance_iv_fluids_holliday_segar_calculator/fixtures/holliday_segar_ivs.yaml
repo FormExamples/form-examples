@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d571e79c-099a-50fe-87e4-75fa9238b193"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "paediatrics"
+  weightKg: 8.0
+  fluidRestriction: "full-maintenance"
+  clinicalNotes: "32 mL/hr."
+  patientId: "61169113-76da-5761-bfe1-623c1b4d8f13"
+  clinicianId: null

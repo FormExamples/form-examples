@@ -1,0 +1,186 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Free Water Deficit Calculator in Hypernatraemia. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-sodium",
+      "description": "Adult male 70 kg, Na 142 -> no hypernatraemic deficit.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Reed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "FWD-7201"
+        },
+        "fluid": {
+          "weightKg": 70,
+          "serumSodiumMmolL": 142,
+          "tbwGroup": "adult-male"
+        },
+        "note": {
+          "clinicalNotes": "Normonatraemic."
+        }
+      },
+      "expected": {
+        "score": 0.6,
+        "riskBand": "no-free-water-deficit",
+        "recommendedAction": "Serum sodium <= 145 mmol/L — no hypernatraemic free-water deficit calculated.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FWD-CALC",
+            "instrument": "free-water-deficit",
+            "points": 6,
+            "band": "",
+            "category": "water-deficit",
+            "description": "Estimated free water deficit = 0.6 L (TBW = 42.0 L, current Na+ = 142 mmol/L, target 140 mmol/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-elderly-female",
+      "description": "Elderly female 60 kg, Na 152 -> 2.31 L deficit.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Reed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "FWD-7201"
+        },
+        "fluid": {
+          "weightKg": 60,
+          "serumSodiumMmolL": 152,
+          "tbwGroup": "elderly-female"
+        },
+        "note": {
+          "clinicalNotes": "Normonatraemic."
+        }
+      },
+      "expected": {
+        "score": 2.31,
+        "riskBand": "mild-moderate-hypernatraemia",
+        "recommendedAction": "Hypernatraemia (Na+ 152 mmol/L; deficit 2.31 L) — encourage oral/enteral free water or 5% dextrose over 24–48 hours and address underlying free-water loss.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FWD-CALC",
+            "instrument": "free-water-deficit",
+            "points": 23,
+            "band": "",
+            "category": "water-deficit",
+            "description": "Estimated free water deficit = 2.31 L (TBW = 27.0 L, current Na+ = 152 mmol/L, target 140 mmol/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-hypernatraemia-162",
+      "description": "Elderly male 65 kg, Na 162 -> 5.11 L deficit with cerebral-oedema rate guard.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Reed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "FWD-7201"
+        },
+        "fluid": {
+          "weightKg": 65,
+          "serumSodiumMmolL": 162,
+          "tbwGroup": "elderly-male"
+        },
+        "note": {
+          "clinicalNotes": "Normonatraemic."
+        }
+      },
+      "expected": {
+        "score": 5.11,
+        "riskBand": "severe-hypernatraemia",
+        "recommendedAction": "Severe hypernatraemia (Na+ 162 mmol/L; deficit 5.11 L) — restore intravascular volume with 0.9% NaCl first if shock, then replace free water slowly (<= 8–10 mmol/L per 24h) with 4–6 hourly Na+ checks.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FWD-CALC",
+            "instrument": "free-water-deficit",
+            "points": 51,
+            "band": "",
+            "category": "water-deficit",
+            "description": "Estimated free water deficit = 5.11 L (TBW = 32.5 L, current Na+ = 162 mmol/L, target 140 mmol/L)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FWD-RATE-001",
+            "category": "cerebral-oedema-rate-guard",
+            "priority": "high",
+            "description": "Severe hypernatraemia (Na+ 162 mmol/L, deficit 5.11 L) — rapid correction risks fatal cerebral oedema.",
+            "suggestedAction": "Limit serum Na+ reduction to <= 8–10 mmol/L per 24 hours in chronic hypernatraemia; replace deficit over 48–72 hours plus ongoing insensible losses and recheck Na+ every 4–6 hours."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank inputs — withheld normal clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Reed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "FWD-7201"
+        },
+        "fluid": {
+          "weightKg": null,
+          "serumSodiumMmolL": null,
+          "tbwGroup": ""
+        },
+        "note": {
+          "clinicalNotes": "Normonatraemic."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Body weight (kg)",
+          "Serum sodium (mmol/L)",
+          "Total body water (TBW) demographic group"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing free-water deficit input(s) (3): Body weight (kg), Serum sodium (mmol/L), Total body water (TBW) demographic group.",
+            "suggestedAction": "Provide weight, serum sodium, and TBW demographic group."
+          }
+        ]
+      }
+    }
+  ]
+}

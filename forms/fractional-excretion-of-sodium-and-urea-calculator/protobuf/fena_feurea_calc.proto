@@ -1,0 +1,48 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: fena_feurea_calc
+
+syntax = "proto3";
+
+package form_examples.fractional_excretion_of_sodium_and_urea_calculator;
+
+enum FenaFeureaCalcStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum FenaFeureaCalcCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_NEPHROLOGY = 1;  // nephrology
+  CARESETTING_ACUTE_MEDICINE = 2;  // acute-medicine
+  CARESETTING_ICU = 3;  // icu
+}
+
+enum FenaFeureaCalcOnDiureticsEnum {
+  ONDIURETICS_UNSPECIFIED = 0;
+  ONDIURETICS_YES = 1;  // yes
+  ONDIURETICS_NO = 2;  // no
+}
+
+message FenaFeureaCalc {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  FenaFeureaCalcStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  FenaFeureaCalcCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  double serum_sodium_mmol_l = 11;  // NUMERIC(5,1) — numeric(5,1)
+  double urine_sodium_mmol_l = 12;  // NUMERIC(5,1) — numeric(5,1)
+  double serum_creatinine_umol_l = 13;  // NUMERIC(6,1) — numeric(6,1)
+  double urine_creatinine_mmol_l = 14;  // NUMERIC(5,2) — numeric(5,2)
+  double serum_urea_mmol_l = 15;  // NUMERIC(5,1) — numeric(5,1)
+  double urine_urea_mmol_l = 16;  // NUMERIC(6,1) — numeric(6,1)
+  FenaFeureaCalcOnDiureticsEnum on_diuretics = 17;  // VARCHAR(5)
+  string clinical_notes = 18;  // TEXT
+}

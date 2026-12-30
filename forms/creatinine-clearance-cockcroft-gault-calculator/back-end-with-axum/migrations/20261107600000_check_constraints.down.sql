@@ -1,0 +1,14 @@
+ALTER TABLE "cockcroft_gault_grade_flags" DROP CONSTRAINT IF EXISTS "cockcroft_gault_grade_flags_priority_check";
+ALTER TABLE "cockcroft_gault_grade_flags" DROP CONSTRAINT IF EXISTS "cockcroft_gault_grade_flags_category_check";
+ALTER TABLE "cockcroft_gault_grade_rules" DROP CONSTRAINT IF EXISTS "cockcroft_gault_grade_rules_band_check";
+ALTER TABLE "cockcroft_gault_grade_rules" DROP CONSTRAINT IF EXISTS "cockcroft_gault_grade_rules_instrument_check";
+ALTER TABLE "cockcroft_gault_grades" DROP CONSTRAINT IF EXISTS "cockcroft_gault_grades_risk_band_check";
+ALTER TABLE "cockcroft_gaults" DROP CONSTRAINT IF EXISTS "cockcroft_gaults_sex_check";
+ALTER TABLE "cockcroft_gaults" DROP CONSTRAINT IF EXISTS "cockcroft_gaults_serum_creatinine_umol_l_check";
+ALTER TABLE "cockcroft_gaults" DROP CONSTRAINT IF EXISTS "cockcroft_gaults_dosing_weight_kg_check";
+ALTER TABLE "cockcroft_gaults" DROP CONSTRAINT IF EXISTS "cockcroft_gaults_age_years_check";
+ALTER TABLE "cockcroft_gaults" DROP CONSTRAINT IF EXISTS "cockcroft_gaults_care_setting_check";
+ALTER TABLE "cockcroft_gaults" DROP CONSTRAINT IF EXISTS "cockcroft_gaults_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

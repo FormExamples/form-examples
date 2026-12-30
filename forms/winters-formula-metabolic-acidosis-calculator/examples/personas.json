@@ -1,0 +1,181 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Winter's Formula Calculator for Metabolic Acidosis. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "appropriate-compensation",
+      "description": "HCO3 14, PaCO2 29 -> expected 29 (27–31) appropriate compensation.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ABG-7401"
+        },
+        "abg": {
+          "bicarbonateMmolL": 14,
+          "actualPaco2MmHg": 29
+        },
+        "note": {
+          "clinicalNotes": "DKA with appropriate Kussmaul compensation."
+        }
+      },
+      "expected": {
+        "score": 29,
+        "riskBand": "appropriate-respiratory-compensation",
+        "recommendedAction": "Appropriate respiratory compensation for metabolic acidosis (PaCO2 29 within expected 27–31 mmHg) — pair with Anion Gap & Delta-Delta.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WINT-EXP",
+            "instrument": "winters-formula",
+            "points": 29,
+            "band": "",
+            "category": "respiratory-compensation",
+            "description": "Winter's expected PaCO2 = 29 mmHg (acceptable range 27–31 mmHg for HCO3- 14 mmol/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mixed-resp-alkalosis",
+      "description": "HCO3 14, PaCO2 20 -> mixed primary respiratory alkalosis (e.g. salicylate).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ABG-7401"
+        },
+        "abg": {
+          "bicarbonateMmolL": 14,
+          "actualPaco2MmHg": 20
+        },
+        "note": {
+          "clinicalNotes": "DKA with appropriate Kussmaul compensation."
+        }
+      },
+      "expected": {
+        "score": 29,
+        "riskBand": "concomitant-respiratory-alkalosis",
+        "recommendedAction": "Mixed disorder: concomitant primary respiratory alkalosis (PaCO2 20 < 27 mmHg) — consider salicylate toxicity, sepsis, pulmonary embolism, pain, or hepatic failure.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WINT-EXP",
+            "instrument": "winters-formula",
+            "points": 29,
+            "band": "",
+            "category": "respiratory-compensation",
+            "description": "Winter's expected PaCO2 = 29 mmHg (acceptable range 27–31 mmHg for HCO3- 14 mmol/L)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mixed-resp-acidosis",
+      "description": "HCO3 14, PaCO2 42 -> mixed respiratory acidosis / ventilatory fatigue.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ABG-7401"
+        },
+        "abg": {
+          "bicarbonateMmolL": 14,
+          "actualPaco2MmHg": 42
+        },
+        "note": {
+          "clinicalNotes": "DKA with appropriate Kussmaul compensation."
+        }
+      },
+      "expected": {
+        "score": 29,
+        "riskBand": "concomitant-respiratory-acidosis",
+        "recommendedAction": "Mixed disorder: concomitant primary respiratory acidosis (PaCO2 42 > 31 mmHg) — evaluate for respiratory fatigue, opioid/sedative depression, or acute lung pathology.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WINT-EXP",
+            "instrument": "winters-formula",
+            "points": 29,
+            "band": "",
+            "category": "respiratory-compensation",
+            "description": "Winter's expected PaCO2 = 29 mmHg (acceptable range 27–31 mmHg for HCO3- 14 mmol/L)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WINT-VENT-001",
+            "category": "ventilatory-failure-alert",
+            "priority": "high",
+            "description": "Measured PaCO2 (42 mmHg) exceeds Winter's upper limit (31 mmHg) — inadequate respiratory compensation / impending ventilatory fatigue.",
+            "suggestedAction": "Assess airway, respiratory effort, and need for urgent non-invasive or invasive ventilatory support."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank ABG — withheld compensation clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ABG-7401"
+        },
+        "abg": {
+          "bicarbonateMmolL": null,
+          "actualPaco2MmHg": null
+        },
+        "note": {
+          "clinicalNotes": "DKA with appropriate Kussmaul compensation."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Serum bicarbonate HCO3- (mmol/L)",
+          "Measured arterial PaCO2 (mmHg)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing ABG input(s) (2): Serum bicarbonate HCO3- (mmol/L), Measured arterial PaCO2 (mmHg).",
+            "suggestedAction": "Provide serum HCO3- (mmol/L) and measured PaCO2 (mmHg)."
+          }
+        ]
+      }
+    }
+  ]
+}

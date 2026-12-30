@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE free_water_deficit SYSTEM "free_water_deficit.dtd">
+<free_water_deficit xmlns="https://formexamples.github.io/free-water-deficit-calculator/xml">
+<id>ac7b5858-d3d4-507e-a718-5e6b555272c0</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>29017781-7abc-5d71-b14c-20fabadc40cc</patient_id>
+<clinician_id>537165bf-c407-565e-95c1-b52443e34c38</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>icu</care_setting>
+<weight_kg>70.0</weight_kg>
+<serum_sodium_mmol_l>0.0</serum_sodium_mmol_l>
+<tbw_group>adult-male</tbw_group>
+<clinical_notes>Example text.</clinical_notes>
+</free_water_deficit>

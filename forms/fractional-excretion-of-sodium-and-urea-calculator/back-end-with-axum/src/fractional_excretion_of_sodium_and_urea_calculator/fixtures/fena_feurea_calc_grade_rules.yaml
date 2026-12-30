@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4af88bb6-fc1d-5e82-a9fe-b62d639c246a"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "fena-feurea"
+  points: 1
+  band: "pre-renal-azotaemia"
+  category: "criterion"
+  description: "Sample grading rule"
+  fenaFeureaCalcGradeId: "bccd249a-0a06-513f-8e65-3fb86e657ddf"

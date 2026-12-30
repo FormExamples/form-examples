@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "d69e0830-5fd0-5757-aa8b-52531ddde6c2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Winters Formula Metabolic Acidosis Calculator"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/6835f3aa-1a50-531b-a1cf-a4793673524d"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

@@ -1,0 +1,538 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: fena_feurea_calc
+openapi: 3.1.0
+info:
+  title: Fractional Excretion Of Sodium And Urea Calculator — FenaFeureaCalc
+  version: 1.0.0
+  description: FENa and FEUrea acute kidney injury biochemistry record.
+x-namespace:
+  form: fractional-excretion-of-sodium-and-urea-calculator
+  apiPrefix: /api/fractional-excretion-of-sodium-and-urea-calculator/
+  sqlSchema: fractional_excretion_of_sodium_and_urea_calculator
+  xmlNamespace: https://formexamples.github.io/fractional-excretion-of-sodium-and-urea-calculator/xml
+tags:
+  - name: fractional-excretion-of-sodium-and-urea-calculator
+    description: Fractional Excretion Of Sodium And Urea Calculator form
+paths:
+  /api/fractional-excretion-of-sodium-and-urea-calculator/fena_feurea_calcs:
+    get:
+      summary: List FenaFeureaCalc records
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: listFenaFeureaCalc
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of FenaFeureaCalc records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FenaFeureaCalc"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new FenaFeureaCalc
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: createFenaFeureaCalc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FenaFeureaCalcCreate"
+      responses:
+        "200":
+          description: The newly created FenaFeureaCalc
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FenaFeureaCalc"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/fractional-excretion-of-sodium-and-urea-calculator/fena_feurea_calcs/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one FenaFeureaCalc by id
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: getFenaFeureaCalc
+      responses:
+        "200":
+          description: The requested FenaFeureaCalc
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FenaFeureaCalc"
+        "404":
+          description: FenaFeureaCalc not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing FenaFeureaCalc
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: updateFenaFeureaCalc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FenaFeureaCalcPatch"
+      responses:
+        "200":
+          description: The updated FenaFeureaCalc
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FenaFeureaCalc"
+        "404":
+          description: FenaFeureaCalc not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing FenaFeureaCalc
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: replaceFenaFeureaCalc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FenaFeureaCalcCreate"
+      responses:
+        "200":
+          description: The updated FenaFeureaCalc
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FenaFeureaCalc"
+        "404":
+          description: FenaFeureaCalc not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a FenaFeureaCalc
+      tags: [fractional-excretion-of-sodium-and-urea-calculator]
+      operationId: deleteFenaFeureaCalc
+      responses:
+        "200":
+          description: FenaFeureaCalc deleted
+        "404":
+          description: FenaFeureaCalc not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    FenaFeureaCalc:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - nephrology
+            - acute-medicine
+            - icu
+            - ""
+          description: Care setting where assessment occurred.
+        serum_sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium (mmol/L).
+        urine_sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine sodium (mmol/L).
+        serum_creatinine_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum creatinine (umol/L).
+        urine_creatinine_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine creatinine (mmol/L).
+        serum_urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum urea (mmol/L).
+        urine_urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine urea (mmol/L).
+        on_diuretics:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Recent diuretic exposure.
+        clinical_notes:
+          type: string
+          description: AKI workup notes.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - on_diuretics
+        - clinical_notes
+      description: FENa and FEUrea acute kidney injury biochemistry record.
+    FenaFeureaCalcCreate:
+      type: object
+      description: Writable fields to create or replace a FenaFeureaCalc (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - nephrology
+            - acute-medicine
+            - icu
+            - ""
+          description: Care setting where assessment occurred.
+        serum_sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium (mmol/L).
+        urine_sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine sodium (mmol/L).
+        serum_creatinine_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum creatinine (umol/L).
+        urine_creatinine_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine creatinine (mmol/L).
+        serum_urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum urea (mmol/L).
+        urine_urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine urea (mmol/L).
+        on_diuretics:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Recent diuretic exposure.
+        clinical_notes:
+          type: string
+          description: AKI workup notes.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - on_diuretics
+        - clinical_notes
+    FenaFeureaCalcPatch:
+      type: object
+      description: Partial merge-patch fields for a FenaFeureaCalc (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - nephrology
+            - acute-medicine
+            - icu
+            - ""
+          description: Care setting where assessment occurred.
+        serum_sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium (mmol/L).
+        urine_sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine sodium (mmol/L).
+        serum_creatinine_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum creatinine (umol/L).
+        urine_creatinine_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine creatinine (mmol/L).
+        serum_urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum urea (mmol/L).
+        urine_urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Urine urea (mmol/L).
+        on_diuretics:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Recent diuretic exposure.
+        clinical_notes:
+          type: string
+          description: AKI workup notes.

@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ddc7324a-0c8a-5627-877f-61dc3b79cfce"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "pharmacy"
+  ageYears: 45
+  dosingWeightKg: 75.0
+  serumCreatinineUmolL: 80.0
+  sex: "male"
+  clinicalNotes: "Standard dosing."
+  patientId: "c313c96b-851f-50de-a999-97284b5cc2d9"
+  clinicianId: null

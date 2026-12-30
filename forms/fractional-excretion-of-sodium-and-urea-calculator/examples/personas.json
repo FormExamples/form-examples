@@ -1,0 +1,408 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Fractional Excretion of Sodium (FENa) & Urea (FEUrea) Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "prerenal-fena-low",
+      "description": "Off diuretics, FENa 0.15% -> pre-renal azotaemia.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "AKI-7101"
+        },
+        "labs": {
+          "serumSodiumMmolL": 140,
+          "urineSodiumMmolL": 12,
+          "serumCreatinineUmolL": 180,
+          "urineCreatinineMmolL": 10,
+          "serumUreaMmolL": 14,
+          "urineUreaMmolL": 180,
+          "onDiuretics": "no"
+        },
+        "note": {
+          "clinicalNotes": "Oliguric AKI post-gastroenteritis."
+        }
+      },
+      "expected": {
+        "score": 0.15,
+        "riskBand": "pre-renal-azotaemia",
+        "recommendedAction": "FENa 0.15% (< 1.0%) — favours pre-renal hypoperfusion (also seen in contrast nephropathy, hepatorenal/cardiorenal syndromes, and early glomerulonephritis).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AKI-FENA",
+            "instrument": "fena-feurea",
+            "points": 2,
+            "band": "",
+            "category": "fena",
+            "description": "FENa = 0.15% (pre-renal <1%, indeterminate 1–2%, intrinsic ATN >2%)."
+          },
+          {
+            "id": "R-AKI-FEUREA",
+            "instrument": "fena-feurea",
+            "points": 23,
+            "band": "",
+            "category": "feurea",
+            "description": "FEUrea = 23.1% (pre-renal <=35%, indeterminate 36–50%, intrinsic ATN >50%)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "indeterminate-fena",
+      "description": "Off diuretics, FENa 1.54% -> indeterminate AKI.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "AKI-7101"
+        },
+        "labs": {
+          "serumSodiumMmolL": 140,
+          "urineSodiumMmolL": 60,
+          "serumCreatinineUmolL": 180,
+          "urineCreatinineMmolL": 5,
+          "serumUreaMmolL": 14,
+          "urineUreaMmolL": 180,
+          "onDiuretics": "no"
+        },
+        "note": {
+          "clinicalNotes": "Oliguric AKI post-gastroenteritis."
+        }
+      },
+      "expected": {
+        "score": 1.54,
+        "riskBand": "indeterminate-aki",
+        "recommendedAction": "FENa 1.54% (1.0–2.0%) — indeterminate AKI; evaluate clinical volume status, obstruction (bladder scan/USS), and urine sediment.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AKI-FENA",
+            "instrument": "fena-feurea",
+            "points": 15,
+            "band": "",
+            "category": "fena",
+            "description": "FENa = 1.54% (pre-renal <1%, indeterminate 1–2%, intrinsic ATN >2%)."
+          },
+          {
+            "id": "R-AKI-FEUREA",
+            "instrument": "fena-feurea",
+            "points": 46,
+            "band": "",
+            "category": "feurea",
+            "description": "FEUrea = 46.3% (pre-renal <=35%, indeterminate 36–50%, intrinsic ATN >50%)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "intrinsic-fena-atn",
+      "description": "Off diuretics, FENa 4.5% -> intrinsic ATN.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "AKI-7101"
+        },
+        "labs": {
+          "serumSodiumMmolL": 140,
+          "urineSodiumMmolL": 70,
+          "serumCreatinineUmolL": 270,
+          "urineCreatinineMmolL": 3,
+          "serumUreaMmolL": 14,
+          "urineUreaMmolL": 180,
+          "onDiuretics": "no"
+        },
+        "note": {
+          "clinicalNotes": "Oliguric AKI post-gastroenteritis."
+        }
+      },
+      "expected": {
+        "score": 4.5,
+        "riskBand": "intrinsic-renal-atn",
+        "recommendedAction": "FENa 4.5% (> 2.0%) — favours intrinsic renal injury / ATN; withhold nephrotoxins, review urine microscopy, and monitor electrolytes/output.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AKI-FENA",
+            "instrument": "fena-feurea",
+            "points": 45,
+            "band": "",
+            "category": "fena",
+            "description": "FENa = 4.5% (pre-renal <1%, indeterminate 1–2%, intrinsic ATN >2%)."
+          },
+          {
+            "id": "R-AKI-FEUREA",
+            "instrument": "fena-feurea",
+            "points": 116,
+            "band": "",
+            "category": "feurea",
+            "description": "FEUrea = 115.7% (pre-renal <=35%, indeterminate 36–50%, intrinsic ATN >50%)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "diuretics-feurea-prerenal",
+      "description": "On furosemide, FEUrea 23.1% -> pre-renal with diuretic flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "AKI-7101"
+        },
+        "labs": {
+          "serumSodiumMmolL": 140,
+          "urineSodiumMmolL": 12,
+          "serumCreatinineUmolL": 180,
+          "urineCreatinineMmolL": 10,
+          "serumUreaMmolL": 14,
+          "urineUreaMmolL": 180,
+          "onDiuretics": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Oliguric AKI post-gastroenteritis."
+        }
+      },
+      "expected": {
+        "score": 23.1,
+        "riskBand": "pre-renal-azotaemia",
+        "recommendedAction": "FEUrea 23.1% (<= 35% on diuretics) — favours pre-renal hypoperfusion; evaluate cautious volume restoration and review ACEi/ARB/NSAIDs.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AKI-FENA",
+            "instrument": "fena-feurea",
+            "points": 2,
+            "band": "",
+            "category": "fena",
+            "description": "FENa = 0.15% (pre-renal <1%, indeterminate 1–2%, intrinsic ATN >2%)."
+          },
+          {
+            "id": "R-AKI-FEUREA",
+            "instrument": "fena-feurea",
+            "points": 23,
+            "band": "",
+            "category": "feurea",
+            "description": "FEUrea = 23.1% (pre-renal <=35%, indeterminate 36–50%, intrinsic ATN >50%)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FENA-DIUR-001",
+            "category": "diuretic-fena-caveat",
+            "priority": "medium",
+            "description": "Patient has received loop/thiazide diuretics — FENa is unreliable (falsely elevated); interpretation switched automatically to FEUrea.",
+            "suggestedAction": "Use FEUrea (<=35% pre-renal vs >50% intrinsic ATN) alongside urine microscopy and renal ultrasound."
+          }
+        ]
+      }
+    },
+    {
+      "name": "diuretics-feurea-indeterminate",
+      "description": "On furosemide, FEUrea 42.9% -> indeterminate AKI.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "AKI-7101"
+        },
+        "labs": {
+          "serumSodiumMmolL": 140,
+          "urineSodiumMmolL": 12,
+          "serumCreatinineUmolL": 180,
+          "urineCreatinineMmolL": 3,
+          "serumUreaMmolL": 14,
+          "urineUreaMmolL": 100,
+          "onDiuretics": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Oliguric AKI post-gastroenteritis."
+        }
+      },
+      "expected": {
+        "score": 42.9,
+        "riskBand": "indeterminate-aki",
+        "recommendedAction": "FEUrea 42.9% (36–50%) — indeterminate AKI; correlate with clinical volume exam, renal ultrasound, and urine microscopy.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AKI-FENA",
+            "instrument": "fena-feurea",
+            "points": 5,
+            "band": "",
+            "category": "fena",
+            "description": "FENa = 0.51% (pre-renal <1%, indeterminate 1–2%, intrinsic ATN >2%)."
+          },
+          {
+            "id": "R-AKI-FEUREA",
+            "instrument": "fena-feurea",
+            "points": 43,
+            "band": "",
+            "category": "feurea",
+            "description": "FEUrea = 42.9% (pre-renal <=35%, indeterminate 36–50%, intrinsic ATN >50%)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FENA-DIUR-001",
+            "category": "diuretic-fena-caveat",
+            "priority": "medium",
+            "description": "Patient has received loop/thiazide diuretics — FENa is unreliable (falsely elevated); interpretation switched automatically to FEUrea.",
+            "suggestedAction": "Use FEUrea (<=35% pre-renal vs >50% intrinsic ATN) alongside urine microscopy and renal ultrasound."
+          }
+        ]
+      }
+    },
+    {
+      "name": "diuretics-feurea-atn",
+      "description": "On furosemide, FEUrea 64.3% -> intrinsic ATN.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "AKI-7101"
+        },
+        "labs": {
+          "serumSodiumMmolL": 140,
+          "urineSodiumMmolL": 12,
+          "serumCreatinineUmolL": 180,
+          "urineCreatinineMmolL": 3,
+          "serumUreaMmolL": 14,
+          "urineUreaMmolL": 150,
+          "onDiuretics": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Oliguric AKI post-gastroenteritis."
+        }
+      },
+      "expected": {
+        "score": 64.3,
+        "riskBand": "intrinsic-renal-atn",
+        "recommendedAction": "FEUrea 64.3% (> 50% on diuretics) — favours intrinsic renal injury / ATN; stop nephrotoxins, inspect urine sediment, and consider nephrology consult.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AKI-FENA",
+            "instrument": "fena-feurea",
+            "points": 5,
+            "band": "",
+            "category": "fena",
+            "description": "FENa = 0.51% (pre-renal <1%, indeterminate 1–2%, intrinsic ATN >2%)."
+          },
+          {
+            "id": "R-AKI-FEUREA",
+            "instrument": "fena-feurea",
+            "points": 64,
+            "band": "",
+            "category": "feurea",
+            "description": "FEUrea = 64.3% (pre-renal <=35%, indeterminate 36–50%, intrinsic ATN >50%)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FENA-DIUR-001",
+            "category": "diuretic-fena-caveat",
+            "priority": "medium",
+            "description": "Patient has received loop/thiazide diuretics — FENa is unreliable (falsely elevated); interpretation switched automatically to FEUrea.",
+            "suggestedAction": "Use FEUrea (<=35% pre-renal vs >50% intrinsic ATN) alongside urine microscopy and renal ultrasound."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank AKI biochemistry — withheld pre-renal clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "AKI-7101"
+        },
+        "labs": {
+          "serumSodiumMmolL": null,
+          "urineSodiumMmolL": null,
+          "serumCreatinineUmolL": null,
+          "urineCreatinineMmolL": null,
+          "serumUreaMmolL": null,
+          "urineUreaMmolL": null,
+          "onDiuretics": ""
+        },
+        "note": {
+          "clinicalNotes": "Oliguric AKI post-gastroenteritis."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Serum sodium (mmol/L)",
+          "Urine sodium (mmol/L)",
+          "Serum creatinine (µmol/L)",
+          "Urine creatinine (mmol/L)",
+          "Serum urea (mmol/L)",
+          "Urine urea (mmol/L)",
+          "Recent diuretic therapy status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing AKI biochemistry input(s) (7): Serum sodium (mmol/L), Urine sodium (mmol/L), Serum creatinine (µmol/L), Urine creatinine (mmol/L), Serum urea (mmol/L), Urine urea (mmol/L), Recent diuretic therapy status.",
+            "suggestedAction": "Provide paired serum and spot urine sodium, creatinine, urea, and diuretic status."
+          }
+        ]
+      }
+    }
+  ]
+}

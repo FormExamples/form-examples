@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map_shock_index_grade_rule SYSTEM "map_shock_index_grade_rule.dtd">
+<map_shock_index_grade_rule xmlns="https://formexamples.github.io/mean-arterial-pressure-and-pulse-pressure-calculator/xml">
+<id>178013d8-ad73-5044-9aae-efb14313ee97</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<map_shock_index_grade_id>08f9b9df-963a-5c57-9aba-c6de299b8b59</map_shock_index_grade_id>
+<rule_id>46477aaf-75cf-5f4a-a926-955f320fa44d</rule_id>
+<instrument>map-shock-index</instrument>
+<points>1</points>
+<band>normal-perfusion</band>
+<category>General</category>
+<description>Example text.</description>
+</map_shock_index_grade_rule>

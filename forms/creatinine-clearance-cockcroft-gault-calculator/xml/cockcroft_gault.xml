@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cockcroft_gault SYSTEM "cockcroft_gault.dtd">
+<cockcroft_gault xmlns="https://formexamples.github.io/creatinine-clearance-cockcroft-gault-calculator/xml">
+<id>c88df51a-ffd7-5ec3-89b0-a336ceb9a23c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>98fde37b-4a95-5990-a0a2-4bfe3b4d9e2d</patient_id>
+<clinician_id>cec809cd-ce5f-5a3c-9390-f0dea7eda43f</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>pharmacy</care_setting>
+<age_years>45</age_years>
+<dosing_weight_kg>70.0</dosing_weight_kg>
+<serum_creatinine_umol_l>0.0</serum_creatinine_umol_l>
+<sex>male</sex>
+<clinical_notes>Example text.</clinical_notes>
+</cockcroft_gault>

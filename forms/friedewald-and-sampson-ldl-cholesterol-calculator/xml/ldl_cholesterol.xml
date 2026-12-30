@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ldl_cholesterol SYSTEM "ldl_cholesterol.dtd">
+<ldl_cholesterol xmlns="https://formexamples.github.io/friedewald-and-sampson-ldl-cholesterol-calculator/xml">
+<id>359ba44c-fe1c-5c2c-bc18-651fea353e1d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>726328a9-cc53-5c0f-b35e-899905608490</patient_id>
+<clinician_id>ac8f76a7-4408-595b-98dd-1bfa0c439fa0</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<total_cholesterol_mmol_l>0.0</total_cholesterol_mmol_l>
+<hdl_cholesterol_mmol_l>0.0</hdl_cholesterol_mmol_l>
+<triglycerides_mmol_l>0.0</triglycerides_mmol_l>
+<clinical_notes>Example text.</clinical_notes>
+</ldl_cholesterol>

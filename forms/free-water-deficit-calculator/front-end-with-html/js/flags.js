@@ -1,0 +1,22 @@
+export function detectFlaggedIssues(_data, ev, _riskBand) {
+  const flags = [];
+  if (ev.currentNa !== null && ev.currentNa >= 155) {
+    flags.push({
+      id: 'F-FWD-RATE-001',
+      category: 'cerebral-oedema-rate-guard',
+      priority: 'high',
+      description: `Severe hypernatraemia (Na+ ${ev.currentNa} mmol/L, deficit ${ev.deficitL} L) — rapid correction risks fatal cerebral oedema.`,
+      suggestedAction: 'Limit serum Na+ reduction to <= 8–10 mmol/L per 24 hours in chronic hypernatraemia; replace deficit over 48–72 hours plus ongoing insensible losses and recheck Na+ every 4–6 hours.'
+    });
+  }
+  if (ev.missingItems.length > 0) {
+    flags.push({
+      id: 'F-INCOMPLETE-001',
+      category: 'incomplete-assessment',
+      priority: 'low',
+      description: `Missing free-water deficit input(s) (${ev.missingItems.length}): ${ev.missingItems.join(', ').slice(0, 420)}.`,
+      suggestedAction: 'Provide weight, serum sodium, and TBW demographic group.'
+    });
+  }
+  return flags;
+}

@@ -1,0 +1,13 @@
+ALTER TABLE "ldl_cholesterol_grade_flags" DROP CONSTRAINT IF EXISTS "ldl_cholesterol_grade_flags_priority_check";
+ALTER TABLE "ldl_cholesterol_grade_flags" DROP CONSTRAINT IF EXISTS "ldl_cholesterol_grade_flags_category_check";
+ALTER TABLE "ldl_cholesterol_grade_rules" DROP CONSTRAINT IF EXISTS "ldl_cholesterol_grade_rules_band_check";
+ALTER TABLE "ldl_cholesterol_grade_rules" DROP CONSTRAINT IF EXISTS "ldl_cholesterol_grade_rules_instrument_check";
+ALTER TABLE "ldl_cholesterol_grades" DROP CONSTRAINT IF EXISTS "ldl_cholesterol_grades_risk_band_check";
+ALTER TABLE "ldl_cholesterols" DROP CONSTRAINT IF EXISTS "ldl_cholesterols_triglycerides_mmol_l_check";
+ALTER TABLE "ldl_cholesterols" DROP CONSTRAINT IF EXISTS "ldl_cholesterols_hdl_cholesterol_mmol_l_check";
+ALTER TABLE "ldl_cholesterols" DROP CONSTRAINT IF EXISTS "ldl_cholesterols_total_cholesterol_mmol_l_check";
+ALTER TABLE "ldl_cholesterols" DROP CONSTRAINT IF EXISTS "ldl_cholesterols_care_setting_check";
+ALTER TABLE "ldl_cholesterols" DROP CONSTRAINT IF EXISTS "ldl_cholesterols_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

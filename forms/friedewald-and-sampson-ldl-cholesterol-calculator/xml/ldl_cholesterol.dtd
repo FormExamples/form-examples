@@ -1,0 +1,16 @@
+<!ELEMENT ldl_cholesterol (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,total_cholesterol_mmol_l,hdl_cholesterol_mmol_l,triglycerides_mmol_l,clinical_notes)>
+<!ATTLIST ldl_cholesterol xmlns CDATA #FIXED "https://formexamples.github.io/friedewald-and-sampson-ldl-cholesterol-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT total_cholesterol_mmol_l (#PCDATA)>
+<!ELEMENT hdl_cholesterol_mmol_l (#PCDATA)>
+<!ELEMENT triglycerides_mmol_l (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

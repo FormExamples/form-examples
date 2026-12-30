@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1d942eac-8ccf-5f74-89cd-3a3196cb8cd2"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "severe-ards-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  aaPfOxygenGradeId: "9862d6b4-537b-5c15-bea9-2f9071cf0898"

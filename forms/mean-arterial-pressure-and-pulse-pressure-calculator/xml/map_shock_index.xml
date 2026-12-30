@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map_shock_index SYSTEM "map_shock_index.dtd">
+<map_shock_index xmlns="https://formexamples.github.io/mean-arterial-pressure-and-pulse-pressure-calculator/xml">
+<id>3e48c836-5159-5790-8950-2b8da21db9e5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>e9330691-6906-5739-a734-da75ee455ce8</patient_id>
+<clinician_id>3d6f553c-b637-573c-87ba-3305d21a78f8</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency</care_setting>
+<systolic_bp_mm_hg>1</systolic_bp_mm_hg>
+<diastolic_bp_mm_hg>1</diastolic_bp_mm_hg>
+<heart_rate_bpm>1</heart_rate_bpm>
+<clinical_notes>Example text.</clinical_notes>
+</map_shock_index>

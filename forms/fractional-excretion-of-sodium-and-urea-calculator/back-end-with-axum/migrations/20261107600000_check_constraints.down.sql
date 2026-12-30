@@ -1,0 +1,17 @@
+ALTER TABLE "fena_feurea_calc_grade_flags" DROP CONSTRAINT IF EXISTS "fena_feurea_calc_grade_flags_priority_check";
+ALTER TABLE "fena_feurea_calc_grade_flags" DROP CONSTRAINT IF EXISTS "fena_feurea_calc_grade_flags_category_check";
+ALTER TABLE "fena_feurea_calc_grade_rules" DROP CONSTRAINT IF EXISTS "fena_feurea_calc_grade_rules_band_check";
+ALTER TABLE "fena_feurea_calc_grade_rules" DROP CONSTRAINT IF EXISTS "fena_feurea_calc_grade_rules_instrument_check";
+ALTER TABLE "fena_feurea_calc_grades" DROP CONSTRAINT IF EXISTS "fena_feurea_calc_grades_risk_band_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_on_diuretics_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_urine_urea_mmol_l_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_serum_urea_mmol_l_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_urine_creatinine_mmol_l_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_serum_creatinine_umol_l_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_urine_sodium_mmol_l_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_serum_sodium_mmol_l_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_care_setting_check";
+ALTER TABLE "fena_feurea_calcs" DROP CONSTRAINT IF EXISTS "fena_feurea_calcs_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

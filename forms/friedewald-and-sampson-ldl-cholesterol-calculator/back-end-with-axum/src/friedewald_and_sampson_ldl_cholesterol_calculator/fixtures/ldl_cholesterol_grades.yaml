@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2b8ae1b0-57f3-561b-9ee2-d9a76c9e1de7"
+  deletedAt: null
+  score: 2.4
+  riskBand: "optimal-or-near-optimal-ldl"
+  recommendedAction: "Optimal LDL-C."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ldlCholesterolId: "e8a9be4c-df5a-52ae-ae4d-e7cb30c41b02"
+  provisional: false
+  missingItems: []

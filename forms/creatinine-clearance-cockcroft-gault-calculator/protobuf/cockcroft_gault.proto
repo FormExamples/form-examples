@@ -1,0 +1,46 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: cockcroft_gault
+
+syntax = "proto3";
+
+package form_examples.creatinine_clearance_cockcroft_gault_calculator;
+
+enum CockcroftGaultStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CockcroftGaultCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PHARMACY = 1;  // pharmacy
+  CARESETTING_INPATIENT = 2;  // inpatient
+  CARESETTING_OUTPATIENT = 3;  // outpatient
+  CARESETTING_ONCOLOGY = 4;  // oncology
+}
+
+enum CockcroftGaultSexEnum {
+  SEX_UNSPECIFIED = 0;
+  SEX_MALE = 1;  // male
+  SEX_FEMALE = 2;  // female
+}
+
+message CockcroftGault {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CockcroftGaultStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CockcroftGaultCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 age_years = 11;  // INTEGER
+  double dosing_weight_kg = 12;  // NUMERIC(5,1) — numeric(5,1)
+  double serum_creatinine_umol_l = 13;  // NUMERIC(6,1) — numeric(6,1)
+  CockcroftGaultSexEnum sex = 14;  // VARCHAR(10)
+  string clinical_notes = 15;  // TEXT
+}

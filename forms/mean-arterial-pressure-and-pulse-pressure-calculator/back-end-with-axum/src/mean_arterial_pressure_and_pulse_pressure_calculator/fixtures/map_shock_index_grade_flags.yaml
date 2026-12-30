@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c2170256-c0c9-5305-b680-e6f1d981e6ee"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "hypoperfusion-map-low"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  mapShockIndexGradeId: "5c80134a-ab9a-5d92-9e3d-7e1503d4409a"

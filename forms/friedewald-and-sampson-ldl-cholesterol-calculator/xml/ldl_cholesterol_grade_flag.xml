@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ldl_cholesterol_grade_flag SYSTEM "ldl_cholesterol_grade_flag.dtd">
+<ldl_cholesterol_grade_flag xmlns="https://formexamples.github.io/friedewald-and-sampson-ldl-cholesterol-calculator/xml">
+<id>e9d9040b-9a60-536c-a849-039cf5466fc4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ldl_cholesterol_grade_id>90a26611-22d9-5d29-9564-f9d624177ae1</ldl_cholesterol_grade_id>
+<flag_id>ef99aadd-972d-5e56-8993-5264219e2ba9</flag_id>
+<category>hypertriglyceridaemia-sampson-switch</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</ldl_cholesterol_grade_flag>

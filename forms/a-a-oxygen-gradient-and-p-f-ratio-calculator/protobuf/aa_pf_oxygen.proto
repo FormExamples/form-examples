@@ -1,0 +1,39 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: aa_pf_oxygen
+
+syntax = "proto3";
+
+package form_examples.a_a_oxygen_gradient_and_p_f_ratio_calculator;
+
+enum AaPfOxygenStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum AaPfOxygenCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ICU = 1;  // icu
+  CARESETTING_EMERGENCY = 2;  // emergency
+  CARESETTING_RESPIRATORY = 3;  // respiratory
+}
+
+message AaPfOxygen {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  AaPfOxygenStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  AaPfOxygenCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 age_years = 11;  // INTEGER
+  int32 fio2_percent = 12;  // INTEGER
+  double pao2_mm_hg = 13;  // NUMERIC(5,1) — numeric(5,1)
+  double paco2_mm_hg = 14;  // NUMERIC(5,1) — numeric(5,1)
+  string clinical_notes = 15;  // TEXT
+}

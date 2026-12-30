@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "d7809b6f-9132-5bce-9f7e-2c4774400751",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:fractional-excretion-of-sodium-and-urea-calculator",
+          "code": "grading-additional-flag",
+          "display": "diuretic-fena-caveat"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:fractional-excretion-of-sodium-and-urea-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/a5a59e6e-abb5-5939-97ca-460c8ba913ea"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

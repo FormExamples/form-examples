@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0eb9c552-3f5e-5724-b76e-f139f7e1cb32"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "icu"
+  bicarbonateMmolL: 14.0
+  actualPaco2MmHg: 29.0
+  clinicalNotes: "Appropriate compensation."
+  patientId: "f964dae9-a415-53f0-ad1e-2e7f7d68fa5b"
+  clinicianId: null

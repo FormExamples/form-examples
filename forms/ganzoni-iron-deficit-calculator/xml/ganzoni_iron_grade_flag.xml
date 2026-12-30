@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ganzoni_iron_grade_flag SYSTEM "ganzoni_iron_grade_flag.dtd">
+<ganzoni_iron_grade_flag xmlns="https://formexamples.github.io/ganzoni-iron-deficit-calculator/xml">
+<id>d90fcc12-119d-54bf-807c-a27240490e11</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ganzoni_iron_grade_id>3b9dfd83-4f7c-5c75-8a1f-cb4899b73bbb</ganzoni_iron_grade_id>
+<flag_id>ad26fbe2-1e61-5cd2-bbe9-37c2f80cd360</flag_id>
+<category>split-infusion-required</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</ganzoni_iron_grade_flag>

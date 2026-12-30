@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "472b2810-8b84-5019-a7dc-b3d21be9031e"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "ldl-calculator"
+  points: 1
+  band: "optimal-or-near-optimal-ldl"
+  category: "criterion"
+  description: "Sample grading rule"
+  ldlCholesterolGradeId: "2b8ae1b0-57f3-561b-9ee2-d9a76c9e1de7"

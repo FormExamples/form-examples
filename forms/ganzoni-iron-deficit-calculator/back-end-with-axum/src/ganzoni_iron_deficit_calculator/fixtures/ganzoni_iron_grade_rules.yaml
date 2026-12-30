@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6b36a388-4701-507e-a024-f7f747822805"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "ganzoni-formula"
+  points: 1
+  band: "stores-repletion-only"
+  category: "criterion"
+  description: "Sample grading rule"
+  ganzoniIronGradeId: "2ee80f6f-1387-5b35-8e32-be82e395a4e6"

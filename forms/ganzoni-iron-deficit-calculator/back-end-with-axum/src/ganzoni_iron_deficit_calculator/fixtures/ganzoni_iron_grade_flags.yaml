@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f7b2b259-ae44-57b7-a654-cfb329054790"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "split-infusion-required"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ganzoniIronGradeId: "2ee80f6f-1387-5b35-8e32-be82e395a4e6"

@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a64a0b0c-d7f7-56e7-8914-7ed638100b31"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "icu"
+  ageYears: 40
+  fio2Percent: 21
+  pao2MmHg: 92.0
+  paco2MmHg: 40.0
+  clinicalNotes: "Normal gas exchange."
+  patientId: "f77cf2ca-b684-56ce-8a67-b524795cd5be"
+  clinicianId: null

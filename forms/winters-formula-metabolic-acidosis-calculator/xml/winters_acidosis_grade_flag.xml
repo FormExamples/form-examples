@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE winters_acidosis_grade_flag SYSTEM "winters_acidosis_grade_flag.dtd">
+<winters_acidosis_grade_flag xmlns="https://formexamples.github.io/winters-formula-metabolic-acidosis-calculator/xml">
+<id>17b2816e-7fc6-5e3c-bac7-b6c2b9a29be3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<winters_acidosis_grade_id>0b438dc9-5aff-5a13-9c17-96dc46684de5</winters_acidosis_grade_id>
+<flag_id>f3215301-260d-5eb9-925d-83ed94d8fcfa</flag_id>
+<category>ventilatory-failure-alert</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</winters_acidosis_grade_flag>

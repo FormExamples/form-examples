@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0e0c5bda-0c4f-581d-98ab-467a2c84b498"
+  deletedAt: null
+  score: 29.0
+  riskBand: "appropriate-respiratory-compensation"
+  recommendedAction: "Appropriate compensation."
+  gradedAt: "2026-01-01T00:00:00Z"
+  wintersAcidosisId: "0eb9c552-3f5e-5724-b76e-f139f7e1cb32"
+  provisional: false
+  missingItems: []

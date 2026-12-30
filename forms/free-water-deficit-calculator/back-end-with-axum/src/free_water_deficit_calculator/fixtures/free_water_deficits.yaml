@@ -1,0 +1,14 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "66db864a-5980-5a85-9df5-ef446a42360c"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "icu"
+  weightKg: 70.0
+  serumSodiumMmolL: 142.0
+  tbwGroup: "adult-male"
+  clinicalNotes: "No deficit."
+  patientId: "6f2d196f-de9e-5474-bde8-d61e471bd078"
+  clinicianId: null

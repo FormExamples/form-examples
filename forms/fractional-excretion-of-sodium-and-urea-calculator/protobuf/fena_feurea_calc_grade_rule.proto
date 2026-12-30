@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: fena_feurea_calc_grade_rule
+
+syntax = "proto3";
+
+package form_examples.fractional_excretion_of_sodium_and_urea_calculator;
+
+enum FenaFeureaCalcGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_FENA_FEUREA = 1;  // fena-feurea
+}
+
+enum FenaFeureaCalcGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_PRE_RENAL_AZOTAEMIA = 1;  // pre-renal-azotaemia
+  BAND_INDETERMINATE_AKI = 2;  // indeterminate-aki
+  BAND_INTRINSIC_RENAL_ATN = 3;  // intrinsic-renal-atn
+}
+
+message FenaFeureaCalcGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string fena_feurea_calc_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  FenaFeureaCalcGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  FenaFeureaCalcGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

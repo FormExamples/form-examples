@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2ee80f6f-1387-5b35-8e32-be82e395a4e6"
+  deletedAt: null
+  score: 500
+  riskBand: "stores-repletion-only"
+  recommendedAction: "Stores repletion."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ganzoniIronId: "49ae5c9a-ddb4-5b9b-8e92-72364659a582"
+  provisional: false
+  missingItems: []

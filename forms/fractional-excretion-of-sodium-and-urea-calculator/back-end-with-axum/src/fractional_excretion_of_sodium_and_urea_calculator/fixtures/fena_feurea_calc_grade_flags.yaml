@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f18998af-587a-5415-9b8c-de0bd9bac939"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "diuretic-fena-caveat"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  fenaFeureaCalcGradeId: "bccd249a-0a06-513f-8e65-3fb86e657ddf"

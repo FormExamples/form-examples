@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fena_feurea_calc_grade_flag SYSTEM "fena_feurea_calc_grade_flag.dtd">
+<fena_feurea_calc_grade_flag xmlns="https://formexamples.github.io/fractional-excretion-of-sodium-and-urea-calculator/xml">
+<id>d7809b6f-9132-5bce-9f7e-2c4774400751</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<fena_feurea_calc_grade_id>d23987ec-08b1-5714-9e97-6d1ffb773ea2</fena_feurea_calc_grade_id>
+<flag_id>60c1312d-99f0-5109-8f76-28d7633f20f8</flag_id>
+<category>diuretic-fena-caveat</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</fena_feurea_calc_grade_flag>

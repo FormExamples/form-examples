@@ -1,0 +1,28 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: cockcroft_gault_grade
+
+syntax = "proto3";
+
+package form_examples.creatinine_clearance_cockcroft_gault_calculator;
+
+enum CockcroftGaultGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_NORMAL_OR_MILD = 1;  // normal-or-mild
+  RISKBAND_MODERATE_IMPAIRMENT = 2;  // moderate-impairment
+  RISKBAND_SEVERE_IMPAIRMENT = 3;  // severe-impairment
+  RISKBAND_KIDNEY_FAILURE = 4;  // kidney-failure
+}
+
+message CockcroftGaultGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string cockcroft_gault_id = 5;  // UUID — uuid
+  double score = 6;  // NUMERIC(8,1) — numeric(8,1)
+  CockcroftGaultGradeRiskBandEnum risk_band = 7;  // VARCHAR(25)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

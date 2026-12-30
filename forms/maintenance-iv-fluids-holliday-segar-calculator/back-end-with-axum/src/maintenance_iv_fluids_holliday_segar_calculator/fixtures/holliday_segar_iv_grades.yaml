@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e0ab3604-8699-5879-8709-dbe1af346f95"
+  deletedAt: null
+  score: 32.0
+  riskBand: "standard-maintenance-rate"
+  recommendedAction: "32 mL/hr isotonic."
+  gradedAt: "2026-01-01T00:00:00Z"
+  hollidaySegarIvId: "d571e79c-099a-50fe-87e4-75fa9238b193"
+  provisional: false
+  missingItems: []

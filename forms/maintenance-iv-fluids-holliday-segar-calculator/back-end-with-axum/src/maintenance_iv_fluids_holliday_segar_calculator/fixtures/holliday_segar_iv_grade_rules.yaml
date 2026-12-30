@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "05da5d3a-417f-5897-a01d-a807bea49959"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "holliday-segar"
+  points: 1
+  band: "standard-maintenance-rate"
+  category: "criterion"
+  description: "Sample grading rule"
+  hollidaySegarIvGradeId: "e0ab3604-8699-5879-8709-dbe1af346f95"

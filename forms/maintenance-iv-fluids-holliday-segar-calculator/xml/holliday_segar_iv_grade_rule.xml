@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE holliday_segar_iv_grade_rule SYSTEM "holliday_segar_iv_grade_rule.dtd">
+<holliday_segar_iv_grade_rule xmlns="https://formexamples.github.io/maintenance-iv-fluids-holliday-segar-calculator/xml">
+<id>f47b5ac5-1569-578c-b80c-d875468a8c01</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<holliday_segar_iv_grade_id>062ccf7b-75cb-5fcf-a223-3027709a1f3f</holliday_segar_iv_grade_id>
+<rule_id>65f476ad-747c-50af-8638-a7e3d845b1df</rule_id>
+<instrument>holliday-segar</instrument>
+<points>1</points>
+<band>standard-maintenance-rate</band>
+<category>General</category>
+<description>Example text.</description>
+</holliday_segar_iv_grade_rule>

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "823c3bb9-bd92-55da-8275-620d03e0444f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/c14d3002-3698-581e-9718-a641ccfe3bed"
+  },
+  "encounter": {
+    "reference": "Encounter/525324e1-4d00-500d-a29f-6d03cee8f2a2"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "A A Oxygen Gradient And P F Ratio Calculator grading result",
+  "summary": "Score: 5; Risk Band: normal-oxygenation; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

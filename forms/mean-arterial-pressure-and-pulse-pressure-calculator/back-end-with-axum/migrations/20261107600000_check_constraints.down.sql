@@ -1,0 +1,13 @@
+ALTER TABLE "map_shock_index_grade_flags" DROP CONSTRAINT IF EXISTS "map_shock_index_grade_flags_priority_check";
+ALTER TABLE "map_shock_index_grade_flags" DROP CONSTRAINT IF EXISTS "map_shock_index_grade_flags_category_check";
+ALTER TABLE "map_shock_index_grade_rules" DROP CONSTRAINT IF EXISTS "map_shock_index_grade_rules_band_check";
+ALTER TABLE "map_shock_index_grade_rules" DROP CONSTRAINT IF EXISTS "map_shock_index_grade_rules_instrument_check";
+ALTER TABLE "map_shock_index_grades" DROP CONSTRAINT IF EXISTS "map_shock_index_grades_risk_band_check";
+ALTER TABLE "map_shock_indices" DROP CONSTRAINT IF EXISTS "map_shock_indices_heart_rate_bpm_check";
+ALTER TABLE "map_shock_indices" DROP CONSTRAINT IF EXISTS "map_shock_indices_diastolic_bp_mm_hg_check";
+ALTER TABLE "map_shock_indices" DROP CONSTRAINT IF EXISTS "map_shock_indices_systolic_bp_mm_hg_check";
+ALTER TABLE "map_shock_indices" DROP CONSTRAINT IF EXISTS "map_shock_indices_care_setting_check";
+ALTER TABLE "map_shock_indices" DROP CONSTRAINT IF EXISTS "map_shock_indices_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

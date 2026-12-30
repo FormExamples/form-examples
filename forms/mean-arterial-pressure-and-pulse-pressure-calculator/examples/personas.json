@@ -1,0 +1,217 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Mean Arterial Pressure (MAP), Pulse Pressure & Shock Index Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-map-90",
+      "description": "BP 120/75, HR 72 -> MAP 90, SI 0.60.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 120,
+          "diastolicBpMmHg": 75,
+          "heartRateBpm": 72
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": 90,
+        "riskBand": "normal-perfusion",
+        "recommendedAction": "Normal perfusion pressure (MAP 90 mmHg; Shock Index 0.6) — continue routine observation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-MAP",
+            "instrument": "map-shock-index",
+            "points": 90,
+            "band": "",
+            "category": "perfusion",
+            "description": "Mean Arterial Pressure (MAP) = 90 mmHg; Pulse Pressure = 45 mmHg."
+          },
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 60,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 0.6 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "hypertensive-map-130",
+      "description": "BP 180/105, HR 78 -> MAP 130 (hypertensive elevation).",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 180,
+          "diastolicBpMmHg": 105,
+          "heartRateBpm": 78
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": 130,
+        "riskBand": "hypertensive-elevation",
+        "recommendedAction": "Elevated MAP (130 mmHg > 110) — screen for end-organ hypertensive emergency symptoms (chest pain, neurology, AKI, papilloedema).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-MAP",
+            "instrument": "map-shock-index",
+            "points": 130,
+            "band": "",
+            "category": "perfusion",
+            "description": "Mean Arterial Pressure (MAP) = 130 mmHg; Pulse Pressure = 75 mmHg."
+          },
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 43,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 0.43 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "septic-shock-map-57",
+      "description": "BP 84/44, HR 118 -> MAP 57, SI 1.40 (both high flags).",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 84,
+          "diastolicBpMmHg": 44,
+          "heartRateBpm": 118
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": 57,
+        "riskBand": "haemodynamic-instability-shock",
+        "recommendedAction": "Haemodynamic instability (MAP < 65 mmHg or Shock Index >= 0.90) — immediate senior escalation, fluid/blood resuscitation, and vasopressor readiness.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-MAP",
+            "instrument": "map-shock-index",
+            "points": 57,
+            "band": "",
+            "category": "perfusion",
+            "description": "Mean Arterial Pressure (MAP) = 57 mmHg; Pulse Pressure = 40 mmHg."
+          },
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 140,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 1.4 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HD-MAP-001",
+            "category": "hypoperfusion-map-low",
+            "priority": "high",
+            "description": "MAP 57 mmHg (< 65 mmHg) — inadequate organ perfusion pressure (Surviving Sepsis Campaign vasopressor threshold).",
+            "suggestedAction": "Initiate immediate resuscitation (balanced crystalloid bolus / haemorrhage control), check lactate, and prepare noradrenaline if fluid-refractory."
+          },
+          {
+            "id": "F-HD-SI-001",
+            "category": "occult-shock-alert",
+            "priority": "high",
+            "description": "Elevated Shock Index (1.4 >= 0.90) — predicts occult hypovolaemic/haemorrhagic or septic shock even before hypotension.",
+            "suggestedAction": "Escalate immediately to senior ED/ICU clinician, establish two large-bore IV lines, cross-match blood if bleeding, and check lactate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank vitals — withheld normal perfusion clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": null,
+          "diastolicBpMmHg": null,
+          "heartRateBpm": null
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Systolic BP (mmHg)",
+          "Diastolic BP (mmHg)",
+          "Heart rate (bpm)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing haemodynamic input(s) (3): Systolic BP (mmHg), Diastolic BP (mmHg), Heart rate (bpm).",
+            "suggestedAction": "Provide systolic BP, diastolic BP, and heart rate."
+          }
+        ]
+      }
+    }
+  ]
+}

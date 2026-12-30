@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ldl_cholesterol_grade_rule SYSTEM "ldl_cholesterol_grade_rule.dtd">
+<ldl_cholesterol_grade_rule xmlns="https://formexamples.github.io/friedewald-and-sampson-ldl-cholesterol-calculator/xml">
+<id>86ac92dd-8c83-54b3-b3cb-092ad3d390d3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ldl_cholesterol_grade_id>90a26611-22d9-5d29-9564-f9d624177ae1</ldl_cholesterol_grade_id>
+<rule_id>8c1ccb59-e8e5-50f9-98b4-3d8bbfe14b01</rule_id>
+<instrument>ldl-calculator</instrument>
+<points>1</points>
+<band>optimal-or-near-optimal-ldl</band>
+<category>General</category>
+<description>Example text.</description>
+</ldl_cholesterol_grade_rule>

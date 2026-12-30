@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "562de73d-145b-5b22-b804-ed4a17b7d733"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "nephrology"
+  serumSodiumMmolL: 140.0
+  urineSodiumMmolL: 12.0
+  serumCreatinineUmolL: 180.0
+  urineCreatinineMmolL: 10.0
+  serumUreaMmolL: 14.0
+  urineUreaMmolL: 180.0
+  onDiuretics: "no"
+  clinicalNotes: "Pre-renal AKI."
+  patientId: "cd772753-5ef1-5c8f-868c-e76201bd524c"
+  clinicianId: null

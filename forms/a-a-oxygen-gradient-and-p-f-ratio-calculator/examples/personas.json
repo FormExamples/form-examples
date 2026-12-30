@@ -1,0 +1,289 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for A-a Oxygen Gradient & PaO₂/FiO₂ (P/F) Ratio Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-room-air",
+      "description": "40y, FiO2 21%, PaO2 92, PaCO2 40 -> P/F 438, A-a 7.7 (normal).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 40,
+          "fio2Percent": 21,
+          "pao2MmHg": 92,
+          "paco2MmHg": 40
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": 438,
+        "riskBand": "normal-oxygenation",
+        "recommendedAction": "Normal PaO2/FiO2 oxygenation (P/F 438 > 300 mmHg); review A-a gradient against age-expected normal (14 mmHg).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAS-PF",
+            "instrument": "aa-pf-calculator",
+            "points": 438,
+            "band": "",
+            "category": "pf-ratio",
+            "description": "PaO2/FiO2 (P/F) ratio = 438 mmHg (Berlin ARDS: <=300 mild, <=200 moderate, <=100 severe)."
+          },
+          {
+            "id": "R-GAS-AA",
+            "instrument": "aa-pf-calculator",
+            "points": 8,
+            "band": "",
+            "category": "aa-gradient",
+            "description": "A-a O2 gradient = 7.7 mmHg (age-expected upper normal <= 14 mmHg)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-ards-250",
+      "description": "55y, FiO2 40%, PaO2 100, PaCO2 38 -> P/F 250 (mild ARDS + elevated A-a).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 55,
+          "fio2Percent": 40,
+          "pao2MmHg": 100,
+          "paco2MmHg": 38
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": 250,
+        "riskBand": "mild-hypoxaemia-ards",
+        "recommendedAction": "Mild hypoxaemia (P/F 250 mmHg; Mild ARDS range 201–300) — titrate O2, evaluate A-a gradient for V/Q mismatch/PE/pneumonia, and monitor closely.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAS-PF",
+            "instrument": "aa-pf-calculator",
+            "points": 250,
+            "band": "",
+            "category": "pf-ratio",
+            "description": "PaO2/FiO2 (P/F) ratio = 250 mmHg (Berlin ARDS: <=300 mild, <=200 moderate, <=100 severe)."
+          },
+          {
+            "id": "R-GAS-AA",
+            "instrument": "aa-pf-calculator",
+            "points": 138,
+            "band": "",
+            "category": "aa-gradient",
+            "description": "A-a O2 gradient = 137.7 mmHg (age-expected upper normal <= 17.8 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GAS-SHUNT-001",
+            "category": "elevated-aa-gradient",
+            "priority": "medium",
+            "description": "A-a gradient (137.7 mmHg) exceeds age-expected upper limit (17.8 mmHg) — indicates V/Q mismatch, shunt, or diffusion impairment.",
+            "suggestedAction": "Investigate intrinsic pulmonary/vascular cause (PE, pneumonia, pulmonary oedema, ARDS) rather than pure hypoventilation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "moderate-ards-160",
+      "description": "62y, FiO2 50%, PaO2 80, PaCO2 42 -> P/F 160 (moderate ARDS).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 62,
+          "fio2Percent": 50,
+          "pao2MmHg": 80,
+          "paco2MmHg": 42
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": 160,
+        "riskBand": "moderate-hypoxaemia-ards",
+        "recommendedAction": "Moderate hypoxaemia (P/F 160 mmHg; Moderate ARDS range 101–200) — high-flow oxygen/NIV or ICU escalation and urgent chest imaging.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAS-PF",
+            "instrument": "aa-pf-calculator",
+            "points": 160,
+            "band": "",
+            "category": "pf-ratio",
+            "description": "PaO2/FiO2 (P/F) ratio = 160 mmHg (Berlin ARDS: <=300 mild, <=200 moderate, <=100 severe)."
+          },
+          {
+            "id": "R-GAS-AA",
+            "instrument": "aa-pf-calculator",
+            "points": 224,
+            "band": "",
+            "category": "aa-gradient",
+            "description": "A-a O2 gradient = 224 mmHg (age-expected upper normal <= 19.5 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GAS-SHUNT-001",
+            "category": "elevated-aa-gradient",
+            "priority": "medium",
+            "description": "A-a gradient (224 mmHg) exceeds age-expected upper limit (19.5 mmHg) — indicates V/Q mismatch, shunt, or diffusion impairment.",
+            "suggestedAction": "Investigate intrinsic pulmonary/vascular cause (PE, pneumonia, pulmonary oedema, ARDS) rather than pure hypoventilation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-ards-78",
+      "description": "68y, FiO2 90%, PaO2 70, PaCO2 48 -> P/F 78 (severe ARDS + elevated A-a).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 68,
+          "fio2Percent": 90,
+          "pao2MmHg": 70,
+          "paco2MmHg": 48
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": 78,
+        "riskBand": "severe-hypoxaemia-ards",
+        "recommendedAction": "Severe hypoxaemia (P/F 78 <= 100 mmHg; Severe ARDS range) — emergency ICU airway/lung-protective ventilation and prone-positioning protocol.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAS-PF",
+            "instrument": "aa-pf-calculator",
+            "points": 78,
+            "band": "",
+            "category": "pf-ratio",
+            "description": "PaO2/FiO2 (P/F) ratio = 78 mmHg (Berlin ARDS: <=300 mild, <=200 moderate, <=100 severe)."
+          },
+          {
+            "id": "R-GAS-AA",
+            "instrument": "aa-pf-calculator",
+            "points": 512,
+            "band": "",
+            "category": "aa-gradient",
+            "description": "A-a O2 gradient = 511.7 mmHg (age-expected upper normal <= 21 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GAS-ARDS-001",
+            "category": "severe-ards-alert",
+            "priority": "high",
+            "description": "Severe hypoxaemia (P/F ratio 78 <= 100 mmHg — Berlin Severe ARDS range).",
+            "suggestedAction": "Lung-protective ventilation (6 mL/kg PBW, plateau <=30 cmH2O), PEEP titration, prone positioning, and senior ICU/ECMO referral evaluation."
+          },
+          {
+            "id": "F-GAS-SHUNT-001",
+            "category": "elevated-aa-gradient",
+            "priority": "medium",
+            "description": "A-a gradient (511.7 mmHg) exceeds age-expected upper limit (21 mmHg) — indicates V/Q mismatch, shunt, or diffusion impairment.",
+            "suggestedAction": "Investigate intrinsic pulmonary/vascular cause (PE, pneumonia, pulmonary oedema, ARDS) rather than pure hypoventilation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank ABG inputs — withheld normal oxygenation clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": null,
+          "fio2Percent": null,
+          "pao2MmHg": null,
+          "paco2MmHg": null
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age (years)",
+          "FiO2 (%)",
+          "Arterial PaO2 (mmHg)",
+          "Arterial PaCO2 (mmHg)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing blood-gas input(s) (4): Age (years), FiO2 (%), Arterial PaO2 (mmHg), Arterial PaCO2 (mmHg).",
+            "suggestedAction": "Provide age, FiO2 (%), PaO2 (mmHg), and PaCO2 (mmHg)."
+          }
+        ]
+      }
+    }
+  ]
+}

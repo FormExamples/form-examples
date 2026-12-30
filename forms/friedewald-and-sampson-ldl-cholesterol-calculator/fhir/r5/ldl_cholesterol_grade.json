@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "90a26611-22d9-5d29-9564-f9d624177ae1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/726328a9-cc53-5c0f-b35e-899905608490"
+  },
+  "encounter": {
+    "reference": "Encounter/359ba44c-fe1c-5c2c-bc18-651fea353e1d"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Friedewald And Sampson Ldl Cholesterol Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: optimal-or-near-optimal-ldl; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

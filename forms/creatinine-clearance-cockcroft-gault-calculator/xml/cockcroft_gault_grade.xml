@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cockcroft_gault_grade SYSTEM "cockcroft_gault_grade.dtd">
+<cockcroft_gault_grade xmlns="https://formexamples.github.io/creatinine-clearance-cockcroft-gault-calculator/xml">
+<id>ecf675c7-9a35-590f-b552-c62a4a9738d2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<cockcroft_gault_id>c88df51a-ffd7-5ec3-89b0-a336ceb9a23c</cockcroft_gault_id>
+<score>5.0</score>
+<risk_band>normal-or-mild</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</cockcroft_gault_grade>

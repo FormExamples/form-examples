@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f67bc0df-665b-55ed-afd3-bf1c466f8463"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "renal-drug-dosing-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  cockcroftGaultGradeId: "af9ffa30-fa92-5be9-883c-6d2df5913f92"

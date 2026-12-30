@@ -1,0 +1,189 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Maintenance IV Fluids Calculator (Holliday-Segar 4-2-1 Rule). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "infant-8kg-full",
+      "description": "8 kg infant, full maintenance -> 32 mL/hr (768 mL/24h).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "IVF-7301"
+        },
+        "fluid": {
+          "weightKg": 8,
+          "fluidRestriction": "full-maintenance"
+        },
+        "note": {
+          "clinicalNotes": "Nil by mouth pre-op maintenance."
+        }
+      },
+      "expected": {
+        "score": 32,
+        "riskBand": "standard-maintenance-rate",
+        "recommendedAction": "Standard Holliday-Segar 4-2-1 maintenance rate: 32 mL/hr (768 mL/24h) — prescribe isotonic fluid (avoid hypotonic 0.18% NaCl) per NICE NG29.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HS-421",
+            "instrument": "holliday-segar",
+            "points": 32,
+            "band": "",
+            "category": "maintenance-rate",
+            "description": "Holliday-Segar 4-2-1 maintenance rate = 32 mL/hr (768 mL/24h; capped at 100 mL/hr max routine maintenance; restriction: full-maintenance)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "child-15kg-restricted",
+      "description": "15 kg child with pneumonia, 2/3 restriction -> 33.3 mL/hr.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "IVF-7301"
+        },
+        "fluid": {
+          "weightKg": 15,
+          "fluidRestriction": "two-thirds"
+        },
+        "note": {
+          "clinicalNotes": "Nil by mouth pre-op maintenance."
+        }
+      },
+      "expected": {
+        "score": 33.3,
+        "riskBand": "restricted-maintenance-rate",
+        "recommendedAction": "Restricted (2/3) maintenance rate: 33.3 mL/hr (799 mL/24h) of isotonic crystalloid per NICE NG29 — check electrolytes at 12–24 hours.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HS-421",
+            "instrument": "holliday-segar",
+            "points": 33,
+            "band": "",
+            "category": "maintenance-rate",
+            "description": "Holliday-Segar 4-2-1 maintenance rate = 33.3 mL/hr (799 mL/24h; capped at 100 mL/hr max routine maintenance; restriction: two-thirds)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HS-SIADH-001",
+            "category": "fluid-restriction-applied",
+            "priority": "medium",
+            "description": "Two-thirds maintenance restriction applied (e.g. meningitis, pneumonia, bronchiolitis, post-op SIADH risk).",
+            "suggestedAction": "Use isotonic crystalloid (e.g. 0.9% NaCl with 5% glucose + KCl) and monitor plasma Na+ and fluid balance every 12–24 hours."
+          }
+        ]
+      }
+    },
+    {
+      "name": "adult-75kg-capped",
+      "description": "75 kg adult -> capped at 100 mL/hr (2,400 mL/24h).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "IVF-7301"
+        },
+        "fluid": {
+          "weightKg": 75,
+          "fluidRestriction": "full-maintenance"
+        },
+        "note": {
+          "clinicalNotes": "Nil by mouth pre-op maintenance."
+        }
+      },
+      "expected": {
+        "score": 100,
+        "riskBand": "standard-maintenance-rate",
+        "recommendedAction": "Standard Holliday-Segar 4-2-1 maintenance rate: 100 mL/hr (2400 mL/24h) — prescribe isotonic fluid (avoid hypotonic 0.18% NaCl) per NICE NG29.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HS-421",
+            "instrument": "holliday-segar",
+            "points": 100,
+            "band": "",
+            "category": "maintenance-rate",
+            "description": "Holliday-Segar 4-2-1 maintenance rate = 100 mL/hr (2400 mL/24h; capped at 100 mL/hr max routine maintenance; restriction: full-maintenance)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HS-CAP-001",
+            "category": "adult-ceiling-cap",
+            "priority": "low",
+            "description": "Weight > 60 kg — routine Holliday-Segar maintenance rate capped at 100 mL/hr (2,400 mL/24h per NICE NG29 / CG174).",
+            "suggestedAction": "Confirm total daily fluid does not exceed 2,000–2,500 mL/day in routine adult maintenance."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank inputs — withheld maintenance rate.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "IVF-7301"
+        },
+        "fluid": {
+          "weightKg": null,
+          "fluidRestriction": ""
+        },
+        "note": {
+          "clinicalNotes": "Nil by mouth pre-op maintenance."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Body weight (kg)",
+          "Fluid restriction / SIADH status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Holliday-Segar input(s) (2): Body weight (kg), Fluid restriction / SIADH status.",
+            "suggestedAction": "Provide patient weight (kg) and fluid-restriction status."
+          }
+        ]
+      }
+    }
+  ]
+}

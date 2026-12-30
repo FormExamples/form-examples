@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "bccd249a-0a06-513f-8e65-3fb86e657ddf"
+  deletedAt: null
+  score: 0.15
+  riskBand: "pre-renal-azotaemia"
+  recommendedAction: "Evaluate volume status."
+  gradedAt: "2026-01-01T00:00:00Z"
+  fenaFeureaCalcId: "562de73d-145b-5b22-b804-ed4a17b7d733"
+  provisional: false
+  missingItems: []

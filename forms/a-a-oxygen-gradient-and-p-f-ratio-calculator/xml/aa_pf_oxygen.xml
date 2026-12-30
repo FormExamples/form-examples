@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE aa_pf_oxygen SYSTEM "aa_pf_oxygen.dtd">
+<aa_pf_oxygen xmlns="https://formexamples.github.io/a-a-oxygen-gradient-and-p-f-ratio-calculator/xml">
+<id>525324e1-4d00-500d-a29f-6d03cee8f2a2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>c14d3002-3698-581e-9718-a641ccfe3bed</patient_id>
+<clinician_id>58024150-1c61-5ac9-9105-bf6fc66718b6</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>icu</care_setting>
+<age_years>45</age_years>
+<fio2_percent>1</fio2_percent>
+<pao2_mm_hg>0.0</pao2_mm_hg>
+<paco2_mm_hg>0.0</paco2_mm_hg>
+<clinical_notes>Example text.</clinical_notes>
+</aa_pf_oxygen>

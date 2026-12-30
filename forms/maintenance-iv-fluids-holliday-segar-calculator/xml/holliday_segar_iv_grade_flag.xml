@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE holliday_segar_iv_grade_flag SYSTEM "holliday_segar_iv_grade_flag.dtd">
+<holliday_segar_iv_grade_flag xmlns="https://formexamples.github.io/maintenance-iv-fluids-holliday-segar-calculator/xml">
+<id>ecaa0c05-51ca-5dfb-9880-e3dfa65b5e14</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<holliday_segar_iv_grade_id>062ccf7b-75cb-5fcf-a223-3027709a1f3f</holliday_segar_iv_grade_id>
+<flag_id>b85c242b-839f-56c8-8c6d-64e47b9fc8de</flag_id>
+<category>fluid-restriction-applied</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</holliday_segar_iv_grade_flag>

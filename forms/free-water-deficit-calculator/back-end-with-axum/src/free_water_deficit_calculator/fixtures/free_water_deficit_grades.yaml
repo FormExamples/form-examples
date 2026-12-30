@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f1abd783-efb1-5f4a-a132-5f084aaaf17b"
+  deletedAt: null
+  score: 0.6
+  riskBand: "no-free-water-deficit"
+  recommendedAction: "No deficit."
+  gradedAt: "2026-01-01T00:00:00Z"
+  freeWaterDeficitId: "66db864a-5980-5a85-9df5-ef446a42360c"
+  provisional: false
+  missingItems: []

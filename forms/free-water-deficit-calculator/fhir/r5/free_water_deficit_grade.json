@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "509f28fc-b47a-52c3-aee7-10336713f30c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/29017781-7abc-5d71-b14c-20fabadc40cc"
+  },
+  "encounter": {
+    "reference": "Encounter/ac7b5858-d3d4-507e-a718-5e6b555272c0"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Free Water Deficit Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: no-free-water-deficit; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

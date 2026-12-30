@@ -1,0 +1,14 @@
+ALTER TABLE "aa_pf_oxygen_grade_flags" DROP CONSTRAINT IF EXISTS "aa_pf_oxygen_grade_flags_priority_check";
+ALTER TABLE "aa_pf_oxygen_grade_flags" DROP CONSTRAINT IF EXISTS "aa_pf_oxygen_grade_flags_category_check";
+ALTER TABLE "aa_pf_oxygen_grade_rules" DROP CONSTRAINT IF EXISTS "aa_pf_oxygen_grade_rules_band_check";
+ALTER TABLE "aa_pf_oxygen_grade_rules" DROP CONSTRAINT IF EXISTS "aa_pf_oxygen_grade_rules_instrument_check";
+ALTER TABLE "aa_pf_oxygen_grades" DROP CONSTRAINT IF EXISTS "aa_pf_oxygen_grades_risk_band_check";
+ALTER TABLE "aa_pf_oxygens" DROP CONSTRAINT IF EXISTS "aa_pf_oxygens_paco2_mm_hg_check";
+ALTER TABLE "aa_pf_oxygens" DROP CONSTRAINT IF EXISTS "aa_pf_oxygens_pao2_mm_hg_check";
+ALTER TABLE "aa_pf_oxygens" DROP CONSTRAINT IF EXISTS "aa_pf_oxygens_fio2_percent_check";
+ALTER TABLE "aa_pf_oxygens" DROP CONSTRAINT IF EXISTS "aa_pf_oxygens_age_years_check";
+ALTER TABLE "aa_pf_oxygens" DROP CONSTRAINT IF EXISTS "aa_pf_oxygens_care_setting_check";
+ALTER TABLE "aa_pf_oxygens" DROP CONSTRAINT IF EXISTS "aa_pf_oxygens_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

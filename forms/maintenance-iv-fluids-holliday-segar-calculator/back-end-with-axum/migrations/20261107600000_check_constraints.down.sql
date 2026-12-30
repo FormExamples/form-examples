@@ -1,0 +1,12 @@
+ALTER TABLE "holliday_segar_iv_grade_flags" DROP CONSTRAINT IF EXISTS "holliday_segar_iv_grade_flags_priority_check";
+ALTER TABLE "holliday_segar_iv_grade_flags" DROP CONSTRAINT IF EXISTS "holliday_segar_iv_grade_flags_category_check";
+ALTER TABLE "holliday_segar_iv_grade_rules" DROP CONSTRAINT IF EXISTS "holliday_segar_iv_grade_rules_band_check";
+ALTER TABLE "holliday_segar_iv_grade_rules" DROP CONSTRAINT IF EXISTS "holliday_segar_iv_grade_rules_instrument_check";
+ALTER TABLE "holliday_segar_iv_grades" DROP CONSTRAINT IF EXISTS "holliday_segar_iv_grades_risk_band_check";
+ALTER TABLE "holliday_segar_ivs" DROP CONSTRAINT IF EXISTS "holliday_segar_ivs_fluid_restriction_check";
+ALTER TABLE "holliday_segar_ivs" DROP CONSTRAINT IF EXISTS "holliday_segar_ivs_weight_kg_check";
+ALTER TABLE "holliday_segar_ivs" DROP CONSTRAINT IF EXISTS "holliday_segar_ivs_care_setting_check";
+ALTER TABLE "holliday_segar_ivs" DROP CONSTRAINT IF EXISTS "holliday_segar_ivs_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";
