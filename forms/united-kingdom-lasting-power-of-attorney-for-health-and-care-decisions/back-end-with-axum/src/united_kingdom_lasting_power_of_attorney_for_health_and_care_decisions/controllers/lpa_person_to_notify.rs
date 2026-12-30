@@ -65,6 +65,39 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub lpa_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub person_to_notify_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub order_position: PatchValue<i32>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            lpa_id: self.lpa_id.apply(current.lpa_id),
+            person_to_notify_id: self.person_to_notify_id.apply(current.person_to_notify_id),
+            order_position: self.order_position.apply(current.order_position),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -95,5 +128,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

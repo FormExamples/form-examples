@@ -100,6 +100,66 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub apgar_score_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub total_one_minute: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_five_minute: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_ten_minute: PatchNullable<i32>,
+    #[serde(default)]
+    pub band_one_minute: PatchValue<String>,
+    #[serde(default)]
+    pub band_five_minute: PatchValue<String>,
+    #[serde(default)]
+    pub band_ten_minute: PatchValue<String>,
+    #[serde(default)]
+    pub summary_band: PatchValue<String>,
+    #[serde(default)]
+    pub trend: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            apgar_score_id: self.apgar_score_id.apply(current.apgar_score_id),
+            total_one_minute: self.total_one_minute.apply(current.total_one_minute),
+            total_five_minute: self.total_five_minute.apply(current.total_five_minute),
+            total_ten_minute: self.total_ten_minute.apply(current.total_ten_minute),
+            band_one_minute: self.band_one_minute.apply(current.band_one_minute),
+            band_five_minute: self.band_five_minute.apply(current.band_five_minute),
+            band_ten_minute: self.band_ten_minute.apply(current.band_ten_minute),
+            summary_band: self.summary_band.apply(current.summary_band),
+            trend: self.trend.apply(current.trend),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -130,5 +190,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -162,6 +162,115 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub psa: PatchValue<bool>,
+    #[serde(default)]
+    pub ca125: PatchValue<bool>,
+    #[serde(default)]
+    pub ca19_9: PatchValue<bool>,
+    #[serde(default)]
+    pub carcinoembryonic_antigen_cea: PatchValue<bool>,
+    #[serde(default)]
+    pub alpha_fetoprotein_afp: PatchValue<bool>,
+    #[serde(default)]
+    pub beta_hcg: PatchValue<bool>,
+    #[serde(default)]
+    pub ca15_3: PatchValue<bool>,
+    #[serde(default)]
+    pub lactate_dehydrogenase_ldh: PatchValue<bool>,
+    #[serde(default)]
+    pub calcitonin: PatchValue<bool>,
+    #[serde(default)]
+    pub chromogranin_a: PatchValue<bool>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_details: PatchValue<String>,
+    #[serde(default)]
+    pub known_cancer_site: PatchValue<String>,
+    #[serde(default)]
+    pub on_treatment: PatchValue<bool>,
+    #[serde(default)]
+    pub previous_marker_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub previous_marker_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            psa: self.psa.apply(current.psa),
+            ca125: self.ca125.apply(current.ca125),
+            ca19_9: self.ca19_9.apply(current.ca19_9),
+            carcinoembryonic_antigen_cea: self.carcinoembryonic_antigen_cea.apply(current.carcinoembryonic_antigen_cea),
+            alpha_fetoprotein_afp: self.alpha_fetoprotein_afp.apply(current.alpha_fetoprotein_afp),
+            beta_hcg: self.beta_hcg.apply(current.beta_hcg),
+            ca15_3: self.ca15_3.apply(current.ca15_3),
+            lactate_dehydrogenase_ldh: self.lactate_dehydrogenase_ldh.apply(current.lactate_dehydrogenase_ldh),
+            calcitonin: self.calcitonin.apply(current.calcitonin),
+            chromogranin_a: self.chromogranin_a.apply(current.chromogranin_a),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_details: self.clinical_details.apply(current.clinical_details),
+            known_cancer_site: self.known_cancer_site.apply(current.known_cancer_site),
+            on_treatment: self.on_treatment.apply(current.on_treatment),
+            previous_marker_value: self.previous_marker_value.apply(current.previous_marker_value),
+            previous_marker_date: self.previous_marker_date.apply(current.previous_marker_date),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -193,5 +302,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

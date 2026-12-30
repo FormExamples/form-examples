@@ -109,6 +109,67 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub fluid_balance_chart_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub total_intake_ml: PatchValue<f64>,
+    #[serde(default)]
+    pub total_output_ml: PatchValue<f64>,
+    #[serde(default)]
+    pub net_balance_ml: PatchValue<f64>,
+    #[serde(default)]
+    pub urine_output_ml: PatchValue<f64>,
+    #[serde(default)]
+    pub hours_observed: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub urine_output_ml_kg_h: PatchNullable<f64>,
+    #[serde(default)]
+    pub fluid_status: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            fluid_balance_chart_id: self.fluid_balance_chart_id.apply(current.fluid_balance_chart_id),
+            total_intake_ml: self.total_intake_ml.apply(current.total_intake_ml),
+            total_output_ml: self.total_output_ml.apply(current.total_output_ml),
+            net_balance_ml: self.net_balance_ml.apply(current.net_balance_ml),
+            urine_output_ml: self.urine_output_ml.apply(current.urine_output_ml),
+            hours_observed: self.hours_observed.apply(current.hours_observed),
+            weight_kg: self.weight_kg.apply(current.weight_kg),
+            urine_output_ml_kg_h: self.urine_output_ml_kg_h.apply(current.urine_output_ml_kg_h),
+            fluid_status: self.fluid_status.apply(current.fluid_status),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -140,5 +201,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

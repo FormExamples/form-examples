@@ -105,6 +105,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub property_tax_exemption_application_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub eligibility_class: PatchValue<String>,
+    #[serde(default)]
+    pub filing_deadline: PatchNullable<Date>,
+    #[serde(default)]
+    pub filed_late: PatchValue<String>,
+    #[serde(default)]
+    pub qualifying_exemptions: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            property_tax_exemption_application_id: self.property_tax_exemption_application_id.apply(current.property_tax_exemption_application_id),
+            eligibility_class: self.eligibility_class.apply(current.eligibility_class),
+            filing_deadline: self.filing_deadline.apply(current.filing_deadline),
+            filed_late: self.filed_late.apply(current.filed_late),
+            qualifying_exemptions: self.qualifying_exemptions.apply(current.qualifying_exemptions),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -140,5 +189,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -119,6 +119,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub has_bled_score_for_major_bleeding_risk_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub hypertension_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub renal_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub liver_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub stroke_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub bleeding_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub labile_inr_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub elderly_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub drugs_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub alcohol_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub modifiable_factors: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            has_bled_score_for_major_bleeding_risk_id: self.has_bled_score_for_major_bleeding_risk_id.apply(current.has_bled_score_for_major_bleeding_risk_id),
+            hypertension_points: self.hypertension_points.apply(current.hypertension_points),
+            renal_points: self.renal_points.apply(current.renal_points),
+            liver_points: self.liver_points.apply(current.liver_points),
+            stroke_points: self.stroke_points.apply(current.stroke_points),
+            bleeding_points: self.bleeding_points.apply(current.bleeding_points),
+            labile_inr_points: self.labile_inr_points.apply(current.labile_inr_points),
+            elderly_points: self.elderly_points.apply(current.elderly_points),
+            drugs_points: self.drugs_points.apply(current.drugs_points),
+            alcohol_points: self.alcohol_points.apply(current.alcohol_points),
+            total_score: self.total_score.apply(current.total_score),
+            risk_band: self.risk_band.apply(current.risk_band),
+            modifiable_factors: self.modifiable_factors.apply(current.modifiable_factors),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -150,5 +223,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

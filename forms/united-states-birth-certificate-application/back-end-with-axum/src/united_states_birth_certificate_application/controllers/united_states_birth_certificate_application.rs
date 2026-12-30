@@ -109,6 +109,82 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub applicant_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub registrant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub requester_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub purpose: PatchValue<String>,
+    #[serde(default)]
+    pub needs_apostille: PatchValue<String>,
+    #[serde(default)]
+    pub apostille_country: PatchValue<String>,
+    #[serde(default)]
+    pub certificate_type: PatchValue<String>,
+    #[serde(default)]
+    pub copies: PatchNullable<i32>,
+    #[serde(default)]
+    pub delivery_method: PatchValue<String>,
+    #[serde(default)]
+    pub fee_enclosed_usd: PatchNullable<f64>,
+    #[serde(default)]
+    pub id_type: PatchValue<String>,
+    #[serde(default)]
+    pub id_unexpired: PatchValue<String>,
+    #[serde(default)]
+    pub proof_of_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub authority_document: PatchValue<String>,
+    #[serde(default)]
+    pub notarized_sworn_statement: PatchValue<String>,
+    #[serde(default)]
+    pub declaration_signed: PatchValue<String>,
+    #[serde(default)]
+    pub application_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            applicant_id: self.applicant_id.apply(current.applicant_id),
+            registrant_id: self.registrant_id.apply(current.registrant_id),
+            requester_relationship: self.requester_relationship.apply(current.requester_relationship),
+            purpose: self.purpose.apply(current.purpose),
+            needs_apostille: self.needs_apostille.apply(current.needs_apostille),
+            apostille_country: self.apostille_country.apply(current.apostille_country),
+            certificate_type: self.certificate_type.apply(current.certificate_type),
+            copies: self.copies.apply(current.copies),
+            delivery_method: self.delivery_method.apply(current.delivery_method),
+            fee_enclosed_usd: self.fee_enclosed_usd.apply(current.fee_enclosed_usd),
+            id_type: self.id_type.apply(current.id_type),
+            id_unexpired: self.id_unexpired.apply(current.id_unexpired),
+            proof_of_relationship: self.proof_of_relationship.apply(current.proof_of_relationship),
+            authority_document: self.authority_document.apply(current.authority_document),
+            notarized_sworn_statement: self.notarized_sworn_statement.apply(current.notarized_sworn_statement),
+            declaration_signed: self.declaration_signed.apply(current.declaration_signed),
+            application_note: self.application_note.apply(current.application_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -140,5 +216,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

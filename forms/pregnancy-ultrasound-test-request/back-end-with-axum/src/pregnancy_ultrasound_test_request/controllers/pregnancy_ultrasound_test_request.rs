@@ -217,6 +217,157 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub last_menstrual_period_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub last_menstrual_period_reliability: PatchValue<String>,
+    #[serde(default)]
+    pub estimated_due_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub estimated_due_date_method: PatchValue<String>,
+    #[serde(default)]
+    pub gestational_age_weeks: PatchNullable<i32>,
+    #[serde(default)]
+    pub gestational_age_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub gravida: PatchNullable<i32>,
+    #[serde(default)]
+    pub para: PatchNullable<i32>,
+    #[serde(default)]
+    pub plurality: PatchValue<String>,
+    #[serde(default)]
+    pub chorionicity: PatchValue<String>,
+    #[serde(default)]
+    pub conception_method: PatchValue<String>,
+    #[serde(default)]
+    pub rhesus_status: PatchValue<String>,
+    #[serde(default)]
+    pub body_mass_index: PatchNullable<f64>,
+    #[serde(default)]
+    pub requested_scan_type: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub previous_scan_finding: PatchValue<String>,
+    #[serde(default)]
+    pub previous_scan_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub vaginal_bleeding: PatchValue<String>,
+    #[serde(default)]
+    pub abdominal_pain: PatchValue<String>,
+    #[serde(default)]
+    pub reduced_fetal_movements: PatchValue<bool>,
+    #[serde(default)]
+    pub suspected_ectopic: PatchValue<bool>,
+    #[serde(default)]
+    pub haemodynamically_unstable: PatchValue<bool>,
+    #[serde(default)]
+    pub hypertension: PatchValue<bool>,
+    #[serde(default)]
+    pub diabetes: PatchValue<bool>,
+    #[serde(default)]
+    pub previous_growth_restriction: PatchValue<bool>,
+    #[serde(default)]
+    pub previous_preterm_birth: PatchValue<bool>,
+    #[serde(default)]
+    pub previous_caesarean: PatchValue<bool>,
+    #[serde(default)]
+    pub smoker: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub interpreter_required: PatchValue<bool>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            last_menstrual_period_date: self.last_menstrual_period_date.apply(current.last_menstrual_period_date),
+            last_menstrual_period_reliability: self.last_menstrual_period_reliability.apply(current.last_menstrual_period_reliability),
+            estimated_due_date: self.estimated_due_date.apply(current.estimated_due_date),
+            estimated_due_date_method: self.estimated_due_date_method.apply(current.estimated_due_date_method),
+            gestational_age_weeks: self.gestational_age_weeks.apply(current.gestational_age_weeks),
+            gestational_age_days: self.gestational_age_days.apply(current.gestational_age_days),
+            gravida: self.gravida.apply(current.gravida),
+            para: self.para.apply(current.para),
+            plurality: self.plurality.apply(current.plurality),
+            chorionicity: self.chorionicity.apply(current.chorionicity),
+            conception_method: self.conception_method.apply(current.conception_method),
+            rhesus_status: self.rhesus_status.apply(current.rhesus_status),
+            body_mass_index: self.body_mass_index.apply(current.body_mass_index),
+            requested_scan_type: self.requested_scan_type.apply(current.requested_scan_type),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            previous_scan_finding: self.previous_scan_finding.apply(current.previous_scan_finding),
+            previous_scan_date: self.previous_scan_date.apply(current.previous_scan_date),
+            vaginal_bleeding: self.vaginal_bleeding.apply(current.vaginal_bleeding),
+            abdominal_pain: self.abdominal_pain.apply(current.abdominal_pain),
+            reduced_fetal_movements: self.reduced_fetal_movements.apply(current.reduced_fetal_movements),
+            suspected_ectopic: self.suspected_ectopic.apply(current.suspected_ectopic),
+            haemodynamically_unstable: self.haemodynamically_unstable.apply(current.haemodynamically_unstable),
+            hypertension: self.hypertension.apply(current.hypertension),
+            diabetes: self.diabetes.apply(current.diabetes),
+            previous_growth_restriction: self.previous_growth_restriction.apply(current.previous_growth_restriction),
+            previous_preterm_birth: self.previous_preterm_birth.apply(current.previous_preterm_birth),
+            previous_caesarean: self.previous_caesarean.apply(current.previous_caesarean),
+            smoker: self.smoker.apply(current.smoker),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            interpreter_required: self.interpreter_required.apply(current.interpreter_required),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -248,5 +399,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

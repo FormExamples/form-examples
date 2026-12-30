@@ -143,6 +143,82 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub fev1: PatchNullable<f64>,
+    #[serde(default)]
+    pub fvc: PatchNullable<f64>,
+    #[serde(default)]
+    pub fev1_fvc_ratio: PatchNullable<f64>,
+    #[serde(default)]
+    pub dlco: PatchNullable<f64>,
+    #[serde(default)]
+    pub tlc: PatchNullable<f64>,
+    #[serde(default)]
+    pub oxygen_saturation: PatchNullable<f64>,
+    #[serde(default)]
+    pub osa_screen_snoring: PatchValue<String>,
+    #[serde(default)]
+    pub osa_screen_tired: PatchValue<String>,
+    #[serde(default)]
+    pub osa_screen_observed_apnoea: PatchValue<String>,
+    #[serde(default)]
+    pub osa_screen_hypertension: PatchValue<String>,
+    #[serde(default)]
+    pub osa_screen_bmi_over35: PatchValue<String>,
+    #[serde(default)]
+    pub osa_screen_age50_plus: PatchValue<String>,
+    #[serde(default)]
+    pub osa_screen_neck_over40cm: PatchValue<String>,
+    #[serde(default)]
+    pub osa_screen_male: PatchValue<String>,
+    #[serde(default)]
+    pub stop_bang_score: PatchNullable<i32>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            status: self.status.apply(current.status),
+            fev1: self.fev1.apply(current.fev1),
+            fvc: self.fvc.apply(current.fvc),
+            fev1_fvc_ratio: self.fev1_fvc_ratio.apply(current.fev1_fvc_ratio),
+            dlco: self.dlco.apply(current.dlco),
+            tlc: self.tlc.apply(current.tlc),
+            oxygen_saturation: self.oxygen_saturation.apply(current.oxygen_saturation),
+            osa_screen_snoring: Some(self.osa_screen_snoring.apply(current.osa_screen_snoring)),
+            osa_screen_tired: Some(self.osa_screen_tired.apply(current.osa_screen_tired)),
+            osa_screen_observed_apnoea: Some(self.osa_screen_observed_apnoea.apply(current.osa_screen_observed_apnoea)),
+            osa_screen_hypertension: Some(self.osa_screen_hypertension.apply(current.osa_screen_hypertension)),
+            osa_screen_bmi_over35: Some(self.osa_screen_bmi_over35.apply(current.osa_screen_bmi_over35)),
+            osa_screen_age50_plus: Some(self.osa_screen_age50_plus.apply(current.osa_screen_age50_plus)),
+            osa_screen_neck_over40cm: Some(self.osa_screen_neck_over40cm.apply(current.osa_screen_neck_over40cm)),
+            osa_screen_male: Some(self.osa_screen_male.apply(current.osa_screen_male)),
+            stop_bang_score: self.stop_bang_score.apply(current.stop_bang_score),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -174,5 +250,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

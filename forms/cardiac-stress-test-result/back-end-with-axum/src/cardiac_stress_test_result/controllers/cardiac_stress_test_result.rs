@@ -173,6 +173,121 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub test_type: PatchValue<String>,
+    #[serde(default)]
+    pub protocol: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub maximum_heart_rate_bpm: PatchNullable<i32>,
+    #[serde(default)]
+    pub percent_predicted_heart_rate: PatchNullable<f64>,
+    #[serde(default)]
+    pub exercise_duration_minutes: PatchNullable<f64>,
+    #[serde(default)]
+    pub mets_achieved: PatchNullable<f64>,
+    #[serde(default)]
+    pub peak_blood_pressure: PatchValue<String>,
+    #[serde(default)]
+    pub blood_pressure_response: PatchValue<String>,
+    #[serde(default)]
+    pub ischaemic_st_changes: PatchValue<bool>,
+    #[serde(default)]
+    pub chest_pain_induced: PatchValue<bool>,
+    #[serde(default)]
+    pub arrhythmia_induced: PatchValue<bool>,
+    #[serde(default)]
+    pub terminated_early: PatchValue<bool>,
+    #[serde(default)]
+    pub test_positive: PatchValue<bool>,
+    #[serde(default)]
+    pub test_negative: PatchValue<bool>,
+    #[serde(default)]
+    pub test_inconclusive: PatchValue<bool>,
+    #[serde(default)]
+    pub reason_for_termination: PatchValue<String>,
+    #[serde(default)]
+    pub duke_treadmill_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            test_type: self.test_type.apply(current.test_type),
+            protocol: self.protocol.apply(current.protocol),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            maximum_heart_rate_bpm: self.maximum_heart_rate_bpm.apply(current.maximum_heart_rate_bpm),
+            percent_predicted_heart_rate: self.percent_predicted_heart_rate.apply(current.percent_predicted_heart_rate),
+            exercise_duration_minutes: self.exercise_duration_minutes.apply(current.exercise_duration_minutes),
+            mets_achieved: self.mets_achieved.apply(current.mets_achieved),
+            peak_blood_pressure: self.peak_blood_pressure.apply(current.peak_blood_pressure),
+            blood_pressure_response: self.blood_pressure_response.apply(current.blood_pressure_response),
+            ischaemic_st_changes: self.ischaemic_st_changes.apply(current.ischaemic_st_changes),
+            chest_pain_induced: self.chest_pain_induced.apply(current.chest_pain_induced),
+            arrhythmia_induced: self.arrhythmia_induced.apply(current.arrhythmia_induced),
+            terminated_early: self.terminated_early.apply(current.terminated_early),
+            test_positive: self.test_positive.apply(current.test_positive),
+            test_negative: self.test_negative.apply(current.test_negative),
+            test_inconclusive: self.test_inconclusive.apply(current.test_inconclusive),
+            reason_for_termination: self.reason_for_termination.apply(current.reason_for_termination),
+            duke_treadmill_score: self.duke_treadmill_score.apply(current.duke_treadmill_score),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -204,5 +319,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

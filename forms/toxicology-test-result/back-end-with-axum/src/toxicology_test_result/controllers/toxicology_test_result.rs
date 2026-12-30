@@ -166,6 +166,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub specimen_condition: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub suspected_agent: PatchValue<String>,
+    #[serde(default)]
+    pub time_since_ingestion_hours: PatchNullable<f64>,
+    #[serde(default)]
+    pub paracetamol_level_mg_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub salicylate_level_mg_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub ethanol_level: PatchNullable<f64>,
+    #[serde(default)]
+    pub lithium_level_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub digoxin_level: PatchNullable<f64>,
+    #[serde(default)]
+    pub carboxyhaemoglobin_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub drugs_of_abuse_screen: PatchValue<String>,
+    #[serde(default)]
+    pub specific_drug_level: PatchValue<String>,
+    #[serde(default)]
+    pub paracetamol_nomogram: PatchValue<String>,
+    #[serde(default)]
+    pub overall_result_status: PatchValue<String>,
+    #[serde(default)]
+    pub toxic_level_present: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            specimen_condition: self.specimen_condition.apply(current.specimen_condition),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            suspected_agent: self.suspected_agent.apply(current.suspected_agent),
+            time_since_ingestion_hours: self.time_since_ingestion_hours.apply(current.time_since_ingestion_hours),
+            paracetamol_level_mg_l: self.paracetamol_level_mg_l.apply(current.paracetamol_level_mg_l),
+            salicylate_level_mg_l: self.salicylate_level_mg_l.apply(current.salicylate_level_mg_l),
+            ethanol_level: self.ethanol_level.apply(current.ethanol_level),
+            lithium_level_mmol_l: self.lithium_level_mmol_l.apply(current.lithium_level_mmol_l),
+            digoxin_level: self.digoxin_level.apply(current.digoxin_level),
+            carboxyhaemoglobin_percent: self.carboxyhaemoglobin_percent.apply(current.carboxyhaemoglobin_percent),
+            drugs_of_abuse_screen: self.drugs_of_abuse_screen.apply(current.drugs_of_abuse_screen),
+            specific_drug_level: self.specific_drug_level.apply(current.specific_drug_level),
+            paracetamol_nomogram: self.paracetamol_nomogram.apply(current.paracetamol_nomogram),
+            overall_result_status: self.overall_result_status.apply(current.overall_result_status),
+            toxic_level_present: self.toxic_level_present.apply(current.toxic_level_present),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -197,5 +303,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

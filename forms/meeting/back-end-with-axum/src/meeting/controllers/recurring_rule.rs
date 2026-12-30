@@ -93,6 +93,63 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub meeting_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub frequency: PatchValue<String>,
+    #[serde(default)]
+    pub interval_count: PatchValue<i32>,
+    #[serde(default)]
+    pub by_day_of_week: PatchValue<String>,
+    #[serde(default)]
+    pub by_day_of_month: PatchNullable<i32>,
+    #[serde(default)]
+    pub by_set_position: PatchNullable<i32>,
+    #[serde(default)]
+    pub by_month_of_year: PatchNullable<i32>,
+    #[serde(default)]
+    pub series_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub series_until: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub timezone: PatchValue<String>,
+    #[serde(default)]
+    pub rrule_text: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            meeting_id: self.meeting_id.apply(current.meeting_id),
+            frequency: self.frequency.apply(current.frequency),
+            interval_count: self.interval_count.apply(current.interval_count),
+            by_day_of_week: self.by_day_of_week.apply(current.by_day_of_week),
+            by_day_of_month: self.by_day_of_month.apply(current.by_day_of_month),
+            by_set_position: self.by_set_position.apply(current.by_set_position),
+            by_month_of_year: self.by_month_of_year.apply(current.by_month_of_year),
+            series_count: self.series_count.apply(current.series_count),
+            series_until: self.series_until.apply(current.series_until),
+            timezone: self.timezone.apply(current.timezone),
+            rrule_text: self.rrule_text.apply(current.rrule_text),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -123,5 +180,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

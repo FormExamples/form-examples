@@ -96,6 +96,64 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub meeting_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub position: PatchValue<i32>,
+    #[serde(default)]
+    pub title: PatchValue<String>,
+    #[serde(default)]
+    pub description: PatchValue<String>,
+    #[serde(default)]
+    pub owner_name: PatchValue<String>,
+    #[serde(default)]
+    pub owner_email: PatchValue<String>,
+    #[serde(default)]
+    pub due_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub priority: PatchValue<String>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub completed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub external_reference: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            meeting_id: self.meeting_id.apply(current.meeting_id),
+            position: self.position.apply(current.position),
+            title: self.title.apply(current.title),
+            description: self.description.apply(current.description),
+            owner_name: self.owner_name.apply(current.owner_name),
+            owner_email: self.owner_email.apply(current.owner_email),
+            due_date: self.due_date.apply(current.due_date),
+            priority: self.priority.apply(current.priority),
+            status: self.status.apply(current.status),
+            completed_at: self.completed_at.apply(current.completed_at),
+            external_reference: self.external_reference.apply(current.external_reference),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -127,5 +185,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

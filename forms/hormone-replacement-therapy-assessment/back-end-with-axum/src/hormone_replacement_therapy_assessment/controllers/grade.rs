@@ -108,6 +108,60 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub mrs_total_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub somatic_subscale_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub psychological_subscale_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub urogenital_subscale_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub overall_severity: PatchValue<String>,
+    #[serde(default)]
+    pub hrt_eligibility: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            mrs_total_score: self.mrs_total_score.apply(current.mrs_total_score),
+            somatic_subscale_score: self.somatic_subscale_score.apply(current.somatic_subscale_score),
+            psychological_subscale_score: self.psychological_subscale_score.apply(current.psychological_subscale_score),
+            urogenital_subscale_score: self.urogenital_subscale_score.apply(current.urogenital_subscale_score),
+            overall_severity: self.overall_severity.apply(current.overall_severity),
+            hrt_eligibility: self.hrt_eligibility.apply(current.hrt_eligibility),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -142,5 +196,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

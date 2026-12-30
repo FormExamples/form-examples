@@ -133,6 +133,88 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub hipaa_authorization_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub include_medical_health: PatchValue<String>,
+    #[serde(default)]
+    pub medical_health_initials: PatchValue<String>,
+    #[serde(default)]
+    pub include_mental_health: PatchValue<String>,
+    #[serde(default)]
+    pub mental_health_initials: PatchValue<String>,
+    #[serde(default)]
+    pub include_substance_use: PatchValue<String>,
+    #[serde(default)]
+    pub substance_use_initials: PatchValue<String>,
+    #[serde(default)]
+    pub part2_redisclosure_notice_included: PatchValue<String>,
+    #[serde(default)]
+    pub include_hiv_aids: PatchValue<String>,
+    #[serde(default)]
+    pub hiv_aids_initials: PatchValue<String>,
+    #[serde(default)]
+    pub hiv_aids_state_consent_included: PatchValue<String>,
+    #[serde(default)]
+    pub include_psychotherapy_notes: PatchValue<String>,
+    #[serde(default)]
+    pub include_genetic_information: PatchValue<String>,
+    #[serde(default)]
+    pub include_reproductive_health: PatchValue<String>,
+    #[serde(default)]
+    pub section_7332_notice_included: PatchValue<String>,
+    #[serde(default)]
+    pub date_range_specified: PatchValue<String>,
+    #[serde(default)]
+    pub date_from: PatchNullable<Date>,
+    #[serde(default)]
+    pub date_to: PatchNullable<Date>,
+    #[serde(default)]
+    pub other_description: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            hipaa_authorization_id: self.hipaa_authorization_id.apply(current.hipaa_authorization_id),
+            include_medical_health: self.include_medical_health.apply(current.include_medical_health),
+            medical_health_initials: self.medical_health_initials.apply(current.medical_health_initials),
+            include_mental_health: self.include_mental_health.apply(current.include_mental_health),
+            mental_health_initials: self.mental_health_initials.apply(current.mental_health_initials),
+            include_substance_use: self.include_substance_use.apply(current.include_substance_use),
+            substance_use_initials: self.substance_use_initials.apply(current.substance_use_initials),
+            part2_redisclosure_notice_included: self.part2_redisclosure_notice_included.apply(current.part2_redisclosure_notice_included),
+            include_hiv_aids: self.include_hiv_aids.apply(current.include_hiv_aids),
+            hiv_aids_initials: self.hiv_aids_initials.apply(current.hiv_aids_initials),
+            hiv_aids_state_consent_included: self.hiv_aids_state_consent_included.apply(current.hiv_aids_state_consent_included),
+            include_psychotherapy_notes: self.include_psychotherapy_notes.apply(current.include_psychotherapy_notes),
+            include_genetic_information: self.include_genetic_information.apply(current.include_genetic_information),
+            include_reproductive_health: self.include_reproductive_health.apply(current.include_reproductive_health),
+            section_7332_notice_included: self.section_7332_notice_included.apply(current.section_7332_notice_included),
+            date_range_specified: self.date_range_specified.apply(current.date_range_specified),
+            date_from: self.date_from.apply(current.date_from),
+            date_to: self.date_to.apply(current.date_to),
+            other_description: self.other_description.apply(current.other_description),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -164,5 +246,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

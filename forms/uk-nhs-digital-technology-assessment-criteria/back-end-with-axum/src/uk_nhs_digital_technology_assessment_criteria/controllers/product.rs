@@ -109,6 +109,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub supplier_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub version: PatchValue<String>,
+    #[serde(default)]
+    pub description: PatchValue<String>,
+    #[serde(default)]
+    pub intended_purpose: PatchValue<String>,
+    #[serde(default)]
+    pub product_type: PatchValue<String>,
+    #[serde(default)]
+    pub medical_device_class: PatchValue<String>,
+    #[serde(default)]
+    pub handles_patient_data: PatchValue<String>,
+    #[serde(default)]
+    pub is_patient_facing: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            supplier_id: self.supplier_id.apply(current.supplier_id),
+            name: self.name.apply(current.name),
+            version: self.version.apply(current.version),
+            description: self.description.apply(current.description),
+            intended_purpose: self.intended_purpose.apply(current.intended_purpose),
+            product_type: self.product_type.apply(current.product_type),
+            medical_device_class: self.medical_device_class.apply(current.medical_device_class),
+            handles_patient_data: self.handles_patient_data.apply(current.handles_patient_data),
+            is_patient_facing: self.is_patient_facing.apply(current.is_patient_facing),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -144,5 +196,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

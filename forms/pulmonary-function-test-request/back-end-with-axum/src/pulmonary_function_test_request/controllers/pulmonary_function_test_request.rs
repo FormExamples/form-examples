@@ -153,6 +153,106 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub test_type: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_breathlessness: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_cough: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_wheeze: PatchValue<bool>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub current_inhalers: PatchValue<String>,
+    #[serde(default)]
+    pub recent_respiratory_infection: PatchValue<bool>,
+    #[serde(default)]
+    pub recent_mi_or_eye_abdominal_surgery: PatchValue<bool>,
+    #[serde(default)]
+    pub suspected_active_tuberculosis: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub haemoptysis: PatchValue<bool>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            test_type: self.test_type.apply(current.test_type),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            symptom_breathlessness: self.symptom_breathlessness.apply(current.symptom_breathlessness),
+            symptom_cough: self.symptom_cough.apply(current.symptom_cough),
+            symptom_wheeze: self.symptom_wheeze.apply(current.symptom_wheeze),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            current_inhalers: self.current_inhalers.apply(current.current_inhalers),
+            recent_respiratory_infection: self.recent_respiratory_infection.apply(current.recent_respiratory_infection),
+            recent_mi_or_eye_abdominal_surgery: self.recent_mi_or_eye_abdominal_surgery.apply(current.recent_mi_or_eye_abdominal_surgery),
+            suspected_active_tuberculosis: self.suspected_active_tuberculosis.apply(current.suspected_active_tuberculosis),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            haemoptysis: Some(self.haemoptysis.apply(current.haemoptysis)),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -184,5 +284,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

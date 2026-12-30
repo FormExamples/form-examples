@@ -178,6 +178,121 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub specimen_condition: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub known_cancer_site: PatchValue<String>,
+    #[serde(default)]
+    pub psa: PatchNullable<f64>,
+    #[serde(default)]
+    pub ca125: PatchNullable<f64>,
+    #[serde(default)]
+    pub ca19_9: PatchNullable<f64>,
+    #[serde(default)]
+    pub carcinoembryonic_antigen_cea: PatchNullable<f64>,
+    #[serde(default)]
+    pub alpha_fetoprotein_afp: PatchNullable<f64>,
+    #[serde(default)]
+    pub beta_hcg: PatchNullable<f64>,
+    #[serde(default)]
+    pub ca15_3: PatchNullable<f64>,
+    #[serde(default)]
+    pub lactate_dehydrogenase_ldh: PatchNullable<f64>,
+    #[serde(default)]
+    pub calcitonin: PatchNullable<f64>,
+    #[serde(default)]
+    pub chromogranin_a: PatchNullable<f64>,
+    #[serde(default)]
+    pub previous_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub trend: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub overall_result_status: PatchValue<String>,
+    #[serde(default)]
+    pub markedly_elevated: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            specimen_condition: self.specimen_condition.apply(current.specimen_condition),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            known_cancer_site: self.known_cancer_site.apply(current.known_cancer_site),
+            psa: self.psa.apply(current.psa),
+            ca125: self.ca125.apply(current.ca125),
+            ca19_9: self.ca19_9.apply(current.ca19_9),
+            carcinoembryonic_antigen_cea: self.carcinoembryonic_antigen_cea.apply(current.carcinoembryonic_antigen_cea),
+            alpha_fetoprotein_afp: self.alpha_fetoprotein_afp.apply(current.alpha_fetoprotein_afp),
+            beta_hcg: self.beta_hcg.apply(current.beta_hcg),
+            ca15_3: self.ca15_3.apply(current.ca15_3),
+            lactate_dehydrogenase_ldh: self.lactate_dehydrogenase_ldh.apply(current.lactate_dehydrogenase_ldh),
+            calcitonin: self.calcitonin.apply(current.calcitonin),
+            chromogranin_a: self.chromogranin_a.apply(current.chromogranin_a),
+            previous_value: self.previous_value.apply(current.previous_value),
+            trend: self.trend.apply(current.trend),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            overall_result_status: self.overall_result_status.apply(current.overall_result_status),
+            markedly_elevated: self.markedly_elevated.apply(current.markedly_elevated),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -209,5 +324,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -83,6 +83,52 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub return_to_work_grade_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub flag_code: PatchValue<String>,
+    #[serde(default)]
+    pub flag_title: PatchValue<String>,
+    #[serde(default)]
+    pub flag_category: PatchValue<String>,
+    #[serde(default)]
+    pub flag_priority: PatchValue<String>,
+    #[serde(default)]
+    pub flag_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub flag_recommendation: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            return_to_work_grade_id: self.return_to_work_grade_id.apply(current.return_to_work_grade_id),
+            flag_code: self.flag_code.apply(current.flag_code),
+            flag_title: self.flag_title.apply(current.flag_title),
+            flag_category: self.flag_category.apply(current.flag_category),
+            flag_priority: self.flag_priority.apply(current.flag_priority),
+            flag_evidence: self.flag_evidence.apply(current.flag_evidence),
+            flag_recommendation: self.flag_recommendation.apply(current.flag_recommendation),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -114,5 +160,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

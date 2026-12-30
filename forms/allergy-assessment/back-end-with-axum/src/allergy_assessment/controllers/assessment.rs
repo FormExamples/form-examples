@@ -194,6 +194,136 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub age_of_onset: PatchNullable<i32>,
+    #[serde(default)]
+    pub known_allergens: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_of_atopy: PatchValue<String>,
+    #[serde(default)]
+    pub family_atopy_details: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_of_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub family_allergy_details: PatchValue<String>,
+    #[serde(default)]
+    pub pollen_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub dust_mite_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub mould_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub animal_dander_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub latex_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub insect_sting_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub insect_sting_severity: PatchValue<String>,
+    #[serde(default)]
+    pub seasonal_pattern: PatchValue<String>,
+    #[serde(default)]
+    pub other_environmental_allergens: PatchValue<String>,
+    #[serde(default)]
+    pub asthma: PatchValue<String>,
+    #[serde(default)]
+    pub asthma_severity: PatchValue<String>,
+    #[serde(default)]
+    pub eczema: PatchValue<String>,
+    #[serde(default)]
+    pub eczema_severity: PatchValue<String>,
+    #[serde(default)]
+    pub rhinitis: PatchValue<String>,
+    #[serde(default)]
+    pub rhinitis_severity: PatchValue<String>,
+    #[serde(default)]
+    pub eosinophilic_oesophagitis: PatchValue<String>,
+    #[serde(default)]
+    pub mast_cell_disorders: PatchValue<String>,
+    #[serde(default)]
+    pub mast_cell_details: PatchValue<String>,
+    #[serde(default)]
+    pub mental_health_impact: PatchValue<String>,
+    #[serde(default)]
+    pub mental_health_details: PatchValue<String>,
+    #[serde(default)]
+    pub quality_of_life_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub school_work_impact: PatchValue<String>,
+    #[serde(default)]
+    pub school_work_impact_details: PatchValue<String>,
+    #[serde(default)]
+    pub emergency_action_plan_status: PatchValue<String>,
+    #[serde(default)]
+    pub training_provided: PatchValue<String>,
+    #[serde(default)]
+    pub training_details: PatchValue<String>,
+    #[serde(default)]
+    pub follow_up_schedule: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            status: self.status.apply(current.status),
+            age_of_onset: self.age_of_onset.apply(current.age_of_onset),
+            known_allergens: self.known_allergens.apply(current.known_allergens),
+            family_history_of_atopy: self.family_history_of_atopy.apply(current.family_history_of_atopy),
+            family_atopy_details: self.family_atopy_details.apply(current.family_atopy_details),
+            family_history_of_allergy: self.family_history_of_allergy.apply(current.family_history_of_allergy),
+            family_allergy_details: self.family_allergy_details.apply(current.family_allergy_details),
+            pollen_allergy: self.pollen_allergy.apply(current.pollen_allergy),
+            dust_mite_allergy: self.dust_mite_allergy.apply(current.dust_mite_allergy),
+            mould_allergy: self.mould_allergy.apply(current.mould_allergy),
+            animal_dander_allergy: self.animal_dander_allergy.apply(current.animal_dander_allergy),
+            latex_allergy: self.latex_allergy.apply(current.latex_allergy),
+            insect_sting_allergy: self.insect_sting_allergy.apply(current.insect_sting_allergy),
+            insect_sting_severity: self.insect_sting_severity.apply(current.insect_sting_severity),
+            seasonal_pattern: self.seasonal_pattern.apply(current.seasonal_pattern),
+            other_environmental_allergens: self.other_environmental_allergens.apply(current.other_environmental_allergens),
+            asthma: self.asthma.apply(current.asthma),
+            asthma_severity: self.asthma_severity.apply(current.asthma_severity),
+            eczema: self.eczema.apply(current.eczema),
+            eczema_severity: self.eczema_severity.apply(current.eczema_severity),
+            rhinitis: self.rhinitis.apply(current.rhinitis),
+            rhinitis_severity: self.rhinitis_severity.apply(current.rhinitis_severity),
+            eosinophilic_oesophagitis: self.eosinophilic_oesophagitis.apply(current.eosinophilic_oesophagitis),
+            mast_cell_disorders: self.mast_cell_disorders.apply(current.mast_cell_disorders),
+            mast_cell_details: self.mast_cell_details.apply(current.mast_cell_details),
+            mental_health_impact: self.mental_health_impact.apply(current.mental_health_impact),
+            mental_health_details: self.mental_health_details.apply(current.mental_health_details),
+            quality_of_life_score: self.quality_of_life_score.apply(current.quality_of_life_score),
+            school_work_impact: self.school_work_impact.apply(current.school_work_impact),
+            school_work_impact_details: self.school_work_impact_details.apply(current.school_work_impact_details),
+            emergency_action_plan_status: self.emergency_action_plan_status.apply(current.emergency_action_plan_status),
+            training_provided: self.training_provided.apply(current.training_provided),
+            training_details: self.training_details.apply(current.training_details),
+            follow_up_schedule: self.follow_up_schedule.apply(current.follow_up_schedule),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -225,5 +355,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

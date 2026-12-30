@@ -166,6 +166,118 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub assessor_name: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub ward_unit: PatchValue<String>,
+    #[serde(default)]
+    pub cam_variant: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub cognitive_baseline: PatchValue<String>,
+    #[serde(default)]
+    pub collateral_source: PatchValue<String>,
+    #[serde(default)]
+    pub feature_acute_onset_fluctuating: PatchValue<String>,
+    #[serde(default)]
+    pub onset_timing: PatchValue<String>,
+    #[serde(default)]
+    pub feature_inattention: PatchValue<String>,
+    #[serde(default)]
+    pub attention_test: PatchValue<String>,
+    #[serde(default)]
+    pub feature_disorganised_thinking: PatchValue<String>,
+    #[serde(default)]
+    pub feature_altered_consciousness: PatchValue<String>,
+    #[serde(default)]
+    pub consciousness_level: PatchValue<String>,
+    #[serde(default)]
+    pub rass_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub motoric_subtype: PatchValue<String>,
+    #[serde(default)]
+    pub hallucinations: PatchValue<bool>,
+    #[serde(default)]
+    pub delusions: PatchValue<bool>,
+    #[serde(default)]
+    pub sleep_wake_disturbance: PatchValue<bool>,
+    #[serde(default)]
+    pub deliriogenic_medication: PatchValue<bool>,
+    #[serde(default)]
+    pub deliriogenic_medication_detail: PatchValue<String>,
+    #[serde(default)]
+    pub suspected_precipitants: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_actions: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            assessor_name: self.assessor_name.apply(current.assessor_name),
+            assessor_role: self.assessor_role.apply(current.assessor_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            ward_unit: self.ward_unit.apply(current.ward_unit),
+            cam_variant: self.cam_variant.apply(current.cam_variant),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            cognitive_baseline: self.cognitive_baseline.apply(current.cognitive_baseline),
+            collateral_source: self.collateral_source.apply(current.collateral_source),
+            feature_acute_onset_fluctuating: self.feature_acute_onset_fluctuating.apply(current.feature_acute_onset_fluctuating),
+            onset_timing: self.onset_timing.apply(current.onset_timing),
+            feature_inattention: self.feature_inattention.apply(current.feature_inattention),
+            attention_test: self.attention_test.apply(current.attention_test),
+            feature_disorganised_thinking: self.feature_disorganised_thinking.apply(current.feature_disorganised_thinking),
+            feature_altered_consciousness: self.feature_altered_consciousness.apply(current.feature_altered_consciousness),
+            consciousness_level: self.consciousness_level.apply(current.consciousness_level),
+            rass_score: self.rass_score.apply(current.rass_score),
+            motoric_subtype: self.motoric_subtype.apply(current.motoric_subtype),
+            hallucinations: self.hallucinations.apply(current.hallucinations),
+            delusions: self.delusions.apply(current.delusions),
+            sleep_wake_disturbance: self.sleep_wake_disturbance.apply(current.sleep_wake_disturbance),
+            deliriogenic_medication: self.deliriogenic_medication.apply(current.deliriogenic_medication),
+            deliriogenic_medication_detail: self.deliriogenic_medication_detail.apply(current.deliriogenic_medication_detail),
+            suspected_precipitants: self.suspected_precipitants.apply(current.suspected_precipitants),
+            recommended_actions: self.recommended_actions.apply(current.recommended_actions),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -197,5 +309,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -94,6 +94,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub medication_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub dose: PatchValue<String>,
+    #[serde(default)]
+    pub frequency: PatchValue<String>,
+    #[serde(default)]
+    pub route: PatchValue<String>,
+    #[serde(default)]
+    pub started_on: PatchNullable<Date>,
+    #[serde(default)]
+    pub prescribed_by: PatchValue<String>,
+    #[serde(default)]
+    pub adherence: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            medication_id: self.medication_id.apply(current.medication_id),
+            dose: self.dose.apply(current.dose),
+            frequency: self.frequency.apply(current.frequency),
+            route: self.route.apply(current.route),
+            started_on: self.started_on.apply(current.started_on),
+            prescribed_by: self.prescribed_by.apply(current.prescribed_by),
+            adherence: self.adherence.apply(current.adherence),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -125,5 +177,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

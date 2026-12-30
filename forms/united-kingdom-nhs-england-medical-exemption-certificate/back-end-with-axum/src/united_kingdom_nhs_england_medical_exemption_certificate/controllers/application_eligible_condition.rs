@@ -166,6 +166,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub application_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub eligible_condition_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub diagnosis_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub snomed_ct_code: PatchValue<String>,
+    #[serde(default)]
+    pub icd10_code: PatchValue<String>,
+    #[serde(default)]
+    pub treatment_detail: PatchValue<String>,
+    #[serde(default)]
+    pub fistula_site: PatchValue<String>,
+    #[serde(default)]
+    pub appliance_type: PatchValue<String>,
+    #[serde(default)]
+    pub substitution_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub on_substitution_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_treatment_mode: PatchValue<String>,
+    #[serde(default)]
+    pub anticonvulsant: PatchValue<String>,
+    #[serde(default)]
+    pub continuous_anticonvulsant_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub cannot_leave_home_unaided: PatchValue<String>,
+    #[serde(default)]
+    pub disability_carer_detail: PatchValue<String>,
+    #[serde(default)]
+    pub disability_expected_to_be_permanent: PatchValue<String>,
+    #[serde(default)]
+    pub cancer_site: PatchValue<String>,
+    #[serde(default)]
+    pub cancer_treatment_phase: PatchValue<String>,
+    #[serde(default)]
+    pub histology_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub practitioner_attestation_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            application_id: self.application_id.apply(current.application_id),
+            eligible_condition_id: self.eligible_condition_id.apply(current.eligible_condition_id),
+            diagnosis_date: self.diagnosis_date.apply(current.diagnosis_date),
+            snomed_ct_code: self.snomed_ct_code.apply(current.snomed_ct_code),
+            icd10_code: self.icd10_code.apply(current.icd10_code),
+            treatment_detail: self.treatment_detail.apply(current.treatment_detail),
+            fistula_site: self.fistula_site.apply(current.fistula_site),
+            appliance_type: self.appliance_type.apply(current.appliance_type),
+            substitution_therapy: self.substitution_therapy.apply(current.substitution_therapy),
+            on_substitution_therapy: self.on_substitution_therapy.apply(current.on_substitution_therapy),
+            diabetes_treatment_mode: self.diabetes_treatment_mode.apply(current.diabetes_treatment_mode),
+            anticonvulsant: self.anticonvulsant.apply(current.anticonvulsant),
+            continuous_anticonvulsant_therapy: self.continuous_anticonvulsant_therapy.apply(current.continuous_anticonvulsant_therapy),
+            cannot_leave_home_unaided: self.cannot_leave_home_unaided.apply(current.cannot_leave_home_unaided),
+            disability_carer_detail: self.disability_carer_detail.apply(current.disability_carer_detail),
+            disability_expected_to_be_permanent: self.disability_expected_to_be_permanent.apply(current.disability_expected_to_be_permanent),
+            cancer_site: self.cancer_site.apply(current.cancer_site),
+            cancer_treatment_phase: self.cancer_treatment_phase.apply(current.cancer_treatment_phase),
+            histology_confirmed: self.histology_confirmed.apply(current.histology_confirmed),
+            practitioner_attestation_notes: self.practitioner_attestation_notes.apply(current.practitioner_attestation_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -201,5 +286,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

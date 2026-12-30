@@ -105,6 +105,64 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub model_for_end_stage_liver_disease_score_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub bilirubin_mg_dl: PatchNullable<f64>,
+    #[serde(default)]
+    pub creatinine_mg_dl: PatchNullable<f64>,
+    #[serde(default)]
+    pub creatinine_adjusted: PatchNullable<f64>,
+    #[serde(default)]
+    pub dialysis_rule_applied: PatchValue<bool>,
+    #[serde(default)]
+    pub meld_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub mortality_band: PatchValue<String>,
+    #[serde(default)]
+    pub estimated_mortality_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            model_for_end_stage_liver_disease_score_id: self.model_for_end_stage_liver_disease_score_id.apply(current.model_for_end_stage_liver_disease_score_id),
+            bilirubin_mg_dl: self.bilirubin_mg_dl.apply(current.bilirubin_mg_dl),
+            creatinine_mg_dl: self.creatinine_mg_dl.apply(current.creatinine_mg_dl),
+            creatinine_adjusted: self.creatinine_adjusted.apply(current.creatinine_adjusted),
+            dialysis_rule_applied: self.dialysis_rule_applied.apply(current.dialysis_rule_applied),
+            meld_score: self.meld_score.apply(current.meld_score),
+            mortality_band: self.mortality_band.apply(current.mortality_band),
+            estimated_mortality_percent: self.estimated_mortality_percent.apply(current.estimated_mortality_percent),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -136,5 +194,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

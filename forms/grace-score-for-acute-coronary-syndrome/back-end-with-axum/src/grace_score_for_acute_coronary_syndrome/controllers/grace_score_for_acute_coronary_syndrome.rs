@@ -127,6 +127,88 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub presentation_type: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub heart_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub serum_creatinine: PatchNullable<f64>,
+    #[serde(default)]
+    pub serum_creatinine_unit: PatchValue<String>,
+    #[serde(default)]
+    pub killip_class: PatchValue<String>,
+    #[serde(default)]
+    pub cardiac_arrest_at_admission: PatchValue<String>,
+    #[serde(default)]
+    pub st_segment_deviation: PatchValue<String>,
+    #[serde(default)]
+    pub elevated_cardiac_enzymes: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            presentation_type: self.presentation_type.apply(current.presentation_type),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_years: self.age_years.apply(current.age_years),
+            sex: self.sex.apply(current.sex),
+            heart_rate: self.heart_rate.apply(current.heart_rate),
+            systolic_blood_pressure: self.systolic_blood_pressure.apply(current.systolic_blood_pressure),
+            serum_creatinine: self.serum_creatinine.apply(current.serum_creatinine),
+            serum_creatinine_unit: self.serum_creatinine_unit.apply(current.serum_creatinine_unit),
+            killip_class: self.killip_class.apply(current.killip_class),
+            cardiac_arrest_at_admission: self.cardiac_arrest_at_admission.apply(current.cardiac_arrest_at_admission),
+            st_segment_deviation: self.st_segment_deviation.apply(current.st_segment_deviation),
+            elevated_cardiac_enzymes: self.elevated_cardiac_enzymes.apply(current.elevated_cardiac_enzymes),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -158,5 +240,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -108,6 +108,72 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub sequential_organ_failure_assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub respiration_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub coagulation_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub liver_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub cardiovascular_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub cns_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub renal_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub delta_sofa: PatchNullable<i32>,
+    #[serde(default)]
+    pub mortality_band: PatchValue<String>,
+    #[serde(default)]
+    pub sepsis3: PatchNullable<bool>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            sequential_organ_failure_assessment_id: self.sequential_organ_failure_assessment_id.apply(current.sequential_organ_failure_assessment_id),
+            respiration_score: self.respiration_score.apply(current.respiration_score),
+            coagulation_score: self.coagulation_score.apply(current.coagulation_score),
+            liver_score: self.liver_score.apply(current.liver_score),
+            cardiovascular_score: self.cardiovascular_score.apply(current.cardiovascular_score),
+            cns_score: self.cns_score.apply(current.cns_score),
+            renal_score: self.renal_score.apply(current.renal_score),
+            total_score: self.total_score.apply(current.total_score),
+            delta_sofa: self.delta_sofa.apply(current.delta_sofa),
+            mortality_band: self.mortality_band.apply(current.mortality_band),
+            sepsis3: self.sepsis3.apply(current.sepsis3),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -138,5 +204,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -165,6 +165,118 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub sample_taker_role: PatchValue<String>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub record_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub time_of_birth: PatchNullable<String>,
+    #[serde(default)]
+    pub gestation_weeks: PatchNullable<f64>,
+    #[serde(default)]
+    pub previously_screened: PatchValue<String>,
+    #[serde(default)]
+    pub consent_given: PatchValue<String>,
+    #[serde(default)]
+    pub decline_reason: PatchValue<String>,
+    #[serde(default)]
+    pub sample_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sample_time: PatchNullable<String>,
+    #[serde(default)]
+    pub age_at_sample_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub sampling_site: PatchValue<String>,
+    #[serde(default)]
+    pub sample_notes: PatchValue<String>,
+    #[serde(default)]
+    pub sample_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub spot_quality_issue: PatchValue<String>,
+    #[serde(default)]
+    pub is_repeat: PatchValue<String>,
+    #[serde(default)]
+    pub repeat_reason: PatchValue<String>,
+    #[serde(default)]
+    pub scd_result: PatchValue<String>,
+    #[serde(default)]
+    pub cf_result: PatchValue<String>,
+    #[serde(default)]
+    pub cht_result: PatchValue<String>,
+    #[serde(default)]
+    pub pku_result: PatchValue<String>,
+    #[serde(default)]
+    pub mcadd_result: PatchValue<String>,
+    #[serde(default)]
+    pub msud_result: PatchValue<String>,
+    #[serde(default)]
+    pub iva_result: PatchValue<String>,
+    #[serde(default)]
+    pub ga1_result: PatchValue<String>,
+    #[serde(default)]
+    pub hcu_result: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_context: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            sample_taker_role: self.sample_taker_role.apply(current.sample_taker_role),
+            care_setting: self.care_setting.apply(current.care_setting),
+            record_date: self.record_date.apply(current.record_date),
+            time_of_birth: self.time_of_birth.apply(current.time_of_birth),
+            gestation_weeks: self.gestation_weeks.apply(current.gestation_weeks),
+            previously_screened: self.previously_screened.apply(current.previously_screened),
+            consent_given: self.consent_given.apply(current.consent_given),
+            decline_reason: self.decline_reason.apply(current.decline_reason),
+            sample_date: self.sample_date.apply(current.sample_date),
+            sample_time: self.sample_time.apply(current.sample_time),
+            age_at_sample_days: self.age_at_sample_days.apply(current.age_at_sample_days),
+            sampling_site: self.sampling_site.apply(current.sampling_site),
+            sample_notes: self.sample_notes.apply(current.sample_notes),
+            sample_adequacy: self.sample_adequacy.apply(current.sample_adequacy),
+            spot_quality_issue: self.spot_quality_issue.apply(current.spot_quality_issue),
+            is_repeat: self.is_repeat.apply(current.is_repeat),
+            repeat_reason: self.repeat_reason.apply(current.repeat_reason),
+            scd_result: self.scd_result.apply(current.scd_result),
+            cf_result: self.cf_result.apply(current.cf_result),
+            cht_result: self.cht_result.apply(current.cht_result),
+            pku_result: self.pku_result.apply(current.pku_result),
+            mcadd_result: self.mcadd_result.apply(current.mcadd_result),
+            msud_result: self.msud_result.apply(current.msud_result),
+            iva_result: self.iva_result.apply(current.iva_result),
+            ga1_result: self.ga1_result.apply(current.ga1_result),
+            hcu_result: self.hcu_result.apply(current.hcu_result),
+            clinical_context: self.clinical_context.apply(current.clinical_context),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -196,5 +308,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

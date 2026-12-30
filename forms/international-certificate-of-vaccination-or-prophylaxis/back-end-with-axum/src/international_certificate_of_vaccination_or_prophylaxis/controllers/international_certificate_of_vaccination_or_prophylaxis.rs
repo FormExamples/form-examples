@@ -198,6 +198,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub issued_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub revoked_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub revocation_reason: PatchValue<String>,
+    #[serde(default)]
+    pub certificate_serial_number: PatchValue<String>,
+    #[serde(default)]
+    pub issuing_country_as_iso_3166_1_alpha_3: PatchValue<String>,
+    #[serde(default)]
+    pub primary_language_as_bcp_47: PatchValue<String>,
+    #[serde(default)]
+    pub secondary_language_as_bcp_47: PatchValue<String>,
+    #[serde(default)]
+    pub tertiary_language_as_bcp_47: PatchValue<String>,
+    #[serde(default)]
+    pub destination_countries_as_iso_3166_1_alpha_3: PatchValue<String>,
+    #[serde(default)]
+    pub planned_arrival_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub purpose_of_travel: PatchValue<String>,
+    #[serde(default)]
+    pub medical_waiver: PatchValue<String>,
+    #[serde(default)]
+    pub medical_waiver_reason: PatchValue<String>,
+    #[serde(default)]
+    pub medical_waiver_signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub declared_pregnancy: PatchValue<String>,
+    #[serde(default)]
+    pub declared_breastfeeding: PatchValue<String>,
+    #[serde(default)]
+    pub declared_immunosuppression: PatchValue<String>,
+    #[serde(default)]
+    pub electronic_signature_data_url: PatchValue<String>,
+    #[serde(default)]
+    pub electronic_signature_signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub overall_valid: PatchValue<String>,
+    #[serde(default)]
+    pub validity_computed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub center_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub medical_waiver_signed_by_clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            issued_at: self.issued_at.apply(current.issued_at),
+            revoked_at: self.revoked_at.apply(current.revoked_at),
+            revocation_reason: self.revocation_reason.apply(current.revocation_reason),
+            certificate_serial_number: self.certificate_serial_number.apply(current.certificate_serial_number),
+            issuing_country_as_iso_3166_1_alpha_3: self.issuing_country_as_iso_3166_1_alpha_3.apply(current.issuing_country_as_iso_3166_1_alpha_3),
+            primary_language_as_bcp_47: self.primary_language_as_bcp_47.apply(current.primary_language_as_bcp_47),
+            secondary_language_as_bcp_47: self.secondary_language_as_bcp_47.apply(current.secondary_language_as_bcp_47),
+            tertiary_language_as_bcp_47: self.tertiary_language_as_bcp_47.apply(current.tertiary_language_as_bcp_47),
+            destination_countries_as_iso_3166_1_alpha_3: self.destination_countries_as_iso_3166_1_alpha_3.apply(current.destination_countries_as_iso_3166_1_alpha_3),
+            planned_arrival_date: self.planned_arrival_date.apply(current.planned_arrival_date),
+            purpose_of_travel: self.purpose_of_travel.apply(current.purpose_of_travel),
+            medical_waiver: self.medical_waiver.apply(current.medical_waiver),
+            medical_waiver_reason: self.medical_waiver_reason.apply(current.medical_waiver_reason),
+            medical_waiver_signed_at: self.medical_waiver_signed_at.apply(current.medical_waiver_signed_at),
+            declared_pregnancy: self.declared_pregnancy.apply(current.declared_pregnancy),
+            declared_breastfeeding: self.declared_breastfeeding.apply(current.declared_breastfeeding),
+            declared_immunosuppression: self.declared_immunosuppression.apply(current.declared_immunosuppression),
+            electronic_signature_data_url: self.electronic_signature_data_url.apply(current.electronic_signature_data_url),
+            electronic_signature_signed_at: self.electronic_signature_signed_at.apply(current.electronic_signature_signed_at),
+            overall_valid: self.overall_valid.apply(current.overall_valid),
+            validity_computed_at: self.validity_computed_at.apply(current.validity_computed_at),
+            notes: self.notes.apply(current.notes),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            center_id: self.center_id.apply(current.center_id),
+            medical_waiver_signed_by_clinician_id: self.medical_waiver_signed_by_clinician_id.apply(current.medical_waiver_signed_by_clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -233,5 +339,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

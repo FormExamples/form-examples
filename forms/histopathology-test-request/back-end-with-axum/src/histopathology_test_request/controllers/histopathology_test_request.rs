@@ -138,6 +138,97 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub specimen_type: PatchValue<String>,
+    #[serde(default)]
+    pub specimen_site: PatchValue<String>,
+    #[serde(default)]
+    pub number_of_specimens: PatchNullable<i32>,
+    #[serde(default)]
+    pub fixative: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_details: PatchValue<String>,
+    #[serde(default)]
+    pub provisional_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub previous_histology: PatchValue<String>,
+    #[serde(default)]
+    pub urgent_frozen_section: PatchValue<bool>,
+    #[serde(default)]
+    pub two_week_wait: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            specimen_type: self.specimen_type.apply(current.specimen_type),
+            specimen_site: self.specimen_site.apply(current.specimen_site),
+            number_of_specimens: self.number_of_specimens.apply(current.number_of_specimens),
+            fixative: self.fixative.apply(current.fixative),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            clinical_details: self.clinical_details.apply(current.clinical_details),
+            provisional_diagnosis: self.provisional_diagnosis.apply(current.provisional_diagnosis),
+            previous_histology: self.previous_histology.apply(current.previous_histology),
+            urgent_frozen_section: self.urgent_frozen_section.apply(current.urgent_frozen_section),
+            two_week_wait: self.two_week_wait.apply(current.two_week_wait),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -169,5 +260,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

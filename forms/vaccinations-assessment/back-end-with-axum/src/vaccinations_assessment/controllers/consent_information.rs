@@ -86,6 +86,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub information_provided: PatchNullable<i32>,
+    #[serde(default)]
+    pub risks_explained: PatchNullable<i32>,
+    #[serde(default)]
+    pub benefits_explained: PatchNullable<i32>,
+    #[serde(default)]
+    pub questions_answered: PatchNullable<i32>,
+    #[serde(default)]
+    pub consent_given: PatchValue<String>,
+    #[serde(default)]
+    pub consent_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub guardian_consent: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            information_provided: self.information_provided.apply(current.information_provided),
+            risks_explained: self.risks_explained.apply(current.risks_explained),
+            benefits_explained: self.benefits_explained.apply(current.benefits_explained),
+            questions_answered: self.questions_answered.apply(current.questions_answered),
+            consent_given: self.consent_given.apply(current.consent_given),
+            consent_date: self.consent_date.apply(current.consent_date),
+            guardian_consent: self.guardian_consent.apply(current.guardian_consent),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -117,5 +166,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

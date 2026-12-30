@@ -173,6 +173,124 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub body_region: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub contrast_required: PatchValue<String>,
+    #[serde(default)]
+    pub egfr: PatchNullable<f64>,
+    #[serde(default)]
+    pub previous_gadolinium_reaction: PatchValue<String>,
+    #[serde(default)]
+    pub pregnancy_status: PatchValue<String>,
+    #[serde(default)]
+    pub pacemaker_or_icd: PatchValue<bool>,
+    #[serde(default)]
+    pub cochlear_implant: PatchValue<bool>,
+    #[serde(default)]
+    pub aneurysm_clip: PatchValue<bool>,
+    #[serde(default)]
+    pub metallic_foreign_body_eye: PatchValue<bool>,
+    #[serde(default)]
+    pub shrapnel_or_metal_fragments: PatchValue<bool>,
+    #[serde(default)]
+    pub programmable_shunt: PatchValue<bool>,
+    #[serde(default)]
+    pub neurostimulator: PatchValue<bool>,
+    #[serde(default)]
+    pub metal_implant_or_prosthesis: PatchValue<bool>,
+    #[serde(default)]
+    pub insulin_pump: PatchValue<bool>,
+    #[serde(default)]
+    pub claustrophobia: PatchValue<bool>,
+    #[serde(default)]
+    pub mri_safety_status: PatchValue<String>,
+    #[serde(default)]
+    pub weight_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub relevant_previous_imaging: PatchValue<String>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            body_region: self.body_region.apply(current.body_region),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            contrast_required: self.contrast_required.apply(current.contrast_required),
+            egfr: self.egfr.apply(current.egfr),
+            previous_gadolinium_reaction: self.previous_gadolinium_reaction.apply(current.previous_gadolinium_reaction),
+            pregnancy_status: self.pregnancy_status.apply(current.pregnancy_status),
+            pacemaker_or_icd: self.pacemaker_or_icd.apply(current.pacemaker_or_icd),
+            cochlear_implant: self.cochlear_implant.apply(current.cochlear_implant),
+            aneurysm_clip: self.aneurysm_clip.apply(current.aneurysm_clip),
+            metallic_foreign_body_eye: self.metallic_foreign_body_eye.apply(current.metallic_foreign_body_eye),
+            shrapnel_or_metal_fragments: self.shrapnel_or_metal_fragments.apply(current.shrapnel_or_metal_fragments),
+            programmable_shunt: self.programmable_shunt.apply(current.programmable_shunt),
+            neurostimulator: self.neurostimulator.apply(current.neurostimulator),
+            metal_implant_or_prosthesis: self.metal_implant_or_prosthesis.apply(current.metal_implant_or_prosthesis),
+            insulin_pump: self.insulin_pump.apply(current.insulin_pump),
+            claustrophobia: self.claustrophobia.apply(current.claustrophobia),
+            mri_safety_status: self.mri_safety_status.apply(current.mri_safety_status),
+            weight_kg: self.weight_kg.apply(current.weight_kg),
+            relevant_previous_imaging: self.relevant_previous_imaging.apply(current.relevant_previous_imaging),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -204,5 +322,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

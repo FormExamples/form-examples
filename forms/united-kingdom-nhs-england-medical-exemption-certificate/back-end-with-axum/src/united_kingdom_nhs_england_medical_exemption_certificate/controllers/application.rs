@@ -140,6 +140,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub practitioner_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub application_kind: PatchValue<String>,
+    #[serde(default)]
+    pub previous_certificate_number: PatchValue<String>,
+    #[serde(default)]
+    pub previous_certificate_expiry_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub completed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub posted_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub received_by_nhsbsa_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub certificate_number: PatchValue<String>,
+    #[serde(default)]
+    pub valid_from: PatchNullable<Date>,
+    #[serde(default)]
+    pub valid_until: PatchNullable<Date>,
+    #[serde(default)]
+    pub practitioner_signature_present: PatchValue<String>,
+    #[serde(default)]
+    pub practitioner_declaration_text: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            practitioner_id: self.practitioner_id.apply(current.practitioner_id),
+            status: self.status.apply(current.status),
+            application_kind: self.application_kind.apply(current.application_kind),
+            previous_certificate_number: self.previous_certificate_number.apply(current.previous_certificate_number),
+            previous_certificate_expiry_date: self.previous_certificate_expiry_date.apply(current.previous_certificate_expiry_date),
+            completed_date: self.completed_date.apply(current.completed_date),
+            posted_date: self.posted_date.apply(current.posted_date),
+            received_by_nhsbsa_date: self.received_by_nhsbsa_date.apply(current.received_by_nhsbsa_date),
+            certificate_number: self.certificate_number.apply(current.certificate_number),
+            valid_from: self.valid_from.apply(current.valid_from),
+            valid_until: self.valid_until.apply(current.valid_until),
+            practitioner_signature_present: self.practitioner_signature_present.apply(current.practitioner_signature_present),
+            practitioner_declaration_text: self.practitioner_declaration_text.apply(current.practitioner_declaration_text),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -175,5 +245,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

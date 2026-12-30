@@ -278,6 +278,157 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub child_given_name: PatchValue<String>,
+    #[serde(default)]
+    pub child_family_name: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub time_of_birth: PatchNullable<Time>,
+    #[serde(default)]
+    pub place_of_birth_type: PatchValue<String>,
+    #[serde(default)]
+    pub place_of_birth: PatchValue<String>,
+    #[serde(default)]
+    pub birth_country: PatchValue<String>,
+    #[serde(default)]
+    pub multiple_birth: PatchValue<String>,
+    #[serde(default)]
+    pub stillbirth: PatchValue<String>,
+    #[serde(default)]
+    pub mother_name: PatchValue<String>,
+    #[serde(default)]
+    pub mother_maiden_surname: PatchValue<String>,
+    #[serde(default)]
+    pub mother_date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub mother_place_of_birth: PatchValue<String>,
+    #[serde(default)]
+    pub mother_occupation: PatchValue<String>,
+    #[serde(default)]
+    pub mother_address: PatchValue<String>,
+    #[serde(default)]
+    pub parents_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub marriage_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub second_parent_included: PatchValue<String>,
+    #[serde(default)]
+    pub second_parent_name: PatchValue<String>,
+    #[serde(default)]
+    pub second_parent_date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub second_parent_place_of_birth: PatchValue<String>,
+    #[serde(default)]
+    pub second_parent_occupation: PatchValue<String>,
+    #[serde(default)]
+    pub paternity_basis: PatchValue<String>,
+    #[serde(default)]
+    pub paternity_evidence_held: PatchValue<String>,
+    #[serde(default)]
+    pub licensed_clinic_treatment: PatchValue<String>,
+    #[serde(default)]
+    pub informant_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub informant_name: PatchValue<String>,
+    #[serde(default)]
+    pub parents_unable_to_register: PatchValue<String>,
+    #[serde(default)]
+    pub registration_route: PatchValue<String>,
+    #[serde(default)]
+    pub registration_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub identity_primary_document: PatchValue<String>,
+    #[serde(default)]
+    pub identity_secondary_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub identity_originals: PatchValue<String>,
+    #[serde(default)]
+    pub red_book_presented: PatchValue<String>,
+    #[serde(default)]
+    pub certificates_requested: PatchNullable<i32>,
+    #[serde(default)]
+    pub service_level: PatchValue<String>,
+    #[serde(default)]
+    pub delivery_address: PatchValue<String>,
+    #[serde(default)]
+    pub payment_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            child_given_name: self.child_given_name.apply(current.child_given_name),
+            child_family_name: self.child_family_name.apply(current.child_family_name),
+            sex: self.sex.apply(current.sex),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            time_of_birth: self.time_of_birth.apply(current.time_of_birth),
+            place_of_birth_type: self.place_of_birth_type.apply(current.place_of_birth_type),
+            place_of_birth: self.place_of_birth.apply(current.place_of_birth),
+            birth_country: self.birth_country.apply(current.birth_country),
+            multiple_birth: self.multiple_birth.apply(current.multiple_birth),
+            stillbirth: self.stillbirth.apply(current.stillbirth),
+            mother_name: self.mother_name.apply(current.mother_name),
+            mother_maiden_surname: self.mother_maiden_surname.apply(current.mother_maiden_surname),
+            mother_date_of_birth: self.mother_date_of_birth.apply(current.mother_date_of_birth),
+            mother_place_of_birth: self.mother_place_of_birth.apply(current.mother_place_of_birth),
+            mother_occupation: self.mother_occupation.apply(current.mother_occupation),
+            mother_address: self.mother_address.apply(current.mother_address),
+            parents_relationship: self.parents_relationship.apply(current.parents_relationship),
+            marriage_date: self.marriage_date.apply(current.marriage_date),
+            second_parent_included: self.second_parent_included.apply(current.second_parent_included),
+            second_parent_name: self.second_parent_name.apply(current.second_parent_name),
+            second_parent_date_of_birth: self.second_parent_date_of_birth.apply(current.second_parent_date_of_birth),
+            second_parent_place_of_birth: self.second_parent_place_of_birth.apply(current.second_parent_place_of_birth),
+            second_parent_occupation: self.second_parent_occupation.apply(current.second_parent_occupation),
+            paternity_basis: self.paternity_basis.apply(current.paternity_basis),
+            paternity_evidence_held: self.paternity_evidence_held.apply(current.paternity_evidence_held),
+            licensed_clinic_treatment: self.licensed_clinic_treatment.apply(current.licensed_clinic_treatment),
+            informant_relationship: self.informant_relationship.apply(current.informant_relationship),
+            informant_name: self.informant_name.apply(current.informant_name),
+            parents_unable_to_register: self.parents_unable_to_register.apply(current.parents_unable_to_register),
+            registration_route: self.registration_route.apply(current.registration_route),
+            registration_date: self.registration_date.apply(current.registration_date),
+            identity_primary_document: self.identity_primary_document.apply(current.identity_primary_document),
+            identity_secondary_count: self.identity_secondary_count.apply(current.identity_secondary_count),
+            identity_originals: self.identity_originals.apply(current.identity_originals),
+            red_book_presented: self.red_book_presented.apply(current.red_book_presented),
+            certificates_requested: self.certificates_requested.apply(current.certificates_requested),
+            service_level: self.service_level.apply(current.service_level),
+            delivery_address: self.delivery_address.apply(current.delivery_address),
+            payment_confirmed: self.payment_confirmed.apply(current.payment_confirmed),
+            applicant_note: self.applicant_note.apply(current.applicant_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -313,5 +464,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

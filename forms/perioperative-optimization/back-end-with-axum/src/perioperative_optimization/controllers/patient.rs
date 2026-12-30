@@ -133,6 +133,85 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub given_name: PatchValue<String>,
+    #[serde(default)]
+    pub family_name: PatchValue<String>,
+    #[serde(default)]
+    pub birth_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub email: PatchNullable<String>,
+    #[serde(default)]
+    pub phone: PatchNullable<String>,
+    #[serde(default)]
+    pub postal_address_as_full_text: PatchNullable<String>,
+    #[serde(default)]
+    pub country_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    #[serde(default)]
+    pub postcode: PatchNullable<String>,
+    #[serde(default)]
+    pub united_kingdom_nhs_number: PatchNullable<String>,
+    #[serde(default)]
+    pub height_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_as_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub body_mass_index: PatchNullable<f64>,
+    #[serde(default)]
+    pub waist_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub mid_upper_arm_circumference_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub calf_circumference_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub preferred_language: PatchNullable<String>,
+    #[serde(default)]
+    pub ethnicity: PatchNullable<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            given_name: self.given_name.apply(current.given_name),
+            family_name: self.family_name.apply(current.family_name),
+            birth_date: self.birth_date.apply(current.birth_date),
+            sex: self.sex.apply(current.sex),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+            postal_address_as_full_text: self.postal_address_as_full_text.apply(current.postal_address_as_full_text),
+            country_as_iso_3166_1_alpha_2: self.country_as_iso_3166_1_alpha_2.apply(current.country_as_iso_3166_1_alpha_2),
+            postcode: self.postcode.apply(current.postcode),
+            united_kingdom_nhs_number: self.united_kingdom_nhs_number.apply(current.united_kingdom_nhs_number),
+            height_as_cm: self.height_as_cm.apply(current.height_as_cm),
+            weight_as_kg: self.weight_as_kg.apply(current.weight_as_kg),
+            body_mass_index: self.body_mass_index.apply(current.body_mass_index),
+            waist_as_cm: self.waist_as_cm.apply(current.waist_as_cm),
+            mid_upper_arm_circumference_as_cm: self.mid_upper_arm_circumference_as_cm.apply(current.mid_upper_arm_circumference_as_cm),
+            calf_circumference_as_cm: self.calf_circumference_as_cm.apply(current.calf_circumference_as_cm),
+            preferred_language: self.preferred_language.apply(current.preferred_language),
+            ethnicity: self.ethnicity.apply(current.ethnicity),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -164,5 +243,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

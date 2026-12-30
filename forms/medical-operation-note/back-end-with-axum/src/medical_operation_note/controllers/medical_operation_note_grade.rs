@@ -135,6 +135,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub computed_composite_risk: PatchValue<String>,
+    #[serde(default)]
+    pub final_composite_risk: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub worst_clavien_dindo_grade: PatchValue<String>,
+    #[serde(default)]
+    pub asa_physical_status: PatchValue<String>,
+    #[serde(default)]
+    pub blood_loss_band: PatchValue<String>,
+    #[serde(default)]
+    pub counts_agreed: PatchValue<String>,
+    #[serde(default)]
+    pub never_event_suspected: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub surgeon_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub medical_operation_note_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            computed_composite_risk: self.computed_composite_risk.apply(current.computed_composite_risk),
+            final_composite_risk: self.final_composite_risk.apply(current.final_composite_risk),
+            override_reason: self.override_reason.apply(current.override_reason),
+            worst_clavien_dindo_grade: self.worst_clavien_dindo_grade.apply(current.worst_clavien_dindo_grade),
+            asa_physical_status: self.asa_physical_status.apply(current.asa_physical_status),
+            blood_loss_band: self.blood_loss_band.apply(current.blood_loss_band),
+            counts_agreed: self.counts_agreed.apply(current.counts_agreed),
+            never_event_suspected: self.never_event_suspected.apply(current.never_event_suspected),
+            recommendation: self.recommendation.apply(current.recommendation),
+            surgeon_notes: self.surgeon_notes.apply(current.surgeon_notes),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            medical_operation_note_id: self.medical_operation_note_id.apply(current.medical_operation_note_id),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update the medical operation note grade record identified by `id`.
 #[debug_handler]
 pub async fn update(
@@ -170,5 +240,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -138,6 +138,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub pre_operative_assessment_by_patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub computed_asa_grade: PatchValue<String>,
+    #[serde(default)]
+    pub final_asa_grade: PatchValue<String>,
+    #[serde(default)]
+    pub asa_emergency_suffix: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub mallampati_class: PatchValue<String>,
+    #[serde(default)]
+    pub rcri_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub stopbang_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub frailty_scale: PatchNullable<i32>,
+    #[serde(default)]
+    pub composite_risk: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            pre_operative_assessment_by_patient_id: self.pre_operative_assessment_by_patient_id.apply(current.pre_operative_assessment_by_patient_id),
+            computed_asa_grade: self.computed_asa_grade.apply(current.computed_asa_grade),
+            final_asa_grade: self.final_asa_grade.apply(current.final_asa_grade),
+            asa_emergency_suffix: self.asa_emergency_suffix.apply(current.asa_emergency_suffix),
+            override_reason: self.override_reason.apply(current.override_reason),
+            mallampati_class: self.mallampati_class.apply(current.mallampati_class),
+            rcri_score: self.rcri_score.apply(current.rcri_score),
+            stopbang_score: self.stopbang_score.apply(current.stopbang_score),
+            frailty_scale: self.frailty_scale.apply(current.frailty_scale),
+            composite_risk: self.composite_risk.apply(current.composite_risk),
+            recommendation: self.recommendation.apply(current.recommendation),
+            clinician_notes: self.clinician_notes.apply(current.clinician_notes),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -173,5 +246,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -77,6 +77,46 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub news2_result_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub flag_id: PatchValue<String>,
+    #[serde(default)]
+    pub category: PatchValue<String>,
+    #[serde(default)]
+    pub message: PatchValue<String>,
+    #[serde(default)]
+    pub priority: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            news2_result_id: self.news2_result_id.apply(current.news2_result_id),
+            flag_id: self.flag_id.apply(current.flag_id),
+            category: self.category.apply(current.category),
+            message: self.message.apply(current.message),
+            priority: self.priority.apply(current.priority),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -108,5 +148,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

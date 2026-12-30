@@ -104,6 +104,66 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub chronic_kidney_disease_review_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub gfr_category: PatchNullable<String>,
+    #[serde(default)]
+    pub albuminuria_category: PatchNullable<String>,
+    #[serde(default)]
+    pub kdigo_risk_zone: PatchNullable<String>,
+    #[serde(default)]
+    pub review_status: PatchValue<String>,
+    #[serde(default)]
+    pub blood_pressure_target_systolic: PatchNullable<i32>,
+    #[serde(default)]
+    pub blood_pressure_target_diastolic: PatchNullable<i32>,
+    #[serde(default)]
+    pub blood_pressure_at_target: PatchNullable<bool>,
+    #[serde(default)]
+    pub completeness_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            chronic_kidney_disease_review_id: self.chronic_kidney_disease_review_id.apply(current.chronic_kidney_disease_review_id),
+            gfr_category: self.gfr_category.apply(current.gfr_category),
+            albuminuria_category: self.albuminuria_category.apply(current.albuminuria_category),
+            kdigo_risk_zone: self.kdigo_risk_zone.apply(current.kdigo_risk_zone),
+            review_status: self.review_status.apply(current.review_status),
+            blood_pressure_target_systolic: self.blood_pressure_target_systolic.apply(current.blood_pressure_target_systolic),
+            blood_pressure_target_diastolic: self.blood_pressure_target_diastolic.apply(current.blood_pressure_target_diastolic),
+            blood_pressure_at_target: self.blood_pressure_at_target.apply(current.blood_pressure_at_target),
+            completeness_score: self.completeness_score.apply(current.completeness_score),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -134,5 +194,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -80,6 +80,49 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub hipaa_authorization_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub kind: PatchValue<String>,
+    #[serde(default)]
+    pub expiration_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub expiration_event: PatchValue<String>,
+    #[serde(default)]
+    pub duration_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub duration_label: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            hipaa_authorization_id: self.hipaa_authorization_id.apply(current.hipaa_authorization_id),
+            kind: self.kind.apply(current.kind),
+            expiration_date: self.expiration_date.apply(current.expiration_date),
+            expiration_event: self.expiration_event.apply(current.expiration_event),
+            duration_months: self.duration_months.apply(current.duration_months),
+            duration_label: self.duration_label.apply(current.duration_label),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -111,5 +154,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

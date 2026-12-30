@@ -164,6 +164,118 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub specimen_type: PatchValue<String>,
+    #[serde(default)]
+    pub specimen_site_detail: PatchValue<String>,
+    #[serde(default)]
+    pub specimen_condition: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub gram_stain_result: PatchValue<String>,
+    #[serde(default)]
+    pub culture_result: PatchValue<String>,
+    #[serde(default)]
+    pub organism_isolated: PatchValue<String>,
+    #[serde(default)]
+    pub second_organism_isolated: PatchValue<String>,
+    #[serde(default)]
+    pub colony_count: PatchValue<String>,
+    #[serde(default)]
+    pub antibiotic_sensitivities: PatchValue<String>,
+    #[serde(default)]
+    pub resistance_mrsa: PatchValue<bool>,
+    #[serde(default)]
+    pub resistance_esbl: PatchValue<bool>,
+    #[serde(default)]
+    pub resistance_cpe: PatchValue<bool>,
+    #[serde(default)]
+    pub c_difficile_toxin: PatchValue<String>,
+    #[serde(default)]
+    pub acid_fast_bacilli: PatchValue<String>,
+    #[serde(default)]
+    pub pcr_result: PatchValue<String>,
+    #[serde(default)]
+    pub critical_organism: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            specimen_type: self.specimen_type.apply(current.specimen_type),
+            specimen_site_detail: self.specimen_site_detail.apply(current.specimen_site_detail),
+            specimen_condition: self.specimen_condition.apply(current.specimen_condition),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            gram_stain_result: self.gram_stain_result.apply(current.gram_stain_result),
+            culture_result: self.culture_result.apply(current.culture_result),
+            organism_isolated: self.organism_isolated.apply(current.organism_isolated),
+            second_organism_isolated: self.second_organism_isolated.apply(current.second_organism_isolated),
+            colony_count: self.colony_count.apply(current.colony_count),
+            antibiotic_sensitivities: self.antibiotic_sensitivities.apply(current.antibiotic_sensitivities),
+            resistance_mrsa: self.resistance_mrsa.apply(current.resistance_mrsa),
+            resistance_esbl: self.resistance_esbl.apply(current.resistance_esbl),
+            resistance_cpe: self.resistance_cpe.apply(current.resistance_cpe),
+            c_difficile_toxin: self.c_difficile_toxin.apply(current.c_difficile_toxin),
+            acid_fast_bacilli: self.acid_fast_bacilli.apply(current.acid_fast_bacilli),
+            pcr_result: self.pcr_result.apply(current.pcr_result),
+            critical_organism: self.critical_organism.apply(current.critical_organism),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -195,5 +307,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

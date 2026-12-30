@@ -121,6 +121,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub national_early_warning_score_2_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub aggregate_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub respiratory_rate_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub spo2_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub oxygen_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub blood_pressure_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub pulse_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub consciousness_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub temperature_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub any_single_parameter_three: PatchValue<String>,
+    #[serde(default)]
+    pub risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub monitoring_frequency: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            national_early_warning_score_2_id: self.national_early_warning_score_2_id.apply(current.national_early_warning_score_2_id),
+            aggregate_score: self.aggregate_score.apply(current.aggregate_score),
+            respiratory_rate_score: self.respiratory_rate_score.apply(current.respiratory_rate_score),
+            spo2_score: self.spo2_score.apply(current.spo2_score),
+            oxygen_score: self.oxygen_score.apply(current.oxygen_score),
+            blood_pressure_score: self.blood_pressure_score.apply(current.blood_pressure_score),
+            pulse_score: self.pulse_score.apply(current.pulse_score),
+            consciousness_score: self.consciousness_score.apply(current.consciousness_score),
+            temperature_score: self.temperature_score.apply(current.temperature_score),
+            any_single_parameter_three: self.any_single_parameter_three.apply(current.any_single_parameter_three),
+            risk_band: self.risk_band.apply(current.risk_band),
+            monitoring_frequency: self.monitoring_frequency.apply(current.monitoring_frequency),
+            recommendation: self.recommendation.apply(current.recommendation),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -152,5 +225,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -171,6 +171,121 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub procedure: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_haemoptysis: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_cough: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_breathlessness: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_weight_loss: PatchValue<bool>,
+    #[serde(default)]
+    pub imaging_findings: PatchValue<String>,
+    #[serde(default)]
+    pub taking_anticoagulant: PatchValue<bool>,
+    #[serde(default)]
+    pub anticoagulant_agent: PatchValue<String>,
+    #[serde(default)]
+    pub taking_antiplatelet: PatchValue<bool>,
+    #[serde(default)]
+    pub antiplatelet_agent: PatchValue<String>,
+    #[serde(default)]
+    pub platelet_count: PatchNullable<f64>,
+    #[serde(default)]
+    pub oxygen_dependent: PatchValue<bool>,
+    #[serde(default)]
+    pub asa_grade: PatchValue<String>,
+    #[serde(default)]
+    pub sedation: PatchValue<String>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub haemodynamically_unstable: PatchValue<bool>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            procedure: self.procedure.apply(current.procedure),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            symptom_haemoptysis: self.symptom_haemoptysis.apply(current.symptom_haemoptysis),
+            symptom_cough: self.symptom_cough.apply(current.symptom_cough),
+            symptom_breathlessness: self.symptom_breathlessness.apply(current.symptom_breathlessness),
+            symptom_weight_loss: self.symptom_weight_loss.apply(current.symptom_weight_loss),
+            imaging_findings: self.imaging_findings.apply(current.imaging_findings),
+            taking_anticoagulant: self.taking_anticoagulant.apply(current.taking_anticoagulant),
+            anticoagulant_agent: self.anticoagulant_agent.apply(current.anticoagulant_agent),
+            taking_antiplatelet: self.taking_antiplatelet.apply(current.taking_antiplatelet),
+            antiplatelet_agent: self.antiplatelet_agent.apply(current.antiplatelet_agent),
+            platelet_count: self.platelet_count.apply(current.platelet_count),
+            oxygen_dependent: self.oxygen_dependent.apply(current.oxygen_dependent),
+            asa_grade: self.asa_grade.apply(current.asa_grade),
+            sedation: self.sedation.apply(current.sedation),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            haemodynamically_unstable: Some(self.haemodynamically_unstable.apply(current.haemodynamically_unstable)),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -202,5 +317,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

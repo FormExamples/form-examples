@@ -248,6 +248,181 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_reason: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub appearance_grooming: PatchValue<String>,
+    #[serde(default)]
+    pub appearance_eye_contact: PatchValue<String>,
+    #[serde(default)]
+    pub appearance_rapport: PatchValue<String>,
+    #[serde(default)]
+    pub appearance_psychomotor: PatchValue<String>,
+    #[serde(default)]
+    pub appearance_abnormal_movements: PatchValue<String>,
+    #[serde(default)]
+    pub appearance_notes: PatchValue<String>,
+    #[serde(default)]
+    pub speech_rate: PatchValue<String>,
+    #[serde(default)]
+    pub speech_volume: PatchValue<String>,
+    #[serde(default)]
+    pub speech_quantity: PatchValue<String>,
+    #[serde(default)]
+    pub speech_fluency: PatchValue<String>,
+    #[serde(default)]
+    pub speech_notes: PatchValue<String>,
+    #[serde(default)]
+    pub mood_subjective: PatchValue<String>,
+    #[serde(default)]
+    pub mood_descriptor: PatchValue<String>,
+    #[serde(default)]
+    pub affect_range: PatchValue<String>,
+    #[serde(default)]
+    pub affect_congruence: PatchValue<String>,
+    #[serde(default)]
+    pub affect_reactivity: PatchValue<String>,
+    #[serde(default)]
+    pub emotion_notes: PatchValue<String>,
+    #[serde(default)]
+    pub hallucinations_present: PatchValue<String>,
+    #[serde(default)]
+    pub command_hallucinations: PatchValue<String>,
+    #[serde(default)]
+    pub illusions: PatchValue<String>,
+    #[serde(default)]
+    pub depersonalisation: PatchValue<String>,
+    #[serde(default)]
+    pub derealisation: PatchValue<String>,
+    #[serde(default)]
+    pub perception_notes: PatchValue<String>,
+    #[serde(default)]
+    pub thought_form: PatchValue<String>,
+    #[serde(default)]
+    pub delusions: PatchValue<String>,
+    #[serde(default)]
+    pub obsessions: PatchValue<String>,
+    #[serde(default)]
+    pub suicidal_ideation: PatchValue<String>,
+    #[serde(default)]
+    pub homicidal_ideation: PatchValue<String>,
+    #[serde(default)]
+    pub self_harm_thoughts: PatchValue<String>,
+    #[serde(default)]
+    pub thought_notes: PatchValue<String>,
+    #[serde(default)]
+    pub insight_level: PatchValue<String>,
+    #[serde(default)]
+    pub treatment_understanding: PatchValue<String>,
+    #[serde(default)]
+    pub judgement: PatchValue<String>,
+    #[serde(default)]
+    pub insight_notes: PatchValue<String>,
+    #[serde(default)]
+    pub orientation: PatchValue<String>,
+    #[serde(default)]
+    pub attention: PatchValue<String>,
+    #[serde(default)]
+    pub memory: PatchValue<String>,
+    #[serde(default)]
+    pub cognitive_impression: PatchValue<String>,
+    #[serde(default)]
+    pub cognition_notes: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_formulation: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            assessment_reason: self.assessment_reason.apply(current.assessment_reason),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            appearance_grooming: self.appearance_grooming.apply(current.appearance_grooming),
+            appearance_eye_contact: self.appearance_eye_contact.apply(current.appearance_eye_contact),
+            appearance_rapport: self.appearance_rapport.apply(current.appearance_rapport),
+            appearance_psychomotor: self.appearance_psychomotor.apply(current.appearance_psychomotor),
+            appearance_abnormal_movements: self.appearance_abnormal_movements.apply(current.appearance_abnormal_movements),
+            appearance_notes: self.appearance_notes.apply(current.appearance_notes),
+            speech_rate: self.speech_rate.apply(current.speech_rate),
+            speech_volume: self.speech_volume.apply(current.speech_volume),
+            speech_quantity: self.speech_quantity.apply(current.speech_quantity),
+            speech_fluency: self.speech_fluency.apply(current.speech_fluency),
+            speech_notes: self.speech_notes.apply(current.speech_notes),
+            mood_subjective: self.mood_subjective.apply(current.mood_subjective),
+            mood_descriptor: self.mood_descriptor.apply(current.mood_descriptor),
+            affect_range: self.affect_range.apply(current.affect_range),
+            affect_congruence: self.affect_congruence.apply(current.affect_congruence),
+            affect_reactivity: self.affect_reactivity.apply(current.affect_reactivity),
+            emotion_notes: self.emotion_notes.apply(current.emotion_notes),
+            hallucinations_present: self.hallucinations_present.apply(current.hallucinations_present),
+            command_hallucinations: self.command_hallucinations.apply(current.command_hallucinations),
+            illusions: self.illusions.apply(current.illusions),
+            depersonalisation: self.depersonalisation.apply(current.depersonalisation),
+            derealisation: self.derealisation.apply(current.derealisation),
+            perception_notes: self.perception_notes.apply(current.perception_notes),
+            thought_form: self.thought_form.apply(current.thought_form),
+            delusions: self.delusions.apply(current.delusions),
+            obsessions: self.obsessions.apply(current.obsessions),
+            suicidal_ideation: self.suicidal_ideation.apply(current.suicidal_ideation),
+            homicidal_ideation: self.homicidal_ideation.apply(current.homicidal_ideation),
+            self_harm_thoughts: self.self_harm_thoughts.apply(current.self_harm_thoughts),
+            thought_notes: self.thought_notes.apply(current.thought_notes),
+            insight_level: self.insight_level.apply(current.insight_level),
+            treatment_understanding: self.treatment_understanding.apply(current.treatment_understanding),
+            judgement: self.judgement.apply(current.judgement),
+            insight_notes: self.insight_notes.apply(current.insight_notes),
+            orientation: self.orientation.apply(current.orientation),
+            attention: self.attention.apply(current.attention),
+            memory: self.memory.apply(current.memory),
+            cognitive_impression: self.cognitive_impression.apply(current.cognitive_impression),
+            cognition_notes: self.cognition_notes.apply(current.cognition_notes),
+            clinical_formulation: self.clinical_formulation.apply(current.clinical_formulation),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -279,5 +454,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

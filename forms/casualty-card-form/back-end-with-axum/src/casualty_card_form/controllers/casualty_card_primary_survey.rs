@@ -161,6 +161,103 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub casualty_card_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub airway_status: PatchValue<String>,
+    #[serde(default)]
+    pub airway_adjuncts: PatchValue<String>,
+    #[serde(default)]
+    pub c_spine_immobilised: PatchValue<String>,
+    #[serde(default)]
+    pub breathing_effort: PatchValue<String>,
+    #[serde(default)]
+    pub chest_movement: PatchValue<String>,
+    #[serde(default)]
+    pub breath_sounds: PatchValue<String>,
+    #[serde(default)]
+    pub trachea_position: PatchValue<String>,
+    #[serde(default)]
+    pub pulse_character: PatchValue<String>,
+    #[serde(default)]
+    pub skin_colour: PatchValue<String>,
+    #[serde(default)]
+    pub skin_temperature: PatchValue<String>,
+    #[serde(default)]
+    pub capillary_refill: PatchValue<String>,
+    #[serde(default)]
+    pub haemorrhage: PatchValue<String>,
+    #[serde(default)]
+    pub iv_access: PatchValue<String>,
+    #[serde(default)]
+    pub gcs_eye: PatchNullable<i32>,
+    #[serde(default)]
+    pub gcs_verbal: PatchNullable<i32>,
+    #[serde(default)]
+    pub gcs_motor: PatchNullable<i32>,
+    #[serde(default)]
+    pub gcs_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub pupils: PatchValue<String>,
+    #[serde(default)]
+    pub blood_glucose_disability: PatchValue<String>,
+    #[serde(default)]
+    pub limb_movements: PatchValue<String>,
+    #[serde(default)]
+    pub skin_examination: PatchValue<String>,
+    #[serde(default)]
+    pub injuries_identified: PatchValue<String>,
+    #[serde(default)]
+    pub log_roll_findings: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            casualty_card_id: self.casualty_card_id.apply(current.casualty_card_id),
+            airway_status: self.airway_status.apply(current.airway_status),
+            airway_adjuncts: self.airway_adjuncts.apply(current.airway_adjuncts),
+            c_spine_immobilised: self.c_spine_immobilised.apply(current.c_spine_immobilised),
+            breathing_effort: self.breathing_effort.apply(current.breathing_effort),
+            chest_movement: self.chest_movement.apply(current.chest_movement),
+            breath_sounds: self.breath_sounds.apply(current.breath_sounds),
+            trachea_position: self.trachea_position.apply(current.trachea_position),
+            pulse_character: self.pulse_character.apply(current.pulse_character),
+            skin_colour: self.skin_colour.apply(current.skin_colour),
+            skin_temperature: self.skin_temperature.apply(current.skin_temperature),
+            capillary_refill: self.capillary_refill.apply(current.capillary_refill),
+            haemorrhage: self.haemorrhage.apply(current.haemorrhage),
+            iv_access: self.iv_access.apply(current.iv_access),
+            gcs_eye: self.gcs_eye.apply(current.gcs_eye),
+            gcs_verbal: self.gcs_verbal.apply(current.gcs_verbal),
+            gcs_motor: self.gcs_motor.apply(current.gcs_motor),
+            gcs_total: self.gcs_total.apply(current.gcs_total),
+            pupils: self.pupils.apply(current.pupils),
+            blood_glucose_disability: self.blood_glucose_disability.apply(current.blood_glucose_disability),
+            limb_movements: self.limb_movements.apply(current.limb_movements),
+            skin_examination: self.skin_examination.apply(current.skin_examination),
+            injuries_identified: self.injuries_identified.apply(current.injuries_identified),
+            log_roll_findings: self.log_roll_findings.apply(current.log_roll_findings),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -192,5 +289,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

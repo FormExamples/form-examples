@@ -202,6 +202,136 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clerked_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub registration_number: PatchValue<String>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub admission_source: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_complaint: PatchValue<String>,
+    #[serde(default)]
+    pub history_of_presenting_complaint: PatchValue<String>,
+    #[serde(default)]
+    pub past_medical_surgical_history: PatchValue<String>,
+    #[serde(default)]
+    pub drug_history: PatchValue<String>,
+    #[serde(default)]
+    pub allergy_status: PatchValue<String>,
+    #[serde(default)]
+    pub allergy_detail: PatchValue<String>,
+    #[serde(default)]
+    pub family_history: PatchValue<String>,
+    #[serde(default)]
+    pub social_history: PatchValue<String>,
+    #[serde(default)]
+    pub systems_review: PatchValue<String>,
+    #[serde(default)]
+    pub temperature: PatchNullable<f64>,
+    #[serde(default)]
+    pub heart_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub respiratory_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub oxygen_saturation: PatchNullable<i32>,
+    #[serde(default)]
+    pub consciousness_level: PatchValue<String>,
+    #[serde(default)]
+    pub exam_cardiovascular: PatchValue<String>,
+    #[serde(default)]
+    pub exam_respiratory: PatchValue<String>,
+    #[serde(default)]
+    pub exam_abdominal: PatchValue<String>,
+    #[serde(default)]
+    pub exam_neurological: PatchValue<String>,
+    #[serde(default)]
+    pub exam_other: PatchValue<String>,
+    #[serde(default)]
+    pub investigations: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_findings: PatchValue<String>,
+    #[serde(default)]
+    pub management_plan: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clerked_at: self.clerked_at.apply(current.clerked_at),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            registration_number: self.registration_number.apply(current.registration_number),
+            care_setting: self.care_setting.apply(current.care_setting),
+            admission_source: self.admission_source.apply(current.admission_source),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            presenting_complaint: self.presenting_complaint.apply(current.presenting_complaint),
+            history_of_presenting_complaint: self.history_of_presenting_complaint.apply(current.history_of_presenting_complaint),
+            past_medical_surgical_history: self.past_medical_surgical_history.apply(current.past_medical_surgical_history),
+            drug_history: self.drug_history.apply(current.drug_history),
+            allergy_status: self.allergy_status.apply(current.allergy_status),
+            allergy_detail: self.allergy_detail.apply(current.allergy_detail),
+            family_history: self.family_history.apply(current.family_history),
+            social_history: self.social_history.apply(current.social_history),
+            systems_review: self.systems_review.apply(current.systems_review),
+            temperature: self.temperature.apply(current.temperature),
+            heart_rate: self.heart_rate.apply(current.heart_rate),
+            respiratory_rate: self.respiratory_rate.apply(current.respiratory_rate),
+            systolic_blood_pressure: self.systolic_blood_pressure.apply(current.systolic_blood_pressure),
+            oxygen_saturation: self.oxygen_saturation.apply(current.oxygen_saturation),
+            consciousness_level: self.consciousness_level.apply(current.consciousness_level),
+            exam_cardiovascular: self.exam_cardiovascular.apply(current.exam_cardiovascular),
+            exam_respiratory: self.exam_respiratory.apply(current.exam_respiratory),
+            exam_abdominal: self.exam_abdominal.apply(current.exam_abdominal),
+            exam_neurological: self.exam_neurological.apply(current.exam_neurological),
+            exam_other: self.exam_other.apply(current.exam_other),
+            investigations: self.investigations.apply(current.investigations),
+            impression: self.impression.apply(current.impression),
+            red_flag_findings: self.red_flag_findings.apply(current.red_flag_findings),
+            management_plan: self.management_plan.apply(current.management_plan),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -233,5 +363,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

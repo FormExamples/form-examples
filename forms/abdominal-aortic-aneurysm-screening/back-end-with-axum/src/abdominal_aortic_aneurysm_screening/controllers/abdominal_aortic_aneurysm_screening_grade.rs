@@ -92,6 +92,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub abdominal_aortic_aneurysm_screening_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub category: PatchValue<String>,
+    #[serde(default)]
+    pub surveillance_band: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_action: PatchValue<String>,
+    #[serde(default)]
+    pub growth_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            abdominal_aortic_aneurysm_screening_id: self.abdominal_aortic_aneurysm_screening_id.apply(current.abdominal_aortic_aneurysm_screening_id),
+            category: self.category.apply(current.category),
+            surveillance_band: self.surveillance_band.apply(current.surveillance_band),
+            recommended_action: self.recommended_action.apply(current.recommended_action),
+            growth_cm: self.growth_cm.apply(current.growth_cm),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -123,5 +172,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -94,6 +94,52 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub lpa_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub person_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub knows_donor_as: PatchValue<String>,
+    #[serde(default)]
+    pub is_over_eighteen: PatchValue<bool>,
+    #[serde(default)]
+    pub read_lpa: PatchValue<bool>,
+    #[serde(default)]
+    pub no_restrictions_on_acting: PatchValue<bool>,
+    #[serde(default)]
+    pub eligibility_confirmation_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            lpa_id: self.lpa_id.apply(current.lpa_id),
+            person_id: self.person_id.apply(current.person_id),
+            knows_donor_as: self.knows_donor_as.apply(current.knows_donor_as),
+            is_over_eighteen: self.is_over_eighteen.apply(current.is_over_eighteen),
+            read_lpa: self.read_lpa.apply(current.read_lpa),
+            no_restrictions_on_acting: self.no_restrictions_on_acting.apply(current.no_restrictions_on_acting),
+            eligibility_confirmation_at: self.eligibility_confirmation_at.apply(current.eligibility_confirmation_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -129,5 +175,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

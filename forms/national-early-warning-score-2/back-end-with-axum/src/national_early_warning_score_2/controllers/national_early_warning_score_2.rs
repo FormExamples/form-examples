@@ -134,6 +134,94 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub observation_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub ward_or_location: PatchValue<String>,
+    #[serde(default)]
+    pub spo2_scale: PatchValue<String>,
+    #[serde(default)]
+    pub spo2_scale2_endorsed: PatchValue<String>,
+    #[serde(default)]
+    pub respiratory_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub spo2: PatchNullable<i32>,
+    #[serde(default)]
+    pub on_oxygen: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_device: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_flow_rate_l_min: PatchNullable<f64>,
+    #[serde(default)]
+    pub inspired_oxygen_fraction_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub pulse: PatchNullable<i32>,
+    #[serde(default)]
+    pub consciousness_acvpu: PatchValue<String>,
+    #[serde(default)]
+    pub temperature: PatchNullable<f64>,
+    #[serde(default)]
+    pub is_under_16: PatchValue<String>,
+    #[serde(default)]
+    pub is_pregnant: PatchValue<String>,
+    #[serde(default)]
+    pub has_spinal_cord_injury: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            observation_at: self.observation_at.apply(current.observation_at),
+            ward_or_location: self.ward_or_location.apply(current.ward_or_location),
+            spo2_scale: self.spo2_scale.apply(current.spo2_scale),
+            spo2_scale2_endorsed: self.spo2_scale2_endorsed.apply(current.spo2_scale2_endorsed),
+            respiratory_rate: self.respiratory_rate.apply(current.respiratory_rate),
+            spo2: self.spo2.apply(current.spo2),
+            on_oxygen: self.on_oxygen.apply(current.on_oxygen),
+            oxygen_device: self.oxygen_device.apply(current.oxygen_device),
+            oxygen_flow_rate_l_min: self.oxygen_flow_rate_l_min.apply(current.oxygen_flow_rate_l_min),
+            inspired_oxygen_fraction_percent: self.inspired_oxygen_fraction_percent.apply(current.inspired_oxygen_fraction_percent),
+            systolic_blood_pressure: self.systolic_blood_pressure.apply(current.systolic_blood_pressure),
+            pulse: self.pulse.apply(current.pulse),
+            consciousness_acvpu: self.consciousness_acvpu.apply(current.consciousness_acvpu),
+            temperature: self.temperature.apply(current.temperature),
+            is_under_16: self.is_under_16.apply(current.is_under_16),
+            is_pregnant: self.is_pregnant.apply(current.is_pregnant),
+            has_spinal_cord_injury: self.has_spinal_cord_injury.apply(current.has_spinal_cord_injury),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -165,5 +253,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -128,6 +128,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub casualty_card_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub disposition: PatchValue<String>,
+    #[serde(default)]
+    pub admitting_specialty: PatchValue<String>,
+    #[serde(default)]
+    pub admitting_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub ward: PatchValue<String>,
+    #[serde(default)]
+    pub level_of_care: PatchValue<String>,
+    #[serde(default)]
+    pub discharge_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub discharge_medications: PatchValue<String>,
+    #[serde(default)]
+    pub discharge_instructions: PatchValue<String>,
+    #[serde(default)]
+    pub follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub return_precautions: PatchValue<String>,
+    #[serde(default)]
+    pub receiving_hospital: PatchValue<String>,
+    #[serde(default)]
+    pub reason_for_transfer: PatchValue<String>,
+    #[serde(default)]
+    pub mode_of_transfer: PatchValue<String>,
+    #[serde(default)]
+    pub discharge_time: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub total_time_in_department: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            casualty_card_id: self.casualty_card_id.apply(current.casualty_card_id),
+            disposition: self.disposition.apply(current.disposition),
+            admitting_specialty: self.admitting_specialty.apply(current.admitting_specialty),
+            admitting_consultant: self.admitting_consultant.apply(current.admitting_consultant),
+            ward: self.ward.apply(current.ward),
+            level_of_care: self.level_of_care.apply(current.level_of_care),
+            discharge_diagnosis: self.discharge_diagnosis.apply(current.discharge_diagnosis),
+            discharge_medications: self.discharge_medications.apply(current.discharge_medications),
+            discharge_instructions: self.discharge_instructions.apply(current.discharge_instructions),
+            follow_up: self.follow_up.apply(current.follow_up),
+            return_precautions: self.return_precautions.apply(current.return_precautions),
+            receiving_hospital: self.receiving_hospital.apply(current.receiving_hospital),
+            reason_for_transfer: self.reason_for_transfer.apply(current.reason_for_transfer),
+            mode_of_transfer: self.mode_of_transfer.apply(current.mode_of_transfer),
+            discharge_time: self.discharge_time.apply(current.discharge_time),
+            total_time_in_department: self.total_time_in_department.apply(current.total_time_in_department),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -159,5 +232,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

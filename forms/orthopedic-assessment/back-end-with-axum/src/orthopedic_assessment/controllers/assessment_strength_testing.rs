@@ -89,6 +89,46 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub grip_strength_affected_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub grip_strength_unaffected_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub overall_strength_status: PatchValue<String>,
+    #[serde(default)]
+    pub strength_testing_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            grip_strength_affected_kg: self.grip_strength_affected_kg.apply(current.grip_strength_affected_kg),
+            grip_strength_unaffected_kg: self.grip_strength_unaffected_kg.apply(current.grip_strength_unaffected_kg),
+            overall_strength_status: self.overall_strength_status.apply(current.overall_strength_status),
+            strength_testing_notes: self.strength_testing_notes.apply(current.strength_testing_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -124,5 +164,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -129,6 +129,85 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub issue_tracker_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub score_by_priority_rank: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_severity_of_impact: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_magnitude_of_damage: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_harm_grade: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_failure_condition: PatchValue<String>,
+    #[serde(default)]
+    pub score_by_moscow_requirement: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_frequency_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub computed_composite_priority: PatchValue<String>,
+    #[serde(default)]
+    pub final_composite_priority: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub triage_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            issue_tracker_id: self.issue_tracker_id.apply(current.issue_tracker_id),
+            score_by_priority_rank: self.score_by_priority_rank.apply(current.score_by_priority_rank),
+            score_by_severity_of_impact: self.score_by_severity_of_impact.apply(current.score_by_severity_of_impact),
+            score_by_magnitude_of_damage: self.score_by_magnitude_of_damage.apply(current.score_by_magnitude_of_damage),
+            score_by_harm_grade: self.score_by_harm_grade.apply(current.score_by_harm_grade),
+            score_by_failure_condition: self.score_by_failure_condition.apply(current.score_by_failure_condition),
+            score_by_moscow_requirement: self.score_by_moscow_requirement.apply(current.score_by_moscow_requirement),
+            score_by_frequency_percent: self.score_by_frequency_percent.apply(current.score_by_frequency_percent),
+            computed_composite_priority: self.computed_composite_priority.apply(current.computed_composite_priority),
+            final_composite_priority: self.final_composite_priority.apply(current.final_composite_priority),
+            override_reason: self.override_reason.apply(current.override_reason),
+            recommendation: self.recommendation.apply(current.recommendation),
+            triage_notes: self.triage_notes.apply(current.triage_notes),
+            signed_by: self.signed_by.apply(current.signed_by),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -160,5 +239,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

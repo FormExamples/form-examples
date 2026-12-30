@@ -130,6 +130,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub category: PatchValue<String>,
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub size_or_gauge: PatchValue<String>,
+    #[serde(default)]
+    pub quantity: PatchValue<i32>,
+    #[serde(default)]
+    pub manufacturer: PatchValue<String>,
+    #[serde(default)]
+    pub lot_number: PatchValue<String>,
+    #[serde(default)]
+    pub serial_number: PatchValue<String>,
+    #[serde(default)]
+    pub batch_number: PatchValue<String>,
+    #[serde(default)]
+    pub expiry_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub udi_di: PatchValue<String>,
+    #[serde(default)]
+    pub implant_site: PatchValue<String>,
+    #[serde(default)]
+    pub registry_required: PatchValue<String>,
+    #[serde(default)]
+    pub registry_submitted: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub medical_operation_note_id: PatchValue<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            category: self.category.apply(current.category),
+            name: self.name.apply(current.name),
+            size_or_gauge: self.size_or_gauge.apply(current.size_or_gauge),
+            quantity: self.quantity.apply(current.quantity),
+            manufacturer: self.manufacturer.apply(current.manufacturer),
+            lot_number: self.lot_number.apply(current.lot_number),
+            serial_number: self.serial_number.apply(current.serial_number),
+            batch_number: self.batch_number.apply(current.batch_number),
+            expiry_date: self.expiry_date.apply(current.expiry_date),
+            udi_di: self.udi_di.apply(current.udi_di),
+            implant_site: self.implant_site.apply(current.implant_site),
+            registry_required: self.registry_required.apply(current.registry_required),
+            registry_submitted: self.registry_submitted.apply(current.registry_submitted),
+            notes: self.notes.apply(current.notes),
+            medical_operation_note_id: self.medical_operation_note_id.apply(current.medical_operation_note_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update the medical operation note implant record identified by `id`.
 #[debug_handler]
 pub async fn update(
@@ -165,5 +235,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

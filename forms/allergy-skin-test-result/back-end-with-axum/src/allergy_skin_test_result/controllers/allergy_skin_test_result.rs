@@ -151,6 +151,106 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub test_type: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub antihistamines_withheld: PatchValue<bool>,
+    #[serde(default)]
+    pub positive_control_valid: PatchValue<bool>,
+    #[serde(default)]
+    pub allergens_tested: PatchValue<String>,
+    #[serde(default)]
+    pub wheal_sizes: PatchValue<String>,
+    #[serde(default)]
+    pub specific_ige_results: PatchValue<String>,
+    #[serde(default)]
+    pub sensitised_allergens: PatchValue<String>,
+    #[serde(default)]
+    pub positive_reactions: PatchValue<bool>,
+    #[serde(default)]
+    pub sensitisation_confirmed: PatchValue<bool>,
+    #[serde(default)]
+    pub anaphylaxis_during_test: PatchValue<bool>,
+    #[serde(default)]
+    pub all_negative: PatchValue<bool>,
+    #[serde(default)]
+    pub test_invalid: PatchValue<bool>,
+    #[serde(default)]
+    pub interpretation: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            test_type: self.test_type.apply(current.test_type),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            antihistamines_withheld: self.antihistamines_withheld.apply(current.antihistamines_withheld),
+            positive_control_valid: self.positive_control_valid.apply(current.positive_control_valid),
+            allergens_tested: self.allergens_tested.apply(current.allergens_tested),
+            wheal_sizes: self.wheal_sizes.apply(current.wheal_sizes),
+            specific_ige_results: self.specific_ige_results.apply(current.specific_ige_results),
+            sensitised_allergens: self.sensitised_allergens.apply(current.sensitised_allergens),
+            positive_reactions: self.positive_reactions.apply(current.positive_reactions),
+            sensitisation_confirmed: self.sensitisation_confirmed.apply(current.sensitisation_confirmed),
+            anaphylaxis_during_test: self.anaphylaxis_during_test.apply(current.anaphylaxis_during_test),
+            all_negative: self.all_negative.apply(current.all_negative),
+            test_invalid: self.test_invalid.apply(current.test_invalid),
+            interpretation: self.interpretation.apply(current.interpretation),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -182,5 +282,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

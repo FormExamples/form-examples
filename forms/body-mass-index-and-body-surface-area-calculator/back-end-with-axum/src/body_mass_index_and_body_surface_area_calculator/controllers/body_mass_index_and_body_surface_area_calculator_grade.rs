@@ -93,6 +93,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub body_mass_index_and_body_surface_area_calculator_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub bmi: PatchNullable<f64>,
+    #[serde(default)]
+    pub bmi_category: PatchValue<String>,
+    #[serde(default)]
+    pub bsa_mosteller: PatchNullable<f64>,
+    #[serde(default)]
+    pub bsa_du_bois: PatchNullable<f64>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            body_mass_index_and_body_surface_area_calculator_id: self.body_mass_index_and_body_surface_area_calculator_id.apply(current.body_mass_index_and_body_surface_area_calculator_id),
+            bmi: self.bmi.apply(current.bmi),
+            bmi_category: self.bmi_category.apply(current.bmi_category),
+            bsa_mosteller: self.bsa_mosteller.apply(current.bsa_mosteller),
+            bsa_du_bois: self.bsa_du_bois.apply(current.bsa_du_bois),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -124,5 +173,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

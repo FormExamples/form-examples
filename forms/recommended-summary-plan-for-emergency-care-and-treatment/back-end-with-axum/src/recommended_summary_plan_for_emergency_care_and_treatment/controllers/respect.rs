@@ -196,6 +196,130 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub person_name: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub identifier: PatchValue<String>,
+    #[serde(default)]
+    pub address: PatchValue<String>,
+    #[serde(default)]
+    pub key_contact: PatchValue<String>,
+    #[serde(default)]
+    pub health_summary: PatchValue<String>,
+    #[serde(default)]
+    pub diagnoses: PatchValue<String>,
+    #[serde(default)]
+    pub existing_documents: PatchValue<String>,
+    #[serde(default)]
+    pub what_matters: PatchValue<String>,
+    #[serde(default)]
+    pub care_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub priority_balance: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_interventions: PatchValue<String>,
+    #[serde(default)]
+    pub not_recommended_interventions: PatchValue<String>,
+    #[serde(default)]
+    pub cpr_recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub cpr_rationale: PatchValue<String>,
+    #[serde(default)]
+    pub cpr_discussed: PatchValue<String>,
+    #[serde(default)]
+    pub hospital_transfer: PatchValue<String>,
+    #[serde(default)]
+    pub critical_care_admission: PatchValue<String>,
+    #[serde(default)]
+    pub treatment_ceilings: PatchValue<String>,
+    #[serde(default)]
+    pub has_capacity: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_assessment: PatchValue<String>,
+    #[serde(default)]
+    pub involvement: PatchValue<String>,
+    #[serde(default)]
+    pub proxy_details: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_registration: PatchValue<String>,
+    #[serde(default)]
+    pub signature: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub senior_endorsement: PatchValue<String>,
+    #[serde(default)]
+    pub emergency_contacts: PatchValue<String>,
+    #[serde(default)]
+    pub review_date: PatchNullable<Date>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            person_name: self.person_name.apply(current.person_name),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            identifier: self.identifier.apply(current.identifier),
+            address: self.address.apply(current.address),
+            key_contact: self.key_contact.apply(current.key_contact),
+            health_summary: self.health_summary.apply(current.health_summary),
+            diagnoses: self.diagnoses.apply(current.diagnoses),
+            existing_documents: self.existing_documents.apply(current.existing_documents),
+            what_matters: self.what_matters.apply(current.what_matters),
+            care_preferences: self.care_preferences.apply(current.care_preferences),
+            priority_balance: self.priority_balance.apply(current.priority_balance),
+            recommended_interventions: self.recommended_interventions.apply(current.recommended_interventions),
+            not_recommended_interventions: self.not_recommended_interventions.apply(current.not_recommended_interventions),
+            cpr_recommendation: self.cpr_recommendation.apply(current.cpr_recommendation),
+            cpr_rationale: self.cpr_rationale.apply(current.cpr_rationale),
+            cpr_discussed: self.cpr_discussed.apply(current.cpr_discussed),
+            hospital_transfer: self.hospital_transfer.apply(current.hospital_transfer),
+            critical_care_admission: self.critical_care_admission.apply(current.critical_care_admission),
+            treatment_ceilings: self.treatment_ceilings.apply(current.treatment_ceilings),
+            has_capacity: self.has_capacity.apply(current.has_capacity),
+            capacity_assessment: self.capacity_assessment.apply(current.capacity_assessment),
+            involvement: self.involvement.apply(current.involvement),
+            proxy_details: self.proxy_details.apply(current.proxy_details),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            clinician_registration: self.clinician_registration.apply(current.clinician_registration),
+            signature: self.signature.apply(current.signature),
+            signed_at: self.signed_at.apply(current.signed_at),
+            senior_endorsement: self.senior_endorsement.apply(current.senior_endorsement),
+            emergency_contacts: self.emergency_contacts.apply(current.emergency_contacts),
+            review_date: self.review_date.apply(current.review_date),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -227,5 +351,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

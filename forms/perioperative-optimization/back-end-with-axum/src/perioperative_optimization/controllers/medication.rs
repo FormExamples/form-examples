@@ -95,6 +95,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub international_nonproprietary_name: PatchValue<String>,
+    #[serde(default)]
+    pub brand_name: PatchValue<String>,
+    #[serde(default)]
+    pub kind: PatchValue<String>,
+    #[serde(default)]
+    pub hold_class: PatchValue<String>,
+    #[serde(default)]
+    pub hold_required: PatchValue<bool>,
+    #[serde(default)]
+    pub default_hold_start_before_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub default_restart_after_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub perioperative_hold_guidance: PatchValue<String>,
+    #[serde(default)]
+    pub description: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            international_nonproprietary_name: self.international_nonproprietary_name.apply(current.international_nonproprietary_name),
+            brand_name: self.brand_name.apply(current.brand_name),
+            kind: self.kind.apply(current.kind),
+            hold_class: self.hold_class.apply(current.hold_class),
+            hold_required: self.hold_required.apply(current.hold_required),
+            default_hold_start_before_days: self.default_hold_start_before_days.apply(current.default_hold_start_before_days),
+            default_restart_after_days: self.default_restart_after_days.apply(current.default_restart_after_days),
+            perioperative_hold_guidance: self.perioperative_hold_guidance.apply(current.perioperative_hold_guidance),
+            description: self.description.apply(current.description),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -126,5 +178,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

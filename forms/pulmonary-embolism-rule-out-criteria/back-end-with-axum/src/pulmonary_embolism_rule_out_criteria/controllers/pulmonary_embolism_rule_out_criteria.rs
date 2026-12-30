@@ -134,6 +134,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_complaint: PatchValue<String>,
+    #[serde(default)]
+    pub age: PatchNullable<f64>,
+    #[serde(default)]
+    pub heart_rate: PatchNullable<f64>,
+    #[serde(default)]
+    pub oxygen_saturation: PatchNullable<f64>,
+    #[serde(default)]
+    pub pretest_probability: PatchValue<String>,
+    #[serde(default)]
+    pub age_under_50: PatchValue<String>,
+    #[serde(default)]
+    pub heart_rate_under_100: PatchValue<String>,
+    #[serde(default)]
+    pub spo2_at_least_95: PatchValue<String>,
+    #[serde(default)]
+    pub no_unilateral_leg_swelling: PatchValue<String>,
+    #[serde(default)]
+    pub no_haemoptysis: PatchValue<String>,
+    #[serde(default)]
+    pub no_recent_surgery_trauma: PatchValue<String>,
+    #[serde(default)]
+    pub no_prior_dvt_pe: PatchValue<String>,
+    #[serde(default)]
+    pub no_oestrogen_use: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            presenting_complaint: self.presenting_complaint.apply(current.presenting_complaint),
+            age: self.age.apply(current.age),
+            heart_rate: self.heart_rate.apply(current.heart_rate),
+            oxygen_saturation: self.oxygen_saturation.apply(current.oxygen_saturation),
+            pretest_probability: self.pretest_probability.apply(current.pretest_probability),
+            age_under_50: self.age_under_50.apply(current.age_under_50),
+            heart_rate_under_100: self.heart_rate_under_100.apply(current.heart_rate_under_100),
+            spo2_at_least_95: self.spo2_at_least_95.apply(current.spo2_at_least_95),
+            no_unilateral_leg_swelling: self.no_unilateral_leg_swelling.apply(current.no_unilateral_leg_swelling),
+            no_haemoptysis: self.no_haemoptysis.apply(current.no_haemoptysis),
+            no_recent_surgery_trauma: self.no_recent_surgery_trauma.apply(current.no_recent_surgery_trauma),
+            no_prior_dvt_pe: self.no_prior_dvt_pe.apply(current.no_prior_dvt_pe),
+            no_oestrogen_use: self.no_oestrogen_use.apply(current.no_oestrogen_use),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -165,5 +250,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

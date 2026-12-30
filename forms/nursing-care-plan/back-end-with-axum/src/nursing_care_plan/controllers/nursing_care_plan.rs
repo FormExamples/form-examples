@@ -185,6 +185,127 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub nurse_name: PatchValue<String>,
+    #[serde(default)]
+    pub nurse_role: PatchValue<String>,
+    #[serde(default)]
+    pub nmc_number: PatchValue<String>,
+    #[serde(default)]
+    pub authored_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub plan_type: PatchValue<String>,
+    #[serde(default)]
+    pub model_used: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub patient_name: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub ward_location: PatchValue<String>,
+    #[serde(default)]
+    pub handover_note: PatchValue<String>,
+    #[serde(default)]
+    pub review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub falls_risk_done: PatchValue<String>,
+    #[serde(default)]
+    pub falls_risk_level: PatchValue<String>,
+    #[serde(default)]
+    pub falls_risk_assessed_on: PatchNullable<Date>,
+    #[serde(default)]
+    pub falls_risk_actioned: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_risk_done: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_risk_level: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_risk_assessed_on: PatchNullable<Date>,
+    #[serde(default)]
+    pub pressure_ulcer_risk_actioned: PatchValue<String>,
+    #[serde(default)]
+    pub vte_risk_done: PatchValue<String>,
+    #[serde(default)]
+    pub vte_risk_level: PatchValue<String>,
+    #[serde(default)]
+    pub vte_risk_assessed_on: PatchNullable<Date>,
+    #[serde(default)]
+    pub vte_risk_actioned: PatchValue<String>,
+    #[serde(default)]
+    pub nutrition_risk_done: PatchValue<String>,
+    #[serde(default)]
+    pub nutrition_risk_level: PatchValue<String>,
+    #[serde(default)]
+    pub nutrition_risk_assessed_on: PatchNullable<Date>,
+    #[serde(default)]
+    pub nutrition_risk_actioned: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            nurse_name: self.nurse_name.apply(current.nurse_name),
+            nurse_role: self.nurse_role.apply(current.nurse_role),
+            nmc_number: self.nmc_number.apply(current.nmc_number),
+            authored_at: self.authored_at.apply(current.authored_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            plan_type: self.plan_type.apply(current.plan_type),
+            model_used: self.model_used.apply(current.model_used),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            patient_name: self.patient_name.apply(current.patient_name),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            sex: self.sex.apply(current.sex),
+            ward_location: self.ward_location.apply(current.ward_location),
+            handover_note: self.handover_note.apply(current.handover_note),
+            review_date: self.review_date.apply(current.review_date),
+            falls_risk_done: self.falls_risk_done.apply(current.falls_risk_done),
+            falls_risk_level: self.falls_risk_level.apply(current.falls_risk_level),
+            falls_risk_assessed_on: self.falls_risk_assessed_on.apply(current.falls_risk_assessed_on),
+            falls_risk_actioned: self.falls_risk_actioned.apply(current.falls_risk_actioned),
+            pressure_ulcer_risk_done: self.pressure_ulcer_risk_done.apply(current.pressure_ulcer_risk_done),
+            pressure_ulcer_risk_level: self.pressure_ulcer_risk_level.apply(current.pressure_ulcer_risk_level),
+            pressure_ulcer_risk_assessed_on: self.pressure_ulcer_risk_assessed_on.apply(current.pressure_ulcer_risk_assessed_on),
+            pressure_ulcer_risk_actioned: self.pressure_ulcer_risk_actioned.apply(current.pressure_ulcer_risk_actioned),
+            vte_risk_done: self.vte_risk_done.apply(current.vte_risk_done),
+            vte_risk_level: self.vte_risk_level.apply(current.vte_risk_level),
+            vte_risk_assessed_on: self.vte_risk_assessed_on.apply(current.vte_risk_assessed_on),
+            vte_risk_actioned: self.vte_risk_actioned.apply(current.vte_risk_actioned),
+            nutrition_risk_done: self.nutrition_risk_done.apply(current.nutrition_risk_done),
+            nutrition_risk_level: self.nutrition_risk_level.apply(current.nutrition_risk_level),
+            nutrition_risk_assessed_on: self.nutrition_risk_assessed_on.apply(current.nutrition_risk_assessed_on),
+            nutrition_risk_actioned: self.nutrition_risk_actioned.apply(current.nutrition_risk_actioned),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -216,5 +337,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

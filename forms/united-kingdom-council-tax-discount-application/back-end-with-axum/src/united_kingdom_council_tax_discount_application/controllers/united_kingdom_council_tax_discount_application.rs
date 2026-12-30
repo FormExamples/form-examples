@@ -190,6 +190,118 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub applicant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub billing_authority_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub claim_type: PatchValue<String>,
+    #[serde(default)]
+    pub account_reference: PatchValue<String>,
+    #[serde(default)]
+    pub application_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub effective_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub applicant_status: PatchValue<String>,
+    #[serde(default)]
+    pub property_address_as_full_text: PatchValue<String>,
+    #[serde(default)]
+    pub property_postcode: PatchValue<String>,
+    #[serde(default)]
+    pub council_tax_band: PatchValue<String>,
+    #[serde(default)]
+    pub main_residence: PatchValue<String>,
+    #[serde(default)]
+    pub liable_role: PatchValue<String>,
+    #[serde(default)]
+    pub other_occupants: PatchValue<String>,
+    #[serde(default)]
+    pub smi_certificate: PatchValue<String>,
+    #[serde(default)]
+    pub qualifying_benefit: PatchValue<String>,
+    #[serde(default)]
+    pub student_certificate: PatchValue<String>,
+    #[serde(default)]
+    pub student_course_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub student_hours_per_week: PatchNullable<i32>,
+    #[serde(default)]
+    pub disability_adaptation: PatchValue<String>,
+    #[serde(default)]
+    pub disabled_person_main_home: PatchValue<String>,
+    #[serde(default)]
+    pub apprentice_declaration: PatchValue<String>,
+    #[serde(default)]
+    pub care_leaver_proof: PatchValue<String>,
+    #[serde(default)]
+    pub care_leaver_age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub evidence_notes: PatchValue<String>,
+    #[serde(default)]
+    pub declared_true: PatchValue<String>,
+    #[serde(default)]
+    pub agrees_to_report_changes: PatchValue<String>,
+    #[serde(default)]
+    pub fraud_warning_acknowledged: PatchValue<String>,
+    #[serde(default)]
+    pub declarant_name: PatchValue<String>,
+    #[serde(default)]
+    pub declaration_date: PatchNullable<Date>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            applicant_id: self.applicant_id.apply(current.applicant_id),
+            billing_authority_id: self.billing_authority_id.apply(current.billing_authority_id),
+            claim_type: self.claim_type.apply(current.claim_type),
+            account_reference: self.account_reference.apply(current.account_reference),
+            application_date: self.application_date.apply(current.application_date),
+            effective_date: self.effective_date.apply(current.effective_date),
+            applicant_status: self.applicant_status.apply(current.applicant_status),
+            property_address_as_full_text: self.property_address_as_full_text.apply(current.property_address_as_full_text),
+            property_postcode: self.property_postcode.apply(current.property_postcode),
+            council_tax_band: self.council_tax_band.apply(current.council_tax_band),
+            main_residence: self.main_residence.apply(current.main_residence),
+            liable_role: self.liable_role.apply(current.liable_role),
+            other_occupants: self.other_occupants.apply(current.other_occupants),
+            smi_certificate: self.smi_certificate.apply(current.smi_certificate),
+            qualifying_benefit: self.qualifying_benefit.apply(current.qualifying_benefit),
+            student_certificate: self.student_certificate.apply(current.student_certificate),
+            student_course_months: self.student_course_months.apply(current.student_course_months),
+            student_hours_per_week: self.student_hours_per_week.apply(current.student_hours_per_week),
+            disability_adaptation: self.disability_adaptation.apply(current.disability_adaptation),
+            disabled_person_main_home: self.disabled_person_main_home.apply(current.disabled_person_main_home),
+            apprentice_declaration: self.apprentice_declaration.apply(current.apprentice_declaration),
+            care_leaver_proof: self.care_leaver_proof.apply(current.care_leaver_proof),
+            care_leaver_age_years: self.care_leaver_age_years.apply(current.care_leaver_age_years),
+            evidence_notes: self.evidence_notes.apply(current.evidence_notes),
+            declared_true: self.declared_true.apply(current.declared_true),
+            agrees_to_report_changes: self.agrees_to_report_changes.apply(current.agrees_to_report_changes),
+            fraud_warning_acknowledged: self.fraud_warning_acknowledged.apply(current.fraud_warning_acknowledged),
+            declarant_name: self.declarant_name.apply(current.declarant_name),
+            declaration_date: self.declaration_date.apply(current.declaration_date),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -221,5 +333,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

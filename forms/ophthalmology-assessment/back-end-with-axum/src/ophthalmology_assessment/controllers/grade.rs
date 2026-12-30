@@ -99,6 +99,54 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub visual_acuity_grade: PatchValue<String>,
+    #[serde(default)]
+    pub best_corrected_va_right: PatchValue<String>,
+    #[serde(default)]
+    pub best_corrected_va_left: PatchValue<String>,
+    #[serde(default)]
+    pub better_eye_va: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            visual_acuity_grade: self.visual_acuity_grade.apply(current.visual_acuity_grade),
+            best_corrected_va_right: self.best_corrected_va_right.apply(current.best_corrected_va_right),
+            best_corrected_va_left: self.best_corrected_va_left.apply(current.best_corrected_va_left),
+            better_eye_va: self.better_eye_va.apply(current.better_eye_va),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -133,5 +181,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

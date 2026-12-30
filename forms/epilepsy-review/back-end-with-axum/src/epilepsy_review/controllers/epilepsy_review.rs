@@ -218,6 +218,154 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub reviewer_name: PatchValue<String>,
+    #[serde(default)]
+    pub reviewer_role: PatchValue<String>,
+    #[serde(default)]
+    pub reviewed_at: PatchNullable<Date>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub review_type: PatchValue<String>,
+    #[serde(default)]
+    pub months_since_last_review: PatchNullable<f64>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub epilepsy_type: PatchValue<String>,
+    #[serde(default)]
+    pub age_at_onset: PatchNullable<f64>,
+    #[serde(default)]
+    pub years_since_diagnosis: PatchNullable<f64>,
+    #[serde(default)]
+    pub learning_disability: PatchValue<String>,
+    #[serde(default)]
+    pub seizure_types: PatchValue<String>,
+    #[serde(default)]
+    pub seizure_frequency: PatchValue<String>,
+    #[serde(default)]
+    pub last_seizure_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub seizure_free_months: PatchNullable<f64>,
+    #[serde(default)]
+    pub seizure_trend: PatchValue<String>,
+    #[serde(default)]
+    pub current_asms: PatchValue<String>,
+    #[serde(default)]
+    pub asm_adherence: PatchValue<String>,
+    #[serde(default)]
+    pub asm_side_effects: PatchValue<String>,
+    #[serde(default)]
+    pub drug_level: PatchNullable<f64>,
+    #[serde(default)]
+    pub triggers: PatchValue<String>,
+    #[serde(default)]
+    pub sudep_discussed: PatchValue<String>,
+    #[serde(default)]
+    pub status_epilepticus: PatchValue<String>,
+    #[serde(default)]
+    pub seizure_injury: PatchValue<String>,
+    #[serde(default)]
+    pub dvla_eligible: PatchValue<String>,
+    #[serde(default)]
+    pub currently_driving: PatchValue<String>,
+    #[serde(default)]
+    pub bathing_advice_given: PatchValue<String>,
+    #[serde(default)]
+    pub woman_of_childbearing_potential: PatchValue<String>,
+    #[serde(default)]
+    pub on_valproate: PatchValue<String>,
+    #[serde(default)]
+    pub pregnancy_prevention_programme: PatchValue<String>,
+    #[serde(default)]
+    pub folic_acid: PatchValue<String>,
+    #[serde(default)]
+    pub contraception_interaction_reviewed: PatchValue<String>,
+    #[serde(default)]
+    pub mental_health_concern: PatchValue<String>,
+    #[serde(default)]
+    pub specialist_review_needed: PatchValue<String>,
+    #[serde(default)]
+    pub next_review_due: PatchNullable<Date>,
+    #[serde(default)]
+    pub care_plan: PatchValue<String>,
+    #[serde(default)]
+    pub review_context: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            reviewer_name: self.reviewer_name.apply(current.reviewer_name),
+            reviewer_role: self.reviewer_role.apply(current.reviewer_role),
+            reviewed_at: self.reviewed_at.apply(current.reviewed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            review_type: self.review_type.apply(current.review_type),
+            months_since_last_review: self.months_since_last_review.apply(current.months_since_last_review),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            epilepsy_type: self.epilepsy_type.apply(current.epilepsy_type),
+            age_at_onset: self.age_at_onset.apply(current.age_at_onset),
+            years_since_diagnosis: self.years_since_diagnosis.apply(current.years_since_diagnosis),
+            learning_disability: self.learning_disability.apply(current.learning_disability),
+            seizure_types: self.seizure_types.apply(current.seizure_types),
+            seizure_frequency: self.seizure_frequency.apply(current.seizure_frequency),
+            last_seizure_date: self.last_seizure_date.apply(current.last_seizure_date),
+            seizure_free_months: self.seizure_free_months.apply(current.seizure_free_months),
+            seizure_trend: self.seizure_trend.apply(current.seizure_trend),
+            current_asms: self.current_asms.apply(current.current_asms),
+            asm_adherence: self.asm_adherence.apply(current.asm_adherence),
+            asm_side_effects: self.asm_side_effects.apply(current.asm_side_effects),
+            drug_level: self.drug_level.apply(current.drug_level),
+            triggers: self.triggers.apply(current.triggers),
+            sudep_discussed: self.sudep_discussed.apply(current.sudep_discussed),
+            status_epilepticus: self.status_epilepticus.apply(current.status_epilepticus),
+            seizure_injury: self.seizure_injury.apply(current.seizure_injury),
+            dvla_eligible: self.dvla_eligible.apply(current.dvla_eligible),
+            currently_driving: self.currently_driving.apply(current.currently_driving),
+            bathing_advice_given: self.bathing_advice_given.apply(current.bathing_advice_given),
+            woman_of_childbearing_potential: self.woman_of_childbearing_potential.apply(current.woman_of_childbearing_potential),
+            on_valproate: self.on_valproate.apply(current.on_valproate),
+            pregnancy_prevention_programme: self.pregnancy_prevention_programme.apply(current.pregnancy_prevention_programme),
+            folic_acid: self.folic_acid.apply(current.folic_acid),
+            contraception_interaction_reviewed: self.contraception_interaction_reviewed.apply(current.contraception_interaction_reviewed),
+            mental_health_concern: self.mental_health_concern.apply(current.mental_health_concern),
+            specialist_review_needed: self.specialist_review_needed.apply(current.specialist_review_needed),
+            next_review_due: self.next_review_due.apply(current.next_review_due),
+            care_plan: self.care_plan.apply(current.care_plan),
+            review_context: self.review_context.apply(current.review_context),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -249,5 +397,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

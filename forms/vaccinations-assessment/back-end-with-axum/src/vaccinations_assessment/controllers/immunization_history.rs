@@ -89,6 +89,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub has_vaccination_record: PatchValue<String>,
+    #[serde(default)]
+    pub record_source: PatchValue<String>,
+    #[serde(default)]
+    pub last_review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub previous_adverse_reactions: PatchValue<String>,
+    #[serde(default)]
+    pub adverse_reaction_details: PatchValue<String>,
+    #[serde(default)]
+    pub immunocompromised: PatchValue<String>,
+    #[serde(default)]
+    pub immunocompromised_details: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            has_vaccination_record: self.has_vaccination_record.apply(current.has_vaccination_record),
+            record_source: self.record_source.apply(current.record_source),
+            last_review_date: self.last_review_date.apply(current.last_review_date),
+            previous_adverse_reactions: self.previous_adverse_reactions.apply(current.previous_adverse_reactions),
+            adverse_reaction_details: self.adverse_reaction_details.apply(current.adverse_reaction_details),
+            immunocompromised: self.immunocompromised.apply(current.immunocompromised),
+            immunocompromised_details: self.immunocompromised_details.apply(current.immunocompromised_details),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -120,5 +169,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

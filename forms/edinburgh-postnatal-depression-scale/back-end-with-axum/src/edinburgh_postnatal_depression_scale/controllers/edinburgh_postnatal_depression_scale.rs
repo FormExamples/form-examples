@@ -139,6 +139,100 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub perinatal_stage: PatchValue<String>,
+    #[serde(default)]
+    pub perinatal_week: PatchNullable<f64>,
+    #[serde(default)]
+    pub respondent_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_language: PatchValue<String>,
+    #[serde(default)]
+    pub assistance_needed: PatchValue<String>,
+    #[serde(default)]
+    pub item_1: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_2: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_3: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_4: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_5: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_6: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_7: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_8: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_9: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            care_setting: self.care_setting.apply(current.care_setting),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            perinatal_stage: self.perinatal_stage.apply(current.perinatal_stage),
+            perinatal_week: self.perinatal_week.apply(current.perinatal_week),
+            respondent_identifier: self.respondent_identifier.apply(current.respondent_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            preferred_language: self.preferred_language.apply(current.preferred_language),
+            assistance_needed: self.assistance_needed.apply(current.assistance_needed),
+            item_1: self.item_1.apply(current.item_1),
+            item_2: self.item_2.apply(current.item_2),
+            item_3: self.item_3.apply(current.item_3),
+            item_4: self.item_4.apply(current.item_4),
+            item_5: self.item_5.apply(current.item_5),
+            item_6: self.item_6.apply(current.item_6),
+            item_7: self.item_7.apply(current.item_7),
+            item_8: self.item_8.apply(current.item_8),
+            item_9: self.item_9.apply(current.item_9),
+            item_10: self.item_10.apply(current.item_10),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -170,5 +264,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

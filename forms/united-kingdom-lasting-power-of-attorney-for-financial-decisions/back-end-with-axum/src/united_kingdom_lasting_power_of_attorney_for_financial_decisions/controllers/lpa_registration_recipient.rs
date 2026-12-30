@@ -145,6 +145,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub lpa_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub recipient_kind: PatchValue<String>,
+    #[serde(default)]
+    pub recipient_person_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub company_name: PatchValue<String>,
+    #[serde(default)]
+    pub prefers_post: PatchValue<bool>,
+    #[serde(default)]
+    pub prefers_phone: PatchValue<bool>,
+    #[serde(default)]
+    pub prefers_email: PatchValue<bool>,
+    #[serde(default)]
+    pub prefers_welsh: PatchValue<bool>,
+    #[serde(default)]
+    pub contact_phone: PatchValue<String>,
+    #[serde(default)]
+    pub contact_email: PatchValue<String>,
+    #[serde(default)]
+    pub other_given_name: PatchValue<String>,
+    #[serde(default)]
+    pub other_family_name: PatchValue<String>,
+    #[serde(default)]
+    pub other_address_line_1: PatchValue<String>,
+    #[serde(default)]
+    pub other_address_line_2: PatchValue<String>,
+    #[serde(default)]
+    pub other_address_line_3: PatchValue<String>,
+    #[serde(default)]
+    pub other_postcode: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            lpa_id: self.lpa_id.apply(current.lpa_id),
+            recipient_kind: self.recipient_kind.apply(current.recipient_kind),
+            recipient_person_id: self.recipient_person_id.apply(current.recipient_person_id),
+            company_name: self.company_name.apply(current.company_name),
+            prefers_post: self.prefers_post.apply(current.prefers_post),
+            prefers_phone: self.prefers_phone.apply(current.prefers_phone),
+            prefers_email: self.prefers_email.apply(current.prefers_email),
+            prefers_welsh: self.prefers_welsh.apply(current.prefers_welsh),
+            contact_phone: self.contact_phone.apply(current.contact_phone),
+            contact_email: self.contact_email.apply(current.contact_email),
+            other_given_name: self.other_given_name.apply(current.other_given_name),
+            other_family_name: self.other_family_name.apply(current.other_family_name),
+            other_address_line_1: self.other_address_line_1.apply(current.other_address_line_1),
+            other_address_line_2: self.other_address_line_2.apply(current.other_address_line_2),
+            other_address_line_3: self.other_address_line_3.apply(current.other_address_line_3),
+            other_postcode: self.other_postcode.apply(current.other_postcode),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -180,5 +253,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

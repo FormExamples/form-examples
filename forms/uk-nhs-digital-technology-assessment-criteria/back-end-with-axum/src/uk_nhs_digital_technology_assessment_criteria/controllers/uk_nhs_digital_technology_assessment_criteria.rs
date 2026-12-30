@@ -394,6 +394,220 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub supplier_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub product_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub assessor_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub review_due_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub dtac_version: PatchValue<String>,
+    #[serde(default)]
+    pub commissioning_organisation: PatchValue<String>,
+    #[serde(default)]
+    pub a1_company_registered_in_uk: PatchValue<String>,
+    #[serde(default)]
+    pub a2_ico_registration_current: PatchValue<String>,
+    #[serde(default)]
+    pub a3_senior_responsible_owner_named: PatchValue<String>,
+    #[serde(default)]
+    pub a4_incident_contact_published: PatchValue<String>,
+    #[serde(default)]
+    pub section_a_notes: PatchValue<String>,
+    #[serde(default)]
+    pub b1_intended_use_and_users_defined: PatchValue<String>,
+    #[serde(default)]
+    pub b2_evidence_of_benefit: PatchValue<String>,
+    #[serde(default)]
+    pub b3_outcome_measures_defined: PatchValue<String>,
+    #[serde(default)]
+    pub b4_cost_effectiveness_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub section_b_notes: PatchValue<String>,
+    #[serde(default)]
+    pub c1_clinical_safety_officer_named: PatchValue<String>,
+    #[serde(default)]
+    pub c2_clinical_risk_management_plan: PatchValue<String>,
+    #[serde(default)]
+    pub c3_hazard_log_maintained: PatchValue<String>,
+    #[serde(default)]
+    pub c4_clinical_safety_case_report: PatchValue<String>,
+    #[serde(default)]
+    pub c5_clinical_safety_officer_registration_verified: PatchValue<String>,
+    #[serde(default)]
+    pub c6_medical_device_registration_if_applicable: PatchValue<String>,
+    #[serde(default)]
+    pub c7_post_market_surveillance: PatchValue<String>,
+    #[serde(default)]
+    pub section_c_notes: PatchValue<String>,
+    #[serde(default)]
+    pub d1_data_protection_officer_or_lead: PatchValue<String>,
+    #[serde(default)]
+    pub d2_dpia_completed: PatchValue<String>,
+    #[serde(default)]
+    pub d3_dspt_standards_met: PatchValue<String>,
+    #[serde(default)]
+    pub d4_lawful_basis_documented: PatchValue<String>,
+    #[serde(default)]
+    pub d5_controller_processor_roles_defined: PatchValue<String>,
+    #[serde(default)]
+    pub d6_data_location_and_transfers: PatchValue<String>,
+    #[serde(default)]
+    pub d7_retention_and_deletion_policy: PatchValue<String>,
+    #[serde(default)]
+    pub d8_privacy_notice_published: PatchValue<String>,
+    #[serde(default)]
+    pub d9_data_subject_rights_supported: PatchValue<String>,
+    #[serde(default)]
+    pub section_d_notes: PatchValue<String>,
+    #[serde(default)]
+    pub e1_cyber_essentials_plus_or_iso27001: PatchValue<String>,
+    #[serde(default)]
+    pub e2_penetration_test_within_12_months: PatchValue<String>,
+    #[serde(default)]
+    pub e3_vulnerability_management: PatchValue<String>,
+    #[serde(default)]
+    pub e4_encryption_in_transit_and_at_rest: PatchValue<String>,
+    #[serde(default)]
+    pub e5_access_control_and_mfa: PatchValue<String>,
+    #[serde(default)]
+    pub e6_audit_logging: PatchValue<String>,
+    #[serde(default)]
+    pub e7_business_continuity_and_backup: PatchValue<String>,
+    #[serde(default)]
+    pub e8_secure_development_lifecycle: PatchValue<String>,
+    #[serde(default)]
+    pub e9_incident_response_and_breach_notification: PatchValue<String>,
+    #[serde(default)]
+    pub section_e_notes: PatchValue<String>,
+    #[serde(default)]
+    pub f1_open_standards_apis: PatchValue<String>,
+    #[serde(default)]
+    pub f2_fhir_or_nhs_standard_apis: PatchValue<String>,
+    #[serde(default)]
+    pub f3_nhs_number_supported: PatchValue<String>,
+    #[serde(default)]
+    pub f4_clinical_terminology_standards: PatchValue<String>,
+    #[serde(default)]
+    pub f5_nhs_login_integration: PatchValue<String>,
+    #[serde(default)]
+    pub f6_nhs_systems_integration_documented: PatchValue<String>,
+    #[serde(default)]
+    pub f7_data_portability_export: PatchValue<String>,
+    #[serde(default)]
+    pub section_f_notes: PatchValue<String>,
+    #[serde(default)]
+    pub g1_user_research_with_target_users: PatchValue<String>,
+    #[serde(default)]
+    pub g2_wcag_aa_conformance: PatchValue<String>,
+    #[serde(default)]
+    pub g3_accessibility_statement_published: PatchValue<String>,
+    #[serde(default)]
+    pub g4_nhs_service_manual_followed: PatchValue<String>,
+    #[serde(default)]
+    pub g5_assistive_technology_tested: PatchValue<String>,
+    #[serde(default)]
+    pub g6_digital_inclusion_considered: PatchValue<String>,
+    #[serde(default)]
+    pub g7_user_feedback_mechanism: PatchValue<String>,
+    #[serde(default)]
+    pub section_g_notes: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            supplier_id: self.supplier_id.apply(current.supplier_id),
+            product_id: self.product_id.apply(current.product_id),
+            assessor_id: self.assessor_id.apply(current.assessor_id),
+            status: self.status.apply(current.status),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            review_due_date: self.review_due_date.apply(current.review_due_date),
+            dtac_version: self.dtac_version.apply(current.dtac_version),
+            commissioning_organisation: self.commissioning_organisation.apply(current.commissioning_organisation),
+            a1_company_registered_in_uk: self.a1_company_registered_in_uk.apply(current.a1_company_registered_in_uk),
+            a2_ico_registration_current: self.a2_ico_registration_current.apply(current.a2_ico_registration_current),
+            a3_senior_responsible_owner_named: self.a3_senior_responsible_owner_named.apply(current.a3_senior_responsible_owner_named),
+            a4_incident_contact_published: self.a4_incident_contact_published.apply(current.a4_incident_contact_published),
+            section_a_notes: self.section_a_notes.apply(current.section_a_notes),
+            b1_intended_use_and_users_defined: self.b1_intended_use_and_users_defined.apply(current.b1_intended_use_and_users_defined),
+            b2_evidence_of_benefit: self.b2_evidence_of_benefit.apply(current.b2_evidence_of_benefit),
+            b3_outcome_measures_defined: self.b3_outcome_measures_defined.apply(current.b3_outcome_measures_defined),
+            b4_cost_effectiveness_evidence: self.b4_cost_effectiveness_evidence.apply(current.b4_cost_effectiveness_evidence),
+            section_b_notes: self.section_b_notes.apply(current.section_b_notes),
+            c1_clinical_safety_officer_named: self.c1_clinical_safety_officer_named.apply(current.c1_clinical_safety_officer_named),
+            c2_clinical_risk_management_plan: self.c2_clinical_risk_management_plan.apply(current.c2_clinical_risk_management_plan),
+            c3_hazard_log_maintained: self.c3_hazard_log_maintained.apply(current.c3_hazard_log_maintained),
+            c4_clinical_safety_case_report: self.c4_clinical_safety_case_report.apply(current.c4_clinical_safety_case_report),
+            c5_clinical_safety_officer_registration_verified: self.c5_clinical_safety_officer_registration_verified.apply(current.c5_clinical_safety_officer_registration_verified),
+            c6_medical_device_registration_if_applicable: self.c6_medical_device_registration_if_applicable.apply(current.c6_medical_device_registration_if_applicable),
+            c7_post_market_surveillance: self.c7_post_market_surveillance.apply(current.c7_post_market_surveillance),
+            section_c_notes: self.section_c_notes.apply(current.section_c_notes),
+            d1_data_protection_officer_or_lead: self.d1_data_protection_officer_or_lead.apply(current.d1_data_protection_officer_or_lead),
+            d2_dpia_completed: self.d2_dpia_completed.apply(current.d2_dpia_completed),
+            d3_dspt_standards_met: self.d3_dspt_standards_met.apply(current.d3_dspt_standards_met),
+            d4_lawful_basis_documented: self.d4_lawful_basis_documented.apply(current.d4_lawful_basis_documented),
+            d5_controller_processor_roles_defined: self.d5_controller_processor_roles_defined.apply(current.d5_controller_processor_roles_defined),
+            d6_data_location_and_transfers: self.d6_data_location_and_transfers.apply(current.d6_data_location_and_transfers),
+            d7_retention_and_deletion_policy: self.d7_retention_and_deletion_policy.apply(current.d7_retention_and_deletion_policy),
+            d8_privacy_notice_published: self.d8_privacy_notice_published.apply(current.d8_privacy_notice_published),
+            d9_data_subject_rights_supported: self.d9_data_subject_rights_supported.apply(current.d9_data_subject_rights_supported),
+            section_d_notes: self.section_d_notes.apply(current.section_d_notes),
+            e1_cyber_essentials_plus_or_iso27001: self.e1_cyber_essentials_plus_or_iso27001.apply(current.e1_cyber_essentials_plus_or_iso27001),
+            e2_penetration_test_within_12_months: self.e2_penetration_test_within_12_months.apply(current.e2_penetration_test_within_12_months),
+            e3_vulnerability_management: self.e3_vulnerability_management.apply(current.e3_vulnerability_management),
+            e4_encryption_in_transit_and_at_rest: self.e4_encryption_in_transit_and_at_rest.apply(current.e4_encryption_in_transit_and_at_rest),
+            e5_access_control_and_mfa: self.e5_access_control_and_mfa.apply(current.e5_access_control_and_mfa),
+            e6_audit_logging: self.e6_audit_logging.apply(current.e6_audit_logging),
+            e7_business_continuity_and_backup: self.e7_business_continuity_and_backup.apply(current.e7_business_continuity_and_backup),
+            e8_secure_development_lifecycle: self.e8_secure_development_lifecycle.apply(current.e8_secure_development_lifecycle),
+            e9_incident_response_and_breach_notification: self.e9_incident_response_and_breach_notification.apply(current.e9_incident_response_and_breach_notification),
+            section_e_notes: self.section_e_notes.apply(current.section_e_notes),
+            f1_open_standards_apis: self.f1_open_standards_apis.apply(current.f1_open_standards_apis),
+            f2_fhir_or_nhs_standard_apis: self.f2_fhir_or_nhs_standard_apis.apply(current.f2_fhir_or_nhs_standard_apis),
+            f3_nhs_number_supported: self.f3_nhs_number_supported.apply(current.f3_nhs_number_supported),
+            f4_clinical_terminology_standards: self.f4_clinical_terminology_standards.apply(current.f4_clinical_terminology_standards),
+            f5_nhs_login_integration: self.f5_nhs_login_integration.apply(current.f5_nhs_login_integration),
+            f6_nhs_systems_integration_documented: self.f6_nhs_systems_integration_documented.apply(current.f6_nhs_systems_integration_documented),
+            f7_data_portability_export: self.f7_data_portability_export.apply(current.f7_data_portability_export),
+            section_f_notes: self.section_f_notes.apply(current.section_f_notes),
+            g1_user_research_with_target_users: self.g1_user_research_with_target_users.apply(current.g1_user_research_with_target_users),
+            g2_wcag_aa_conformance: self.g2_wcag_aa_conformance.apply(current.g2_wcag_aa_conformance),
+            g3_accessibility_statement_published: self.g3_accessibility_statement_published.apply(current.g3_accessibility_statement_published),
+            g4_nhs_service_manual_followed: self.g4_nhs_service_manual_followed.apply(current.g4_nhs_service_manual_followed),
+            g5_assistive_technology_tested: self.g5_assistive_technology_tested.apply(current.g5_assistive_technology_tested),
+            g6_digital_inclusion_considered: self.g6_digital_inclusion_considered.apply(current.g6_digital_inclusion_considered),
+            g7_user_feedback_mechanism: self.g7_user_feedback_mechanism.apply(current.g7_user_feedback_mechanism),
+            section_g_notes: self.section_g_notes.apply(current.section_g_notes),
+            assessor_notes: self.assessor_notes.apply(current.assessor_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -429,5 +643,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

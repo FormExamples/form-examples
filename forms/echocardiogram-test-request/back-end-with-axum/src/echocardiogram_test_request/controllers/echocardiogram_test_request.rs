@@ -187,6 +187,130 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub echo_type: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub breathlessness: PatchValue<bool>,
+    #[serde(default)]
+    pub chest_pain: PatchValue<bool>,
+    #[serde(default)]
+    pub palpitations: PatchValue<bool>,
+    #[serde(default)]
+    pub syncope: PatchValue<bool>,
+    #[serde(default)]
+    pub oedema: PatchValue<bool>,
+    #[serde(default)]
+    pub nyha_class: PatchValue<String>,
+    #[serde(default)]
+    pub ecg_findings: PatchValue<String>,
+    #[serde(default)]
+    pub bnp_or_nt_probnp: PatchNullable<f64>,
+    #[serde(default)]
+    pub known_murmur: PatchValue<bool>,
+    #[serde(default)]
+    pub previous_echo: PatchValue<String>,
+    #[serde(default)]
+    pub previous_echo_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub ejection_fraction_known: PatchNullable<f64>,
+    #[serde(default)]
+    pub on_cardiotoxic_chemotherapy: PatchValue<bool>,
+    #[serde(default)]
+    pub relevant_medications: PatchValue<String>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub suspected_endocarditis: PatchValue<bool>,
+    #[serde(default)]
+    pub severe_symptomatic_valve: PatchValue<bool>,
+    #[serde(default)]
+    pub acute_heart_failure: PatchValue<bool>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            echo_type: self.echo_type.apply(current.echo_type),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            breathlessness: self.breathlessness.apply(current.breathlessness),
+            chest_pain: self.chest_pain.apply(current.chest_pain),
+            palpitations: self.palpitations.apply(current.palpitations),
+            syncope: self.syncope.apply(current.syncope),
+            oedema: self.oedema.apply(current.oedema),
+            nyha_class: self.nyha_class.apply(current.nyha_class),
+            ecg_findings: self.ecg_findings.apply(current.ecg_findings),
+            bnp_or_nt_probnp: self.bnp_or_nt_probnp.apply(current.bnp_or_nt_probnp),
+            known_murmur: self.known_murmur.apply(current.known_murmur),
+            previous_echo: self.previous_echo.apply(current.previous_echo),
+            previous_echo_date: self.previous_echo_date.apply(current.previous_echo_date),
+            ejection_fraction_known: self.ejection_fraction_known.apply(current.ejection_fraction_known),
+            on_cardiotoxic_chemotherapy: self.on_cardiotoxic_chemotherapy.apply(current.on_cardiotoxic_chemotherapy),
+            relevant_medications: self.relevant_medications.apply(current.relevant_medications),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            suspected_endocarditis: Some(self.suspected_endocarditis.apply(current.suspected_endocarditis)),
+            severe_symptomatic_valve: Some(self.severe_symptomatic_valve.apply(current.severe_symptomatic_valve)),
+            acute_heart_failure: Some(self.acute_heart_failure.apply(current.acute_heart_failure)),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -218,5 +342,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

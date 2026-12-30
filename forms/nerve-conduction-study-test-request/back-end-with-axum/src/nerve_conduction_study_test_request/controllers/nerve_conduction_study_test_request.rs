@@ -152,6 +152,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub study_type: PatchValue<String>,
+    #[serde(default)]
+    pub region: PatchValue<String>,
+    #[serde(default)]
+    pub laterality: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_numbness: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_weakness: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_pain: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_tingling: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_duration: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes: PatchValue<bool>,
+    #[serde(default)]
+    pub taking_anticoagulant: PatchValue<bool>,
+    #[serde(default)]
+    pub pacemaker_or_icd: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            study_type: self.study_type.apply(current.study_type),
+            region: self.region.apply(current.region),
+            laterality: self.laterality.apply(current.laterality),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            symptom_numbness: self.symptom_numbness.apply(current.symptom_numbness),
+            symptom_weakness: self.symptom_weakness.apply(current.symptom_weakness),
+            symptom_pain: self.symptom_pain.apply(current.symptom_pain),
+            symptom_tingling: self.symptom_tingling.apply(current.symptom_tingling),
+            symptom_duration: self.symptom_duration.apply(current.symptom_duration),
+            diabetes: self.diabetes.apply(current.diabetes),
+            taking_anticoagulant: self.taking_anticoagulant.apply(current.taking_anticoagulant),
+            pacemaker_or_icd: self.pacemaker_or_icd.apply(current.pacemaker_or_icd),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -183,5 +286,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

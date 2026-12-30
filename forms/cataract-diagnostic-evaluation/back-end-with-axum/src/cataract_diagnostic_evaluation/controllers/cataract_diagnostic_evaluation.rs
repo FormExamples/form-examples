@@ -485,6 +485,331 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_time: PatchNullable<String>,
+    #[serde(default)]
+    pub blurred_vision: PatchValue<String>,
+    #[serde(default)]
+    pub glare_or_halos: PatchValue<String>,
+    #[serde(default)]
+    pub night_driving_difficulty: PatchValue<String>,
+    #[serde(default)]
+    pub faded_colour_perception: PatchValue<String>,
+    #[serde(default)]
+    pub frequent_prescription_changes: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_duration_months: PatchNullable<f64>,
+    #[serde(default)]
+    pub symptom_laterality: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_complaint_notes: PatchValue<String>,
+    #[serde(default)]
+    pub history_diabetes: PatchValue<String>,
+    #[serde(default)]
+    pub history_prior_eye_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub history_prior_eye_surgery_detail: PatchValue<String>,
+    #[serde(default)]
+    pub history_ocular_trauma: PatchValue<String>,
+    #[serde(default)]
+    pub history_uveitis: PatchValue<String>,
+    #[serde(default)]
+    pub history_steroid_use: PatchValue<String>,
+    #[serde(default)]
+    pub history_family_cataract: PatchValue<String>,
+    #[serde(default)]
+    pub history_smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub history_high_uv_exposure: PatchValue<String>,
+    #[serde(default)]
+    pub history_high_myopia: PatchValue<String>,
+    #[serde(default)]
+    pub medical_history_notes: PatchValue<String>,
+    #[serde(default)]
+    pub unaided_va_logmar_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub unaided_va_logmar_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub unaided_va_snellen_right: PatchValue<String>,
+    #[serde(default)]
+    pub unaided_va_snellen_left: PatchValue<String>,
+    #[serde(default)]
+    pub best_corrected_va_logmar_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub best_corrected_va_logmar_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub best_corrected_va_snellen_right: PatchValue<String>,
+    #[serde(default)]
+    pub best_corrected_va_snellen_left: PatchValue<String>,
+    #[serde(default)]
+    pub pinhole_va_logmar_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub pinhole_va_logmar_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub pinhole_va_snellen_right: PatchValue<String>,
+    #[serde(default)]
+    pub pinhole_va_snellen_left: PatchValue<String>,
+    #[serde(default)]
+    pub refraction_sphere_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub refraction_sphere_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub refraction_cylinder_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub refraction_cylinder_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub refraction_axis_right: PatchNullable<i32>,
+    #[serde(default)]
+    pub refraction_axis_left: PatchNullable<i32>,
+    #[serde(default)]
+    pub refraction_stability: PatchValue<String>,
+    #[serde(default)]
+    pub locs_iii_no_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub locs_iii_no_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub locs_iii_nc_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub locs_iii_nc_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub locs_iii_c_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub locs_iii_c_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub locs_iii_p_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub locs_iii_p_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub cataract_type_right: PatchValue<String>,
+    #[serde(default)]
+    pub cataract_type_left: PatchValue<String>,
+    #[serde(default)]
+    pub anterior_chamber_depth_right: PatchValue<String>,
+    #[serde(default)]
+    pub anterior_chamber_depth_left: PatchValue<String>,
+    #[serde(default)]
+    pub corneal_clarity_right: PatchValue<String>,
+    #[serde(default)]
+    pub corneal_clarity_left: PatchValue<String>,
+    #[serde(default)]
+    pub pupil_reaction_right: PatchValue<String>,
+    #[serde(default)]
+    pub pupil_reaction_left: PatchValue<String>,
+    #[serde(default)]
+    pub glare_acuity_result_right: PatchValue<String>,
+    #[serde(default)]
+    pub glare_acuity_result_left: PatchValue<String>,
+    #[serde(default)]
+    pub glare_functional_impact: PatchValue<String>,
+    #[serde(default)]
+    pub intraocular_pressure_right_mmhg: PatchNullable<f64>,
+    #[serde(default)]
+    pub intraocular_pressure_left_mmhg: PatchNullable<f64>,
+    #[serde(default)]
+    pub tonometry_method: PatchValue<String>,
+    #[serde(default)]
+    pub dilated_fundus_exam_performed: PatchValue<String>,
+    #[serde(default)]
+    pub optic_disc_cup_disc_ratio_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub optic_disc_cup_disc_ratio_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub macula_findings_right: PatchValue<String>,
+    #[serde(default)]
+    pub macula_findings_left: PatchValue<String>,
+    #[serde(default)]
+    pub retinal_findings_right: PatchValue<String>,
+    #[serde(default)]
+    pub retinal_findings_left: PatchValue<String>,
+    #[serde(default)]
+    pub view_obscured_by_cataract_right: PatchValue<String>,
+    #[serde(default)]
+    pub view_obscured_by_cataract_left: PatchValue<String>,
+    #[serde(default)]
+    pub glaucoma_suspected: PatchValue<String>,
+    #[serde(default)]
+    pub glaucoma_notes: PatchValue<String>,
+    #[serde(default)]
+    pub amd_suspected: PatchValue<String>,
+    #[serde(default)]
+    pub amd_notes: PatchValue<String>,
+    #[serde(default)]
+    pub diabetic_retinopathy_suspected: PatchValue<String>,
+    #[serde(default)]
+    pub diabetic_retinopathy_notes: PatchValue<String>,
+    #[serde(default)]
+    pub biometry_performed: PatchValue<String>,
+    #[serde(default)]
+    pub axial_length_right_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub axial_length_left_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub keratometry_k1_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub keratometry_k1_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub keratometry_k2_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub keratometry_k2_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub oct_performed: PatchValue<String>,
+    #[serde(default)]
+    pub oct_findings: PatchValue<String>,
+    #[serde(default)]
+    pub calculated_iol_power_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub calculated_iol_power_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub functional_difficulty_reading: PatchNullable<i32>,
+    #[serde(default)]
+    pub functional_difficulty_driving: PatchNullable<i32>,
+    #[serde(default)]
+    pub functional_difficulty_daily_activities: PatchNullable<i32>,
+    #[serde(default)]
+    pub functional_impact_notes: PatchValue<String>,
+    #[serde(default)]
+    pub management_recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub eye_for_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub risks_benefits_counselled: PatchValue<String>,
+    #[serde(default)]
+    pub consent_discussed: PatchValue<String>,
+    #[serde(default)]
+    pub management_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_time: self.assessment_time.apply(current.assessment_time),
+            blurred_vision: self.blurred_vision.apply(current.blurred_vision),
+            glare_or_halos: self.glare_or_halos.apply(current.glare_or_halos),
+            night_driving_difficulty: self.night_driving_difficulty.apply(current.night_driving_difficulty),
+            faded_colour_perception: self.faded_colour_perception.apply(current.faded_colour_perception),
+            frequent_prescription_changes: self.frequent_prescription_changes.apply(current.frequent_prescription_changes),
+            symptom_duration_months: self.symptom_duration_months.apply(current.symptom_duration_months),
+            symptom_laterality: self.symptom_laterality.apply(current.symptom_laterality),
+            presenting_complaint_notes: self.presenting_complaint_notes.apply(current.presenting_complaint_notes),
+            history_diabetes: self.history_diabetes.apply(current.history_diabetes),
+            history_prior_eye_surgery: self.history_prior_eye_surgery.apply(current.history_prior_eye_surgery),
+            history_prior_eye_surgery_detail: self.history_prior_eye_surgery_detail.apply(current.history_prior_eye_surgery_detail),
+            history_ocular_trauma: self.history_ocular_trauma.apply(current.history_ocular_trauma),
+            history_uveitis: self.history_uveitis.apply(current.history_uveitis),
+            history_steroid_use: self.history_steroid_use.apply(current.history_steroid_use),
+            history_family_cataract: self.history_family_cataract.apply(current.history_family_cataract),
+            history_smoking_status: self.history_smoking_status.apply(current.history_smoking_status),
+            history_high_uv_exposure: self.history_high_uv_exposure.apply(current.history_high_uv_exposure),
+            history_high_myopia: self.history_high_myopia.apply(current.history_high_myopia),
+            medical_history_notes: self.medical_history_notes.apply(current.medical_history_notes),
+            unaided_va_logmar_right: self.unaided_va_logmar_right.apply(current.unaided_va_logmar_right),
+            unaided_va_logmar_left: self.unaided_va_logmar_left.apply(current.unaided_va_logmar_left),
+            unaided_va_snellen_right: self.unaided_va_snellen_right.apply(current.unaided_va_snellen_right),
+            unaided_va_snellen_left: self.unaided_va_snellen_left.apply(current.unaided_va_snellen_left),
+            best_corrected_va_logmar_right: self.best_corrected_va_logmar_right.apply(current.best_corrected_va_logmar_right),
+            best_corrected_va_logmar_left: self.best_corrected_va_logmar_left.apply(current.best_corrected_va_logmar_left),
+            best_corrected_va_snellen_right: self.best_corrected_va_snellen_right.apply(current.best_corrected_va_snellen_right),
+            best_corrected_va_snellen_left: self.best_corrected_va_snellen_left.apply(current.best_corrected_va_snellen_left),
+            pinhole_va_logmar_right: self.pinhole_va_logmar_right.apply(current.pinhole_va_logmar_right),
+            pinhole_va_logmar_left: self.pinhole_va_logmar_left.apply(current.pinhole_va_logmar_left),
+            pinhole_va_snellen_right: self.pinhole_va_snellen_right.apply(current.pinhole_va_snellen_right),
+            pinhole_va_snellen_left: self.pinhole_va_snellen_left.apply(current.pinhole_va_snellen_left),
+            refraction_sphere_right: self.refraction_sphere_right.apply(current.refraction_sphere_right),
+            refraction_sphere_left: self.refraction_sphere_left.apply(current.refraction_sphere_left),
+            refraction_cylinder_right: self.refraction_cylinder_right.apply(current.refraction_cylinder_right),
+            refraction_cylinder_left: self.refraction_cylinder_left.apply(current.refraction_cylinder_left),
+            refraction_axis_right: self.refraction_axis_right.apply(current.refraction_axis_right),
+            refraction_axis_left: self.refraction_axis_left.apply(current.refraction_axis_left),
+            refraction_stability: self.refraction_stability.apply(current.refraction_stability),
+            locs_iii_no_right: self.locs_iii_no_right.apply(current.locs_iii_no_right),
+            locs_iii_no_left: self.locs_iii_no_left.apply(current.locs_iii_no_left),
+            locs_iii_nc_right: self.locs_iii_nc_right.apply(current.locs_iii_nc_right),
+            locs_iii_nc_left: self.locs_iii_nc_left.apply(current.locs_iii_nc_left),
+            locs_iii_c_right: self.locs_iii_c_right.apply(current.locs_iii_c_right),
+            locs_iii_c_left: self.locs_iii_c_left.apply(current.locs_iii_c_left),
+            locs_iii_p_right: self.locs_iii_p_right.apply(current.locs_iii_p_right),
+            locs_iii_p_left: self.locs_iii_p_left.apply(current.locs_iii_p_left),
+            cataract_type_right: self.cataract_type_right.apply(current.cataract_type_right),
+            cataract_type_left: self.cataract_type_left.apply(current.cataract_type_left),
+            anterior_chamber_depth_right: self.anterior_chamber_depth_right.apply(current.anterior_chamber_depth_right),
+            anterior_chamber_depth_left: self.anterior_chamber_depth_left.apply(current.anterior_chamber_depth_left),
+            corneal_clarity_right: self.corneal_clarity_right.apply(current.corneal_clarity_right),
+            corneal_clarity_left: self.corneal_clarity_left.apply(current.corneal_clarity_left),
+            pupil_reaction_right: self.pupil_reaction_right.apply(current.pupil_reaction_right),
+            pupil_reaction_left: self.pupil_reaction_left.apply(current.pupil_reaction_left),
+            glare_acuity_result_right: self.glare_acuity_result_right.apply(current.glare_acuity_result_right),
+            glare_acuity_result_left: self.glare_acuity_result_left.apply(current.glare_acuity_result_left),
+            glare_functional_impact: self.glare_functional_impact.apply(current.glare_functional_impact),
+            intraocular_pressure_right_mmhg: self.intraocular_pressure_right_mmhg.apply(current.intraocular_pressure_right_mmhg),
+            intraocular_pressure_left_mmhg: self.intraocular_pressure_left_mmhg.apply(current.intraocular_pressure_left_mmhg),
+            tonometry_method: self.tonometry_method.apply(current.tonometry_method),
+            dilated_fundus_exam_performed: self.dilated_fundus_exam_performed.apply(current.dilated_fundus_exam_performed),
+            optic_disc_cup_disc_ratio_right: self.optic_disc_cup_disc_ratio_right.apply(current.optic_disc_cup_disc_ratio_right),
+            optic_disc_cup_disc_ratio_left: self.optic_disc_cup_disc_ratio_left.apply(current.optic_disc_cup_disc_ratio_left),
+            macula_findings_right: self.macula_findings_right.apply(current.macula_findings_right),
+            macula_findings_left: self.macula_findings_left.apply(current.macula_findings_left),
+            retinal_findings_right: self.retinal_findings_right.apply(current.retinal_findings_right),
+            retinal_findings_left: self.retinal_findings_left.apply(current.retinal_findings_left),
+            view_obscured_by_cataract_right: self.view_obscured_by_cataract_right.apply(current.view_obscured_by_cataract_right),
+            view_obscured_by_cataract_left: self.view_obscured_by_cataract_left.apply(current.view_obscured_by_cataract_left),
+            glaucoma_suspected: self.glaucoma_suspected.apply(current.glaucoma_suspected),
+            glaucoma_notes: self.glaucoma_notes.apply(current.glaucoma_notes),
+            amd_suspected: self.amd_suspected.apply(current.amd_suspected),
+            amd_notes: self.amd_notes.apply(current.amd_notes),
+            diabetic_retinopathy_suspected: self.diabetic_retinopathy_suspected.apply(current.diabetic_retinopathy_suspected),
+            diabetic_retinopathy_notes: self.diabetic_retinopathy_notes.apply(current.diabetic_retinopathy_notes),
+            biometry_performed: self.biometry_performed.apply(current.biometry_performed),
+            axial_length_right_mm: self.axial_length_right_mm.apply(current.axial_length_right_mm),
+            axial_length_left_mm: self.axial_length_left_mm.apply(current.axial_length_left_mm),
+            keratometry_k1_right: self.keratometry_k1_right.apply(current.keratometry_k1_right),
+            keratometry_k1_left: self.keratometry_k1_left.apply(current.keratometry_k1_left),
+            keratometry_k2_right: self.keratometry_k2_right.apply(current.keratometry_k2_right),
+            keratometry_k2_left: self.keratometry_k2_left.apply(current.keratometry_k2_left),
+            oct_performed: self.oct_performed.apply(current.oct_performed),
+            oct_findings: self.oct_findings.apply(current.oct_findings),
+            calculated_iol_power_right: self.calculated_iol_power_right.apply(current.calculated_iol_power_right),
+            calculated_iol_power_left: self.calculated_iol_power_left.apply(current.calculated_iol_power_left),
+            functional_difficulty_reading: self.functional_difficulty_reading.apply(current.functional_difficulty_reading),
+            functional_difficulty_driving: self.functional_difficulty_driving.apply(current.functional_difficulty_driving),
+            functional_difficulty_daily_activities: self.functional_difficulty_daily_activities.apply(current.functional_difficulty_daily_activities),
+            functional_impact_notes: self.functional_impact_notes.apply(current.functional_impact_notes),
+            management_recommendation: self.management_recommendation.apply(current.management_recommendation),
+            eye_for_surgery: self.eye_for_surgery.apply(current.eye_for_surgery),
+            risks_benefits_counselled: self.risks_benefits_counselled.apply(current.risks_benefits_counselled),
+            consent_discussed: self.consent_discussed.apply(current.consent_discussed),
+            management_notes: self.management_notes.apply(current.management_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -516,5 +841,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

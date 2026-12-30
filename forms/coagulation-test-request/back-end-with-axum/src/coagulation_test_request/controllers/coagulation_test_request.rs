@@ -160,6 +160,115 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub prothrombin_time_inr: PatchValue<bool>,
+    #[serde(default)]
+    pub activated_partial_thromboplastin_time: PatchValue<bool>,
+    #[serde(default)]
+    pub fibrinogen: PatchValue<bool>,
+    #[serde(default)]
+    pub d_dimer: PatchValue<bool>,
+    #[serde(default)]
+    pub thrombophilia_screen: PatchValue<bool>,
+    #[serde(default)]
+    pub factor_assays: PatchValue<bool>,
+    #[serde(default)]
+    pub anti_xa_assay: PatchValue<bool>,
+    #[serde(default)]
+    pub mixing_studies: PatchValue<bool>,
+    #[serde(default)]
+    pub von_willebrand_screen: PatchValue<bool>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_details: PatchValue<String>,
+    #[serde(default)]
+    pub on_anticoagulant: PatchValue<bool>,
+    #[serde(default)]
+    pub anticoagulant_agent: PatchValue<String>,
+    #[serde(default)]
+    pub bleeding_history: PatchValue<bool>,
+    #[serde(default)]
+    pub thrombosis_history: PatchValue<bool>,
+    #[serde(default)]
+    pub specimen_collected: PatchValue<String>,
+    #[serde(default)]
+    pub collection_datetime: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            prothrombin_time_inr: self.prothrombin_time_inr.apply(current.prothrombin_time_inr),
+            activated_partial_thromboplastin_time: self.activated_partial_thromboplastin_time.apply(current.activated_partial_thromboplastin_time),
+            fibrinogen: self.fibrinogen.apply(current.fibrinogen),
+            d_dimer: self.d_dimer.apply(current.d_dimer),
+            thrombophilia_screen: self.thrombophilia_screen.apply(current.thrombophilia_screen),
+            factor_assays: self.factor_assays.apply(current.factor_assays),
+            anti_xa_assay: self.anti_xa_assay.apply(current.anti_xa_assay),
+            mixing_studies: self.mixing_studies.apply(current.mixing_studies),
+            von_willebrand_screen: self.von_willebrand_screen.apply(current.von_willebrand_screen),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_details: self.clinical_details.apply(current.clinical_details),
+            on_anticoagulant: self.on_anticoagulant.apply(current.on_anticoagulant),
+            anticoagulant_agent: self.anticoagulant_agent.apply(current.anticoagulant_agent),
+            bleeding_history: self.bleeding_history.apply(current.bleeding_history),
+            thrombosis_history: self.thrombosis_history.apply(current.thrombosis_history),
+            specimen_collected: self.specimen_collected.apply(current.specimen_collected),
+            collection_datetime: self.collection_datetime.apply(current.collection_datetime),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -191,5 +300,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

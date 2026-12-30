@@ -670,6 +670,430 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub weight: PatchNullable<f64>,
+    #[serde(default)]
+    pub height: PatchNullable<f64>,
+    #[serde(default)]
+    pub bmi: PatchNullable<f64>,
+    #[serde(default)]
+    pub planned_procedure: PatchValue<String>,
+    #[serde(default)]
+    pub procedure_urgency: PatchValue<String>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub hypertension: PatchValue<String>,
+    #[serde(default)]
+    pub hypertension_controlled: PatchValue<String>,
+    #[serde(default)]
+    pub ischemic_heart_disease: PatchValue<String>,
+    #[serde(default)]
+    pub ihd_details: PatchValue<String>,
+    #[serde(default)]
+    pub heart_failure: PatchValue<String>,
+    #[serde(default)]
+    pub heart_failure_nyha: PatchValue<String>,
+    #[serde(default)]
+    pub valvular_disease: PatchValue<String>,
+    #[serde(default)]
+    pub valvular_details: PatchValue<String>,
+    #[serde(default)]
+    pub arrhythmia: PatchValue<String>,
+    #[serde(default)]
+    pub arrhythmia_type: PatchValue<String>,
+    #[serde(default)]
+    pub pacemaker: PatchValue<String>,
+    #[serde(default)]
+    pub recent_mi: PatchValue<String>,
+    #[serde(default)]
+    pub recent_mi_weeks: PatchNullable<i32>,
+    #[serde(default)]
+    pub asthma: PatchValue<String>,
+    #[serde(default)]
+    pub asthma_frequency: PatchValue<String>,
+    #[serde(default)]
+    pub copd: PatchValue<String>,
+    #[serde(default)]
+    pub copd_severity: PatchValue<String>,
+    #[serde(default)]
+    pub osa: PatchValue<String>,
+    #[serde(default)]
+    pub osa_cpap: PatchValue<String>,
+    #[serde(default)]
+    pub smoking: PatchValue<String>,
+    #[serde(default)]
+    pub smoking_pack_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub recent_urti: PatchValue<String>,
+    #[serde(default)]
+    pub ckd: PatchValue<String>,
+    #[serde(default)]
+    pub ckd_stage: PatchValue<String>,
+    #[serde(default)]
+    pub dialysis: PatchValue<String>,
+    #[serde(default)]
+    pub dialysis_type: PatchValue<String>,
+    #[serde(default)]
+    pub liver_disease: PatchValue<String>,
+    #[serde(default)]
+    pub cirrhosis: PatchValue<String>,
+    #[serde(default)]
+    pub child_pugh_score: PatchValue<String>,
+    #[serde(default)]
+    pub hepatitis: PatchValue<String>,
+    #[serde(default)]
+    pub hepatitis_type: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_control: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_on_insulin: PatchValue<String>,
+    #[serde(default)]
+    pub thyroid_disease: PatchValue<String>,
+    #[serde(default)]
+    pub thyroid_type: PatchValue<String>,
+    #[serde(default)]
+    pub adrenal_insufficiency: PatchValue<String>,
+    #[serde(default)]
+    pub stroke_or_tia: PatchValue<String>,
+    #[serde(default)]
+    pub stroke_details: PatchValue<String>,
+    #[serde(default)]
+    pub epilepsy: PatchValue<String>,
+    #[serde(default)]
+    pub epilepsy_controlled: PatchValue<String>,
+    #[serde(default)]
+    pub neuromuscular_disease: PatchValue<String>,
+    #[serde(default)]
+    pub neuromuscular_details: PatchValue<String>,
+    #[serde(default)]
+    pub raised_icp: PatchValue<String>,
+    #[serde(default)]
+    pub bleeding_disorder: PatchValue<String>,
+    #[serde(default)]
+    pub bleeding_details: PatchValue<String>,
+    #[serde(default)]
+    pub on_anticoagulants: PatchValue<String>,
+    #[serde(default)]
+    pub anticoagulant_type: PatchValue<String>,
+    #[serde(default)]
+    pub sickle_cell_disease: PatchValue<String>,
+    #[serde(default)]
+    pub sickle_cell_trait: PatchValue<String>,
+    #[serde(default)]
+    pub anaemia: PatchValue<String>,
+    #[serde(default)]
+    pub rheumatoid_arthritis: PatchValue<String>,
+    #[serde(default)]
+    pub cervical_spine_issues: PatchValue<String>,
+    #[serde(default)]
+    pub limited_neck_movement: PatchValue<String>,
+    #[serde(default)]
+    pub limited_mouth_opening: PatchValue<String>,
+    #[serde(default)]
+    pub dental_issues: PatchValue<String>,
+    #[serde(default)]
+    pub dental_details: PatchValue<String>,
+    #[serde(default)]
+    pub previous_difficult_airway: PatchValue<String>,
+    #[serde(default)]
+    pub mallampati_score: PatchValue<String>,
+    #[serde(default)]
+    pub gord: PatchValue<String>,
+    #[serde(default)]
+    pub hiatus_hernia: PatchValue<String>,
+    #[serde(default)]
+    pub nausea: PatchValue<String>,
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub dose: PatchValue<String>,
+    #[serde(default)]
+    pub frequency: PatchValue<String>,
+    #[serde(default)]
+    pub sort_order: PatchValue<i32>,
+    #[serde(default)]
+    pub allergen: PatchValue<String>,
+    #[serde(default)]
+    pub reaction: PatchValue<String>,
+    #[serde(default)]
+    pub severity: PatchValue<String>,
+    #[serde(default)]
+    pub allergy_sort_order: PatchValue<i32>,
+    #[serde(default)]
+    pub previous_anaesthesia: PatchValue<String>,
+    #[serde(default)]
+    pub anaesthesia_problems: PatchValue<String>,
+    #[serde(default)]
+    pub anaesthesia_problem_details: PatchValue<String>,
+    #[serde(default)]
+    pub family_mh_history: PatchValue<String>,
+    #[serde(default)]
+    pub family_mh_details: PatchValue<String>,
+    #[serde(default)]
+    pub ponv: PatchValue<String>,
+    #[serde(default)]
+    pub alcohol: PatchValue<String>,
+    #[serde(default)]
+    pub alcohol_units_per_week: PatchNullable<i32>,
+    #[serde(default)]
+    pub recreational_drugs: PatchValue<String>,
+    #[serde(default)]
+    pub drug_details: PatchValue<String>,
+    #[serde(default)]
+    pub exercise_tolerance: PatchValue<String>,
+    #[serde(default)]
+    pub estimated_mets: PatchNullable<f64>,
+    #[serde(default)]
+    pub mobility_aids: PatchValue<String>,
+    #[serde(default)]
+    pub recent_decline: PatchValue<String>,
+    #[serde(default)]
+    pub possibly_pregnant: PatchValue<String>,
+    #[serde(default)]
+    pub pregnancy_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub gestation_weeks: PatchNullable<i32>,
+    #[serde(default)]
+    pub cancer_history: PatchValue<String>,
+    #[serde(default)]
+    pub cancer_history_details: PatchValue<String>,
+    #[serde(default)]
+    pub mrsa_history: PatchValue<String>,
+    #[serde(default)]
+    pub recent_hospital_or_care_home_admission: PatchValue<String>,
+    #[serde(default)]
+    pub palpitations_or_blackouts: PatchValue<String>,
+    #[serde(default)]
+    pub heart_or_artery_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub swollen_ankles: PatchValue<String>,
+    #[serde(default)]
+    pub snoring: PatchValue<String>,
+    #[serde(default)]
+    pub snoring_loud: PatchValue<String>,
+    #[serde(default)]
+    pub collar_size_inches: PatchNullable<f64>,
+    #[serde(default)]
+    pub daytime_sleepiness: PatchValue<String>,
+    #[serde(default)]
+    pub observed_apnoea_episodes: PatchValue<String>,
+    #[serde(default)]
+    pub urinary_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub urinary_catheter_history: PatchValue<String>,
+    #[serde(default)]
+    pub prostate_problems: PatchValue<String>,
+    #[serde(default)]
+    pub personal_vte_history: PatchValue<String>,
+    #[serde(default)]
+    pub family_vte_history: PatchValue<String>,
+    #[serde(default)]
+    pub blood_transfusion_history: PatchValue<String>,
+    #[serde(default)]
+    pub joint_or_arthritis_problems: PatchValue<String>,
+    #[serde(default)]
+    pub back_or_neck_problems: PatchValue<String>,
+    #[serde(default)]
+    pub skin_conditions: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_sore_risk: PatchValue<String>,
+    #[serde(default)]
+    pub bowel_problems: PatchValue<String>,
+    #[serde(default)]
+    pub food_intolerances: PatchValue<String>,
+    #[serde(default)]
+    pub food_intolerances_details: PatchValue<String>,
+    #[serde(default)]
+    pub blood_donor: PatchValue<String>,
+    #[serde(default)]
+    pub body_piercings: PatchValue<String>,
+    #[serde(default)]
+    pub hearing_problems: PatchValue<String>,
+    #[serde(default)]
+    pub vision_problems: PatchValue<String>,
+    #[serde(default)]
+    pub balance_issues: PatchValue<String>,
+    #[serde(default)]
+    pub contraceptive_or_hrt_use: PatchValue<String>,
+    #[serde(default)]
+    pub last_menstrual_period: PatchValue<String>,
+    #[serde(default)]
+    pub head_injury_requiring_hospitalisation: PatchValue<String>,
+    #[serde(default)]
+    pub memory_concerns: PatchValue<String>,
+    #[serde(default)]
+    pub dementia_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub depression_or_anxiety_history: PatchValue<String>,
+    #[serde(default)]
+    pub depression_anxiety_impacts_daily_life: PatchValue<String>,
+    #[serde(default)]
+    pub depression_anxiety_seen_doctor: PatchValue<String>,
+    #[serde(default)]
+    pub learning_difficulties: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            weight: self.weight.apply(current.weight),
+            height: self.height.apply(current.height),
+            bmi: self.bmi.apply(current.bmi),
+            planned_procedure: self.planned_procedure.apply(current.planned_procedure),
+            procedure_urgency: self.procedure_urgency.apply(current.procedure_urgency),
+            status: self.status.apply(current.status),
+            hypertension: self.hypertension.apply(current.hypertension),
+            hypertension_controlled: self.hypertension_controlled.apply(current.hypertension_controlled),
+            ischemic_heart_disease: self.ischemic_heart_disease.apply(current.ischemic_heart_disease),
+            ihd_details: self.ihd_details.apply(current.ihd_details),
+            heart_failure: self.heart_failure.apply(current.heart_failure),
+            heart_failure_nyha: self.heart_failure_nyha.apply(current.heart_failure_nyha),
+            valvular_disease: self.valvular_disease.apply(current.valvular_disease),
+            valvular_details: self.valvular_details.apply(current.valvular_details),
+            arrhythmia: self.arrhythmia.apply(current.arrhythmia),
+            arrhythmia_type: self.arrhythmia_type.apply(current.arrhythmia_type),
+            pacemaker: self.pacemaker.apply(current.pacemaker),
+            recent_mi: self.recent_mi.apply(current.recent_mi),
+            recent_mi_weeks: self.recent_mi_weeks.apply(current.recent_mi_weeks),
+            asthma: self.asthma.apply(current.asthma),
+            asthma_frequency: self.asthma_frequency.apply(current.asthma_frequency),
+            copd: self.copd.apply(current.copd),
+            copd_severity: self.copd_severity.apply(current.copd_severity),
+            osa: self.osa.apply(current.osa),
+            osa_cpap: self.osa_cpap.apply(current.osa_cpap),
+            smoking: self.smoking.apply(current.smoking),
+            smoking_pack_years: self.smoking_pack_years.apply(current.smoking_pack_years),
+            recent_urti: self.recent_urti.apply(current.recent_urti),
+            ckd: self.ckd.apply(current.ckd),
+            ckd_stage: self.ckd_stage.apply(current.ckd_stage),
+            dialysis: self.dialysis.apply(current.dialysis),
+            dialysis_type: self.dialysis_type.apply(current.dialysis_type),
+            liver_disease: self.liver_disease.apply(current.liver_disease),
+            cirrhosis: self.cirrhosis.apply(current.cirrhosis),
+            child_pugh_score: self.child_pugh_score.apply(current.child_pugh_score),
+            hepatitis: self.hepatitis.apply(current.hepatitis),
+            hepatitis_type: self.hepatitis_type.apply(current.hepatitis_type),
+            diabetes: self.diabetes.apply(current.diabetes),
+            diabetes_control: self.diabetes_control.apply(current.diabetes_control),
+            diabetes_on_insulin: self.diabetes_on_insulin.apply(current.diabetes_on_insulin),
+            thyroid_disease: self.thyroid_disease.apply(current.thyroid_disease),
+            thyroid_type: self.thyroid_type.apply(current.thyroid_type),
+            adrenal_insufficiency: self.adrenal_insufficiency.apply(current.adrenal_insufficiency),
+            stroke_or_tia: self.stroke_or_tia.apply(current.stroke_or_tia),
+            stroke_details: self.stroke_details.apply(current.stroke_details),
+            epilepsy: self.epilepsy.apply(current.epilepsy),
+            epilepsy_controlled: self.epilepsy_controlled.apply(current.epilepsy_controlled),
+            neuromuscular_disease: self.neuromuscular_disease.apply(current.neuromuscular_disease),
+            neuromuscular_details: self.neuromuscular_details.apply(current.neuromuscular_details),
+            raised_icp: self.raised_icp.apply(current.raised_icp),
+            bleeding_disorder: self.bleeding_disorder.apply(current.bleeding_disorder),
+            bleeding_details: self.bleeding_details.apply(current.bleeding_details),
+            on_anticoagulants: self.on_anticoagulants.apply(current.on_anticoagulants),
+            anticoagulant_type: self.anticoagulant_type.apply(current.anticoagulant_type),
+            sickle_cell_disease: self.sickle_cell_disease.apply(current.sickle_cell_disease),
+            sickle_cell_trait: self.sickle_cell_trait.apply(current.sickle_cell_trait),
+            anaemia: self.anaemia.apply(current.anaemia),
+            rheumatoid_arthritis: self.rheumatoid_arthritis.apply(current.rheumatoid_arthritis),
+            cervical_spine_issues: self.cervical_spine_issues.apply(current.cervical_spine_issues),
+            limited_neck_movement: self.limited_neck_movement.apply(current.limited_neck_movement),
+            limited_mouth_opening: self.limited_mouth_opening.apply(current.limited_mouth_opening),
+            dental_issues: self.dental_issues.apply(current.dental_issues),
+            dental_details: self.dental_details.apply(current.dental_details),
+            previous_difficult_airway: self.previous_difficult_airway.apply(current.previous_difficult_airway),
+            mallampati_score: self.mallampati_score.apply(current.mallampati_score),
+            gord: self.gord.apply(current.gord),
+            hiatus_hernia: self.hiatus_hernia.apply(current.hiatus_hernia),
+            nausea: self.nausea.apply(current.nausea),
+            name: self.name.apply(current.name),
+            dose: self.dose.apply(current.dose),
+            frequency: self.frequency.apply(current.frequency),
+            sort_order: self.sort_order.apply(current.sort_order),
+            allergen: self.allergen.apply(current.allergen),
+            reaction: self.reaction.apply(current.reaction),
+            severity: self.severity.apply(current.severity),
+            allergy_sort_order: self.allergy_sort_order.apply(current.allergy_sort_order),
+            previous_anaesthesia: self.previous_anaesthesia.apply(current.previous_anaesthesia),
+            anaesthesia_problems: self.anaesthesia_problems.apply(current.anaesthesia_problems),
+            anaesthesia_problem_details: self.anaesthesia_problem_details.apply(current.anaesthesia_problem_details),
+            family_mh_history: self.family_mh_history.apply(current.family_mh_history),
+            family_mh_details: self.family_mh_details.apply(current.family_mh_details),
+            ponv: self.ponv.apply(current.ponv),
+            alcohol: self.alcohol.apply(current.alcohol),
+            alcohol_units_per_week: self.alcohol_units_per_week.apply(current.alcohol_units_per_week),
+            recreational_drugs: self.recreational_drugs.apply(current.recreational_drugs),
+            drug_details: self.drug_details.apply(current.drug_details),
+            exercise_tolerance: self.exercise_tolerance.apply(current.exercise_tolerance),
+            estimated_mets: self.estimated_mets.apply(current.estimated_mets),
+            mobility_aids: self.mobility_aids.apply(current.mobility_aids),
+            recent_decline: self.recent_decline.apply(current.recent_decline),
+            possibly_pregnant: self.possibly_pregnant.apply(current.possibly_pregnant),
+            pregnancy_confirmed: self.pregnancy_confirmed.apply(current.pregnancy_confirmed),
+            gestation_weeks: self.gestation_weeks.apply(current.gestation_weeks),
+            cancer_history: self.cancer_history.apply(current.cancer_history),
+            cancer_history_details: self.cancer_history_details.apply(current.cancer_history_details),
+            mrsa_history: self.mrsa_history.apply(current.mrsa_history),
+            recent_hospital_or_care_home_admission: self.recent_hospital_or_care_home_admission.apply(current.recent_hospital_or_care_home_admission),
+            palpitations_or_blackouts: self.palpitations_or_blackouts.apply(current.palpitations_or_blackouts),
+            heart_or_artery_surgery: self.heart_or_artery_surgery.apply(current.heart_or_artery_surgery),
+            swollen_ankles: self.swollen_ankles.apply(current.swollen_ankles),
+            snoring: self.snoring.apply(current.snoring),
+            snoring_loud: self.snoring_loud.apply(current.snoring_loud),
+            collar_size_inches: self.collar_size_inches.apply(current.collar_size_inches),
+            daytime_sleepiness: self.daytime_sleepiness.apply(current.daytime_sleepiness),
+            observed_apnoea_episodes: self.observed_apnoea_episodes.apply(current.observed_apnoea_episodes),
+            urinary_symptoms: self.urinary_symptoms.apply(current.urinary_symptoms),
+            urinary_catheter_history: self.urinary_catheter_history.apply(current.urinary_catheter_history),
+            prostate_problems: self.prostate_problems.apply(current.prostate_problems),
+            personal_vte_history: self.personal_vte_history.apply(current.personal_vte_history),
+            family_vte_history: self.family_vte_history.apply(current.family_vte_history),
+            blood_transfusion_history: self.blood_transfusion_history.apply(current.blood_transfusion_history),
+            joint_or_arthritis_problems: self.joint_or_arthritis_problems.apply(current.joint_or_arthritis_problems),
+            back_or_neck_problems: self.back_or_neck_problems.apply(current.back_or_neck_problems),
+            skin_conditions: self.skin_conditions.apply(current.skin_conditions),
+            pressure_sore_risk: self.pressure_sore_risk.apply(current.pressure_sore_risk),
+            bowel_problems: self.bowel_problems.apply(current.bowel_problems),
+            food_intolerances: self.food_intolerances.apply(current.food_intolerances),
+            food_intolerances_details: self.food_intolerances_details.apply(current.food_intolerances_details),
+            blood_donor: self.blood_donor.apply(current.blood_donor),
+            body_piercings: self.body_piercings.apply(current.body_piercings),
+            hearing_problems: self.hearing_problems.apply(current.hearing_problems),
+            vision_problems: self.vision_problems.apply(current.vision_problems),
+            balance_issues: self.balance_issues.apply(current.balance_issues),
+            contraceptive_or_hrt_use: self.contraceptive_or_hrt_use.apply(current.contraceptive_or_hrt_use),
+            last_menstrual_period: self.last_menstrual_period.apply(current.last_menstrual_period),
+            head_injury_requiring_hospitalisation: self.head_injury_requiring_hospitalisation.apply(current.head_injury_requiring_hospitalisation),
+            memory_concerns: self.memory_concerns.apply(current.memory_concerns),
+            dementia_diagnosis: self.dementia_diagnosis.apply(current.dementia_diagnosis),
+            depression_or_anxiety_history: self.depression_or_anxiety_history.apply(current.depression_or_anxiety_history),
+            depression_anxiety_impacts_daily_life: self.depression_anxiety_impacts_daily_life.apply(current.depression_anxiety_impacts_daily_life),
+            depression_anxiety_seen_doctor: self.depression_anxiety_seen_doctor.apply(current.depression_anxiety_seen_doctor),
+            learning_difficulties: self.learning_difficulties.apply(current.learning_difficulties),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -701,5 +1125,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

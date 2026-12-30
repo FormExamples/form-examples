@@ -188,6 +188,136 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub scale_version: PatchValue<String>,
+    #[serde(default)]
+    pub reason_for_assessment: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub wish_to_be_dead: PatchValue<String>,
+    #[serde(default)]
+    pub non_specific_active_thoughts: PatchValue<String>,
+    #[serde(default)]
+    pub active_ideation_methods: PatchValue<String>,
+    #[serde(default)]
+    pub active_ideation_intent: PatchValue<String>,
+    #[serde(default)]
+    pub active_ideation_plan: PatchValue<String>,
+    #[serde(default)]
+    pub ideation_timeframe: PatchValue<String>,
+    #[serde(default)]
+    pub ideation_frequency: PatchNullable<i32>,
+    #[serde(default)]
+    pub ideation_duration: PatchNullable<i32>,
+    #[serde(default)]
+    pub ideation_controllability: PatchNullable<i32>,
+    #[serde(default)]
+    pub ideation_deterrents: PatchNullable<i32>,
+    #[serde(default)]
+    pub ideation_reasons: PatchNullable<i32>,
+    #[serde(default)]
+    pub actual_attempt: PatchValue<String>,
+    #[serde(default)]
+    pub interrupted_attempt: PatchValue<String>,
+    #[serde(default)]
+    pub aborted_attempt: PatchValue<String>,
+    #[serde(default)]
+    pub preparatory_acts: PatchValue<String>,
+    #[serde(default)]
+    pub non_suicidal_self_injury: PatchValue<String>,
+    #[serde(default)]
+    pub behaviour_recency: PatchValue<String>,
+    #[serde(default)]
+    pub lifetime_attempt_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub most_recent_attempt_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub actual_lethality: PatchNullable<i32>,
+    #[serde(default)]
+    pub potential_lethality: PatchNullable<i32>,
+    #[serde(default)]
+    pub access_to_lethal_means: PatchValue<String>,
+    #[serde(default)]
+    pub protective_factors: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            scale_version: self.scale_version.apply(current.scale_version),
+            reason_for_assessment: self.reason_for_assessment.apply(current.reason_for_assessment),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            wish_to_be_dead: self.wish_to_be_dead.apply(current.wish_to_be_dead),
+            non_specific_active_thoughts: self.non_specific_active_thoughts.apply(current.non_specific_active_thoughts),
+            active_ideation_methods: self.active_ideation_methods.apply(current.active_ideation_methods),
+            active_ideation_intent: self.active_ideation_intent.apply(current.active_ideation_intent),
+            active_ideation_plan: self.active_ideation_plan.apply(current.active_ideation_plan),
+            ideation_timeframe: self.ideation_timeframe.apply(current.ideation_timeframe),
+            ideation_frequency: self.ideation_frequency.apply(current.ideation_frequency),
+            ideation_duration: self.ideation_duration.apply(current.ideation_duration),
+            ideation_controllability: self.ideation_controllability.apply(current.ideation_controllability),
+            ideation_deterrents: self.ideation_deterrents.apply(current.ideation_deterrents),
+            ideation_reasons: self.ideation_reasons.apply(current.ideation_reasons),
+            actual_attempt: self.actual_attempt.apply(current.actual_attempt),
+            interrupted_attempt: self.interrupted_attempt.apply(current.interrupted_attempt),
+            aborted_attempt: self.aborted_attempt.apply(current.aborted_attempt),
+            preparatory_acts: self.preparatory_acts.apply(current.preparatory_acts),
+            non_suicidal_self_injury: self.non_suicidal_self_injury.apply(current.non_suicidal_self_injury),
+            behaviour_recency: self.behaviour_recency.apply(current.behaviour_recency),
+            lifetime_attempt_count: self.lifetime_attempt_count.apply(current.lifetime_attempt_count),
+            most_recent_attempt_date: self.most_recent_attempt_date.apply(current.most_recent_attempt_date),
+            actual_lethality: self.actual_lethality.apply(current.actual_lethality),
+            potential_lethality: self.potential_lethality.apply(current.potential_lethality),
+            access_to_lethal_means: self.access_to_lethal_means.apply(current.access_to_lethal_means),
+            protective_factors: self.protective_factors.apply(current.protective_factors),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -219,5 +349,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

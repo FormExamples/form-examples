@@ -120,6 +120,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub total_regular_medications: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_prn_medications: PatchNullable<i32>,
+    #[serde(default)]
+    pub polypharmacy_flag: PatchValue<String>,
+    #[serde(default)]
+    pub medication_review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub falls_risk_medications: PatchValue<String>,
+    #[serde(default)]
+    pub falls_risk_medication_details: PatchValue<String>,
+    #[serde(default)]
+    pub anticholinergic_burden: PatchValue<String>,
+    #[serde(default)]
+    pub drug_interactions_identified: PatchValue<String>,
+    #[serde(default)]
+    pub drug_interaction_details: PatchValue<String>,
+    #[serde(default)]
+    pub adherence_concerns: PatchValue<String>,
+    #[serde(default)]
+    pub adherence_details: PatchValue<String>,
+    #[serde(default)]
+    pub stopp_start_review_done: PatchValue<String>,
+    #[serde(default)]
+    pub deprescribing_opportunities: PatchValue<String>,
+    #[serde(default)]
+    pub polypharmacy_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            total_regular_medications: self.total_regular_medications.apply(current.total_regular_medications),
+            total_prn_medications: self.total_prn_medications.apply(current.total_prn_medications),
+            polypharmacy_flag: self.polypharmacy_flag.apply(current.polypharmacy_flag),
+            medication_review_date: self.medication_review_date.apply(current.medication_review_date),
+            falls_risk_medications: self.falls_risk_medications.apply(current.falls_risk_medications),
+            falls_risk_medication_details: self.falls_risk_medication_details.apply(current.falls_risk_medication_details),
+            anticholinergic_burden: self.anticholinergic_burden.apply(current.anticholinergic_burden),
+            drug_interactions_identified: self.drug_interactions_identified.apply(current.drug_interactions_identified),
+            drug_interaction_details: self.drug_interaction_details.apply(current.drug_interaction_details),
+            adherence_concerns: self.adherence_concerns.apply(current.adherence_concerns),
+            adherence_details: self.adherence_details.apply(current.adherence_details),
+            stopp_start_review_done: self.stopp_start_review_done.apply(current.stopp_start_review_done),
+            deprescribing_opportunities: self.deprescribing_opportunities.apply(current.deprescribing_opportunities),
+            polypharmacy_notes: self.polypharmacy_notes.apply(current.polypharmacy_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -151,5 +221,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

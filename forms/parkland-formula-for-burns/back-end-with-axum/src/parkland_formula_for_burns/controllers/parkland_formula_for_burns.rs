@@ -118,6 +118,82 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub weight_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub tbsa_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub tbsa_method: PatchValue<String>,
+    #[serde(default)]
+    pub injury_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub injury_time_known: PatchValue<String>,
+    #[serde(default)]
+    pub inhalation_suspected: PatchValue<String>,
+    #[serde(default)]
+    pub circumferential_or_deep: PatchValue<String>,
+    #[serde(default)]
+    pub mechanism: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            care_setting: self.care_setting.apply(current.care_setting),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            weight_kg: self.weight_kg.apply(current.weight_kg),
+            tbsa_percent: self.tbsa_percent.apply(current.tbsa_percent),
+            tbsa_method: self.tbsa_method.apply(current.tbsa_method),
+            injury_at: self.injury_at.apply(current.injury_at),
+            injury_time_known: self.injury_time_known.apply(current.injury_time_known),
+            inhalation_suspected: self.inhalation_suspected.apply(current.inhalation_suspected),
+            circumferential_or_deep: self.circumferential_or_deep.apply(current.circumferential_or_deep),
+            mechanism: self.mechanism.apply(current.mechanism),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -149,5 +225,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

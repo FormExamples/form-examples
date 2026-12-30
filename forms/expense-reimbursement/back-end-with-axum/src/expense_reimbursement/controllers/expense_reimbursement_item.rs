@@ -119,6 +119,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub expense_reimbursement_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub line_number: PatchValue<i32>,
+    #[serde(default)]
+    pub expense_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub category: PatchValue<String>,
+    #[serde(default)]
+    pub description: PatchValue<String>,
+    #[serde(default)]
+    pub merchant: PatchValue<String>,
+    #[serde(default)]
+    pub currency_as_iso_4217: PatchValue<String>,
+    #[serde(default)]
+    pub amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub vat_amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub exchange_rate_to_claim_currency: PatchNullable<f64>,
+    #[serde(default)]
+    pub payment_method: PatchValue<String>,
+    #[serde(default)]
+    pub mileage_distance_miles: PatchNullable<f64>,
+    #[serde(default)]
+    pub receipt_attached: PatchValue<bool>,
+    #[serde(default)]
+    pub receipt_reference: PatchValue<String>,
+    #[serde(default)]
+    pub receipt_missing_reason: PatchValue<String>,
+    #[serde(default)]
+    pub prior_approval_obtained: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            expense_reimbursement_id: self.expense_reimbursement_id.apply(current.expense_reimbursement_id),
+            line_number: self.line_number.apply(current.line_number),
+            expense_date: self.expense_date.apply(current.expense_date),
+            category: self.category.apply(current.category),
+            description: self.description.apply(current.description),
+            merchant: self.merchant.apply(current.merchant),
+            currency_as_iso_4217: self.currency_as_iso_4217.apply(current.currency_as_iso_4217),
+            amount: self.amount.apply(current.amount),
+            vat_amount: self.vat_amount.apply(current.vat_amount),
+            exchange_rate_to_claim_currency: self.exchange_rate_to_claim_currency.apply(current.exchange_rate_to_claim_currency),
+            payment_method: self.payment_method.apply(current.payment_method),
+            mileage_distance_miles: self.mileage_distance_miles.apply(current.mileage_distance_miles),
+            receipt_attached: self.receipt_attached.apply(current.receipt_attached),
+            receipt_reference: self.receipt_reference.apply(current.receipt_reference),
+            receipt_missing_reason: self.receipt_missing_reason.apply(current.receipt_missing_reason),
+            prior_approval_obtained: self.prior_approval_obtained.apply(current.prior_approval_obtained),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -150,5 +223,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

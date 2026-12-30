@@ -246,6 +246,142 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub applicant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub keeper_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub application_type: PatchValue<String>,
+    #[serde(default)]
+    pub application_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub v5c_status: PatchValue<String>,
+    #[serde(default)]
+    pub weeks_since_change_of_keeper: PatchNullable<i32>,
+    #[serde(default)]
+    pub new_keeper_slip_provided: PatchValue<String>,
+    #[serde(default)]
+    pub owner_differs_from_keeper: PatchValue<String>,
+    #[serde(default)]
+    pub owner_name: PatchValue<String>,
+    #[serde(default)]
+    pub keeper_address_in_northern_ireland: PatchValue<String>,
+    #[serde(default)]
+    pub registration_number: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_identification_number: PatchValue<String>,
+    #[serde(default)]
+    pub engine_number: PatchValue<String>,
+    #[serde(default)]
+    pub make: PatchValue<String>,
+    #[serde(default)]
+    pub model: PatchValue<String>,
+    #[serde(default)]
+    pub colour: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_category: PatchValue<String>,
+    #[serde(default)]
+    pub fuel_type: PatchValue<String>,
+    #[serde(default)]
+    pub engine_capacity_as_cc: PatchNullable<i32>,
+    #[serde(default)]
+    pub date_of_manufacture: PatchNullable<Date>,
+    #[serde(default)]
+    pub date_first_used: PatchNullable<Date>,
+    #[serde(default)]
+    pub seriously_damaged: PatchValue<String>,
+    #[serde(default)]
+    pub certificate_of_newness_provided: PatchValue<String>,
+    #[serde(default)]
+    pub type_approval: PatchValue<String>,
+    #[serde(default)]
+    pub mot_status: PatchValue<String>,
+    #[serde(default)]
+    pub insurance_status: PatchValue<String>,
+    #[serde(default)]
+    pub country_of_export: PatchValue<String>,
+    #[serde(default)]
+    pub import_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub nova_status: PatchValue<String>,
+    #[serde(default)]
+    pub nova_reference: PatchValue<String>,
+    #[serde(default)]
+    pub build_evidence_provided: PatchValue<String>,
+    #[serde(default)]
+    pub donor_vehicle_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub fee_payment_method: PatchValue<String>,
+    #[serde(default)]
+    pub fee_paid_as_pence: PatchNullable<i32>,
+    #[serde(default)]
+    pub declaration_signed: PatchValue<String>,
+    #[serde(default)]
+    pub declaration_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub applicant_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            applicant_id: self.applicant_id.apply(current.applicant_id),
+            keeper_id: self.keeper_id.apply(current.keeper_id),
+            application_type: self.application_type.apply(current.application_type),
+            application_date: self.application_date.apply(current.application_date),
+            v5c_status: self.v5c_status.apply(current.v5c_status),
+            weeks_since_change_of_keeper: self.weeks_since_change_of_keeper.apply(current.weeks_since_change_of_keeper),
+            new_keeper_slip_provided: self.new_keeper_slip_provided.apply(current.new_keeper_slip_provided),
+            owner_differs_from_keeper: self.owner_differs_from_keeper.apply(current.owner_differs_from_keeper),
+            owner_name: self.owner_name.apply(current.owner_name),
+            keeper_address_in_northern_ireland: self.keeper_address_in_northern_ireland.apply(current.keeper_address_in_northern_ireland),
+            registration_number: self.registration_number.apply(current.registration_number),
+            vehicle_identification_number: self.vehicle_identification_number.apply(current.vehicle_identification_number),
+            engine_number: self.engine_number.apply(current.engine_number),
+            make: self.make.apply(current.make),
+            model: self.model.apply(current.model),
+            colour: self.colour.apply(current.colour),
+            vehicle_category: self.vehicle_category.apply(current.vehicle_category),
+            fuel_type: self.fuel_type.apply(current.fuel_type),
+            engine_capacity_as_cc: self.engine_capacity_as_cc.apply(current.engine_capacity_as_cc),
+            date_of_manufacture: self.date_of_manufacture.apply(current.date_of_manufacture),
+            date_first_used: self.date_first_used.apply(current.date_first_used),
+            seriously_damaged: self.seriously_damaged.apply(current.seriously_damaged),
+            certificate_of_newness_provided: self.certificate_of_newness_provided.apply(current.certificate_of_newness_provided),
+            type_approval: self.type_approval.apply(current.type_approval),
+            mot_status: self.mot_status.apply(current.mot_status),
+            insurance_status: self.insurance_status.apply(current.insurance_status),
+            country_of_export: self.country_of_export.apply(current.country_of_export),
+            import_date: self.import_date.apply(current.import_date),
+            nova_status: self.nova_status.apply(current.nova_status),
+            nova_reference: self.nova_reference.apply(current.nova_reference),
+            build_evidence_provided: self.build_evidence_provided.apply(current.build_evidence_provided),
+            donor_vehicle_count: self.donor_vehicle_count.apply(current.donor_vehicle_count),
+            fee_payment_method: self.fee_payment_method.apply(current.fee_payment_method),
+            fee_paid_as_pence: self.fee_paid_as_pence.apply(current.fee_paid_as_pence),
+            declaration_signed: self.declaration_signed.apply(current.declaration_signed),
+            declaration_date: self.declaration_date.apply(current.declaration_date),
+            applicant_note: self.applicant_note.apply(current.applicant_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -281,5 +417,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

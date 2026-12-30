@@ -108,6 +108,72 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub child_pugh_score_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub bilirubin_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub albumin_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub coagulation_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub ascites_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub encephalopathy_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub child_pugh_class: PatchValue<String>,
+    #[serde(default)]
+    pub one_year_survival: PatchValue<String>,
+    #[serde(default)]
+    pub two_year_survival: PatchValue<String>,
+    #[serde(default)]
+    pub surgical_risk: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            child_pugh_score_id: self.child_pugh_score_id.apply(current.child_pugh_score_id),
+            bilirubin_points: self.bilirubin_points.apply(current.bilirubin_points),
+            albumin_points: self.albumin_points.apply(current.albumin_points),
+            coagulation_points: self.coagulation_points.apply(current.coagulation_points),
+            ascites_points: self.ascites_points.apply(current.ascites_points),
+            encephalopathy_points: self.encephalopathy_points.apply(current.encephalopathy_points),
+            total_score: self.total_score.apply(current.total_score),
+            child_pugh_class: self.child_pugh_class.apply(current.child_pugh_class),
+            one_year_survival: self.one_year_survival.apply(current.one_year_survival),
+            two_year_survival: self.two_year_survival.apply(current.two_year_survival),
+            surgical_risk: self.surgical_risk.apply(current.surgical_risk),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -138,5 +204,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

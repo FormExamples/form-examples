@@ -82,6 +82,51 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub hipaa_authorization_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub acknowledged_right_to_revoke: PatchValue<String>,
+    #[serde(default)]
+    pub acknowledged_revocation_procedure: PatchValue<String>,
+    #[serde(default)]
+    pub acknowledged_no_conditioning: PatchValue<String>,
+    #[serde(default)]
+    pub acknowledged_redisclosure_warning: PatchValue<String>,
+    #[serde(default)]
+    pub acknowledged_right_to_copy: PatchValue<String>,
+    #[serde(default)]
+    pub acknowledged_right_to_inspect_disclosed: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            hipaa_authorization_id: self.hipaa_authorization_id.apply(current.hipaa_authorization_id),
+            acknowledged_right_to_revoke: self.acknowledged_right_to_revoke.apply(current.acknowledged_right_to_revoke),
+            acknowledged_revocation_procedure: self.acknowledged_revocation_procedure.apply(current.acknowledged_revocation_procedure),
+            acknowledged_no_conditioning: self.acknowledged_no_conditioning.apply(current.acknowledged_no_conditioning),
+            acknowledged_redisclosure_warning: self.acknowledged_redisclosure_warning.apply(current.acknowledged_redisclosure_warning),
+            acknowledged_right_to_copy: self.acknowledged_right_to_copy.apply(current.acknowledged_right_to_copy),
+            acknowledged_right_to_inspect_disclosed: self.acknowledged_right_to_inspect_disclosed.apply(current.acknowledged_right_to_inspect_disclosed),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -112,5 +157,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

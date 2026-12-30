@@ -248,6 +248,145 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub applicant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub assessor_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub applicant_name: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub age_on_assessment_date: PatchNullable<i32>,
+    #[serde(default)]
+    pub mailing_address: PatchValue<String>,
+    #[serde(default)]
+    pub state: PatchValue<String>,
+    #[serde(default)]
+    pub county: PatchValue<String>,
+    #[serde(default)]
+    pub parcel_number: PatchValue<String>,
+    #[serde(default)]
+    pub property_address: PatchValue<String>,
+    #[serde(default)]
+    pub property_type: PatchValue<String>,
+    #[serde(default)]
+    pub ownership_type: PatchValue<String>,
+    #[serde(default)]
+    pub owner_on_assessment_date: PatchValue<String>,
+    #[serde(default)]
+    pub occupied_as_primary_residence: PatchValue<String>,
+    #[serde(default)]
+    pub occupancy_start_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub other_homestead_claimed: PatchValue<String>,
+    #[serde(default)]
+    pub claim_homestead: PatchValue<String>,
+    #[serde(default)]
+    pub claim_senior: PatchValue<String>,
+    #[serde(default)]
+    pub claim_disability: PatchValue<String>,
+    #[serde(default)]
+    pub claim_veteran: PatchValue<String>,
+    #[serde(default)]
+    pub claim_circuit_breaker: PatchValue<String>,
+    #[serde(default)]
+    pub veteran_disability_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub household_income_dollars: PatchNullable<i32>,
+    #[serde(default)]
+    pub income_tax_year: PatchNullable<i32>,
+    #[serde(default)]
+    pub assessment_year: PatchNullable<i32>,
+    #[serde(default)]
+    pub filing_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub application_type: PatchValue<String>,
+    #[serde(default)]
+    pub proof_of_ownership: PatchValue<String>,
+    #[serde(default)]
+    pub proof_of_residency: PatchValue<String>,
+    #[serde(default)]
+    pub proof_of_age: PatchValue<String>,
+    #[serde(default)]
+    pub proof_of_income: PatchValue<String>,
+    #[serde(default)]
+    pub proof_of_disability: PatchValue<String>,
+    #[serde(default)]
+    pub appeal_requested: PatchValue<String>,
+    #[serde(default)]
+    pub notice_of_value_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub appeal_filed: PatchValue<String>,
+    #[serde(default)]
+    pub penalty_acknowledged: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by_applicant: PatchValue<String>,
+    #[serde(default)]
+    pub signature_date: PatchNullable<Date>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            applicant_id: self.applicant_id.apply(current.applicant_id),
+            assessor_id: self.assessor_id.apply(current.assessor_id),
+            applicant_name: self.applicant_name.apply(current.applicant_name),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            age_on_assessment_date: self.age_on_assessment_date.apply(current.age_on_assessment_date),
+            mailing_address: self.mailing_address.apply(current.mailing_address),
+            state: self.state.apply(current.state),
+            county: self.county.apply(current.county),
+            parcel_number: self.parcel_number.apply(current.parcel_number),
+            property_address: self.property_address.apply(current.property_address),
+            property_type: self.property_type.apply(current.property_type),
+            ownership_type: self.ownership_type.apply(current.ownership_type),
+            owner_on_assessment_date: self.owner_on_assessment_date.apply(current.owner_on_assessment_date),
+            occupied_as_primary_residence: self.occupied_as_primary_residence.apply(current.occupied_as_primary_residence),
+            occupancy_start_date: self.occupancy_start_date.apply(current.occupancy_start_date),
+            other_homestead_claimed: self.other_homestead_claimed.apply(current.other_homestead_claimed),
+            claim_homestead: self.claim_homestead.apply(current.claim_homestead),
+            claim_senior: self.claim_senior.apply(current.claim_senior),
+            claim_disability: self.claim_disability.apply(current.claim_disability),
+            claim_veteran: self.claim_veteran.apply(current.claim_veteran),
+            claim_circuit_breaker: self.claim_circuit_breaker.apply(current.claim_circuit_breaker),
+            veteran_disability_percent: self.veteran_disability_percent.apply(current.veteran_disability_percent),
+            household_income_dollars: self.household_income_dollars.apply(current.household_income_dollars),
+            income_tax_year: self.income_tax_year.apply(current.income_tax_year),
+            assessment_year: self.assessment_year.apply(current.assessment_year),
+            filing_date: self.filing_date.apply(current.filing_date),
+            application_type: self.application_type.apply(current.application_type),
+            proof_of_ownership: self.proof_of_ownership.apply(current.proof_of_ownership),
+            proof_of_residency: self.proof_of_residency.apply(current.proof_of_residency),
+            proof_of_age: self.proof_of_age.apply(current.proof_of_age),
+            proof_of_income: self.proof_of_income.apply(current.proof_of_income),
+            proof_of_disability: self.proof_of_disability.apply(current.proof_of_disability),
+            appeal_requested: self.appeal_requested.apply(current.appeal_requested),
+            notice_of_value_date: self.notice_of_value_date.apply(current.notice_of_value_date),
+            appeal_filed: self.appeal_filed.apply(current.appeal_filed),
+            penalty_acknowledged: self.penalty_acknowledged.apply(current.penalty_acknowledged),
+            signed_by_applicant: self.signed_by_applicant.apply(current.signed_by_applicant),
+            signature_date: self.signature_date.apply(current.signature_date),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -283,5 +422,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

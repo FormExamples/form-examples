@@ -249,6 +249,181 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub practitioner_name: PatchValue<String>,
+    #[serde(default)]
+    pub practitioner_role: PatchValue<String>,
+    #[serde(default)]
+    pub examined_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub examination_context: PatchValue<String>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub baby_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub baby_name: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub gestational_age_weeks: PatchNullable<f64>,
+    #[serde(default)]
+    pub birth_weight_grams: PatchNullable<f64>,
+    #[serde(default)]
+    pub breech_presentation: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_hip_problems: PatchValue<String>,
+    #[serde(default)]
+    pub antenatal_concerns: PatchValue<String>,
+    #[serde(default)]
+    pub eyes_red_reflex_right: PatchValue<String>,
+    #[serde(default)]
+    pub eyes_red_reflex_left: PatchValue<String>,
+    #[serde(default)]
+    pub eyes_appearance: PatchValue<String>,
+    #[serde(default)]
+    pub heart_murmur: PatchValue<String>,
+    #[serde(default)]
+    pub femoral_pulses_right: PatchValue<String>,
+    #[serde(default)]
+    pub femoral_pulses_left: PatchValue<String>,
+    #[serde(default)]
+    pub central_cyanosis: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_saturation_preductal: PatchNullable<f64>,
+    #[serde(default)]
+    pub oxygen_saturation_postductal: PatchNullable<f64>,
+    #[serde(default)]
+    pub barlow_test: PatchValue<String>,
+    #[serde(default)]
+    pub ortolani_test: PatchValue<String>,
+    #[serde(default)]
+    pub hip_abduction: PatchValue<String>,
+    #[serde(default)]
+    pub testis_right: PatchValue<String>,
+    #[serde(default)]
+    pub testis_left: PatchValue<String>,
+    #[serde(default)]
+    pub general_appearance: PatchValue<String>,
+    #[serde(default)]
+    pub skin: PatchValue<String>,
+    #[serde(default)]
+    pub head_and_fontanelles: PatchValue<String>,
+    #[serde(default)]
+    pub face_and_palate: PatchValue<String>,
+    #[serde(default)]
+    pub neck_and_clavicles: PatchValue<String>,
+    #[serde(default)]
+    pub chest_and_lungs: PatchValue<String>,
+    #[serde(default)]
+    pub abdomen: PatchValue<String>,
+    #[serde(default)]
+    pub genitalia: PatchValue<String>,
+    #[serde(default)]
+    pub anus_and_spine: PatchValue<String>,
+    #[serde(default)]
+    pub limbs_and_digits: PatchValue<String>,
+    #[serde(default)]
+    pub feet: PatchValue<String>,
+    #[serde(default)]
+    pub tone_and_movement: PatchValue<String>,
+    #[serde(default)]
+    pub weight_grams: PatchNullable<f64>,
+    #[serde(default)]
+    pub head_circumference_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub length_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub eyes_result_recorded: PatchValue<String>,
+    #[serde(default)]
+    pub heart_result_recorded: PatchValue<String>,
+    #[serde(default)]
+    pub hips_result_recorded: PatchValue<String>,
+    #[serde(default)]
+    pub testes_result_recorded: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            practitioner_name: self.practitioner_name.apply(current.practitioner_name),
+            practitioner_role: self.practitioner_role.apply(current.practitioner_role),
+            examined_at: self.examined_at.apply(current.examined_at),
+            examination_context: self.examination_context.apply(current.examination_context),
+            care_setting: self.care_setting.apply(current.care_setting),
+            baby_identifier: self.baby_identifier.apply(current.baby_identifier),
+            baby_name: self.baby_name.apply(current.baby_name),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            sex: self.sex.apply(current.sex),
+            gestational_age_weeks: self.gestational_age_weeks.apply(current.gestational_age_weeks),
+            birth_weight_grams: self.birth_weight_grams.apply(current.birth_weight_grams),
+            breech_presentation: self.breech_presentation.apply(current.breech_presentation),
+            family_history_hip_problems: self.family_history_hip_problems.apply(current.family_history_hip_problems),
+            antenatal_concerns: self.antenatal_concerns.apply(current.antenatal_concerns),
+            eyes_red_reflex_right: self.eyes_red_reflex_right.apply(current.eyes_red_reflex_right),
+            eyes_red_reflex_left: self.eyes_red_reflex_left.apply(current.eyes_red_reflex_left),
+            eyes_appearance: self.eyes_appearance.apply(current.eyes_appearance),
+            heart_murmur: self.heart_murmur.apply(current.heart_murmur),
+            femoral_pulses_right: self.femoral_pulses_right.apply(current.femoral_pulses_right),
+            femoral_pulses_left: self.femoral_pulses_left.apply(current.femoral_pulses_left),
+            central_cyanosis: self.central_cyanosis.apply(current.central_cyanosis),
+            oxygen_saturation_preductal: self.oxygen_saturation_preductal.apply(current.oxygen_saturation_preductal),
+            oxygen_saturation_postductal: self.oxygen_saturation_postductal.apply(current.oxygen_saturation_postductal),
+            barlow_test: self.barlow_test.apply(current.barlow_test),
+            ortolani_test: self.ortolani_test.apply(current.ortolani_test),
+            hip_abduction: self.hip_abduction.apply(current.hip_abduction),
+            testis_right: self.testis_right.apply(current.testis_right),
+            testis_left: self.testis_left.apply(current.testis_left),
+            general_appearance: self.general_appearance.apply(current.general_appearance),
+            skin: self.skin.apply(current.skin),
+            head_and_fontanelles: self.head_and_fontanelles.apply(current.head_and_fontanelles),
+            face_and_palate: self.face_and_palate.apply(current.face_and_palate),
+            neck_and_clavicles: self.neck_and_clavicles.apply(current.neck_and_clavicles),
+            chest_and_lungs: self.chest_and_lungs.apply(current.chest_and_lungs),
+            abdomen: self.abdomen.apply(current.abdomen),
+            genitalia: self.genitalia.apply(current.genitalia),
+            anus_and_spine: self.anus_and_spine.apply(current.anus_and_spine),
+            limbs_and_digits: self.limbs_and_digits.apply(current.limbs_and_digits),
+            feet: self.feet.apply(current.feet),
+            tone_and_movement: self.tone_and_movement.apply(current.tone_and_movement),
+            weight_grams: self.weight_grams.apply(current.weight_grams),
+            head_circumference_cm: self.head_circumference_cm.apply(current.head_circumference_cm),
+            length_cm: self.length_cm.apply(current.length_cm),
+            eyes_result_recorded: self.eyes_result_recorded.apply(current.eyes_result_recorded),
+            heart_result_recorded: self.heart_result_recorded.apply(current.heart_result_recorded),
+            hips_result_recorded: self.hips_result_recorded.apply(current.hips_result_recorded),
+            testes_result_recorded: self.testes_result_recorded.apply(current.testes_result_recorded),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -280,5 +455,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

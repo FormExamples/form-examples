@@ -407,6 +407,280 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub full_name: PatchValue<String>,
+    #[serde(default)]
+    pub address: PatchValue<String>,
+    #[serde(default)]
+    pub postcode: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub nhs_number: PatchValue<String>,
+    #[serde(default)]
+    pub gp_name: PatchValue<String>,
+    #[serde(default)]
+    pub gp_practice: PatchValue<String>,
+    #[serde(default)]
+    pub gp_address: PatchValue<String>,
+    #[serde(default)]
+    pub gp_phone: PatchValue<String>,
+    #[serde(default)]
+    pub has_mental_capacity: PatchValue<String>,
+    #[serde(default)]
+    pub understands_consequences: PatchValue<String>,
+    #[serde(default)]
+    pub made_voluntarily: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub capacity_assessor_name: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_assessor_role: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_notes: PatchValue<String>,
+    #[serde(default)]
+    pub circumstances_description: PatchValue<String>,
+    #[serde(default)]
+    pub specific_conditions: PatchValue<String>,
+    #[serde(default)]
+    pub applies_if_terminally_ill: PatchValue<String>,
+    #[serde(default)]
+    pub applies_if_permanently_unconscious: PatchValue<String>,
+    #[serde(default)]
+    pub applies_if_severely_brain_damaged: PatchValue<String>,
+    #[serde(default)]
+    pub applies_if_advanced_dementia: PatchValue<String>,
+    #[serde(default)]
+    pub other_circumstances: PatchValue<String>,
+    #[serde(default)]
+    pub refuses_cardiopulmonary_resuscitation: PatchValue<String>,
+    #[serde(default)]
+    pub refuses_mechanical_ventilation: PatchValue<String>,
+    #[serde(default)]
+    pub refuses_artificial_nutrition: PatchValue<String>,
+    #[serde(default)]
+    pub refuses_artificial_hydration: PatchValue<String>,
+    #[serde(default)]
+    pub refuses_antibiotics: PatchValue<String>,
+    #[serde(default)]
+    pub refuses_blood_transfusion: PatchValue<String>,
+    #[serde(default)]
+    pub refuses_dialysis: PatchValue<String>,
+    #[serde(default)]
+    pub other_treatments_refused: PatchValue<String>,
+    #[serde(default)]
+    pub treatment_refusal_details: PatchValue<String>,
+    #[serde(default)]
+    pub includes_life_sustaining_treatment: PatchValue<String>,
+    #[serde(default)]
+    pub understands_may_result_in_death: PatchValue<String>,
+    #[serde(default)]
+    pub life_sustaining_treatments_specified: PatchValue<String>,
+    #[serde(default)]
+    pub is_written_and_signed: PatchValue<String>,
+    #[serde(default)]
+    pub is_witnessed: PatchValue<String>,
+    #[serde(default)]
+    pub witness_confirmation: PatchValue<String>,
+    #[serde(default)]
+    pub has_exceptions: PatchValue<String>,
+    #[serde(default)]
+    pub exception_details: PatchValue<String>,
+    #[serde(default)]
+    pub pain_management_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub comfort_care_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub emergency_exception_details: PatchValue<String>,
+    #[serde(default)]
+    pub condition_specific_exceptions: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_place_of_care: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_place_of_death: PatchValue<String>,
+    #[serde(default)]
+    pub spiritual_or_religious_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub organ_donation_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub organ_donation_details: PatchValue<String>,
+    #[serde(default)]
+    pub other_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub people_to_notify: PatchValue<String>,
+    #[serde(default)]
+    pub has_health_welfare_lpa: PatchValue<String>,
+    #[serde(default)]
+    pub lpa_registered_with_opg: PatchValue<String>,
+    #[serde(default)]
+    pub lpa_registration_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub attorney_name: PatchValue<String>,
+    #[serde(default)]
+    pub attorney_address: PatchValue<String>,
+    #[serde(default)]
+    pub attorney_phone: PatchValue<String>,
+    #[serde(default)]
+    pub replacement_attorney_name: PatchValue<String>,
+    #[serde(default)]
+    pub lpa_authority_scope: PatchValue<String>,
+    #[serde(default)]
+    pub lpa_conflicts_with_adrt: PatchValue<String>,
+    #[serde(default)]
+    pub lpa_conflict_details: PatchValue<String>,
+    #[serde(default)]
+    pub reviewed_by_healthcare_professional: PatchValue<String>,
+    #[serde(default)]
+    pub reviewer_name: PatchValue<String>,
+    #[serde(default)]
+    pub reviewer_role: PatchValue<String>,
+    #[serde(default)]
+    pub reviewer_registration_number: PatchValue<String>,
+    #[serde(default)]
+    pub review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reviewer_confirms_capacity: PatchValue<String>,
+    #[serde(default)]
+    pub reviewer_confirms_informed: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+    #[serde(default)]
+    pub concerns_raised: PatchValue<String>,
+    #[serde(default)]
+    pub reviewer_signature_obtained: PatchValue<String>,
+    #[serde(default)]
+    pub maker_signature_obtained: PatchValue<String>,
+    #[serde(default)]
+    pub maker_signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub witness_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness_address: PatchValue<String>,
+    #[serde(default)]
+    pub witness_signature_obtained: PatchValue<String>,
+    #[serde(default)]
+    pub witness_signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub second_witness_name: PatchValue<String>,
+    #[serde(default)]
+    pub second_witness_signature_obtained: PatchValue<String>,
+    #[serde(default)]
+    pub declaration_statement_agreed: PatchValue<String>,
+    #[serde(default)]
+    pub legal_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            status: self.status.apply(current.status),
+            full_name: self.full_name.apply(current.full_name),
+            address: self.address.apply(current.address),
+            postcode: self.postcode.apply(current.postcode),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            nhs_number: self.nhs_number.apply(current.nhs_number),
+            gp_name: self.gp_name.apply(current.gp_name),
+            gp_practice: self.gp_practice.apply(current.gp_practice),
+            gp_address: self.gp_address.apply(current.gp_address),
+            gp_phone: self.gp_phone.apply(current.gp_phone),
+            has_mental_capacity: self.has_mental_capacity.apply(current.has_mental_capacity),
+            understands_consequences: self.understands_consequences.apply(current.understands_consequences),
+            made_voluntarily: self.made_voluntarily.apply(current.made_voluntarily),
+            capacity_assessment_date: self.capacity_assessment_date.apply(current.capacity_assessment_date),
+            capacity_assessor_name: self.capacity_assessor_name.apply(current.capacity_assessor_name),
+            capacity_assessor_role: self.capacity_assessor_role.apply(current.capacity_assessor_role),
+            capacity_notes: self.capacity_notes.apply(current.capacity_notes),
+            circumstances_description: self.circumstances_description.apply(current.circumstances_description),
+            specific_conditions: self.specific_conditions.apply(current.specific_conditions),
+            applies_if_terminally_ill: self.applies_if_terminally_ill.apply(current.applies_if_terminally_ill),
+            applies_if_permanently_unconscious: self.applies_if_permanently_unconscious.apply(current.applies_if_permanently_unconscious),
+            applies_if_severely_brain_damaged: self.applies_if_severely_brain_damaged.apply(current.applies_if_severely_brain_damaged),
+            applies_if_advanced_dementia: self.applies_if_advanced_dementia.apply(current.applies_if_advanced_dementia),
+            other_circumstances: self.other_circumstances.apply(current.other_circumstances),
+            refuses_cardiopulmonary_resuscitation: self.refuses_cardiopulmonary_resuscitation.apply(current.refuses_cardiopulmonary_resuscitation),
+            refuses_mechanical_ventilation: self.refuses_mechanical_ventilation.apply(current.refuses_mechanical_ventilation),
+            refuses_artificial_nutrition: self.refuses_artificial_nutrition.apply(current.refuses_artificial_nutrition),
+            refuses_artificial_hydration: self.refuses_artificial_hydration.apply(current.refuses_artificial_hydration),
+            refuses_antibiotics: self.refuses_antibiotics.apply(current.refuses_antibiotics),
+            refuses_blood_transfusion: self.refuses_blood_transfusion.apply(current.refuses_blood_transfusion),
+            refuses_dialysis: self.refuses_dialysis.apply(current.refuses_dialysis),
+            other_treatments_refused: self.other_treatments_refused.apply(current.other_treatments_refused),
+            treatment_refusal_details: self.treatment_refusal_details.apply(current.treatment_refusal_details),
+            includes_life_sustaining_treatment: self.includes_life_sustaining_treatment.apply(current.includes_life_sustaining_treatment),
+            understands_may_result_in_death: self.understands_may_result_in_death.apply(current.understands_may_result_in_death),
+            life_sustaining_treatments_specified: self.life_sustaining_treatments_specified.apply(current.life_sustaining_treatments_specified),
+            is_written_and_signed: self.is_written_and_signed.apply(current.is_written_and_signed),
+            is_witnessed: self.is_witnessed.apply(current.is_witnessed),
+            witness_confirmation: self.witness_confirmation.apply(current.witness_confirmation),
+            has_exceptions: self.has_exceptions.apply(current.has_exceptions),
+            exception_details: self.exception_details.apply(current.exception_details),
+            pain_management_wishes: self.pain_management_wishes.apply(current.pain_management_wishes),
+            comfort_care_wishes: self.comfort_care_wishes.apply(current.comfort_care_wishes),
+            emergency_exception_details: self.emergency_exception_details.apply(current.emergency_exception_details),
+            condition_specific_exceptions: self.condition_specific_exceptions.apply(current.condition_specific_exceptions),
+            preferred_place_of_care: self.preferred_place_of_care.apply(current.preferred_place_of_care),
+            preferred_place_of_death: self.preferred_place_of_death.apply(current.preferred_place_of_death),
+            spiritual_or_religious_wishes: self.spiritual_or_religious_wishes.apply(current.spiritual_or_religious_wishes),
+            organ_donation_wishes: self.organ_donation_wishes.apply(current.organ_donation_wishes),
+            organ_donation_details: self.organ_donation_details.apply(current.organ_donation_details),
+            other_wishes: self.other_wishes.apply(current.other_wishes),
+            people_to_notify: self.people_to_notify.apply(current.people_to_notify),
+            has_health_welfare_lpa: self.has_health_welfare_lpa.apply(current.has_health_welfare_lpa),
+            lpa_registered_with_opg: self.lpa_registered_with_opg.apply(current.lpa_registered_with_opg),
+            lpa_registration_date: self.lpa_registration_date.apply(current.lpa_registration_date),
+            attorney_name: self.attorney_name.apply(current.attorney_name),
+            attorney_address: self.attorney_address.apply(current.attorney_address),
+            attorney_phone: self.attorney_phone.apply(current.attorney_phone),
+            replacement_attorney_name: self.replacement_attorney_name.apply(current.replacement_attorney_name),
+            lpa_authority_scope: self.lpa_authority_scope.apply(current.lpa_authority_scope),
+            lpa_conflicts_with_adrt: self.lpa_conflicts_with_adrt.apply(current.lpa_conflicts_with_adrt),
+            lpa_conflict_details: self.lpa_conflict_details.apply(current.lpa_conflict_details),
+            reviewed_by_healthcare_professional: self.reviewed_by_healthcare_professional.apply(current.reviewed_by_healthcare_professional),
+            reviewer_name: self.reviewer_name.apply(current.reviewer_name),
+            reviewer_role: self.reviewer_role.apply(current.reviewer_role),
+            reviewer_registration_number: self.reviewer_registration_number.apply(current.reviewer_registration_number),
+            review_date: self.review_date.apply(current.review_date),
+            reviewer_confirms_capacity: self.reviewer_confirms_capacity.apply(current.reviewer_confirms_capacity),
+            reviewer_confirms_informed: self.reviewer_confirms_informed.apply(current.reviewer_confirms_informed),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+            concerns_raised: self.concerns_raised.apply(current.concerns_raised),
+            reviewer_signature_obtained: self.reviewer_signature_obtained.apply(current.reviewer_signature_obtained),
+            maker_signature_obtained: self.maker_signature_obtained.apply(current.maker_signature_obtained),
+            maker_signature_date: self.maker_signature_date.apply(current.maker_signature_date),
+            witness_name: self.witness_name.apply(current.witness_name),
+            witness_address: self.witness_address.apply(current.witness_address),
+            witness_signature_obtained: self.witness_signature_obtained.apply(current.witness_signature_obtained),
+            witness_signature_date: self.witness_signature_date.apply(current.witness_signature_date),
+            second_witness_name: self.second_witness_name.apply(current.second_witness_name),
+            second_witness_signature_obtained: self.second_witness_signature_obtained.apply(current.second_witness_signature_obtained),
+            declaration_statement_agreed: self.declaration_statement_agreed.apply(current.declaration_statement_agreed),
+            legal_notes: self.legal_notes.apply(current.legal_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -438,5 +712,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

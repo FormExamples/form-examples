@@ -275,6 +275,157 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub manufacturer_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub assessor_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub device_name: PatchValue<String>,
+    #[serde(default)]
+    pub model_or_catalogue_number: PatchValue<String>,
+    #[serde(default)]
+    pub unique_device_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub intended_purpose: PatchValue<String>,
+    #[serde(default)]
+    pub intended_user: PatchValue<String>,
+    #[serde(default)]
+    pub target_jurisdiction: PatchValue<String>,
+    #[serde(default)]
+    pub is_in_vitro_diagnostic: PatchValue<String>,
+    #[serde(default)]
+    pub device_kind: PatchValue<String>,
+    #[serde(default)]
+    pub contact_duration: PatchValue<String>,
+    #[serde(default)]
+    pub body_site: PatchValue<String>,
+    #[serde(default)]
+    pub channels_or_stores_body_substances: PatchValue<String>,
+    #[serde(default)]
+    pub connected_to_active_device_class_iia_or_higher: PatchValue<String>,
+    #[serde(default)]
+    pub reusable_surgical_instrument: PatchValue<String>,
+    #[serde(default)]
+    pub active_therapeutic: PatchValue<String>,
+    #[serde(default)]
+    pub active_diagnostic: PatchValue<String>,
+    #[serde(default)]
+    pub administers_or_exchanges_energy: PatchValue<String>,
+    #[serde(default)]
+    pub energy_potentially_hazardous: PatchValue<String>,
+    #[serde(default)]
+    pub administers_or_removes_medicinal_substances: PatchValue<String>,
+    #[serde(default)]
+    pub administration_potentially_hazardous: PatchValue<String>,
+    #[serde(default)]
+    pub monitors_vital_physiological_parameters: PatchValue<String>,
+    #[serde(default)]
+    pub closed_loop_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub software_purpose: PatchValue<String>,
+    #[serde(default)]
+    pub software_worst_case_harm: PatchValue<String>,
+    #[serde(default)]
+    pub contains_medicinal_substance: PatchValue<String>,
+    #[serde(default)]
+    pub contains_human_or_animal_tissue: PatchValue<String>,
+    #[serde(default)]
+    pub contains_nanomaterial_with_high_exposure_potential: PatchValue<String>,
+    #[serde(default)]
+    pub composed_of_absorbed_substances: PatchValue<String>,
+    #[serde(default)]
+    pub contraception_or_sti_prevention: PatchValue<String>,
+    #[serde(default)]
+    pub disinfects_or_cleans_devices: PatchValue<String>,
+    #[serde(default)]
+    pub supplied_sterile: PatchValue<String>,
+    #[serde(default)]
+    pub has_measuring_function: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_evidence_status: PatchValue<String>,
+    #[serde(default)]
+    pub risk_management_file_iso_14971: PatchValue<String>,
+    #[serde(default)]
+    pub quality_management_system_iso_13485: PatchValue<String>,
+    #[serde(default)]
+    pub cybersecurity_assessment_done: PatchValue<String>,
+    #[serde(default)]
+    pub post_market_surveillance_plan: PatchValue<String>,
+    #[serde(default)]
+    pub unique_device_identifier_assigned: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            manufacturer_id: self.manufacturer_id.apply(current.manufacturer_id),
+            assessor_id: self.assessor_id.apply(current.assessor_id),
+            status: self.status.apply(current.status),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            device_name: self.device_name.apply(current.device_name),
+            model_or_catalogue_number: self.model_or_catalogue_number.apply(current.model_or_catalogue_number),
+            unique_device_identifier: self.unique_device_identifier.apply(current.unique_device_identifier),
+            intended_purpose: self.intended_purpose.apply(current.intended_purpose),
+            intended_user: self.intended_user.apply(current.intended_user),
+            target_jurisdiction: self.target_jurisdiction.apply(current.target_jurisdiction),
+            is_in_vitro_diagnostic: self.is_in_vitro_diagnostic.apply(current.is_in_vitro_diagnostic),
+            device_kind: self.device_kind.apply(current.device_kind),
+            contact_duration: self.contact_duration.apply(current.contact_duration),
+            body_site: self.body_site.apply(current.body_site),
+            channels_or_stores_body_substances: self.channels_or_stores_body_substances.apply(current.channels_or_stores_body_substances),
+            connected_to_active_device_class_iia_or_higher: self.connected_to_active_device_class_iia_or_higher.apply(current.connected_to_active_device_class_iia_or_higher),
+            reusable_surgical_instrument: self.reusable_surgical_instrument.apply(current.reusable_surgical_instrument),
+            active_therapeutic: self.active_therapeutic.apply(current.active_therapeutic),
+            active_diagnostic: self.active_diagnostic.apply(current.active_diagnostic),
+            administers_or_exchanges_energy: self.administers_or_exchanges_energy.apply(current.administers_or_exchanges_energy),
+            energy_potentially_hazardous: self.energy_potentially_hazardous.apply(current.energy_potentially_hazardous),
+            administers_or_removes_medicinal_substances: self.administers_or_removes_medicinal_substances.apply(current.administers_or_removes_medicinal_substances),
+            administration_potentially_hazardous: self.administration_potentially_hazardous.apply(current.administration_potentially_hazardous),
+            monitors_vital_physiological_parameters: self.monitors_vital_physiological_parameters.apply(current.monitors_vital_physiological_parameters),
+            closed_loop_therapy: self.closed_loop_therapy.apply(current.closed_loop_therapy),
+            software_purpose: self.software_purpose.apply(current.software_purpose),
+            software_worst_case_harm: self.software_worst_case_harm.apply(current.software_worst_case_harm),
+            contains_medicinal_substance: self.contains_medicinal_substance.apply(current.contains_medicinal_substance),
+            contains_human_or_animal_tissue: self.contains_human_or_animal_tissue.apply(current.contains_human_or_animal_tissue),
+            contains_nanomaterial_with_high_exposure_potential: self.contains_nanomaterial_with_high_exposure_potential.apply(current.contains_nanomaterial_with_high_exposure_potential),
+            composed_of_absorbed_substances: self.composed_of_absorbed_substances.apply(current.composed_of_absorbed_substances),
+            contraception_or_sti_prevention: self.contraception_or_sti_prevention.apply(current.contraception_or_sti_prevention),
+            disinfects_or_cleans_devices: self.disinfects_or_cleans_devices.apply(current.disinfects_or_cleans_devices),
+            supplied_sterile: self.supplied_sterile.apply(current.supplied_sterile),
+            has_measuring_function: self.has_measuring_function.apply(current.has_measuring_function),
+            clinical_evidence_status: self.clinical_evidence_status.apply(current.clinical_evidence_status),
+            risk_management_file_iso_14971: self.risk_management_file_iso_14971.apply(current.risk_management_file_iso_14971),
+            quality_management_system_iso_13485: self.quality_management_system_iso_13485.apply(current.quality_management_system_iso_13485),
+            cybersecurity_assessment_done: self.cybersecurity_assessment_done.apply(current.cybersecurity_assessment_done),
+            post_market_surveillance_plan: self.post_market_surveillance_plan.apply(current.post_market_surveillance_plan),
+            unique_device_identifier_assigned: self.unique_device_identifier_assigned.apply(current.unique_device_identifier_assigned),
+            assessor_notes: self.assessor_notes.apply(current.assessor_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -310,5 +461,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

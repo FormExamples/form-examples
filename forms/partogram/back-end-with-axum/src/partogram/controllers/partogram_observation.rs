@@ -135,6 +135,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub partogram_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub observed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub cervical_dilatation_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub descent_fifths: PatchNullable<f64>,
+    #[serde(default)]
+    pub contractions_per_10_min: PatchNullable<f64>,
+    #[serde(default)]
+    pub contraction_duration_band: PatchValue<String>,
+    #[serde(default)]
+    pub contraction_strength: PatchValue<String>,
+    #[serde(default)]
+    pub fetal_heart_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub liquor_state: PatchValue<String>,
+    #[serde(default)]
+    pub moulding: PatchValue<String>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub diastolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub pulse: PatchNullable<i32>,
+    #[serde(default)]
+    pub temperature: PatchNullable<f64>,
+    #[serde(default)]
+    pub urine_volume_ml: PatchNullable<f64>,
+    #[serde(default)]
+    pub urine_protein: PatchValue<String>,
+    #[serde(default)]
+    pub urine_ketones: PatchValue<String>,
+    #[serde(default)]
+    pub urine_glucose: PatchValue<String>,
+    #[serde(default)]
+    pub oxytocin_rate: PatchNullable<f64>,
+    #[serde(default)]
+    pub drugs_and_fluids: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            partogram_id: self.partogram_id.apply(current.partogram_id),
+            observed_at: self.observed_at.apply(current.observed_at),
+            cervical_dilatation_cm: self.cervical_dilatation_cm.apply(current.cervical_dilatation_cm),
+            descent_fifths: self.descent_fifths.apply(current.descent_fifths),
+            contractions_per_10_min: self.contractions_per_10_min.apply(current.contractions_per_10_min),
+            contraction_duration_band: self.contraction_duration_band.apply(current.contraction_duration_band),
+            contraction_strength: self.contraction_strength.apply(current.contraction_strength),
+            fetal_heart_rate: self.fetal_heart_rate.apply(current.fetal_heart_rate),
+            liquor_state: self.liquor_state.apply(current.liquor_state),
+            moulding: self.moulding.apply(current.moulding),
+            systolic_blood_pressure: self.systolic_blood_pressure.apply(current.systolic_blood_pressure),
+            diastolic_blood_pressure: self.diastolic_blood_pressure.apply(current.diastolic_blood_pressure),
+            pulse: self.pulse.apply(current.pulse),
+            temperature: self.temperature.apply(current.temperature),
+            urine_volume_ml: self.urine_volume_ml.apply(current.urine_volume_ml),
+            urine_protein: self.urine_protein.apply(current.urine_protein),
+            urine_ketones: self.urine_ketones.apply(current.urine_ketones),
+            urine_glucose: self.urine_glucose.apply(current.urine_glucose),
+            oxytocin_rate: self.oxytocin_rate.apply(current.oxytocin_rate),
+            drugs_and_fluids: self.drugs_and_fluids.apply(current.drugs_and_fluids),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -166,5 +251,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

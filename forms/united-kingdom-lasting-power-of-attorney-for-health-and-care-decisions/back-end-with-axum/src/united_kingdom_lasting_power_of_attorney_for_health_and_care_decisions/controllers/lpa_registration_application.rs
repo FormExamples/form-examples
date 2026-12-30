@@ -86,6 +86,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub lpa_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub applicant_role: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub fee_amount_pounds: PatchValue<f64>,
+    #[serde(default)]
+    pub fee_remission: PatchValue<String>,
+    #[serde(default)]
+    pub fee_remission_reason: PatchValue<String>,
+    #[serde(default)]
+    pub submitted_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub submission_channel: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            lpa_id: self.lpa_id.apply(current.lpa_id),
+            applicant_role: self.applicant_role.apply(current.applicant_role),
+            applicant_signed_at: self.applicant_signed_at.apply(current.applicant_signed_at),
+            fee_amount_pounds: self.fee_amount_pounds.apply(current.fee_amount_pounds),
+            fee_remission: self.fee_remission.apply(current.fee_remission),
+            fee_remission_reason: self.fee_remission_reason.apply(current.fee_remission_reason),
+            submitted_at: self.submitted_at.apply(current.submitted_at),
+            submission_channel: self.submission_channel.apply(current.submission_channel),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -117,5 +166,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

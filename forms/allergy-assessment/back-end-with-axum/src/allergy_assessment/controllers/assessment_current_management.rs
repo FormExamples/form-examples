@@ -112,6 +112,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub antihistamines: PatchValue<String>,
+    #[serde(default)]
+    pub antihistamine_details: PatchValue<String>,
+    #[serde(default)]
+    pub nasal_steroids: PatchValue<String>,
+    #[serde(default)]
+    pub adrenaline_auto_injector: PatchValue<String>,
+    #[serde(default)]
+    pub immunotherapy: PatchValue<String>,
+    #[serde(default)]
+    pub immunotherapy_details: PatchValue<String>,
+    #[serde(default)]
+    pub biologics: PatchValue<String>,
+    #[serde(default)]
+    pub biologic_details: PatchValue<String>,
+    #[serde(default)]
+    pub allergen_avoidance_strategies: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            antihistamines: self.antihistamines.apply(current.antihistamines),
+            antihistamine_details: self.antihistamine_details.apply(current.antihistamine_details),
+            nasal_steroids: self.nasal_steroids.apply(current.nasal_steroids),
+            adrenaline_auto_injector: self.adrenaline_auto_injector.apply(current.adrenaline_auto_injector),
+            immunotherapy: self.immunotherapy.apply(current.immunotherapy),
+            immunotherapy_details: self.immunotherapy_details.apply(current.immunotherapy_details),
+            biologics: self.biologics.apply(current.biologics),
+            biologic_details: self.biologic_details.apply(current.biologic_details),
+            allergen_avoidance_strategies: self.allergen_avoidance_strategies.apply(current.allergen_avoidance_strategies),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -147,5 +202,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

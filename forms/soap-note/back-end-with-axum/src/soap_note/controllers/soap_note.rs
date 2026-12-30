@@ -170,6 +170,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub encountered_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub encounter_type: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_complaint: PatchValue<String>,
+    #[serde(default)]
+    pub history_of_presenting_complaint: PatchValue<String>,
+    #[serde(default)]
+    pub patient_reported_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub examination_findings: PatchValue<String>,
+    #[serde(default)]
+    pub vital_signs: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal_vitals_present: PatchValue<String>,
+    #[serde(default)]
+    pub investigation_results: PatchValue<String>,
+    #[serde(default)]
+    pub primary_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub problem_list: PatchValue<String>,
+    #[serde(default)]
+    pub differential: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_impression: PatchValue<String>,
+    #[serde(default)]
+    pub investigations_plan: PatchValue<String>,
+    #[serde(default)]
+    pub treatment_plan: PatchValue<String>,
+    #[serde(default)]
+    pub referrals: PatchValue<String>,
+    #[serde(default)]
+    pub follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub safety_netting: PatchValue<String>,
+    #[serde(default)]
+    pub managed_at_home: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            encountered_at: self.encountered_at.apply(current.encountered_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            encounter_type: self.encounter_type.apply(current.encounter_type),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            presenting_complaint: self.presenting_complaint.apply(current.presenting_complaint),
+            history_of_presenting_complaint: self.history_of_presenting_complaint.apply(current.history_of_presenting_complaint),
+            patient_reported_symptoms: self.patient_reported_symptoms.apply(current.patient_reported_symptoms),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            red_flag_symptoms: self.red_flag_symptoms.apply(current.red_flag_symptoms),
+            examination_findings: self.examination_findings.apply(current.examination_findings),
+            vital_signs: self.vital_signs.apply(current.vital_signs),
+            abnormal_vitals_present: self.abnormal_vitals_present.apply(current.abnormal_vitals_present),
+            investigation_results: self.investigation_results.apply(current.investigation_results),
+            primary_diagnosis: self.primary_diagnosis.apply(current.primary_diagnosis),
+            problem_list: self.problem_list.apply(current.problem_list),
+            differential: self.differential.apply(current.differential),
+            clinical_impression: self.clinical_impression.apply(current.clinical_impression),
+            investigations_plan: self.investigations_plan.apply(current.investigations_plan),
+            treatment_plan: self.treatment_plan.apply(current.treatment_plan),
+            referrals: self.referrals.apply(current.referrals),
+            follow_up: self.follow_up.apply(current.follow_up),
+            safety_netting: self.safety_netting.apply(current.safety_netting),
+            managed_at_home: self.managed_at_home.apply(current.managed_at_home),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -201,5 +307,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

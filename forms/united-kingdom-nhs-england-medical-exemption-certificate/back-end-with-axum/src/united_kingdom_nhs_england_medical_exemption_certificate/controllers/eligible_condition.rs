@@ -110,6 +110,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub code: PatchValue<String>,
+    #[serde(default)]
+    pub label: PatchValue<String>,
+    #[serde(default)]
+    pub description: PatchValue<String>,
+    #[serde(default)]
+    pub requires_appliance_detail: PatchValue<String>,
+    #[serde(default)]
+    pub requires_substitution_therapy_detail: PatchValue<String>,
+    #[serde(default)]
+    pub requires_disability_attestation: PatchValue<String>,
+    #[serde(default)]
+    pub requires_cancer_detail: PatchValue<String>,
+    #[serde(default)]
+    pub excludes_diet_only_diabetes: PatchValue<String>,
+    #[serde(default)]
+    pub snomed_ct_reference: PatchValue<String>,
+    #[serde(default)]
+    pub icd10_reference: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            code: self.code.apply(current.code),
+            label: self.label.apply(current.label),
+            description: self.description.apply(current.description),
+            requires_appliance_detail: self.requires_appliance_detail.apply(current.requires_appliance_detail),
+            requires_substitution_therapy_detail: self.requires_substitution_therapy_detail.apply(current.requires_substitution_therapy_detail),
+            requires_disability_attestation: self.requires_disability_attestation.apply(current.requires_disability_attestation),
+            requires_cancer_detail: self.requires_cancer_detail.apply(current.requires_cancer_detail),
+            excludes_diet_only_diabetes: self.excludes_diet_only_diabetes.apply(current.excludes_diet_only_diabetes),
+            snomed_ct_reference: self.snomed_ct_reference.apply(current.snomed_ct_reference),
+            icd10_reference: self.icd10_reference.apply(current.icd10_reference),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -145,5 +200,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

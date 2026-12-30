@@ -79,6 +79,49 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub systolic_bp: PatchNullable<i32>,
+    #[serde(default)]
+    pub systolic_bp_sd: PatchNullable<f64>,
+    #[serde(default)]
+    pub diastolic_bp: PatchNullable<i32>,
+    #[serde(default)]
+    pub on_bp_treatment: PatchValue<String>,
+    #[serde(default)]
+    pub number_of_bp_medications: PatchNullable<i32>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            systolic_bp: self.systolic_bp.apply(current.systolic_bp),
+            systolic_bp_sd: self.systolic_bp_sd.apply(current.systolic_bp_sd),
+            diastolic_bp: self.diastolic_bp.apply(current.diastolic_bp),
+            on_bp_treatment: self.on_bp_treatment.apply(current.on_bp_treatment),
+            number_of_bp_medications: self.number_of_bp_medications.apply(current.number_of_bp_medications),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -110,5 +153,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -376,6 +376,280 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_time: PatchNullable<String>,
+    #[serde(default)]
+    pub knee_side: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_duration_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub pain_at_rest_0_to_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub pain_on_activity_0_to_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub night_pain: PatchValue<String>,
+    #[serde(default)]
+    pub prior_knee_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub prior_knee_surgery_type: PatchValue<String>,
+    #[serde(default)]
+    pub prior_knee_surgery_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub prior_injury: PatchValue<String>,
+    #[serde(default)]
+    pub prior_injury_detail: PatchValue<String>,
+    #[serde(default)]
+    pub oks_pain_severity: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_washing_and_drying: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_transport: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_walking_distance: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_standing_from_chair: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_limping: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_kneeling: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_night_pain_frequency: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_pain_interfering_with_work: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_giving_way: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_shopping: PatchNullable<i32>,
+    #[serde(default)]
+    pub oks_stairs: PatchNullable<i32>,
+    #[serde(default)]
+    pub walking_distance_before_pain: PatchValue<String>,
+    #[serde(default)]
+    pub stair_climbing_ability: PatchValue<String>,
+    #[serde(default)]
+    pub stand_from_chair_unaided: PatchValue<String>,
+    #[serde(default)]
+    pub walking_aid: PatchValue<String>,
+    #[serde(default)]
+    pub flexion_degrees: PatchNullable<i32>,
+    #[serde(default)]
+    pub extension_deficit_degrees: PatchNullable<i32>,
+    #[serde(default)]
+    pub fixed_flexion_deformity_present: PatchValue<String>,
+    #[serde(default)]
+    pub fixed_flexion_deformity_degrees: PatchNullable<i32>,
+    #[serde(default)]
+    pub coronal_deformity_type: PatchValue<String>,
+    #[serde(default)]
+    pub coronal_deformity_severity: PatchValue<String>,
+    #[serde(default)]
+    pub ligament_acl: PatchValue<String>,
+    #[serde(default)]
+    pub ligament_pcl: PatchValue<String>,
+    #[serde(default)]
+    pub ligament_mcl: PatchValue<String>,
+    #[serde(default)]
+    pub ligament_lcl: PatchValue<String>,
+    #[serde(default)]
+    pub patellar_tracking: PatchValue<String>,
+    #[serde(default)]
+    pub quadriceps_strength_mrc: PatchNullable<i32>,
+    #[serde(default)]
+    pub effusion_present: PatchValue<String>,
+    #[serde(default)]
+    pub crepitus_present: PatchValue<String>,
+    #[serde(default)]
+    pub weight_bearing_xray_performed: PatchValue<String>,
+    #[serde(default)]
+    pub kellgren_lawrence_grade_medial: PatchNullable<i32>,
+    #[serde(default)]
+    pub kellgren_lawrence_grade_lateral: PatchNullable<i32>,
+    #[serde(default)]
+    pub kellgren_lawrence_grade_patellofemoral: PatchNullable<i32>,
+    #[serde(default)]
+    pub mri_performed: PatchValue<String>,
+    #[serde(default)]
+    pub mri_findings: PatchValue<String>,
+    #[serde(default)]
+    pub ct_performed: PatchValue<String>,
+    #[serde(default)]
+    pub ct_indication: PatchValue<String>,
+    #[serde(default)]
+    pub physiotherapy_tried: PatchValue<String>,
+    #[serde(default)]
+    pub physiotherapy_duration_weeks: PatchNullable<i32>,
+    #[serde(default)]
+    pub weight_management_advice_given: PatchValue<String>,
+    #[serde(default)]
+    pub injection_given: PatchValue<String>,
+    #[serde(default)]
+    pub injection_type: PatchValue<String>,
+    #[serde(default)]
+    pub injection_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub injection_response: PatchValue<String>,
+    #[serde(default)]
+    pub nsaid_analgesic_trial: PatchValue<String>,
+    #[serde(default)]
+    pub nsaid_analgesic_response: PatchValue<String>,
+    #[serde(default)]
+    pub walking_aid_trial: PatchValue<String>,
+    #[serde(default)]
+    pub conservative_measures_exhausted: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_controlled: PatchValue<String>,
+    #[serde(default)]
+    pub cardiac_disease: PatchValue<String>,
+    #[serde(default)]
+    pub bleeding_disorder_or_anticoagulant: PatchValue<String>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub general_fitness_note: PatchValue<String>,
+    #[serde(default)]
+    pub fbc_done: PatchValue<String>,
+    #[serde(default)]
+    pub renal_function_done: PatchValue<String>,
+    #[serde(default)]
+    pub clotting_done: PatchValue<String>,
+    #[serde(default)]
+    pub ecg_done: PatchValue<String>,
+    #[serde(default)]
+    pub mrsa_screen_done: PatchValue<String>,
+    #[serde(default)]
+    pub urinalysis_done: PatchValue<String>,
+    #[serde(default)]
+    pub risks_benefits_discussed: PatchValue<String>,
+    #[serde(default)]
+    pub realistic_expectations_discussed: PatchValue<String>,
+    #[serde(default)]
+    pub patient_decision_aid_given: PatchValue<String>,
+    #[serde(default)]
+    pub interpreter_required: PatchValue<String>,
+    #[serde(default)]
+    pub plan_recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub target_list_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub responsible_surgeon: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_time: self.assessment_time.apply(current.assessment_time),
+            knee_side: self.knee_side.apply(current.knee_side),
+            symptom_duration_months: self.symptom_duration_months.apply(current.symptom_duration_months),
+            pain_at_rest_0_to_10: self.pain_at_rest_0_to_10.apply(current.pain_at_rest_0_to_10),
+            pain_on_activity_0_to_10: self.pain_on_activity_0_to_10.apply(current.pain_on_activity_0_to_10),
+            night_pain: self.night_pain.apply(current.night_pain),
+            prior_knee_surgery: self.prior_knee_surgery.apply(current.prior_knee_surgery),
+            prior_knee_surgery_type: self.prior_knee_surgery_type.apply(current.prior_knee_surgery_type),
+            prior_knee_surgery_date: self.prior_knee_surgery_date.apply(current.prior_knee_surgery_date),
+            prior_injury: self.prior_injury.apply(current.prior_injury),
+            prior_injury_detail: self.prior_injury_detail.apply(current.prior_injury_detail),
+            oks_pain_severity: self.oks_pain_severity.apply(current.oks_pain_severity),
+            oks_washing_and_drying: self.oks_washing_and_drying.apply(current.oks_washing_and_drying),
+            oks_transport: self.oks_transport.apply(current.oks_transport),
+            oks_walking_distance: self.oks_walking_distance.apply(current.oks_walking_distance),
+            oks_standing_from_chair: self.oks_standing_from_chair.apply(current.oks_standing_from_chair),
+            oks_limping: self.oks_limping.apply(current.oks_limping),
+            oks_kneeling: self.oks_kneeling.apply(current.oks_kneeling),
+            oks_night_pain_frequency: self.oks_night_pain_frequency.apply(current.oks_night_pain_frequency),
+            oks_pain_interfering_with_work: self.oks_pain_interfering_with_work.apply(current.oks_pain_interfering_with_work),
+            oks_giving_way: self.oks_giving_way.apply(current.oks_giving_way),
+            oks_shopping: self.oks_shopping.apply(current.oks_shopping),
+            oks_stairs: self.oks_stairs.apply(current.oks_stairs),
+            walking_distance_before_pain: self.walking_distance_before_pain.apply(current.walking_distance_before_pain),
+            stair_climbing_ability: self.stair_climbing_ability.apply(current.stair_climbing_ability),
+            stand_from_chair_unaided: self.stand_from_chair_unaided.apply(current.stand_from_chair_unaided),
+            walking_aid: self.walking_aid.apply(current.walking_aid),
+            flexion_degrees: self.flexion_degrees.apply(current.flexion_degrees),
+            extension_deficit_degrees: self.extension_deficit_degrees.apply(current.extension_deficit_degrees),
+            fixed_flexion_deformity_present: self.fixed_flexion_deformity_present.apply(current.fixed_flexion_deformity_present),
+            fixed_flexion_deformity_degrees: self.fixed_flexion_deformity_degrees.apply(current.fixed_flexion_deformity_degrees),
+            coronal_deformity_type: self.coronal_deformity_type.apply(current.coronal_deformity_type),
+            coronal_deformity_severity: self.coronal_deformity_severity.apply(current.coronal_deformity_severity),
+            ligament_acl: self.ligament_acl.apply(current.ligament_acl),
+            ligament_pcl: self.ligament_pcl.apply(current.ligament_pcl),
+            ligament_mcl: self.ligament_mcl.apply(current.ligament_mcl),
+            ligament_lcl: self.ligament_lcl.apply(current.ligament_lcl),
+            patellar_tracking: self.patellar_tracking.apply(current.patellar_tracking),
+            quadriceps_strength_mrc: self.quadriceps_strength_mrc.apply(current.quadriceps_strength_mrc),
+            effusion_present: self.effusion_present.apply(current.effusion_present),
+            crepitus_present: self.crepitus_present.apply(current.crepitus_present),
+            weight_bearing_xray_performed: self.weight_bearing_xray_performed.apply(current.weight_bearing_xray_performed),
+            kellgren_lawrence_grade_medial: self.kellgren_lawrence_grade_medial.apply(current.kellgren_lawrence_grade_medial),
+            kellgren_lawrence_grade_lateral: self.kellgren_lawrence_grade_lateral.apply(current.kellgren_lawrence_grade_lateral),
+            kellgren_lawrence_grade_patellofemoral: self.kellgren_lawrence_grade_patellofemoral.apply(current.kellgren_lawrence_grade_patellofemoral),
+            mri_performed: self.mri_performed.apply(current.mri_performed),
+            mri_findings: self.mri_findings.apply(current.mri_findings),
+            ct_performed: self.ct_performed.apply(current.ct_performed),
+            ct_indication: self.ct_indication.apply(current.ct_indication),
+            physiotherapy_tried: self.physiotherapy_tried.apply(current.physiotherapy_tried),
+            physiotherapy_duration_weeks: self.physiotherapy_duration_weeks.apply(current.physiotherapy_duration_weeks),
+            weight_management_advice_given: self.weight_management_advice_given.apply(current.weight_management_advice_given),
+            injection_given: self.injection_given.apply(current.injection_given),
+            injection_type: self.injection_type.apply(current.injection_type),
+            injection_count: self.injection_count.apply(current.injection_count),
+            injection_response: self.injection_response.apply(current.injection_response),
+            nsaid_analgesic_trial: self.nsaid_analgesic_trial.apply(current.nsaid_analgesic_trial),
+            nsaid_analgesic_response: self.nsaid_analgesic_response.apply(current.nsaid_analgesic_response),
+            walking_aid_trial: self.walking_aid_trial.apply(current.walking_aid_trial),
+            conservative_measures_exhausted: self.conservative_measures_exhausted.apply(current.conservative_measures_exhausted),
+            diabetes_controlled: self.diabetes_controlled.apply(current.diabetes_controlled),
+            cardiac_disease: self.cardiac_disease.apply(current.cardiac_disease),
+            bleeding_disorder_or_anticoagulant: self.bleeding_disorder_or_anticoagulant.apply(current.bleeding_disorder_or_anticoagulant),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            general_fitness_note: self.general_fitness_note.apply(current.general_fitness_note),
+            fbc_done: self.fbc_done.apply(current.fbc_done),
+            renal_function_done: self.renal_function_done.apply(current.renal_function_done),
+            clotting_done: self.clotting_done.apply(current.clotting_done),
+            ecg_done: self.ecg_done.apply(current.ecg_done),
+            mrsa_screen_done: self.mrsa_screen_done.apply(current.mrsa_screen_done),
+            urinalysis_done: self.urinalysis_done.apply(current.urinalysis_done),
+            risks_benefits_discussed: self.risks_benefits_discussed.apply(current.risks_benefits_discussed),
+            realistic_expectations_discussed: self.realistic_expectations_discussed.apply(current.realistic_expectations_discussed),
+            patient_decision_aid_given: self.patient_decision_aid_given.apply(current.patient_decision_aid_given),
+            interpreter_required: self.interpreter_required.apply(current.interpreter_required),
+            plan_recommendation: self.plan_recommendation.apply(current.plan_recommendation),
+            target_list_date: self.target_list_date.apply(current.target_list_date),
+            responsible_surgeon: self.responsible_surgeon.apply(current.responsible_surgeon),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -407,5 +681,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

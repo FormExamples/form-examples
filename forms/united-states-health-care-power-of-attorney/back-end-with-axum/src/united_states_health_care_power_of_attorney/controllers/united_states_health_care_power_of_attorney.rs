@@ -340,6 +340,190 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub principal_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub reviewer_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub principal_name: PatchValue<String>,
+    #[serde(default)]
+    pub birth_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub agent_name: PatchValue<String>,
+    #[serde(default)]
+    pub state_code: PatchValue<String>,
+    #[serde(default)]
+    pub phone: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub signed_voluntarily: PatchValue<String>,
+    #[serde(default)]
+    pub agent_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub agent_age: PatchNullable<i32>,
+    #[serde(default)]
+    pub agent_phone: PatchValue<String>,
+    #[serde(default)]
+    pub agent_is_health_care_provider: PatchValue<String>,
+    #[serde(default)]
+    pub agent_is_facility_employee: PatchValue<String>,
+    #[serde(default)]
+    pub agent_related_to_principal: PatchValue<String>,
+    #[serde(default)]
+    pub agent_accepted: PatchValue<String>,
+    #[serde(default)]
+    pub successor1_name: PatchValue<String>,
+    #[serde(default)]
+    pub successor1_phone: PatchValue<String>,
+    #[serde(default)]
+    pub successor2_name: PatchValue<String>,
+    #[serde(default)]
+    pub effective_when: PatchValue<String>,
+    #[serde(default)]
+    pub incapacity_determined_by: PatchValue<String>,
+    #[serde(default)]
+    pub hipaa_release: PatchValue<String>,
+    #[serde(default)]
+    pub mental_health_authority: PatchValue<String>,
+    #[serde(default)]
+    pub organ_donation: PatchValue<String>,
+    #[serde(default)]
+    pub prior_directive_status: PatchValue<String>,
+    #[serde(default)]
+    pub life_sustaining_treatment: PatchValue<String>,
+    #[serde(default)]
+    pub cpr: PatchValue<String>,
+    #[serde(default)]
+    pub ventilator: PatchValue<String>,
+    #[serde(default)]
+    pub artificial_nutrition: PatchValue<String>,
+    #[serde(default)]
+    pub comfort_care_first: PatchValue<String>,
+    #[serde(default)]
+    pub serious_illness: PatchValue<String>,
+    #[serde(default)]
+    pub polst_status: PatchValue<String>,
+    #[serde(default)]
+    pub wishes_note: PatchValue<String>,
+    #[serde(default)]
+    pub signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub execution_method: PatchValue<String>,
+    #[serde(default)]
+    pub witnesses_present: PatchValue<String>,
+    #[serde(default)]
+    pub witness1_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness1_is_relative: PatchValue<String>,
+    #[serde(default)]
+    pub witness1_is_heir: PatchValue<String>,
+    #[serde(default)]
+    pub witness1_is_agent: PatchValue<String>,
+    #[serde(default)]
+    pub witness1_is_provider: PatchValue<String>,
+    #[serde(default)]
+    pub witness2_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness2_is_relative: PatchValue<String>,
+    #[serde(default)]
+    pub witness2_is_heir: PatchValue<String>,
+    #[serde(default)]
+    pub witness2_is_agent: PatchValue<String>,
+    #[serde(default)]
+    pub witness2_is_provider: PatchValue<String>,
+    #[serde(default)]
+    pub notary_name: PatchValue<String>,
+    #[serde(default)]
+    pub principal_in_skilled_nursing_facility: PatchValue<String>,
+    #[serde(default)]
+    pub ombudsman_signed: PatchValue<String>,
+    #[serde(default)]
+    pub copy_to_agent: PatchValue<String>,
+    #[serde(default)]
+    pub copy_to_physician: PatchValue<String>,
+    #[serde(default)]
+    pub copy_to_successor: PatchValue<String>,
+    #[serde(default)]
+    pub copy_to_facility: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            principal_id: self.principal_id.apply(current.principal_id),
+            reviewer_id: self.reviewer_id.apply(current.reviewer_id),
+            principal_name: self.principal_name.apply(current.principal_name),
+            birth_date: self.birth_date.apply(current.birth_date),
+            agent_name: self.agent_name.apply(current.agent_name),
+            state_code: Some(self.state_code.apply(current.state_code)),
+            phone: Some(self.phone.apply(current.phone)),
+            capacity_confirmed: Some(self.capacity_confirmed.apply(current.capacity_confirmed)),
+            signed_voluntarily: Some(self.signed_voluntarily.apply(current.signed_voluntarily)),
+            agent_relationship: Some(self.agent_relationship.apply(current.agent_relationship)),
+            agent_age: self.agent_age.apply(current.agent_age),
+            agent_phone: Some(self.agent_phone.apply(current.agent_phone)),
+            agent_is_health_care_provider: Some(self.agent_is_health_care_provider.apply(current.agent_is_health_care_provider)),
+            agent_is_facility_employee: Some(self.agent_is_facility_employee.apply(current.agent_is_facility_employee)),
+            agent_related_to_principal: Some(self.agent_related_to_principal.apply(current.agent_related_to_principal)),
+            agent_accepted: Some(self.agent_accepted.apply(current.agent_accepted)),
+            successor1_name: Some(self.successor1_name.apply(current.successor1_name)),
+            successor1_phone: Some(self.successor1_phone.apply(current.successor1_phone)),
+            successor2_name: Some(self.successor2_name.apply(current.successor2_name)),
+            effective_when: Some(self.effective_when.apply(current.effective_when)),
+            incapacity_determined_by: Some(self.incapacity_determined_by.apply(current.incapacity_determined_by)),
+            hipaa_release: Some(self.hipaa_release.apply(current.hipaa_release)),
+            mental_health_authority: Some(self.mental_health_authority.apply(current.mental_health_authority)),
+            organ_donation: Some(self.organ_donation.apply(current.organ_donation)),
+            prior_directive_status: Some(self.prior_directive_status.apply(current.prior_directive_status)),
+            life_sustaining_treatment: Some(self.life_sustaining_treatment.apply(current.life_sustaining_treatment)),
+            cpr: Some(self.cpr.apply(current.cpr)),
+            ventilator: Some(self.ventilator.apply(current.ventilator)),
+            artificial_nutrition: Some(self.artificial_nutrition.apply(current.artificial_nutrition)),
+            comfort_care_first: Some(self.comfort_care_first.apply(current.comfort_care_first)),
+            serious_illness: Some(self.serious_illness.apply(current.serious_illness)),
+            polst_status: Some(self.polst_status.apply(current.polst_status)),
+            wishes_note: Some(self.wishes_note.apply(current.wishes_note)),
+            signature_date: self.signature_date.apply(current.signature_date),
+            execution_method: Some(self.execution_method.apply(current.execution_method)),
+            witnesses_present: Some(self.witnesses_present.apply(current.witnesses_present)),
+            witness1_name: Some(self.witness1_name.apply(current.witness1_name)),
+            witness1_is_relative: Some(self.witness1_is_relative.apply(current.witness1_is_relative)),
+            witness1_is_heir: Some(self.witness1_is_heir.apply(current.witness1_is_heir)),
+            witness1_is_agent: Some(self.witness1_is_agent.apply(current.witness1_is_agent)),
+            witness1_is_provider: Some(self.witness1_is_provider.apply(current.witness1_is_provider)),
+            witness2_name: Some(self.witness2_name.apply(current.witness2_name)),
+            witness2_is_relative: Some(self.witness2_is_relative.apply(current.witness2_is_relative)),
+            witness2_is_heir: Some(self.witness2_is_heir.apply(current.witness2_is_heir)),
+            witness2_is_agent: Some(self.witness2_is_agent.apply(current.witness2_is_agent)),
+            witness2_is_provider: Some(self.witness2_is_provider.apply(current.witness2_is_provider)),
+            notary_name: Some(self.notary_name.apply(current.notary_name)),
+            principal_in_skilled_nursing_facility: Some(self.principal_in_skilled_nursing_facility.apply(current.principal_in_skilled_nursing_facility)),
+            ombudsman_signed: Some(self.ombudsman_signed.apply(current.ombudsman_signed)),
+            copy_to_agent: Some(self.copy_to_agent.apply(current.copy_to_agent)),
+            copy_to_physician: Some(self.copy_to_physician.apply(current.copy_to_physician)),
+            copy_to_successor: Some(self.copy_to_successor.apply(current.copy_to_successor)),
+            copy_to_facility: Some(self.copy_to_facility.apply(current.copy_to_facility)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -371,5 +555,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

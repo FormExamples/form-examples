@@ -69,6 +69,42 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub encounter_satisfaction_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub ease_of_scheduling: PatchNullable<i32>,
+    #[serde(default)]
+    pub wait_for_appointment: PatchNullable<i32>,
+    #[serde(default)]
+    pub wait_in_waiting_room: PatchNullable<i32>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            encounter_satisfaction_id: self.encounter_satisfaction_id.apply(current.encounter_satisfaction_id),
+            ease_of_scheduling: self.ease_of_scheduling.apply(current.ease_of_scheduling),
+            wait_for_appointment: self.wait_for_appointment.apply(current.wait_for_appointment),
+            wait_in_waiting_room: self.wait_in_waiting_room.apply(current.wait_in_waiting_room),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -99,5 +135,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -91,6 +91,57 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub newborn_blood_spot_screening_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub overall_outcome: PatchValue<String>,
+    #[serde(default)]
+    pub referral_status: PatchValue<String>,
+    #[serde(default)]
+    pub sample_adequate: PatchNullable<bool>,
+    #[serde(default)]
+    pub within_window: PatchNullable<bool>,
+    #[serde(default)]
+    pub avoidable_repeat: PatchNullable<bool>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            newborn_blood_spot_screening_id: self.newborn_blood_spot_screening_id.apply(current.newborn_blood_spot_screening_id),
+            overall_outcome: self.overall_outcome.apply(current.overall_outcome),
+            referral_status: self.referral_status.apply(current.referral_status),
+            sample_adequate: self.sample_adequate.apply(current.sample_adequate),
+            within_window: self.within_window.apply(current.within_window),
+            avoidable_repeat: self.avoidable_repeat.apply(current.avoidable_repeat),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -121,5 +172,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

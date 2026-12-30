@@ -77,6 +77,46 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub prescription_request_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub allow_brand_substitution: PatchValue<String>,
+    #[serde(default)]
+    pub allow_generic_substitution: PatchValue<String>,
+    #[serde(default)]
+    pub allow_dosage_adjustment: PatchValue<String>,
+    #[serde(default)]
+    pub substitution_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            prescription_request_id: self.prescription_request_id.apply(current.prescription_request_id),
+            allow_brand_substitution: self.allow_brand_substitution.apply(current.allow_brand_substitution),
+            allow_generic_substitution: self.allow_generic_substitution.apply(current.allow_generic_substitution),
+            allow_dosage_adjustment: self.allow_dosage_adjustment.apply(current.allow_dosage_adjustment),
+            substitution_notes: self.substitution_notes.apply(current.substitution_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -108,5 +148,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

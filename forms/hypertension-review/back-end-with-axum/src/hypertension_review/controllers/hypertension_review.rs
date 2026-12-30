@@ -202,6 +202,142 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub reviewed_at: PatchNullable<Date>,
+    #[serde(default)]
+    pub practice_site: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub ethnicity: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub type2_diabetes: PatchValue<String>,
+    #[serde(default)]
+    pub chronic_kidney_disease: PatchValue<String>,
+    #[serde(default)]
+    pub established_cvd: PatchValue<String>,
+    #[serde(default)]
+    pub atrial_fibrillation: PatchValue<String>,
+    #[serde(default)]
+    pub clinic_systolic: PatchNullable<i32>,
+    #[serde(default)]
+    pub clinic_diastolic: PatchNullable<i32>,
+    #[serde(default)]
+    pub home_systolic: PatchNullable<i32>,
+    #[serde(default)]
+    pub home_diastolic: PatchNullable<i32>,
+    #[serde(default)]
+    pub monitoring_method: PatchValue<String>,
+    #[serde(default)]
+    pub postural_drop: PatchValue<String>,
+    #[serde(default)]
+    pub antihypertensive_agents: PatchNullable<i32>,
+    #[serde(default)]
+    pub adherence: PatchValue<String>,
+    #[serde(default)]
+    pub side_effects: PatchValue<String>,
+    #[serde(default)]
+    pub qrisk_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub statin_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub bmi: PatchNullable<f64>,
+    #[serde(default)]
+    pub lifestyle_advice: PatchValue<String>,
+    #[serde(default)]
+    pub serum_creatinine: PatchNullable<f64>,
+    #[serde(default)]
+    pub egfr: PatchNullable<f64>,
+    #[serde(default)]
+    pub serum_potassium: PatchNullable<f64>,
+    #[serde(default)]
+    pub hba1c: PatchNullable<f64>,
+    #[serde(default)]
+    pub total_cholesterol: PatchNullable<f64>,
+    #[serde(default)]
+    pub hdl_cholesterol: PatchNullable<f64>,
+    #[serde(default)]
+    pub urine_acr: PatchNullable<f64>,
+    #[serde(default)]
+    pub complications: PatchValue<String>,
+    #[serde(default)]
+    pub review_context: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            reviewed_at: self.reviewed_at.apply(current.reviewed_at),
+            practice_site: self.practice_site.apply(current.practice_site),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            ethnicity: self.ethnicity.apply(current.ethnicity),
+            diagnosis_date: self.diagnosis_date.apply(current.diagnosis_date),
+            type2_diabetes: self.type2_diabetes.apply(current.type2_diabetes),
+            chronic_kidney_disease: self.chronic_kidney_disease.apply(current.chronic_kidney_disease),
+            established_cvd: self.established_cvd.apply(current.established_cvd),
+            atrial_fibrillation: self.atrial_fibrillation.apply(current.atrial_fibrillation),
+            clinic_systolic: self.clinic_systolic.apply(current.clinic_systolic),
+            clinic_diastolic: self.clinic_diastolic.apply(current.clinic_diastolic),
+            home_systolic: self.home_systolic.apply(current.home_systolic),
+            home_diastolic: self.home_diastolic.apply(current.home_diastolic),
+            monitoring_method: self.monitoring_method.apply(current.monitoring_method),
+            postural_drop: self.postural_drop.apply(current.postural_drop),
+            antihypertensive_agents: self.antihypertensive_agents.apply(current.antihypertensive_agents),
+            adherence: self.adherence.apply(current.adherence),
+            side_effects: self.side_effects.apply(current.side_effects),
+            qrisk_percent: self.qrisk_percent.apply(current.qrisk_percent),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            statin_therapy: self.statin_therapy.apply(current.statin_therapy),
+            bmi: self.bmi.apply(current.bmi),
+            lifestyle_advice: self.lifestyle_advice.apply(current.lifestyle_advice),
+            serum_creatinine: self.serum_creatinine.apply(current.serum_creatinine),
+            egfr: self.egfr.apply(current.egfr),
+            serum_potassium: self.serum_potassium.apply(current.serum_potassium),
+            hba1c: self.hba1c.apply(current.hba1c),
+            total_cholesterol: self.total_cholesterol.apply(current.total_cholesterol),
+            hdl_cholesterol: self.hdl_cholesterol.apply(current.hdl_cholesterol),
+            urine_acr: self.urine_acr.apply(current.urine_acr),
+            complications: self.complications.apply(current.complications),
+            review_context: self.review_context.apply(current.review_context),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -233,5 +369,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -120,6 +120,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub inhaler_use: PatchValue<String>,
+    #[serde(default)]
+    pub inhaler_technique_assessed: PatchValue<String>,
+    #[serde(default)]
+    pub inhaler_technique_adequate: PatchValue<String>,
+    #[serde(default)]
+    pub short_acting_bronchodilator: PatchValue<String>,
+    #[serde(default)]
+    pub saba_frequency: PatchValue<String>,
+    #[serde(default)]
+    pub long_acting_bronchodilator: PatchValue<String>,
+    #[serde(default)]
+    pub inhaled_corticosteroid: PatchValue<String>,
+    #[serde(default)]
+    pub combination_inhaler: PatchValue<String>,
+    #[serde(default)]
+    pub long_term_oxygen_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_flow_rate_lmin: PatchNullable<f64>,
+    #[serde(default)]
+    pub oxygen_hours_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub nebuliser_use: PatchValue<String>,
+    #[serde(default)]
+    pub oral_medications: PatchValue<String>,
+    #[serde(default)]
+    pub medication_adherence: PatchValue<String>,
+    #[serde(default)]
+    pub additional_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            inhaler_use: self.inhaler_use.apply(current.inhaler_use),
+            inhaler_technique_assessed: self.inhaler_technique_assessed.apply(current.inhaler_technique_assessed),
+            inhaler_technique_adequate: self.inhaler_technique_adequate.apply(current.inhaler_technique_adequate),
+            short_acting_bronchodilator: self.short_acting_bronchodilator.apply(current.short_acting_bronchodilator),
+            saba_frequency: self.saba_frequency.apply(current.saba_frequency),
+            long_acting_bronchodilator: self.long_acting_bronchodilator.apply(current.long_acting_bronchodilator),
+            inhaled_corticosteroid: self.inhaled_corticosteroid.apply(current.inhaled_corticosteroid),
+            combination_inhaler: self.combination_inhaler.apply(current.combination_inhaler),
+            long_term_oxygen_therapy: self.long_term_oxygen_therapy.apply(current.long_term_oxygen_therapy),
+            oxygen_flow_rate_lmin: self.oxygen_flow_rate_lmin.apply(current.oxygen_flow_rate_lmin),
+            oxygen_hours_per_day: self.oxygen_hours_per_day.apply(current.oxygen_hours_per_day),
+            nebuliser_use: self.nebuliser_use.apply(current.nebuliser_use),
+            oral_medications: self.oral_medications.apply(current.oral_medications),
+            medication_adherence: self.medication_adherence.apply(current.medication_adherence),
+            additional_notes: self.additional_notes.apply(current.additional_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -151,5 +224,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

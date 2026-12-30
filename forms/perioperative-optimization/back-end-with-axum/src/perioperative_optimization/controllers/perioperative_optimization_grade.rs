@@ -159,6 +159,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub perioperative_optimization_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub weeks_to_surgery: PatchNullable<i32>,
+    #[serde(default)]
+    pub gating_applied: PatchValue<bool>,
+    #[serde(default)]
+    pub must_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub must_risk: PatchValue<String>,
+    #[serde(default)]
+    pub audit_c_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub stop_bang_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub duke_activity_status_index: PatchNullable<f64>,
+    #[serde(default)]
+    pub clinical_frailty_scale: PatchNullable<i32>,
+    #[serde(default)]
+    pub fried_phenotype_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub fried_frailty_category: PatchValue<String>,
+    #[serde(default)]
+    pub domains_optimized: PatchNullable<i32>,
+    #[serde(default)]
+    pub domains_in_progress: PatchNullable<i32>,
+    #[serde(default)]
+    pub domains_action_required: PatchNullable<i32>,
+    #[serde(default)]
+    pub domains_insufficient_time: PatchNullable<i32>,
+    #[serde(default)]
+    pub computed_readiness: PatchValue<String>,
+    #[serde(default)]
+    pub final_readiness: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub gate_decision: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_earliest_surgery_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub clinician_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by_name: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            perioperative_optimization_id: self.perioperative_optimization_id.apply(current.perioperative_optimization_id),
+            weeks_to_surgery: self.weeks_to_surgery.apply(current.weeks_to_surgery),
+            gating_applied: self.gating_applied.apply(current.gating_applied),
+            must_score: self.must_score.apply(current.must_score),
+            must_risk: self.must_risk.apply(current.must_risk),
+            audit_c_score: self.audit_c_score.apply(current.audit_c_score),
+            stop_bang_score: self.stop_bang_score.apply(current.stop_bang_score),
+            duke_activity_status_index: self.duke_activity_status_index.apply(current.duke_activity_status_index),
+            clinical_frailty_scale: self.clinical_frailty_scale.apply(current.clinical_frailty_scale),
+            fried_phenotype_score: self.fried_phenotype_score.apply(current.fried_phenotype_score),
+            fried_frailty_category: self.fried_frailty_category.apply(current.fried_frailty_category),
+            domains_optimized: self.domains_optimized.apply(current.domains_optimized),
+            domains_in_progress: self.domains_in_progress.apply(current.domains_in_progress),
+            domains_action_required: self.domains_action_required.apply(current.domains_action_required),
+            domains_insufficient_time: self.domains_insufficient_time.apply(current.domains_insufficient_time),
+            computed_readiness: self.computed_readiness.apply(current.computed_readiness),
+            final_readiness: self.final_readiness.apply(current.final_readiness),
+            override_reason: self.override_reason.apply(current.override_reason),
+            gate_decision: self.gate_decision.apply(current.gate_decision),
+            recommended_earliest_surgery_date: self.recommended_earliest_surgery_date.apply(current.recommended_earliest_surgery_date),
+            clinician_notes: self.clinician_notes.apply(current.clinician_notes),
+            signed_by_name: self.signed_by_name.apply(current.signed_by_name),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -190,5 +293,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -95,6 +95,64 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub meeting_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub position: PatchValue<i32>,
+    #[serde(default)]
+    pub resource_type: PatchValue<String>,
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub quantity: PatchNullable<i32>,
+    #[serde(default)]
+    pub unit: PatchValue<String>,
+    #[serde(default)]
+    pub url: PatchValue<String>,
+    #[serde(default)]
+    pub cost_amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub cost_currency: PatchValue<String>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            meeting_id: self.meeting_id.apply(current.meeting_id),
+            position: self.position.apply(current.position),
+            resource_type: self.resource_type.apply(current.resource_type),
+            name: self.name.apply(current.name),
+            quantity: self.quantity.apply(current.quantity),
+            unit: self.unit.apply(current.unit),
+            url: self.url.apply(current.url),
+            cost_amount: self.cost_amount.apply(current.cost_amount),
+            cost_currency: self.cost_currency.apply(current.cost_currency),
+            status: self.status.apply(current.status),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -126,5 +184,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

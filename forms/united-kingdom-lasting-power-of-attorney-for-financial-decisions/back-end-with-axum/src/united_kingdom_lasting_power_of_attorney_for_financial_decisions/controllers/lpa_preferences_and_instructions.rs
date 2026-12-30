@@ -90,6 +90,46 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub lpa_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub preferences_overflow_text: PatchValue<String>,
+    #[serde(default)]
+    pub instructions_overflow_text: PatchValue<String>,
+    #[serde(default)]
+    pub decisions_jointly_overflow_text: PatchValue<String>,
+    #[serde(default)]
+    pub replacement_step_in_overflow_text: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            lpa_id: self.lpa_id.apply(current.lpa_id),
+            preferences_overflow_text: self.preferences_overflow_text.apply(current.preferences_overflow_text),
+            instructions_overflow_text: self.instructions_overflow_text.apply(current.instructions_overflow_text),
+            decisions_jointly_overflow_text: self.decisions_jointly_overflow_text.apply(current.decisions_jointly_overflow_text),
+            replacement_step_in_overflow_text: self.replacement_step_in_overflow_text.apply(current.replacement_step_in_overflow_text),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -125,5 +165,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

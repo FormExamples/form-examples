@@ -237,6 +237,139 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub subject_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub request_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub subject_role: PatchValue<String>,
+    #[serde(default)]
+    pub donor_type: PatchValue<String>,
+    #[serde(default)]
+    pub hla_typing_resolution: PatchValue<String>,
+    #[serde(default)]
+    pub ethnicity: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_details: PatchValue<String>,
+    #[serde(default)]
+    pub referrer_department: PatchValue<String>,
+    #[serde(default)]
+    pub referrer_organization: PatchValue<String>,
+    #[serde(default)]
+    pub copy_of_report_to: PatchValue<String>,
+    #[serde(default)]
+    pub report_email: PatchNullable<String>,
+    #[serde(default)]
+    pub recipient_family_name: PatchValue<String>,
+    #[serde(default)]
+    pub recipient_given_name: PatchValue<String>,
+    #[serde(default)]
+    pub recipient_medical_record_number: PatchValue<String>,
+    #[serde(default)]
+    pub recipient_birth_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub relationship_to_recipient: PatchValue<String>,
+    #[serde(default)]
+    pub urgent_testing: PatchValue<bool>,
+    #[serde(default)]
+    pub urgent_testing_reason: PatchValue<String>,
+    #[serde(default)]
+    pub requested_by_signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub consent_and_identity_confirmed: PatchValue<bool>,
+    #[serde(default)]
+    pub sample_collector_name: PatchValue<String>,
+    #[serde(default)]
+    pub sample_collected_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub identifiers_on_sample_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub identifiers_on_form_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub sample_and_form_details_match: PatchValue<bool>,
+    #[serde(default)]
+    pub edta_purple_volume_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub edta_pink_volume_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub clotted_red_volume_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub samples_other_description: PatchValue<String>,
+    #[serde(default)]
+    pub laboratory_recipient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub laboratory_donor_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub laboratory_sample_number: PatchValue<String>,
+    #[serde(default)]
+    pub laboratory_sample_received_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub laboratory_identifiers_checked_by: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            subject_id: self.subject_id.apply(current.subject_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            request_date: self.request_date.apply(current.request_date),
+            subject_role: self.subject_role.apply(current.subject_role),
+            donor_type: self.donor_type.apply(current.donor_type),
+            hla_typing_resolution: self.hla_typing_resolution.apply(current.hla_typing_resolution),
+            ethnicity: self.ethnicity.apply(current.ethnicity),
+            clinical_details: self.clinical_details.apply(current.clinical_details),
+            referrer_department: self.referrer_department.apply(current.referrer_department),
+            referrer_organization: self.referrer_organization.apply(current.referrer_organization),
+            copy_of_report_to: self.copy_of_report_to.apply(current.copy_of_report_to),
+            report_email: self.report_email.apply(current.report_email),
+            recipient_family_name: self.recipient_family_name.apply(current.recipient_family_name),
+            recipient_given_name: self.recipient_given_name.apply(current.recipient_given_name),
+            recipient_medical_record_number: self.recipient_medical_record_number.apply(current.recipient_medical_record_number),
+            recipient_birth_date: self.recipient_birth_date.apply(current.recipient_birth_date),
+            relationship_to_recipient: self.relationship_to_recipient.apply(current.relationship_to_recipient),
+            urgent_testing: self.urgent_testing.apply(current.urgent_testing),
+            urgent_testing_reason: self.urgent_testing_reason.apply(current.urgent_testing_reason),
+            requested_by_signed_at: self.requested_by_signed_at.apply(current.requested_by_signed_at),
+            consent_and_identity_confirmed: self.consent_and_identity_confirmed.apply(current.consent_and_identity_confirmed),
+            sample_collector_name: self.sample_collector_name.apply(current.sample_collector_name),
+            sample_collected_at: self.sample_collected_at.apply(current.sample_collected_at),
+            identifiers_on_sample_count: self.identifiers_on_sample_count.apply(current.identifiers_on_sample_count),
+            identifiers_on_form_count: self.identifiers_on_form_count.apply(current.identifiers_on_form_count),
+            sample_and_form_details_match: self.sample_and_form_details_match.apply(current.sample_and_form_details_match),
+            edta_purple_volume_ml: self.edta_purple_volume_ml.apply(current.edta_purple_volume_ml),
+            edta_pink_volume_ml: self.edta_pink_volume_ml.apply(current.edta_pink_volume_ml),
+            clotted_red_volume_ml: self.clotted_red_volume_ml.apply(current.clotted_red_volume_ml),
+            samples_other_description: self.samples_other_description.apply(current.samples_other_description),
+            laboratory_recipient_identifier: self.laboratory_recipient_identifier.apply(current.laboratory_recipient_identifier),
+            laboratory_donor_identifier: self.laboratory_donor_identifier.apply(current.laboratory_donor_identifier),
+            laboratory_sample_number: self.laboratory_sample_number.apply(current.laboratory_sample_number),
+            laboratory_sample_received_at: self.laboratory_sample_received_at.apply(current.laboratory_sample_received_at),
+            laboratory_identifiers_checked_by: self.laboratory_identifiers_checked_by.apply(current.laboratory_identifiers_checked_by),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -272,5 +405,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

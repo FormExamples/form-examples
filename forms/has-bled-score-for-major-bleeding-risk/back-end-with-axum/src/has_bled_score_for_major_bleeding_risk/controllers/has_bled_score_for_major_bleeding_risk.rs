@@ -131,6 +131,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub anticoagulation_status: PatchValue<String>,
+    #[serde(default)]
+    pub cha_ds_vasc_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub hypertension_uncontrolled: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal_renal_function: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal_liver_function: PatchValue<String>,
+    #[serde(default)]
+    pub stroke_history: PatchValue<String>,
+    #[serde(default)]
+    pub bleeding_history: PatchValue<String>,
+    #[serde(default)]
+    pub labile_inr: PatchValue<String>,
+    #[serde(default)]
+    pub antiplatelet_or_nsaid: PatchValue<String>,
+    #[serde(default)]
+    pub alcohol_units_per_week: PatchNullable<f64>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            anticoagulation_status: self.anticoagulation_status.apply(current.anticoagulation_status),
+            cha_ds_vasc_score: self.cha_ds_vasc_score.apply(current.cha_ds_vasc_score),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_years: self.age_years.apply(current.age_years),
+            sex: self.sex.apply(current.sex),
+            hypertension_uncontrolled: self.hypertension_uncontrolled.apply(current.hypertension_uncontrolled),
+            abnormal_renal_function: self.abnormal_renal_function.apply(current.abnormal_renal_function),
+            abnormal_liver_function: self.abnormal_liver_function.apply(current.abnormal_liver_function),
+            stroke_history: self.stroke_history.apply(current.stroke_history),
+            bleeding_history: self.bleeding_history.apply(current.bleeding_history),
+            labile_inr: self.labile_inr.apply(current.labile_inr),
+            antiplatelet_or_nsaid: self.antiplatelet_or_nsaid.apply(current.antiplatelet_or_nsaid),
+            alcohol_units_per_week: self.alcohol_units_per_week.apply(current.alcohol_units_per_week),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -162,5 +247,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

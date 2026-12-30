@@ -90,6 +90,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub wells_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub two_level_band: PatchValue<String>,
+    #[serde(default)]
+    pub three_level_band: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_pathway: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub wells_score_for_deep_vein_thrombosis_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            wells_score: self.wells_score.apply(current.wells_score),
+            two_level_band: self.two_level_band.apply(current.two_level_band),
+            three_level_band: self.three_level_band.apply(current.three_level_band),
+            recommended_pathway: self.recommended_pathway.apply(current.recommended_pathway),
+            graded_at: self.graded_at.apply(current.graded_at),
+            wells_score_for_deep_vein_thrombosis_id: self.wells_score_for_deep_vein_thrombosis_id.apply(current.wells_score_for_deep_vein_thrombosis_id),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -121,5 +170,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

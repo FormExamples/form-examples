@@ -109,6 +109,60 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub vehicle_title_application_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub application_class: PatchValue<String>,
+    #[serde(default)]
+    pub vin_status: PatchValue<String>,
+    #[serde(default)]
+    pub odometer_disclosure_required: PatchValue<String>,
+    #[serde(default)]
+    pub brand_or_lien_issue: PatchValue<String>,
+    #[serde(default)]
+    pub outstanding_item_count: PatchValue<i32>,
+    #[serde(default)]
+    pub state_rule_known: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            vehicle_title_application_id: self.vehicle_title_application_id.apply(current.vehicle_title_application_id),
+            application_class: self.application_class.apply(current.application_class),
+            vin_status: self.vin_status.apply(current.vin_status),
+            odometer_disclosure_required: self.odometer_disclosure_required.apply(current.odometer_disclosure_required),
+            brand_or_lien_issue: self.brand_or_lien_issue.apply(current.brand_or_lien_issue),
+            outstanding_item_count: self.outstanding_item_count.apply(current.outstanding_item_count),
+            state_rule_known: self.state_rule_known.apply(current.state_rule_known),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -143,5 +197,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

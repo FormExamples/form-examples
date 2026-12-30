@@ -161,6 +161,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub test_type: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub visual_acuity_right: PatchValue<String>,
+    #[serde(default)]
+    pub visual_acuity_left: PatchValue<String>,
+    #[serde(default)]
+    pub intraocular_pressure_right_mmhg: PatchNullable<f64>,
+    #[serde(default)]
+    pub intraocular_pressure_left_mmhg: PatchNullable<f64>,
+    #[serde(default)]
+    pub visual_field_result: PatchValue<String>,
+    #[serde(default)]
+    pub reduced_visual_acuity: PatchValue<bool>,
+    #[serde(default)]
+    pub visual_field_defect: PatchValue<bool>,
+    #[serde(default)]
+    pub raised_intraocular_pressure: PatchValue<bool>,
+    #[serde(default)]
+    pub diabetic_retinopathy: PatchValue<bool>,
+    #[serde(default)]
+    pub optic_disc_abnormality: PatchValue<bool>,
+    #[serde(default)]
+    pub macular_abnormality: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_examination: PatchValue<bool>,
+    #[serde(default)]
+    pub retinopathy_grade: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            test_type: self.test_type.apply(current.test_type),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            visual_acuity_right: self.visual_acuity_right.apply(current.visual_acuity_right),
+            visual_acuity_left: self.visual_acuity_left.apply(current.visual_acuity_left),
+            intraocular_pressure_right_mmhg: self.intraocular_pressure_right_mmhg.apply(current.intraocular_pressure_right_mmhg),
+            intraocular_pressure_left_mmhg: self.intraocular_pressure_left_mmhg.apply(current.intraocular_pressure_left_mmhg),
+            visual_field_result: self.visual_field_result.apply(current.visual_field_result),
+            reduced_visual_acuity: self.reduced_visual_acuity.apply(current.reduced_visual_acuity),
+            visual_field_defect: self.visual_field_defect.apply(current.visual_field_defect),
+            raised_intraocular_pressure: self.raised_intraocular_pressure.apply(current.raised_intraocular_pressure),
+            diabetic_retinopathy: self.diabetic_retinopathy.apply(current.diabetic_retinopathy),
+            optic_disc_abnormality: self.optic_disc_abnormality.apply(current.optic_disc_abnormality),
+            macular_abnormality: self.macular_abnormality.apply(current.macular_abnormality),
+            normal_examination: self.normal_examination.apply(current.normal_examination),
+            retinopathy_grade: self.retinopathy_grade.apply(current.retinopathy_grade),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -192,5 +298,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

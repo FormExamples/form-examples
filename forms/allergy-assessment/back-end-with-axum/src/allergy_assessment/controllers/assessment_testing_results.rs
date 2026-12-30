@@ -89,6 +89,48 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub skin_prick_tests_done: PatchValue<String>,
+    #[serde(default)]
+    pub specific_ige_done: PatchValue<String>,
+    #[serde(default)]
+    pub component_resolved_diagnostics_done: PatchValue<String>,
+    #[serde(default)]
+    pub challenge_tests_done: PatchValue<String>,
+    #[serde(default)]
+    pub patch_tests_done: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            skin_prick_tests_done: self.skin_prick_tests_done.apply(current.skin_prick_tests_done),
+            specific_ige_done: self.specific_ige_done.apply(current.specific_ige_done),
+            component_resolved_diagnostics_done: self.component_resolved_diagnostics_done.apply(current.component_resolved_diagnostics_done),
+            challenge_tests_done: self.challenge_tests_done.apply(current.challenge_tests_done),
+            patch_tests_done: self.patch_tests_done.apply(current.patch_tests_done),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -123,5 +165,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

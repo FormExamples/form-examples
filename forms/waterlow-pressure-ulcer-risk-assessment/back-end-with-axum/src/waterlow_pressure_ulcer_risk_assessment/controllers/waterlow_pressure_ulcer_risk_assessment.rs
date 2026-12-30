@@ -145,6 +145,100 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub nurse_name: PatchValue<String>,
+    #[serde(default)]
+    pub nurse_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_reason: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub build_weight_for_height: PatchValue<String>,
+    #[serde(default)]
+    pub skin_type: PatchValue<String>,
+    #[serde(default)]
+    pub continence: PatchValue<String>,
+    #[serde(default)]
+    pub mobility: PatchValue<String>,
+    #[serde(default)]
+    pub tissue_malnutrition: PatchValue<String>,
+    #[serde(default)]
+    pub neurological_deficit: PatchValue<String>,
+    #[serde(default)]
+    pub major_surgery_trauma: PatchValue<String>,
+    #[serde(default)]
+    pub medication: PatchValue<String>,
+    #[serde(default)]
+    pub existing_pressure_damage: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+    #[serde(default)]
+    pub recent_weight_loss: PatchValue<String>,
+    #[serde(default)]
+    pub weight_loss_amount: PatchValue<String>,
+    #[serde(default)]
+    pub eating_poorly: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            nurse_name: self.nurse_name.apply(current.nurse_name),
+            nurse_role: self.nurse_role.apply(current.nurse_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            assessment_reason: self.assessment_reason.apply(current.assessment_reason),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            build_weight_for_height: self.build_weight_for_height.apply(current.build_weight_for_height),
+            skin_type: self.skin_type.apply(current.skin_type),
+            continence: self.continence.apply(current.continence),
+            mobility: self.mobility.apply(current.mobility),
+            tissue_malnutrition: self.tissue_malnutrition.apply(current.tissue_malnutrition),
+            neurological_deficit: self.neurological_deficit.apply(current.neurological_deficit),
+            major_surgery_trauma: self.major_surgery_trauma.apply(current.major_surgery_trauma),
+            medication: self.medication.apply(current.medication),
+            existing_pressure_damage: self.existing_pressure_damage.apply(current.existing_pressure_damage),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+            recent_weight_loss: Some(self.recent_weight_loss.apply(current.recent_weight_loss)),
+            weight_loss_amount: Some(self.weight_loss_amount.apply(current.weight_loss_amount)),
+            eating_poorly: Some(self.eating_poorly.apply(current.eating_poorly)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -176,5 +270,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

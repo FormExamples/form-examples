@@ -206,6 +206,145 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub organization_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub respondent_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchValue<Date>,
+    #[serde(default)]
+    pub submitted_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub finalized_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub m1_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub m1_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub m2_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub m2_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub m3_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub m3_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub m4_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub m4_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p1_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p1_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p2_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p2_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p3_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p3_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p4_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p4_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p5_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p5_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p6_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p6_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p7_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p7_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p8_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p8_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p9_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p9_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p10_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p10_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p11_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p11_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub p12_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub p12_evidence: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            organization_id: self.organization_id.apply(current.organization_id),
+            respondent_id: self.respondent_id.apply(current.respondent_id),
+            status: self.status.apply(current.status),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            submitted_at: self.submitted_at.apply(current.submitted_at),
+            finalized_at: self.finalized_at.apply(current.finalized_at),
+            m1_done: self.m1_done.apply(current.m1_done),
+            m1_evidence: self.m1_evidence.apply(current.m1_evidence),
+            m2_done: self.m2_done.apply(current.m2_done),
+            m2_evidence: self.m2_evidence.apply(current.m2_evidence),
+            m3_done: self.m3_done.apply(current.m3_done),
+            m3_evidence: self.m3_evidence.apply(current.m3_evidence),
+            m4_done: self.m4_done.apply(current.m4_done),
+            m4_evidence: self.m4_evidence.apply(current.m4_evidence),
+            p1_done: self.p1_done.apply(current.p1_done),
+            p1_evidence: self.p1_evidence.apply(current.p1_evidence),
+            p2_done: self.p2_done.apply(current.p2_done),
+            p2_evidence: self.p2_evidence.apply(current.p2_evidence),
+            p3_done: self.p3_done.apply(current.p3_done),
+            p3_evidence: self.p3_evidence.apply(current.p3_evidence),
+            p4_done: self.p4_done.apply(current.p4_done),
+            p4_evidence: self.p4_evidence.apply(current.p4_evidence),
+            p5_done: self.p5_done.apply(current.p5_done),
+            p5_evidence: self.p5_evidence.apply(current.p5_evidence),
+            p6_done: self.p6_done.apply(current.p6_done),
+            p6_evidence: self.p6_evidence.apply(current.p6_evidence),
+            p7_done: self.p7_done.apply(current.p7_done),
+            p7_evidence: self.p7_evidence.apply(current.p7_evidence),
+            p8_done: self.p8_done.apply(current.p8_done),
+            p8_evidence: self.p8_evidence.apply(current.p8_evidence),
+            p9_done: self.p9_done.apply(current.p9_done),
+            p9_evidence: self.p9_evidence.apply(current.p9_evidence),
+            p10_done: self.p10_done.apply(current.p10_done),
+            p10_evidence: self.p10_evidence.apply(current.p10_evidence),
+            p11_done: self.p11_done.apply(current.p11_done),
+            p11_evidence: self.p11_evidence.apply(current.p11_evidence),
+            p12_done: self.p12_done.apply(current.p12_done),
+            p12_evidence: self.p12_evidence.apply(current.p12_evidence),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -237,5 +376,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

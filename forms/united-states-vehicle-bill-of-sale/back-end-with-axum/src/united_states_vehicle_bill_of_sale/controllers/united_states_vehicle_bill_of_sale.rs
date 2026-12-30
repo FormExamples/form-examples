@@ -369,6 +369,178 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub seller_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub buyer_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub state: PatchValue<String>,
+    #[serde(default)]
+    pub sale_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sale_price_as_usd: PatchNullable<f64>,
+    #[serde(default)]
+    pub payment_method: PatchValue<String>,
+    #[serde(default)]
+    pub tax_basis: PatchValue<String>,
+    #[serde(default)]
+    pub seller_name: PatchValue<String>,
+    #[serde(default)]
+    pub seller_type: PatchValue<String>,
+    #[serde(default)]
+    pub seller_street_address: PatchValue<String>,
+    #[serde(default)]
+    pub seller_city: PatchValue<String>,
+    #[serde(default)]
+    pub seller_state: PatchValue<String>,
+    #[serde(default)]
+    pub seller_postal_code: PatchValue<String>,
+    #[serde(default)]
+    pub seller_phone: PatchValue<String>,
+    #[serde(default)]
+    pub seller_signed: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_name: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_type: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_street_address: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_city: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_state: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_postal_code: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_phone: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_signed: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_year: PatchNullable<i32>,
+    #[serde(default)]
+    pub vehicle_make: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_model: PatchValue<String>,
+    #[serde(default)]
+    pub body_type: PatchValue<String>,
+    #[serde(default)]
+    pub vin: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_color: PatchValue<String>,
+    #[serde(default)]
+    pub title_number: PatchValue<String>,
+    #[serde(default)]
+    pub title_brand: PatchValue<String>,
+    #[serde(default)]
+    pub gvwr_over_16000: PatchValue<String>,
+    #[serde(default)]
+    pub self_propelled: PatchValue<String>,
+    #[serde(default)]
+    pub odometer_reading_miles: PatchNullable<i32>,
+    #[serde(default)]
+    pub odometer_status: PatchValue<String>,
+    #[serde(default)]
+    pub odometer_seller_certified: PatchValue<String>,
+    #[serde(default)]
+    pub odometer_buyer_acknowledged: PatchValue<String>,
+    #[serde(default)]
+    pub seller_holds_title: PatchValue<String>,
+    #[serde(default)]
+    pub title_signed: PatchValue<String>,
+    #[serde(default)]
+    pub lien_status: PatchValue<String>,
+    #[serde(default)]
+    pub lienholder_name: PatchValue<String>,
+    #[serde(default)]
+    pub lien_release_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub as_is_clause: PatchValue<String>,
+    #[serde(default)]
+    pub warranty_note: PatchValue<String>,
+    #[serde(default)]
+    pub notarized: PatchValue<String>,
+    #[serde(default)]
+    pub release_of_liability_filed: PatchValue<String>,
+    #[serde(default)]
+    pub release_filed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub plates_removed: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_title_application_date: PatchNullable<Date>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            seller_id: self.seller_id.apply(current.seller_id),
+            buyer_id: self.buyer_id.apply(current.buyer_id),
+            state: Some(self.state.apply(current.state)),
+            sale_date: self.sale_date.apply(current.sale_date),
+            sale_price_as_usd: self.sale_price_as_usd.apply(current.sale_price_as_usd),
+            payment_method: Some(self.payment_method.apply(current.payment_method)),
+            tax_basis: Some(self.tax_basis.apply(current.tax_basis)),
+            seller_name: Some(self.seller_name.apply(current.seller_name)),
+            seller_type: Some(self.seller_type.apply(current.seller_type)),
+            seller_street_address: Some(self.seller_street_address.apply(current.seller_street_address)),
+            seller_city: Some(self.seller_city.apply(current.seller_city)),
+            seller_state: Some(self.seller_state.apply(current.seller_state)),
+            seller_postal_code: Some(self.seller_postal_code.apply(current.seller_postal_code)),
+            seller_phone: Some(self.seller_phone.apply(current.seller_phone)),
+            seller_signed: Some(self.seller_signed.apply(current.seller_signed)),
+            buyer_name: Some(self.buyer_name.apply(current.buyer_name)),
+            buyer_type: Some(self.buyer_type.apply(current.buyer_type)),
+            buyer_street_address: Some(self.buyer_street_address.apply(current.buyer_street_address)),
+            buyer_city: Some(self.buyer_city.apply(current.buyer_city)),
+            buyer_state: Some(self.buyer_state.apply(current.buyer_state)),
+            buyer_postal_code: Some(self.buyer_postal_code.apply(current.buyer_postal_code)),
+            buyer_phone: Some(self.buyer_phone.apply(current.buyer_phone)),
+            buyer_signed: Some(self.buyer_signed.apply(current.buyer_signed)),
+            vehicle_year: self.vehicle_year.apply(current.vehicle_year),
+            vehicle_make: Some(self.vehicle_make.apply(current.vehicle_make)),
+            vehicle_model: Some(self.vehicle_model.apply(current.vehicle_model)),
+            body_type: Some(self.body_type.apply(current.body_type)),
+            vin: Some(self.vin.apply(current.vin)),
+            vehicle_color: Some(self.vehicle_color.apply(current.vehicle_color)),
+            title_number: Some(self.title_number.apply(current.title_number)),
+            title_brand: Some(self.title_brand.apply(current.title_brand)),
+            gvwr_over_16000: Some(self.gvwr_over_16000.apply(current.gvwr_over_16000)),
+            self_propelled: Some(self.self_propelled.apply(current.self_propelled)),
+            odometer_reading_miles: self.odometer_reading_miles.apply(current.odometer_reading_miles),
+            odometer_status: Some(self.odometer_status.apply(current.odometer_status)),
+            odometer_seller_certified: Some(self.odometer_seller_certified.apply(current.odometer_seller_certified)),
+            odometer_buyer_acknowledged: Some(self.odometer_buyer_acknowledged.apply(current.odometer_buyer_acknowledged)),
+            seller_holds_title: Some(self.seller_holds_title.apply(current.seller_holds_title)),
+            title_signed: Some(self.title_signed.apply(current.title_signed)),
+            lien_status: Some(self.lien_status.apply(current.lien_status)),
+            lienholder_name: Some(self.lienholder_name.apply(current.lienholder_name)),
+            lien_release_date: self.lien_release_date.apply(current.lien_release_date),
+            as_is_clause: Some(self.as_is_clause.apply(current.as_is_clause)),
+            warranty_note: Some(self.warranty_note.apply(current.warranty_note)),
+            notarized: Some(self.notarized.apply(current.notarized)),
+            release_of_liability_filed: Some(self.release_of_liability_filed.apply(current.release_of_liability_filed)),
+            release_filed_date: self.release_filed_date.apply(current.release_filed_date),
+            plates_removed: Some(self.plates_removed.apply(current.plates_removed)),
+            buyer_title_application_date: self.buyer_title_application_date.apply(current.buyer_title_application_date),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -404,5 +576,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

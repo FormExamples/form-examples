@@ -115,6 +115,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub haemodynamic_status: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_signs_of_dvt: PatchValue<String>,
+    #[serde(default)]
+    pub pe_most_likely: PatchValue<String>,
+    #[serde(default)]
+    pub heart_rate_over_100: PatchValue<String>,
+    #[serde(default)]
+    pub immobilisation_or_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub previous_dvt_pe: PatchValue<String>,
+    #[serde(default)]
+    pub haemoptysis: PatchValue<String>,
+    #[serde(default)]
+    pub malignancy: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            age_band: self.age_band.apply(current.age_band),
+            haemodynamic_status: self.haemodynamic_status.apply(current.haemodynamic_status),
+            clinical_signs_of_dvt: self.clinical_signs_of_dvt.apply(current.clinical_signs_of_dvt),
+            pe_most_likely: self.pe_most_likely.apply(current.pe_most_likely),
+            heart_rate_over_100: self.heart_rate_over_100.apply(current.heart_rate_over_100),
+            immobilisation_or_surgery: self.immobilisation_or_surgery.apply(current.immobilisation_or_surgery),
+            previous_dvt_pe: self.previous_dvt_pe.apply(current.previous_dvt_pe),
+            haemoptysis: self.haemoptysis.apply(current.haemoptysis),
+            malignancy: self.malignancy.apply(current.malignancy),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -146,5 +219,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

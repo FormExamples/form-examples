@@ -113,6 +113,73 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub knee_replacement_surgery_evaluation_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub oks_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub computed_oks_category: PatchValue<String>,
+    #[serde(default)]
+    pub final_oks_category: PatchValue<String>,
+    #[serde(default)]
+    pub max_kellgren_lawrence_grade: PatchNullable<i32>,
+    #[serde(default)]
+    pub computed_candidacy: PatchValue<String>,
+    #[serde(default)]
+    pub final_candidacy: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by_name: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            knee_replacement_surgery_evaluation_id: self.knee_replacement_surgery_evaluation_id.apply(current.knee_replacement_surgery_evaluation_id),
+            oks_total: self.oks_total.apply(current.oks_total),
+            computed_oks_category: self.computed_oks_category.apply(current.computed_oks_category),
+            final_oks_category: self.final_oks_category.apply(current.final_oks_category),
+            max_kellgren_lawrence_grade: self.max_kellgren_lawrence_grade.apply(current.max_kellgren_lawrence_grade),
+            computed_candidacy: self.computed_candidacy.apply(current.computed_candidacy),
+            final_candidacy: self.final_candidacy.apply(current.final_candidacy),
+            override_reason: self.override_reason.apply(current.override_reason),
+            clinician_notes: self.clinician_notes.apply(current.clinician_notes),
+            signed_by_name: self.signed_by_name.apply(current.signed_by_name),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -144,5 +211,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

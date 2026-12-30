@@ -94,6 +94,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub grace_score_for_acute_coronary_syndrome_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub grace_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub in_hospital_risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub six_month_risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub overall_band: PatchValue<String>,
+    #[serde(default)]
+    pub invasive_strategy: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            grace_score_for_acute_coronary_syndrome_id: self.grace_score_for_acute_coronary_syndrome_id.apply(current.grace_score_for_acute_coronary_syndrome_id),
+            grace_score: self.grace_score.apply(current.grace_score),
+            in_hospital_risk_band: self.in_hospital_risk_band.apply(current.in_hospital_risk_band),
+            six_month_risk_band: self.six_month_risk_band.apply(current.six_month_risk_band),
+            overall_band: self.overall_band.apply(current.overall_band),
+            invasive_strategy: self.invasive_strategy.apply(current.invasive_strategy),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -125,5 +177,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

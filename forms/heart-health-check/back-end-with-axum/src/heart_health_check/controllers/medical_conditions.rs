@@ -92,6 +92,60 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub has_diabetes: PatchValue<String>,
+    #[serde(default)]
+    pub has_atrial_fibrillation: PatchValue<String>,
+    #[serde(default)]
+    pub has_rheumatoid_arthritis: PatchValue<String>,
+    #[serde(default)]
+    pub has_chronic_kidney_disease: PatchValue<String>,
+    #[serde(default)]
+    pub has_migraine: PatchValue<String>,
+    #[serde(default)]
+    pub has_severe_mental_illness: PatchValue<String>,
+    #[serde(default)]
+    pub has_erectile_dysfunction: PatchValue<String>,
+    #[serde(default)]
+    pub on_atypical_antipsychotic: PatchValue<String>,
+    #[serde(default)]
+    pub on_corticosteroids: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            has_diabetes: self.has_diabetes.apply(current.has_diabetes),
+            has_atrial_fibrillation: self.has_atrial_fibrillation.apply(current.has_atrial_fibrillation),
+            has_rheumatoid_arthritis: self.has_rheumatoid_arthritis.apply(current.has_rheumatoid_arthritis),
+            has_chronic_kidney_disease: self.has_chronic_kidney_disease.apply(current.has_chronic_kidney_disease),
+            has_migraine: self.has_migraine.apply(current.has_migraine),
+            has_severe_mental_illness: self.has_severe_mental_illness.apply(current.has_severe_mental_illness),
+            has_erectile_dysfunction: self.has_erectile_dysfunction.apply(current.has_erectile_dysfunction),
+            on_atypical_antipsychotic: self.on_atypical_antipsychotic.apply(current.on_atypical_antipsychotic),
+            on_corticosteroids: self.on_corticosteroids.apply(current.on_corticosteroids),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -122,5 +176,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -205,6 +205,154 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub full_blood_count: PatchValue<bool>,
+    #[serde(default)]
+    pub urea_electrolytes: PatchValue<bool>,
+    #[serde(default)]
+    pub liver_function: PatchValue<bool>,
+    #[serde(default)]
+    pub thyroid_function: PatchValue<bool>,
+    #[serde(default)]
+    pub hba1c: PatchValue<bool>,
+    #[serde(default)]
+    pub lipid_profile: PatchValue<bool>,
+    #[serde(default)]
+    pub c_reactive_protein: PatchValue<bool>,
+    #[serde(default)]
+    pub coagulation_screen: PatchValue<bool>,
+    #[serde(default)]
+    pub bone_profile: PatchValue<bool>,
+    #[serde(default)]
+    pub ferritin_iron: PatchValue<bool>,
+    #[serde(default)]
+    pub vitamin_b12_folate: PatchValue<bool>,
+    #[serde(default)]
+    pub vitamin_d: PatchValue<bool>,
+    #[serde(default)]
+    pub hba1c_monitoring: PatchValue<bool>,
+    #[serde(default)]
+    pub glucose: PatchValue<bool>,
+    #[serde(default)]
+    pub inr: PatchValue<bool>,
+    #[serde(default)]
+    pub blood_culture: PatchValue<bool>,
+    #[serde(default)]
+    pub group_and_save: PatchValue<bool>,
+    #[serde(default)]
+    pub crossmatch: PatchValue<bool>,
+    #[serde(default)]
+    pub troponin: PatchValue<bool>,
+    #[serde(default)]
+    pub d_dimer: PatchValue<bool>,
+    #[serde(default)]
+    pub amylase_lipase: PatchValue<bool>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_details: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_medications: PatchValue<String>,
+    #[serde(default)]
+    pub fasting_required: PatchValue<bool>,
+    #[serde(default)]
+    pub fasting_status: PatchValue<String>,
+    #[serde(default)]
+    pub specimen_collected: PatchValue<String>,
+    #[serde(default)]
+    pub collection_datetime: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub known_blood_borne_virus: PatchValue<bool>,
+    #[serde(default)]
+    pub difficult_venous_access: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            full_blood_count: self.full_blood_count.apply(current.full_blood_count),
+            urea_electrolytes: self.urea_electrolytes.apply(current.urea_electrolytes),
+            liver_function: self.liver_function.apply(current.liver_function),
+            thyroid_function: self.thyroid_function.apply(current.thyroid_function),
+            hba1c: self.hba1c.apply(current.hba1c),
+            lipid_profile: self.lipid_profile.apply(current.lipid_profile),
+            c_reactive_protein: self.c_reactive_protein.apply(current.c_reactive_protein),
+            coagulation_screen: self.coagulation_screen.apply(current.coagulation_screen),
+            bone_profile: self.bone_profile.apply(current.bone_profile),
+            ferritin_iron: self.ferritin_iron.apply(current.ferritin_iron),
+            vitamin_b12_folate: self.vitamin_b12_folate.apply(current.vitamin_b12_folate),
+            vitamin_d: self.vitamin_d.apply(current.vitamin_d),
+            hba1c_monitoring: self.hba1c_monitoring.apply(current.hba1c_monitoring),
+            glucose: self.glucose.apply(current.glucose),
+            inr: self.inr.apply(current.inr),
+            blood_culture: self.blood_culture.apply(current.blood_culture),
+            group_and_save: self.group_and_save.apply(current.group_and_save),
+            crossmatch: self.crossmatch.apply(current.crossmatch),
+            troponin: self.troponin.apply(current.troponin),
+            d_dimer: self.d_dimer.apply(current.d_dimer),
+            amylase_lipase: self.amylase_lipase.apply(current.amylase_lipase),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_details: self.clinical_details.apply(current.clinical_details),
+            relevant_medications: self.relevant_medications.apply(current.relevant_medications),
+            fasting_required: self.fasting_required.apply(current.fasting_required),
+            fasting_status: self.fasting_status.apply(current.fasting_status),
+            specimen_collected: self.specimen_collected.apply(current.specimen_collected),
+            collection_datetime: self.collection_datetime.apply(current.collection_datetime),
+            known_blood_borne_virus: self.known_blood_borne_virus.apply(current.known_blood_borne_virus),
+            difficult_venous_access: self.difficult_venous_access.apply(current.difficult_venous_access),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -236,5 +384,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

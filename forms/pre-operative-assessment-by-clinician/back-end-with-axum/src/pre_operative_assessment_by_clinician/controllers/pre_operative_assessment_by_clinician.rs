@@ -1029,6 +1029,781 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_time: PatchNullable<String>,
+    #[serde(default)]
+    pub planned_procedure: PatchValue<String>,
+    #[serde(default)]
+    pub surgical_specialty: PatchValue<String>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub laterality: PatchValue<String>,
+    #[serde(default)]
+    pub surgical_severity: PatchValue<String>,
+    #[serde(default)]
+    pub anticipated_blood_loss_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub anticipated_duration_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub consultant_surgeon: PatchValue<String>,
+    #[serde(default)]
+    pub planned_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub systolic_bp: PatchNullable<i32>,
+    #[serde(default)]
+    pub diastolic_bp: PatchNullable<i32>,
+    #[serde(default)]
+    pub heart_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub respiratory_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub spo2_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub temperature_celsius: PatchNullable<f64>,
+    #[serde(default)]
+    pub capillary_refill_seconds: PatchNullable<f64>,
+    #[serde(default)]
+    pub pain_score_0_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub on_room_air: PatchValue<String>,
+    #[serde(default)]
+    pub supplemental_oxygen_litres: PatchNullable<f64>,
+    #[serde(default)]
+    pub mallampati_class: PatchValue<String>,
+    #[serde(default)]
+    pub thyromental_distance_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub mouth_opening_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub inter_incisor_gap_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub neck_rom: PatchValue<String>,
+    #[serde(default)]
+    pub cervical_spine_stability: PatchValue<String>,
+    #[serde(default)]
+    pub dentition: PatchValue<String>,
+    #[serde(default)]
+    pub beard: PatchValue<String>,
+    #[serde(default)]
+    pub upper_lip_bite_test: PatchValue<String>,
+    #[serde(default)]
+    pub prior_difficult_intubation: PatchValue<String>,
+    #[serde(default)]
+    pub stopbang_snoring: PatchValue<String>,
+    #[serde(default)]
+    pub stopbang_tired: PatchValue<String>,
+    #[serde(default)]
+    pub stopbang_observed_apnoea: PatchValue<String>,
+    #[serde(default)]
+    pub stopbang_pressure: PatchValue<String>,
+    #[serde(default)]
+    pub stopbang_bmi_gt35: PatchValue<String>,
+    #[serde(default)]
+    pub stopbang_age_gt50: PatchValue<String>,
+    #[serde(default)]
+    pub stopbang_neck_gt40: PatchValue<String>,
+    #[serde(default)]
+    pub stopbang_male: PatchValue<String>,
+    #[serde(default)]
+    pub airway_notes: PatchValue<String>,
+    #[serde(default)]
+    pub heart_rhythm: PatchValue<String>,
+    #[serde(default)]
+    pub murmur_present: PatchValue<String>,
+    #[serde(default)]
+    pub murmur_description: PatchValue<String>,
+    #[serde(default)]
+    pub peripheral_pulses: PatchValue<String>,
+    #[serde(default)]
+    pub jvp_raised: PatchValue<String>,
+    #[serde(default)]
+    pub peripheral_oedema: PatchValue<String>,
+    #[serde(default)]
+    pub ecg_performed: PatchValue<String>,
+    #[serde(default)]
+    pub ecg_rhythm: PatchValue<String>,
+    #[serde(default)]
+    pub ecg_rate_bpm: PatchNullable<i32>,
+    #[serde(default)]
+    pub ecg_axis: PatchValue<String>,
+    #[serde(default)]
+    pub ecg_ischaemic_changes: PatchValue<String>,
+    #[serde(default)]
+    pub ecg_notes: PatchValue<String>,
+    #[serde(default)]
+    pub echo_performed: PatchValue<String>,
+    #[serde(default)]
+    pub echo_ef_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub echo_notes: PatchValue<String>,
+    #[serde(default)]
+    pub history_ihd: PatchValue<String>,
+    #[serde(default)]
+    pub history_chf: PatchValue<String>,
+    #[serde(default)]
+    pub history_stroke_tia: PatchValue<String>,
+    #[serde(default)]
+    pub recent_mi_within_3_months: PatchValue<String>,
+    #[serde(default)]
+    pub pacemaker_or_icd: PatchValue<String>,
+    #[serde(default)]
+    pub severe_valve_dysfunction: PatchValue<String>,
+    #[serde(default)]
+    pub active_angina: PatchValue<String>,
+    #[serde(default)]
+    pub breath_sounds: PatchValue<String>,
+    #[serde(default)]
+    pub wheeze: PatchValue<String>,
+    #[serde(default)]
+    pub crackles: PatchValue<String>,
+    #[serde(default)]
+    pub crepitations: PatchValue<String>,
+    #[serde(default)]
+    pub chest_wall_deformity: PatchValue<String>,
+    #[serde(default)]
+    pub asthma: PatchValue<String>,
+    #[serde(default)]
+    pub copd: PatchValue<String>,
+    #[serde(default)]
+    pub cxr_performed: PatchValue<String>,
+    #[serde(default)]
+    pub cxr_findings: PatchValue<String>,
+    #[serde(default)]
+    pub pft_performed: PatchValue<String>,
+    #[serde(default)]
+    pub pft_fev1_percent_predicted: PatchNullable<f64>,
+    #[serde(default)]
+    pub pft_fev1_fvc_ratio: PatchNullable<f64>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub pack_years: PatchNullable<f64>,
+    #[serde(default)]
+    pub covid_history: PatchValue<String>,
+    #[serde(default)]
+    pub days_since_covid: PatchNullable<i32>,
+    #[serde(default)]
+    pub covid_unresolved_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub gcs_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub gcs_eye: PatchNullable<i32>,
+    #[serde(default)]
+    pub gcs_verbal: PatchNullable<i32>,
+    #[serde(default)]
+    pub gcs_motor: PatchNullable<i32>,
+    #[serde(default)]
+    pub cognition_tool: PatchValue<String>,
+    #[serde(default)]
+    pub cognition_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub cognitive_impairment: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_concern: PatchValue<String>,
+    #[serde(default)]
+    pub cranial_nerves_notes: PatchValue<String>,
+    #[serde(default)]
+    pub motor_power: PatchValue<String>,
+    #[serde(default)]
+    pub sensory_notes: PatchValue<String>,
+    #[serde(default)]
+    pub reflexes: PatchValue<String>,
+    #[serde(default)]
+    pub recent_stroke_tia: PatchValue<String>,
+    #[serde(default)]
+    pub days_since_stroke_tia: PatchNullable<i32>,
+    #[serde(default)]
+    pub seizure_disorder: PatchValue<String>,
+    #[serde(default)]
+    pub creatinine_umol_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub egfr_ml_min_1_73m2: PatchNullable<i32>,
+    #[serde(default)]
+    pub urea_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub potassium_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub sodium_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub dialysis_status: PatchValue<String>,
+    #[serde(default)]
+    pub ckd_stage: PatchValue<String>,
+    #[serde(default)]
+    pub bilirubin_umol_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub alt_u_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub ast_u_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub alp_u_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub albumin_g_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub chronic_liver_disease: PatchValue<String>,
+    #[serde(default)]
+    pub child_pugh_class: PatchValue<String>,
+    #[serde(default)]
+    pub hb_g_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub wcc_10_9_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub platelets_10_9_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub mcv_fl: PatchNullable<f64>,
+    #[serde(default)]
+    pub ferritin_ug_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub transferrin_saturation_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub inr: PatchNullable<f64>,
+    #[serde(default)]
+    pub aptt_seconds: PatchNullable<f64>,
+    #[serde(default)]
+    pub fibrinogen_g_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub on_anticoagulant: PatchValue<String>,
+    #[serde(default)]
+    pub anticoagulant_type: PatchValue<String>,
+    #[serde(default)]
+    pub anticoagulant_hold_plan: PatchValue<String>,
+    #[serde(default)]
+    pub group_and_save: PatchValue<String>,
+    #[serde(default)]
+    pub crossmatch_units: PatchNullable<i32>,
+    #[serde(default)]
+    pub last_transfusion_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub anaemia_severity: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_type: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_on_insulin: PatchValue<String>,
+    #[serde(default)]
+    pub hba1c_mmol_mol: PatchNullable<i32>,
+    #[serde(default)]
+    pub fasting_glucose_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub random_glucose_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub diabetes_control: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_complications: PatchValue<String>,
+    #[serde(default)]
+    pub thyroid_status: PatchValue<String>,
+    #[serde(default)]
+    pub tsh_mu_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub adrenal_status: PatchValue<String>,
+    #[serde(default)]
+    pub on_long_term_steroids: PatchValue<String>,
+    #[serde(default)]
+    pub steroid_dose_mg: PatchNullable<f64>,
+    #[serde(default)]
+    pub steroid_cover_plan: PatchValue<String>,
+    #[serde(default)]
+    pub abdominal_exam: PatchValue<String>,
+    #[serde(default)]
+    pub abdominal_notes: PatchValue<String>,
+    #[serde(default)]
+    pub reflux_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub hiatus_hernia: PatchValue<String>,
+    #[serde(default)]
+    pub previous_gastric_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub ng_tube: PatchValue<String>,
+    #[serde(default)]
+    pub stoma: PatchValue<String>,
+    #[serde(default)]
+    pub fasting_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub last_solid_food_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub last_clear_fluid_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub rapid_sequence_induction_needed: PatchValue<String>,
+    #[serde(default)]
+    pub spine_exam: PatchValue<String>,
+    #[serde(default)]
+    pub spine_notes: PatchValue<String>,
+    #[serde(default)]
+    pub neuraxial_suitable: PatchValue<String>,
+    #[serde(default)]
+    pub joint_rom_hip: PatchValue<String>,
+    #[serde(default)]
+    pub joint_rom_shoulder: PatchValue<String>,
+    #[serde(default)]
+    pub joint_rom_neck: PatchValue<String>,
+    #[serde(default)]
+    pub skin_iv_access: PatchValue<String>,
+    #[serde(default)]
+    pub skin_block_site: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_risk: PatchValue<String>,
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub dose: PatchValue<String>,
+    #[serde(default)]
+    pub route: PatchValue<String>,
+    #[serde(default)]
+    pub frequency: PatchValue<String>,
+    #[serde(default)]
+    pub indication: PatchValue<String>,
+    #[serde(default)]
+    pub class: PatchValue<String>,
+    #[serde(default)]
+    pub perioperative_action: PatchValue<String>,
+    #[serde(default)]
+    pub perioperative_notes: PatchValue<String>,
+    #[serde(default)]
+    pub last_dose_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub on_glp1_receptor_agonist: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_agonist_name: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_formulation: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_last_dose_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub glp1_held_per_guideline: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_extended_clear_fluids_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_gi_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_gi_symptoms_details: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_gastric_ultrasound_performed: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_gastric_ultrasound_findings: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_full_stomach_precautions_planned: PatchValue<String>,
+    #[serde(default)]
+    pub glp1_notes: PatchValue<String>,
+    #[serde(default)]
+    pub allergen: PatchValue<String>,
+    #[serde(default)]
+    pub category: PatchValue<String>,
+    #[serde(default)]
+    pub reaction_type: PatchValue<String>,
+    #[serde(default)]
+    pub reaction_severity: PatchValue<String>,
+    #[serde(default)]
+    pub reaction_notes: PatchValue<String>,
+    #[serde(default)]
+    pub verified: PatchValue<String>,
+    #[serde(default)]
+    pub mets_estimate: PatchNullable<f64>,
+    #[serde(default)]
+    pub dasi_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub ecog_performance_status: PatchNullable<i32>,
+    #[serde(default)]
+    pub clinical_frailty_scale: PatchNullable<i32>,
+    #[serde(default)]
+    pub six_minute_walk_metres: PatchNullable<i32>,
+    #[serde(default)]
+    pub sts_one_minute_reps: PatchNullable<i32>,
+    #[serde(default)]
+    pub tug_seconds: PatchNullable<f64>,
+    #[serde(default)]
+    pub cpet_performed: PatchValue<String>,
+    #[serde(default)]
+    pub cpet_vo2_peak_ml_kg_min: PatchNullable<f64>,
+    #[serde(default)]
+    pub cpet_anaerobic_threshold_ml_kg_min: PatchNullable<f64>,
+    #[serde(default)]
+    pub cpet_notes: PatchValue<String>,
+    #[serde(default)]
+    pub malnutrition_risk: PatchValue<String>,
+    #[serde(default)]
+    pub unintentional_weight_loss_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub fried_weakness: PatchValue<String>,
+    #[serde(default)]
+    pub fried_slowness: PatchValue<String>,
+    #[serde(default)]
+    pub fried_low_physical_activity: PatchValue<String>,
+    #[serde(default)]
+    pub fried_exhaustion: PatchValue<String>,
+    #[serde(default)]
+    pub fried_unintentional_weight_loss: PatchValue<String>,
+    #[serde(default)]
+    pub risk_analysis_index_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub mini_cog_performed: PatchValue<String>,
+    #[serde(default)]
+    pub mini_cog_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub prehabilitation_indicated: PatchValue<String>,
+    #[serde(default)]
+    pub prehabilitation_type: PatchValue<String>,
+    #[serde(default)]
+    pub prehabilitation_start_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub protein_supplementation_recommended: PatchValue<String>,
+    #[serde(default)]
+    pub technique: PatchValue<String>,
+    #[serde(default)]
+    pub airway_plan: PatchValue<String>,
+    #[serde(default)]
+    pub rsi_planned: PatchValue<String>,
+    #[serde(default)]
+    pub monitoring_level: PatchValue<String>,
+    #[serde(default)]
+    pub analgesia_plan: PatchValue<String>,
+    #[serde(default)]
+    pub regional_block_planned: PatchValue<String>,
+    #[serde(default)]
+    pub dvt_prophylaxis: PatchValue<String>,
+    #[serde(default)]
+    pub antibiotic_prophylaxis: PatchValue<String>,
+    #[serde(default)]
+    pub post_op_disposition: PatchValue<String>,
+    #[serde(default)]
+    pub anticipated_length_of_stay_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub special_equipment: PatchValue<String>,
+    #[serde(default)]
+    pub blood_products_required: PatchValue<String>,
+    #[serde(default)]
+    pub hospital_number: PatchValue<String>,
+    #[serde(default)]
+    pub indication_for_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub anaesthetist_name: PatchValue<String>,
+    #[serde(default)]
+    pub previous_surgeries: PatchValue<String>,
+    #[serde(default)]
+    pub previous_anaesthetic_issues: PatchValue<String>,
+    #[serde(default)]
+    pub previous_anaesthetic_issues_details: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_anaesthetic_complications: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_anaesthetic_complications_details: PatchValue<String>,
+    #[serde(default)]
+    pub urinalysis_findings: PatchValue<String>,
+    #[serde(default)]
+    pub living_situation: PatchValue<String>,
+    #[serde(default)]
+    pub support_at_home: PatchValue<String>,
+    #[serde(default)]
+    pub mobility_status: PatchValue<String>,
+    #[serde(default)]
+    pub falls_risk_within_year: PatchValue<String>,
+    #[serde(default)]
+    pub vte_risk_level: PatchValue<String>,
+    #[serde(default)]
+    pub covid_screening_result: PatchValue<String>,
+    #[serde(default)]
+    pub discharge_destination: PatchValue<String>,
+    #[serde(default)]
+    pub follow_up_requirements: PatchValue<String>,
+    #[serde(default)]
+    pub social_services_involvement: PatchValue<String>,
+    #[serde(default)]
+    pub reablement_physiotherapy_needs: PatchValue<String>,
+    #[serde(default)]
+    pub consent_status: PatchValue<String>,
+    #[serde(default)]
+    pub interpreter_required: PatchValue<String>,
+    #[serde(default)]
+    pub discussion_procedure: PatchValue<String>,
+    #[serde(default)]
+    pub discussion_anaesthetic: PatchValue<String>,
+    #[serde(default)]
+    pub discussion_risks_benefits: PatchValue<String>,
+    #[serde(default)]
+    pub discussion_alternatives: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_time: self.assessment_time.apply(current.assessment_time),
+            planned_procedure: self.planned_procedure.apply(current.planned_procedure),
+            surgical_specialty: self.surgical_specialty.apply(current.surgical_specialty),
+            urgency: self.urgency.apply(current.urgency),
+            laterality: self.laterality.apply(current.laterality),
+            surgical_severity: self.surgical_severity.apply(current.surgical_severity),
+            anticipated_blood_loss_ml: self.anticipated_blood_loss_ml.apply(current.anticipated_blood_loss_ml),
+            anticipated_duration_minutes: self.anticipated_duration_minutes.apply(current.anticipated_duration_minutes),
+            consultant_surgeon: self.consultant_surgeon.apply(current.consultant_surgeon),
+            planned_date: self.planned_date.apply(current.planned_date),
+            systolic_bp: self.systolic_bp.apply(current.systolic_bp),
+            diastolic_bp: self.diastolic_bp.apply(current.diastolic_bp),
+            heart_rate: self.heart_rate.apply(current.heart_rate),
+            respiratory_rate: self.respiratory_rate.apply(current.respiratory_rate),
+            spo2_percent: self.spo2_percent.apply(current.spo2_percent),
+            temperature_celsius: self.temperature_celsius.apply(current.temperature_celsius),
+            capillary_refill_seconds: self.capillary_refill_seconds.apply(current.capillary_refill_seconds),
+            pain_score_0_10: self.pain_score_0_10.apply(current.pain_score_0_10),
+            on_room_air: self.on_room_air.apply(current.on_room_air),
+            supplemental_oxygen_litres: self.supplemental_oxygen_litres.apply(current.supplemental_oxygen_litres),
+            mallampati_class: self.mallampati_class.apply(current.mallampati_class),
+            thyromental_distance_cm: self.thyromental_distance_cm.apply(current.thyromental_distance_cm),
+            mouth_opening_cm: self.mouth_opening_cm.apply(current.mouth_opening_cm),
+            inter_incisor_gap_cm: self.inter_incisor_gap_cm.apply(current.inter_incisor_gap_cm),
+            neck_rom: self.neck_rom.apply(current.neck_rom),
+            cervical_spine_stability: self.cervical_spine_stability.apply(current.cervical_spine_stability),
+            dentition: self.dentition.apply(current.dentition),
+            beard: self.beard.apply(current.beard),
+            upper_lip_bite_test: self.upper_lip_bite_test.apply(current.upper_lip_bite_test),
+            prior_difficult_intubation: self.prior_difficult_intubation.apply(current.prior_difficult_intubation),
+            stopbang_snoring: self.stopbang_snoring.apply(current.stopbang_snoring),
+            stopbang_tired: self.stopbang_tired.apply(current.stopbang_tired),
+            stopbang_observed_apnoea: self.stopbang_observed_apnoea.apply(current.stopbang_observed_apnoea),
+            stopbang_pressure: self.stopbang_pressure.apply(current.stopbang_pressure),
+            stopbang_bmi_gt35: self.stopbang_bmi_gt35.apply(current.stopbang_bmi_gt35),
+            stopbang_age_gt50: self.stopbang_age_gt50.apply(current.stopbang_age_gt50),
+            stopbang_neck_gt40: self.stopbang_neck_gt40.apply(current.stopbang_neck_gt40),
+            stopbang_male: self.stopbang_male.apply(current.stopbang_male),
+            airway_notes: self.airway_notes.apply(current.airway_notes),
+            heart_rhythm: self.heart_rhythm.apply(current.heart_rhythm),
+            murmur_present: self.murmur_present.apply(current.murmur_present),
+            murmur_description: self.murmur_description.apply(current.murmur_description),
+            peripheral_pulses: self.peripheral_pulses.apply(current.peripheral_pulses),
+            jvp_raised: self.jvp_raised.apply(current.jvp_raised),
+            peripheral_oedema: self.peripheral_oedema.apply(current.peripheral_oedema),
+            ecg_performed: self.ecg_performed.apply(current.ecg_performed),
+            ecg_rhythm: self.ecg_rhythm.apply(current.ecg_rhythm),
+            ecg_rate_bpm: self.ecg_rate_bpm.apply(current.ecg_rate_bpm),
+            ecg_axis: self.ecg_axis.apply(current.ecg_axis),
+            ecg_ischaemic_changes: self.ecg_ischaemic_changes.apply(current.ecg_ischaemic_changes),
+            ecg_notes: self.ecg_notes.apply(current.ecg_notes),
+            echo_performed: self.echo_performed.apply(current.echo_performed),
+            echo_ef_percent: self.echo_ef_percent.apply(current.echo_ef_percent),
+            echo_notes: self.echo_notes.apply(current.echo_notes),
+            history_ihd: self.history_ihd.apply(current.history_ihd),
+            history_chf: self.history_chf.apply(current.history_chf),
+            history_stroke_tia: self.history_stroke_tia.apply(current.history_stroke_tia),
+            recent_mi_within_3_months: self.recent_mi_within_3_months.apply(current.recent_mi_within_3_months),
+            pacemaker_or_icd: self.pacemaker_or_icd.apply(current.pacemaker_or_icd),
+            severe_valve_dysfunction: self.severe_valve_dysfunction.apply(current.severe_valve_dysfunction),
+            active_angina: self.active_angina.apply(current.active_angina),
+            breath_sounds: self.breath_sounds.apply(current.breath_sounds),
+            wheeze: self.wheeze.apply(current.wheeze),
+            crackles: self.crackles.apply(current.crackles),
+            crepitations: self.crepitations.apply(current.crepitations),
+            chest_wall_deformity: self.chest_wall_deformity.apply(current.chest_wall_deformity),
+            asthma: self.asthma.apply(current.asthma),
+            copd: self.copd.apply(current.copd),
+            cxr_performed: self.cxr_performed.apply(current.cxr_performed),
+            cxr_findings: self.cxr_findings.apply(current.cxr_findings),
+            pft_performed: self.pft_performed.apply(current.pft_performed),
+            pft_fev1_percent_predicted: self.pft_fev1_percent_predicted.apply(current.pft_fev1_percent_predicted),
+            pft_fev1_fvc_ratio: self.pft_fev1_fvc_ratio.apply(current.pft_fev1_fvc_ratio),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            pack_years: self.pack_years.apply(current.pack_years),
+            covid_history: self.covid_history.apply(current.covid_history),
+            days_since_covid: self.days_since_covid.apply(current.days_since_covid),
+            covid_unresolved_symptoms: self.covid_unresolved_symptoms.apply(current.covid_unresolved_symptoms),
+            gcs_total: self.gcs_total.apply(current.gcs_total),
+            gcs_eye: self.gcs_eye.apply(current.gcs_eye),
+            gcs_verbal: self.gcs_verbal.apply(current.gcs_verbal),
+            gcs_motor: self.gcs_motor.apply(current.gcs_motor),
+            cognition_tool: self.cognition_tool.apply(current.cognition_tool),
+            cognition_score: self.cognition_score.apply(current.cognition_score),
+            cognitive_impairment: self.cognitive_impairment.apply(current.cognitive_impairment),
+            capacity_concern: self.capacity_concern.apply(current.capacity_concern),
+            cranial_nerves_notes: self.cranial_nerves_notes.apply(current.cranial_nerves_notes),
+            motor_power: self.motor_power.apply(current.motor_power),
+            sensory_notes: self.sensory_notes.apply(current.sensory_notes),
+            reflexes: self.reflexes.apply(current.reflexes),
+            recent_stroke_tia: self.recent_stroke_tia.apply(current.recent_stroke_tia),
+            days_since_stroke_tia: self.days_since_stroke_tia.apply(current.days_since_stroke_tia),
+            seizure_disorder: self.seizure_disorder.apply(current.seizure_disorder),
+            creatinine_umol_l: self.creatinine_umol_l.apply(current.creatinine_umol_l),
+            egfr_ml_min_1_73m2: self.egfr_ml_min_1_73m2.apply(current.egfr_ml_min_1_73m2),
+            urea_mmol_l: self.urea_mmol_l.apply(current.urea_mmol_l),
+            potassium_mmol_l: self.potassium_mmol_l.apply(current.potassium_mmol_l),
+            sodium_mmol_l: self.sodium_mmol_l.apply(current.sodium_mmol_l),
+            dialysis_status: self.dialysis_status.apply(current.dialysis_status),
+            ckd_stage: self.ckd_stage.apply(current.ckd_stage),
+            bilirubin_umol_l: self.bilirubin_umol_l.apply(current.bilirubin_umol_l),
+            alt_u_l: self.alt_u_l.apply(current.alt_u_l),
+            ast_u_l: self.ast_u_l.apply(current.ast_u_l),
+            alp_u_l: self.alp_u_l.apply(current.alp_u_l),
+            albumin_g_l: self.albumin_g_l.apply(current.albumin_g_l),
+            chronic_liver_disease: self.chronic_liver_disease.apply(current.chronic_liver_disease),
+            child_pugh_class: self.child_pugh_class.apply(current.child_pugh_class),
+            hb_g_l: self.hb_g_l.apply(current.hb_g_l),
+            wcc_10_9_l: self.wcc_10_9_l.apply(current.wcc_10_9_l),
+            platelets_10_9_l: self.platelets_10_9_l.apply(current.platelets_10_9_l),
+            mcv_fl: self.mcv_fl.apply(current.mcv_fl),
+            ferritin_ug_l: self.ferritin_ug_l.apply(current.ferritin_ug_l),
+            transferrin_saturation_percent: self.transferrin_saturation_percent.apply(current.transferrin_saturation_percent),
+            inr: self.inr.apply(current.inr),
+            aptt_seconds: self.aptt_seconds.apply(current.aptt_seconds),
+            fibrinogen_g_l: self.fibrinogen_g_l.apply(current.fibrinogen_g_l),
+            on_anticoagulant: self.on_anticoagulant.apply(current.on_anticoagulant),
+            anticoagulant_type: self.anticoagulant_type.apply(current.anticoagulant_type),
+            anticoagulant_hold_plan: self.anticoagulant_hold_plan.apply(current.anticoagulant_hold_plan),
+            group_and_save: self.group_and_save.apply(current.group_and_save),
+            crossmatch_units: self.crossmatch_units.apply(current.crossmatch_units),
+            last_transfusion_date: self.last_transfusion_date.apply(current.last_transfusion_date),
+            anaemia_severity: self.anaemia_severity.apply(current.anaemia_severity),
+            diabetes_type: self.diabetes_type.apply(current.diabetes_type),
+            diabetes_on_insulin: self.diabetes_on_insulin.apply(current.diabetes_on_insulin),
+            hba1c_mmol_mol: self.hba1c_mmol_mol.apply(current.hba1c_mmol_mol),
+            fasting_glucose_mmol_l: self.fasting_glucose_mmol_l.apply(current.fasting_glucose_mmol_l),
+            random_glucose_mmol_l: self.random_glucose_mmol_l.apply(current.random_glucose_mmol_l),
+            diabetes_control: self.diabetes_control.apply(current.diabetes_control),
+            diabetes_complications: self.diabetes_complications.apply(current.diabetes_complications),
+            thyroid_status: self.thyroid_status.apply(current.thyroid_status),
+            tsh_mu_l: self.tsh_mu_l.apply(current.tsh_mu_l),
+            adrenal_status: self.adrenal_status.apply(current.adrenal_status),
+            on_long_term_steroids: self.on_long_term_steroids.apply(current.on_long_term_steroids),
+            steroid_dose_mg: self.steroid_dose_mg.apply(current.steroid_dose_mg),
+            steroid_cover_plan: self.steroid_cover_plan.apply(current.steroid_cover_plan),
+            abdominal_exam: self.abdominal_exam.apply(current.abdominal_exam),
+            abdominal_notes: self.abdominal_notes.apply(current.abdominal_notes),
+            reflux_symptoms: self.reflux_symptoms.apply(current.reflux_symptoms),
+            hiatus_hernia: self.hiatus_hernia.apply(current.hiatus_hernia),
+            previous_gastric_surgery: self.previous_gastric_surgery.apply(current.previous_gastric_surgery),
+            ng_tube: self.ng_tube.apply(current.ng_tube),
+            stoma: self.stoma.apply(current.stoma),
+            fasting_confirmed: self.fasting_confirmed.apply(current.fasting_confirmed),
+            last_solid_food_at: self.last_solid_food_at.apply(current.last_solid_food_at),
+            last_clear_fluid_at: self.last_clear_fluid_at.apply(current.last_clear_fluid_at),
+            rapid_sequence_induction_needed: self.rapid_sequence_induction_needed.apply(current.rapid_sequence_induction_needed),
+            spine_exam: self.spine_exam.apply(current.spine_exam),
+            spine_notes: self.spine_notes.apply(current.spine_notes),
+            neuraxial_suitable: self.neuraxial_suitable.apply(current.neuraxial_suitable),
+            joint_rom_hip: self.joint_rom_hip.apply(current.joint_rom_hip),
+            joint_rom_shoulder: self.joint_rom_shoulder.apply(current.joint_rom_shoulder),
+            joint_rom_neck: self.joint_rom_neck.apply(current.joint_rom_neck),
+            skin_iv_access: self.skin_iv_access.apply(current.skin_iv_access),
+            skin_block_site: self.skin_block_site.apply(current.skin_block_site),
+            pressure_ulcer_risk: self.pressure_ulcer_risk.apply(current.pressure_ulcer_risk),
+            name: self.name.apply(current.name),
+            dose: self.dose.apply(current.dose),
+            route: self.route.apply(current.route),
+            frequency: self.frequency.apply(current.frequency),
+            indication: self.indication.apply(current.indication),
+            class: self.class.apply(current.class),
+            perioperative_action: self.perioperative_action.apply(current.perioperative_action),
+            perioperative_notes: self.perioperative_notes.apply(current.perioperative_notes),
+            last_dose_at: self.last_dose_at.apply(current.last_dose_at),
+            on_glp1_receptor_agonist: self.on_glp1_receptor_agonist.apply(current.on_glp1_receptor_agonist),
+            glp1_agonist_name: self.glp1_agonist_name.apply(current.glp1_agonist_name),
+            glp1_formulation: self.glp1_formulation.apply(current.glp1_formulation),
+            glp1_last_dose_at: self.glp1_last_dose_at.apply(current.glp1_last_dose_at),
+            glp1_held_per_guideline: self.glp1_held_per_guideline.apply(current.glp1_held_per_guideline),
+            glp1_extended_clear_fluids_confirmed: self.glp1_extended_clear_fluids_confirmed.apply(current.glp1_extended_clear_fluids_confirmed),
+            glp1_gi_symptoms: self.glp1_gi_symptoms.apply(current.glp1_gi_symptoms),
+            glp1_gi_symptoms_details: self.glp1_gi_symptoms_details.apply(current.glp1_gi_symptoms_details),
+            glp1_gastric_ultrasound_performed: self.glp1_gastric_ultrasound_performed.apply(current.glp1_gastric_ultrasound_performed),
+            glp1_gastric_ultrasound_findings: self.glp1_gastric_ultrasound_findings.apply(current.glp1_gastric_ultrasound_findings),
+            glp1_full_stomach_precautions_planned: self.glp1_full_stomach_precautions_planned.apply(current.glp1_full_stomach_precautions_planned),
+            glp1_notes: self.glp1_notes.apply(current.glp1_notes),
+            allergen: self.allergen.apply(current.allergen),
+            category: self.category.apply(current.category),
+            reaction_type: self.reaction_type.apply(current.reaction_type),
+            reaction_severity: self.reaction_severity.apply(current.reaction_severity),
+            reaction_notes: self.reaction_notes.apply(current.reaction_notes),
+            verified: self.verified.apply(current.verified),
+            mets_estimate: self.mets_estimate.apply(current.mets_estimate),
+            dasi_score: self.dasi_score.apply(current.dasi_score),
+            ecog_performance_status: self.ecog_performance_status.apply(current.ecog_performance_status),
+            clinical_frailty_scale: self.clinical_frailty_scale.apply(current.clinical_frailty_scale),
+            six_minute_walk_metres: self.six_minute_walk_metres.apply(current.six_minute_walk_metres),
+            sts_one_minute_reps: self.sts_one_minute_reps.apply(current.sts_one_minute_reps),
+            tug_seconds: self.tug_seconds.apply(current.tug_seconds),
+            cpet_performed: self.cpet_performed.apply(current.cpet_performed),
+            cpet_vo2_peak_ml_kg_min: self.cpet_vo2_peak_ml_kg_min.apply(current.cpet_vo2_peak_ml_kg_min),
+            cpet_anaerobic_threshold_ml_kg_min: self.cpet_anaerobic_threshold_ml_kg_min.apply(current.cpet_anaerobic_threshold_ml_kg_min),
+            cpet_notes: self.cpet_notes.apply(current.cpet_notes),
+            malnutrition_risk: self.malnutrition_risk.apply(current.malnutrition_risk),
+            unintentional_weight_loss_kg: self.unintentional_weight_loss_kg.apply(current.unintentional_weight_loss_kg),
+            fried_weakness: self.fried_weakness.apply(current.fried_weakness),
+            fried_slowness: self.fried_slowness.apply(current.fried_slowness),
+            fried_low_physical_activity: self.fried_low_physical_activity.apply(current.fried_low_physical_activity),
+            fried_exhaustion: self.fried_exhaustion.apply(current.fried_exhaustion),
+            fried_unintentional_weight_loss: self.fried_unintentional_weight_loss.apply(current.fried_unintentional_weight_loss),
+            risk_analysis_index_score: self.risk_analysis_index_score.apply(current.risk_analysis_index_score),
+            mini_cog_performed: self.mini_cog_performed.apply(current.mini_cog_performed),
+            mini_cog_score: self.mini_cog_score.apply(current.mini_cog_score),
+            prehabilitation_indicated: self.prehabilitation_indicated.apply(current.prehabilitation_indicated),
+            prehabilitation_type: self.prehabilitation_type.apply(current.prehabilitation_type),
+            prehabilitation_start_date: self.prehabilitation_start_date.apply(current.prehabilitation_start_date),
+            protein_supplementation_recommended: self.protein_supplementation_recommended.apply(current.protein_supplementation_recommended),
+            technique: self.technique.apply(current.technique),
+            airway_plan: self.airway_plan.apply(current.airway_plan),
+            rsi_planned: self.rsi_planned.apply(current.rsi_planned),
+            monitoring_level: self.monitoring_level.apply(current.monitoring_level),
+            analgesia_plan: self.analgesia_plan.apply(current.analgesia_plan),
+            regional_block_planned: self.regional_block_planned.apply(current.regional_block_planned),
+            dvt_prophylaxis: self.dvt_prophylaxis.apply(current.dvt_prophylaxis),
+            antibiotic_prophylaxis: self.antibiotic_prophylaxis.apply(current.antibiotic_prophylaxis),
+            post_op_disposition: self.post_op_disposition.apply(current.post_op_disposition),
+            anticipated_length_of_stay_days: self.anticipated_length_of_stay_days.apply(current.anticipated_length_of_stay_days),
+            special_equipment: self.special_equipment.apply(current.special_equipment),
+            blood_products_required: self.blood_products_required.apply(current.blood_products_required),
+            hospital_number: self.hospital_number.apply(current.hospital_number),
+            indication_for_surgery: self.indication_for_surgery.apply(current.indication_for_surgery),
+            anaesthetist_name: self.anaesthetist_name.apply(current.anaesthetist_name),
+            previous_surgeries: self.previous_surgeries.apply(current.previous_surgeries),
+            previous_anaesthetic_issues: self.previous_anaesthetic_issues.apply(current.previous_anaesthetic_issues),
+            previous_anaesthetic_issues_details: self.previous_anaesthetic_issues_details.apply(current.previous_anaesthetic_issues_details),
+            family_history_anaesthetic_complications: self.family_history_anaesthetic_complications.apply(current.family_history_anaesthetic_complications),
+            family_history_anaesthetic_complications_details: self.family_history_anaesthetic_complications_details.apply(current.family_history_anaesthetic_complications_details),
+            urinalysis_findings: self.urinalysis_findings.apply(current.urinalysis_findings),
+            living_situation: self.living_situation.apply(current.living_situation),
+            support_at_home: self.support_at_home.apply(current.support_at_home),
+            mobility_status: self.mobility_status.apply(current.mobility_status),
+            falls_risk_within_year: self.falls_risk_within_year.apply(current.falls_risk_within_year),
+            vte_risk_level: self.vte_risk_level.apply(current.vte_risk_level),
+            covid_screening_result: self.covid_screening_result.apply(current.covid_screening_result),
+            discharge_destination: self.discharge_destination.apply(current.discharge_destination),
+            follow_up_requirements: self.follow_up_requirements.apply(current.follow_up_requirements),
+            social_services_involvement: self.social_services_involvement.apply(current.social_services_involvement),
+            reablement_physiotherapy_needs: self.reablement_physiotherapy_needs.apply(current.reablement_physiotherapy_needs),
+            consent_status: self.consent_status.apply(current.consent_status),
+            interpreter_required: self.interpreter_required.apply(current.interpreter_required),
+            discussion_procedure: self.discussion_procedure.apply(current.discussion_procedure),
+            discussion_anaesthetic: self.discussion_anaesthetic.apply(current.discussion_anaesthetic),
+            discussion_risks_benefits: self.discussion_risks_benefits.apply(current.discussion_risks_benefits),
+            discussion_alternatives: self.discussion_alternatives.apply(current.discussion_alternatives),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -1060,5 +1835,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

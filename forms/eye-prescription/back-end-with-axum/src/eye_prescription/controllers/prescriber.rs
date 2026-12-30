@@ -107,6 +107,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub goc_registration_number: PatchValue<String>,
+    #[serde(default)]
+    pub role: PatchValue<String>,
+    #[serde(default)]
+    pub practice_name: PatchValue<String>,
+    #[serde(default)]
+    pub practice_address: PatchValue<String>,
+    #[serde(default)]
+    pub postcode: PatchNullable<String>,
+    #[serde(default)]
+    pub country_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    #[serde(default)]
+    pub email: PatchNullable<String>,
+    #[serde(default)]
+    pub phone: PatchNullable<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            name: self.name.apply(current.name),
+            goc_registration_number: self.goc_registration_number.apply(current.goc_registration_number),
+            role: self.role.apply(current.role),
+            practice_name: self.practice_name.apply(current.practice_name),
+            practice_address: self.practice_address.apply(current.practice_address),
+            postcode: self.postcode.apply(current.postcode),
+            country_as_iso_3166_1_alpha_2: self.country_as_iso_3166_1_alpha_2.apply(current.country_as_iso_3166_1_alpha_2),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -142,5 +194,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

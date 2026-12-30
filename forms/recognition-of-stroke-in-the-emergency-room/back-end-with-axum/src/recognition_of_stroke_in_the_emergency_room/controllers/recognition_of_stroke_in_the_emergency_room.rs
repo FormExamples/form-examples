@@ -130,6 +130,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_onset_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub blood_glucose: PatchNullable<f64>,
+    #[serde(default)]
+    pub hypoglycaemia_corrected: PatchValue<String>,
+    #[serde(default)]
+    pub loss_of_consciousness: PatchValue<String>,
+    #[serde(default)]
+    pub seizure_activity: PatchValue<String>,
+    #[serde(default)]
+    pub facial_weakness: PatchValue<String>,
+    #[serde(default)]
+    pub arm_weakness: PatchValue<String>,
+    #[serde(default)]
+    pub leg_weakness: PatchValue<String>,
+    #[serde(default)]
+    pub speech_disturbance: PatchValue<String>,
+    #[serde(default)]
+    pub visual_field_defect: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            symptom_onset_at: self.symptom_onset_at.apply(current.symptom_onset_at),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            blood_glucose: self.blood_glucose.apply(current.blood_glucose),
+            hypoglycaemia_corrected: self.hypoglycaemia_corrected.apply(current.hypoglycaemia_corrected),
+            loss_of_consciousness: self.loss_of_consciousness.apply(current.loss_of_consciousness),
+            seizure_activity: self.seizure_activity.apply(current.seizure_activity),
+            facial_weakness: self.facial_weakness.apply(current.facial_weakness),
+            arm_weakness: self.arm_weakness.apply(current.arm_weakness),
+            leg_weakness: self.leg_weakness.apply(current.leg_weakness),
+            speech_disturbance: self.speech_disturbance.apply(current.speech_disturbance),
+            visual_field_defect: self.visual_field_defect.apply(current.visual_field_defect),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -161,5 +246,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -391,6 +391,256 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub given_name: PatchValue<String>,
+    #[serde(default)]
+    pub family_name: PatchValue<String>,
+    #[serde(default)]
+    pub address: PatchValue<String>,
+    #[serde(default)]
+    pub postcode: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub nhs_number: PatchValue<String>,
+    #[serde(default)]
+    pub phone: PatchValue<String>,
+    #[serde(default)]
+    pub email: PatchValue<String>,
+    #[serde(default)]
+    pub gp_name: PatchValue<String>,
+    #[serde(default)]
+    pub gp_practice: PatchValue<String>,
+    #[serde(default)]
+    pub reason_for_statement: PatchValue<String>,
+    #[serde(default)]
+    pub current_health_status: PatchValue<String>,
+    #[serde(default)]
+    pub current_diagnoses: PatchValue<String>,
+    #[serde(default)]
+    pub has_discussed_with_family: PatchValue<String>,
+    #[serde(default)]
+    pub has_discussed_with_clinician: PatchValue<String>,
+    #[serde(default)]
+    pub discussion_details: PatchValue<String>,
+    #[serde(default)]
+    pub personal_values: PatchValue<String>,
+    #[serde(default)]
+    pub quality_of_life_priorities: PatchValue<String>,
+    #[serde(default)]
+    pub religious_beliefs: PatchValue<String>,
+    #[serde(default)]
+    pub spiritual_needs: PatchValue<String>,
+    #[serde(default)]
+    pub cultural_considerations: PatchValue<String>,
+    #[serde(default)]
+    pub fears_and_concerns: PatchValue<String>,
+    #[serde(default)]
+    pub things_that_matter_most: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_place_of_care: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_place_of_death: PatchValue<String>,
+    #[serde(default)]
+    pub daily_routine_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub personal_care_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub food_and_drink_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub sleep_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub clothing_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub environment_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub pet_care_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub pain_management_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub attitude_to_hospital_admission: PatchValue<String>,
+    #[serde(default)]
+    pub attitude_to_intensive_care: PatchValue<String>,
+    #[serde(default)]
+    pub attitude_to_artificial_nutrition: PatchValue<String>,
+    #[serde(default)]
+    pub attitude_to_artificial_hydration: PatchValue<String>,
+    #[serde(default)]
+    pub medication_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub complementary_therapy_preferences: PatchValue<String>,
+    #[serde(default)]
+    pub other_treatment_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_language: PatchValue<String>,
+    #[serde(default)]
+    pub communication_aids: PatchValue<String>,
+    #[serde(default)]
+    pub how_to_share_information: PatchValue<String>,
+    #[serde(default)]
+    pub who_to_involve_in_decisions: PatchValue<String>,
+    #[serde(default)]
+    pub information_sharing_restrictions: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_communication_style: PatchValue<String>,
+    #[serde(default)]
+    pub primary_contact_name: PatchValue<String>,
+    #[serde(default)]
+    pub primary_contact_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub primary_contact_phone: PatchValue<String>,
+    #[serde(default)]
+    pub primary_contact_email: PatchValue<String>,
+    #[serde(default)]
+    pub secondary_contact_name: PatchValue<String>,
+    #[serde(default)]
+    pub secondary_contact_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub secondary_contact_phone: PatchValue<String>,
+    #[serde(default)]
+    pub people_who_should_visit: PatchValue<String>,
+    #[serde(default)]
+    pub people_who_should_not_visit: PatchValue<String>,
+    #[serde(default)]
+    pub support_network_details: PatchValue<String>,
+    #[serde(default)]
+    pub financial_arrangements: PatchValue<String>,
+    #[serde(default)]
+    pub property_arrangements: PatchValue<String>,
+    #[serde(default)]
+    pub insurance_details: PatchValue<String>,
+    #[serde(default)]
+    pub will_location: PatchValue<String>,
+    #[serde(default)]
+    pub has_lasting_power_of_attorney: PatchValue<String>,
+    #[serde(default)]
+    pub lpa_details: PatchValue<String>,
+    #[serde(default)]
+    pub funeral_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub burial_or_cremation: PatchValue<String>,
+    #[serde(default)]
+    pub other_practical_matters: PatchValue<String>,
+    #[serde(default)]
+    pub maker_signature_obtained: PatchValue<String>,
+    #[serde(default)]
+    pub maker_signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub witness_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness_address: PatchValue<String>,
+    #[serde(default)]
+    pub witness_signature_obtained: PatchValue<String>,
+    #[serde(default)]
+    pub witness_signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub review_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            status: self.status.apply(current.status),
+            given_name: self.given_name.apply(current.given_name),
+            family_name: self.family_name.apply(current.family_name),
+            address: self.address.apply(current.address),
+            postcode: self.postcode.apply(current.postcode),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            nhs_number: self.nhs_number.apply(current.nhs_number),
+            phone: self.phone.apply(current.phone),
+            email: self.email.apply(current.email),
+            gp_name: self.gp_name.apply(current.gp_name),
+            gp_practice: self.gp_practice.apply(current.gp_practice),
+            reason_for_statement: self.reason_for_statement.apply(current.reason_for_statement),
+            current_health_status: self.current_health_status.apply(current.current_health_status),
+            current_diagnoses: self.current_diagnoses.apply(current.current_diagnoses),
+            has_discussed_with_family: self.has_discussed_with_family.apply(current.has_discussed_with_family),
+            has_discussed_with_clinician: self.has_discussed_with_clinician.apply(current.has_discussed_with_clinician),
+            discussion_details: self.discussion_details.apply(current.discussion_details),
+            personal_values: self.personal_values.apply(current.personal_values),
+            quality_of_life_priorities: self.quality_of_life_priorities.apply(current.quality_of_life_priorities),
+            religious_beliefs: self.religious_beliefs.apply(current.religious_beliefs),
+            spiritual_needs: self.spiritual_needs.apply(current.spiritual_needs),
+            cultural_considerations: self.cultural_considerations.apply(current.cultural_considerations),
+            fears_and_concerns: self.fears_and_concerns.apply(current.fears_and_concerns),
+            things_that_matter_most: self.things_that_matter_most.apply(current.things_that_matter_most),
+            preferred_place_of_care: self.preferred_place_of_care.apply(current.preferred_place_of_care),
+            preferred_place_of_death: self.preferred_place_of_death.apply(current.preferred_place_of_death),
+            daily_routine_preferences: self.daily_routine_preferences.apply(current.daily_routine_preferences),
+            personal_care_preferences: self.personal_care_preferences.apply(current.personal_care_preferences),
+            food_and_drink_preferences: self.food_and_drink_preferences.apply(current.food_and_drink_preferences),
+            sleep_preferences: self.sleep_preferences.apply(current.sleep_preferences),
+            clothing_preferences: self.clothing_preferences.apply(current.clothing_preferences),
+            environment_preferences: self.environment_preferences.apply(current.environment_preferences),
+            pet_care_wishes: self.pet_care_wishes.apply(current.pet_care_wishes),
+            pain_management_preferences: self.pain_management_preferences.apply(current.pain_management_preferences),
+            attitude_to_hospital_admission: self.attitude_to_hospital_admission.apply(current.attitude_to_hospital_admission),
+            attitude_to_intensive_care: self.attitude_to_intensive_care.apply(current.attitude_to_intensive_care),
+            attitude_to_artificial_nutrition: self.attitude_to_artificial_nutrition.apply(current.attitude_to_artificial_nutrition),
+            attitude_to_artificial_hydration: self.attitude_to_artificial_hydration.apply(current.attitude_to_artificial_hydration),
+            medication_preferences: self.medication_preferences.apply(current.medication_preferences),
+            complementary_therapy_preferences: self.complementary_therapy_preferences.apply(current.complementary_therapy_preferences),
+            other_treatment_wishes: self.other_treatment_wishes.apply(current.other_treatment_wishes),
+            preferred_language: self.preferred_language.apply(current.preferred_language),
+            communication_aids: self.communication_aids.apply(current.communication_aids),
+            how_to_share_information: self.how_to_share_information.apply(current.how_to_share_information),
+            who_to_involve_in_decisions: self.who_to_involve_in_decisions.apply(current.who_to_involve_in_decisions),
+            information_sharing_restrictions: self.information_sharing_restrictions.apply(current.information_sharing_restrictions),
+            preferred_communication_style: self.preferred_communication_style.apply(current.preferred_communication_style),
+            primary_contact_name: self.primary_contact_name.apply(current.primary_contact_name),
+            primary_contact_relationship: self.primary_contact_relationship.apply(current.primary_contact_relationship),
+            primary_contact_phone: self.primary_contact_phone.apply(current.primary_contact_phone),
+            primary_contact_email: self.primary_contact_email.apply(current.primary_contact_email),
+            secondary_contact_name: self.secondary_contact_name.apply(current.secondary_contact_name),
+            secondary_contact_relationship: self.secondary_contact_relationship.apply(current.secondary_contact_relationship),
+            secondary_contact_phone: self.secondary_contact_phone.apply(current.secondary_contact_phone),
+            people_who_should_visit: self.people_who_should_visit.apply(current.people_who_should_visit),
+            people_who_should_not_visit: self.people_who_should_not_visit.apply(current.people_who_should_not_visit),
+            support_network_details: self.support_network_details.apply(current.support_network_details),
+            financial_arrangements: self.financial_arrangements.apply(current.financial_arrangements),
+            property_arrangements: self.property_arrangements.apply(current.property_arrangements),
+            insurance_details: self.insurance_details.apply(current.insurance_details),
+            will_location: self.will_location.apply(current.will_location),
+            has_lasting_power_of_attorney: self.has_lasting_power_of_attorney.apply(current.has_lasting_power_of_attorney),
+            lpa_details: self.lpa_details.apply(current.lpa_details),
+            funeral_wishes: self.funeral_wishes.apply(current.funeral_wishes),
+            burial_or_cremation: self.burial_or_cremation.apply(current.burial_or_cremation),
+            other_practical_matters: self.other_practical_matters.apply(current.other_practical_matters),
+            maker_signature_obtained: self.maker_signature_obtained.apply(current.maker_signature_obtained),
+            maker_signature_date: self.maker_signature_date.apply(current.maker_signature_date),
+            witness_name: self.witness_name.apply(current.witness_name),
+            witness_address: self.witness_address.apply(current.witness_address),
+            witness_signature_obtained: self.witness_signature_obtained.apply(current.witness_signature_obtained),
+            witness_signature_date: self.witness_signature_date.apply(current.witness_signature_date),
+            review_date: self.review_date.apply(current.review_date),
+            review_notes: self.review_notes.apply(current.review_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -422,5 +672,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

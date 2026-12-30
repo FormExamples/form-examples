@@ -114,6 +114,69 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub outpatient_outcome_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub before_mobility: PatchNullable<i32>,
+    #[serde(default)]
+    pub before_self_care: PatchNullable<i32>,
+    #[serde(default)]
+    pub before_usual_activities: PatchNullable<i32>,
+    #[serde(default)]
+    pub before_pain_discomfort: PatchNullable<i32>,
+    #[serde(default)]
+    pub before_anxiety_depression: PatchNullable<i32>,
+    #[serde(default)]
+    pub before_vas: PatchNullable<i32>,
+    #[serde(default)]
+    pub after_mobility: PatchNullable<i32>,
+    #[serde(default)]
+    pub after_self_care: PatchNullable<i32>,
+    #[serde(default)]
+    pub after_usual_activities: PatchNullable<i32>,
+    #[serde(default)]
+    pub after_pain_discomfort: PatchNullable<i32>,
+    #[serde(default)]
+    pub after_anxiety_depression: PatchNullable<i32>,
+    #[serde(default)]
+    pub after_vas: PatchNullable<i32>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            outpatient_outcome_id: self.outpatient_outcome_id.apply(current.outpatient_outcome_id),
+            before_mobility: self.before_mobility.apply(current.before_mobility),
+            before_self_care: self.before_self_care.apply(current.before_self_care),
+            before_usual_activities: self.before_usual_activities.apply(current.before_usual_activities),
+            before_pain_discomfort: self.before_pain_discomfort.apply(current.before_pain_discomfort),
+            before_anxiety_depression: self.before_anxiety_depression.apply(current.before_anxiety_depression),
+            before_vas: self.before_vas.apply(current.before_vas),
+            after_mobility: self.after_mobility.apply(current.after_mobility),
+            after_self_care: self.after_self_care.apply(current.after_self_care),
+            after_usual_activities: self.after_usual_activities.apply(current.after_usual_activities),
+            after_pain_discomfort: self.after_pain_discomfort.apply(current.after_pain_discomfort),
+            after_anxiety_depression: self.after_anxiety_depression.apply(current.after_anxiety_depression),
+            after_vas: self.after_vas.apply(current.after_vas),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -144,5 +207,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

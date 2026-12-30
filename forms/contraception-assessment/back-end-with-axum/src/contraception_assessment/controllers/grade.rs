@@ -114,6 +114,78 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub overall_highest_ukmec_category: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_cocp: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_pop: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_patch: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_ring: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_injection: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_implant: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_cu_iud: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_lng_ius: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_condom_male: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_condom_female: PatchNullable<i32>,
+    #[serde(default)]
+    pub ukmec_diaphragm: PatchNullable<i32>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            overall_highest_ukmec_category: self.overall_highest_ukmec_category.apply(current.overall_highest_ukmec_category),
+            ukmec_cocp: self.ukmec_cocp.apply(current.ukmec_cocp),
+            ukmec_pop: self.ukmec_pop.apply(current.ukmec_pop),
+            ukmec_patch: self.ukmec_patch.apply(current.ukmec_patch),
+            ukmec_ring: self.ukmec_ring.apply(current.ukmec_ring),
+            ukmec_injection: self.ukmec_injection.apply(current.ukmec_injection),
+            ukmec_implant: self.ukmec_implant.apply(current.ukmec_implant),
+            ukmec_cu_iud: self.ukmec_cu_iud.apply(current.ukmec_cu_iud),
+            ukmec_lng_ius: self.ukmec_lng_ius.apply(current.ukmec_lng_ius),
+            ukmec_condom_male: self.ukmec_condom_male.apply(current.ukmec_condom_male),
+            ukmec_condom_female: self.ukmec_condom_female.apply(current.ukmec_condom_female),
+            ukmec_diaphragm: self.ukmec_diaphragm.apply(current.ukmec_diaphragm),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -144,5 +216,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

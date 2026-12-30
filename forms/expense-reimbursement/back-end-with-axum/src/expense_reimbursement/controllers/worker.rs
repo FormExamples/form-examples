@@ -96,6 +96,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub email: PatchNullable<String>,
+    #[serde(default)]
+    pub phone: PatchNullable<String>,
+    #[serde(default)]
+    pub postal_address_as_full_text: PatchNullable<String>,
+    #[serde(default)]
+    pub country_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    #[serde(default)]
+    pub postcode: PatchNullable<String>,
+    #[serde(default)]
+    pub employee_reference: PatchNullable<String>,
+    #[serde(default)]
+    pub job_title: PatchValue<String>,
+    #[serde(default)]
+    pub department: PatchValue<String>,
+    #[serde(default)]
+    pub cost_centre: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            name: self.name.apply(current.name),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+            postal_address_as_full_text: self.postal_address_as_full_text.apply(current.postal_address_as_full_text),
+            country_as_iso_3166_1_alpha_2: self.country_as_iso_3166_1_alpha_2.apply(current.country_as_iso_3166_1_alpha_2),
+            postcode: self.postcode.apply(current.postcode),
+            employee_reference: self.employee_reference.apply(current.employee_reference),
+            job_title: self.job_title.apply(current.job_title),
+            department: self.department.apply(current.department),
+            cost_centre: self.cost_centre.apply(current.cost_centre),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -127,5 +182,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

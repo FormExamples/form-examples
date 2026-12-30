@@ -160,6 +160,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub dietic_assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub must_bmi_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub must_weight_loss_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub must_acute_disease_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub must_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub computed_must_risk: PatchValue<String>,
+    #[serde(default)]
+    pub final_must_risk: PatchValue<String>,
+    #[serde(default)]
+    pub must_is_estimated: PatchValue<bool>,
+    #[serde(default)]
+    pub glim_phenotypic_criteria: PatchValue<String>,
+    #[serde(default)]
+    pub glim_etiologic_criteria: PatchValue<String>,
+    #[serde(default)]
+    pub glim_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub nrs_2002_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub sarcf_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub scoff_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub refeeding_risk: PatchValue<String>,
+    #[serde(default)]
+    pub energy_requirement_kcal: PatchNullable<i32>,
+    #[serde(default)]
+    pub protein_requirement_g: PatchNullable<i32>,
+    #[serde(default)]
+    pub computed_composite_risk: PatchValue<String>,
+    #[serde(default)]
+    pub final_composite_risk: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub dietitian_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by_name: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            dietic_assessment_id: self.dietic_assessment_id.apply(current.dietic_assessment_id),
+            must_bmi_score: self.must_bmi_score.apply(current.must_bmi_score),
+            must_weight_loss_score: self.must_weight_loss_score.apply(current.must_weight_loss_score),
+            must_acute_disease_score: self.must_acute_disease_score.apply(current.must_acute_disease_score),
+            must_score: self.must_score.apply(current.must_score),
+            computed_must_risk: self.computed_must_risk.apply(current.computed_must_risk),
+            final_must_risk: self.final_must_risk.apply(current.final_must_risk),
+            must_is_estimated: self.must_is_estimated.apply(current.must_is_estimated),
+            glim_phenotypic_criteria: self.glim_phenotypic_criteria.apply(current.glim_phenotypic_criteria),
+            glim_etiologic_criteria: self.glim_etiologic_criteria.apply(current.glim_etiologic_criteria),
+            glim_diagnosis: self.glim_diagnosis.apply(current.glim_diagnosis),
+            nrs_2002_score: self.nrs_2002_score.apply(current.nrs_2002_score),
+            sarcf_score: self.sarcf_score.apply(current.sarcf_score),
+            scoff_score: self.scoff_score.apply(current.scoff_score),
+            refeeding_risk: self.refeeding_risk.apply(current.refeeding_risk),
+            energy_requirement_kcal: self.energy_requirement_kcal.apply(current.energy_requirement_kcal),
+            protein_requirement_g: self.protein_requirement_g.apply(current.protein_requirement_g),
+            computed_composite_risk: self.computed_composite_risk.apply(current.computed_composite_risk),
+            final_composite_risk: self.final_composite_risk.apply(current.final_composite_risk),
+            override_reason: self.override_reason.apply(current.override_reason),
+            recommendation: self.recommendation.apply(current.recommendation),
+            dietitian_notes: self.dietitian_notes.apply(current.dietitian_notes),
+            signed_by_name: self.signed_by_name.apply(current.signed_by_name),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -191,5 +297,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

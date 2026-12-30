@@ -171,6 +171,99 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub required_component_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub documented_component_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub acuity_band: PatchValue<String>,
+    #[serde(default)]
+    pub computed_acuity_band: PatchValue<String>,
+    #[serde(default)]
+    pub news2_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub header_documented: PatchValue<String>,
+    #[serde(default)]
+    pub interval_history_documented: PatchValue<String>,
+    #[serde(default)]
+    pub observations_documented: PatchValue<String>,
+    #[serde(default)]
+    pub examination_documented: PatchValue<String>,
+    #[serde(default)]
+    pub investigations_documented: PatchValue<String>,
+    #[serde(default)]
+    pub problems_documented: PatchValue<String>,
+    #[serde(default)]
+    pub medications_documented: PatchValue<String>,
+    #[serde(default)]
+    pub risk_assessments_documented: PatchValue<String>,
+    #[serde(default)]
+    pub impression_documented: PatchValue<String>,
+    #[serde(default)]
+    pub plan_documented: PatchValue<String>,
+    #[serde(default)]
+    pub escalation_documented: PatchValue<String>,
+    #[serde(default)]
+    pub communication_documented: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub inpatient_clinical_note_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            completeness_percent: self.completeness_percent.apply(current.completeness_percent),
+            required_component_count: self.required_component_count.apply(current.required_component_count),
+            documented_component_count: self.documented_component_count.apply(current.documented_component_count),
+            acuity_band: self.acuity_band.apply(current.acuity_band),
+            computed_acuity_band: self.computed_acuity_band.apply(current.computed_acuity_band),
+            news2_total: self.news2_total.apply(current.news2_total),
+            header_documented: self.header_documented.apply(current.header_documented),
+            interval_history_documented: self.interval_history_documented.apply(current.interval_history_documented),
+            observations_documented: self.observations_documented.apply(current.observations_documented),
+            examination_documented: self.examination_documented.apply(current.examination_documented),
+            investigations_documented: self.investigations_documented.apply(current.investigations_documented),
+            problems_documented: self.problems_documented.apply(current.problems_documented),
+            medications_documented: self.medications_documented.apply(current.medications_documented),
+            risk_assessments_documented: self.risk_assessments_documented.apply(current.risk_assessments_documented),
+            impression_documented: self.impression_documented.apply(current.impression_documented),
+            plan_documented: self.plan_documented.apply(current.plan_documented),
+            escalation_documented: self.escalation_documented.apply(current.escalation_documented),
+            communication_documented: self.communication_documented.apply(current.communication_documented),
+            graded_at: self.graded_at.apply(current.graded_at),
+            inpatient_clinical_note_id: self.inpatient_clinical_note_id.apply(current.inpatient_clinical_note_id),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update the inpatient clinical note grade record identified by `id`.
 #[debug_handler]
 pub async fn update(
@@ -205,5 +298,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -243,6 +243,139 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub petitioner_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub attorney_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub state: PatchValue<String>,
+    #[serde(default)]
+    pub county: PatchValue<String>,
+    #[serde(default)]
+    pub filing_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub case_type: PatchValue<String>,
+    #[serde(default)]
+    pub ground_type: PatchValue<String>,
+    #[serde(default)]
+    pub fault_ground: PatchValue<String>,
+    #[serde(default)]
+    pub petitioner_name: PatchValue<String>,
+    #[serde(default)]
+    pub respondent_name: PatchValue<String>,
+    #[serde(default)]
+    pub marriage_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub marriage_place: PatchValue<String>,
+    #[serde(default)]
+    pub separation_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub petitioner_residency_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub county_residency_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub married_or_lived_in_state: PatchValue<String>,
+    #[serde(default)]
+    pub respondent_military: PatchValue<String>,
+    #[serde(default)]
+    pub has_minor_children: PatchValue<String>,
+    #[serde(default)]
+    pub children_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub children_home_state_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub pregnant: PatchValue<String>,
+    #[serde(default)]
+    pub custody_plan_documented: PatchValue<String>,
+    #[serde(default)]
+    pub child_support_worksheet_completed: PatchValue<String>,
+    #[serde(default)]
+    pub child_support_monthly_amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub property_division_approach: PatchValue<String>,
+    #[serde(default)]
+    pub settlement_agreement_signed: PatchValue<String>,
+    #[serde(default)]
+    pub financial_disclosure_filed: PatchValue<String>,
+    #[serde(default)]
+    pub spousal_support_requested: PatchValue<String>,
+    #[serde(default)]
+    pub service_method: PatchValue<String>,
+    #[serde(default)]
+    pub service_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub respondent_responded: PatchValue<String>,
+    #[serde(default)]
+    pub decree_entered: PatchValue<String>,
+    #[serde(default)]
+    pub decree_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub name_restoration_requested: PatchValue<String>,
+    #[serde(default)]
+    pub name_to_restore: PatchValue<String>,
+    #[serde(default)]
+    pub certificate_requested: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            petitioner_id: self.petitioner_id.apply(current.petitioner_id),
+            attorney_id: self.attorney_id.apply(current.attorney_id),
+            state: self.state.apply(current.state),
+            county: self.county.apply(current.county),
+            filing_date: self.filing_date.apply(current.filing_date),
+            case_type: self.case_type.apply(current.case_type),
+            ground_type: self.ground_type.apply(current.ground_type),
+            fault_ground: self.fault_ground.apply(current.fault_ground),
+            petitioner_name: self.petitioner_name.apply(current.petitioner_name),
+            respondent_name: self.respondent_name.apply(current.respondent_name),
+            marriage_date: self.marriage_date.apply(current.marriage_date),
+            marriage_place: self.marriage_place.apply(current.marriage_place),
+            separation_date: self.separation_date.apply(current.separation_date),
+            petitioner_residency_months: self.petitioner_residency_months.apply(current.petitioner_residency_months),
+            county_residency_days: self.county_residency_days.apply(current.county_residency_days),
+            married_or_lived_in_state: self.married_or_lived_in_state.apply(current.married_or_lived_in_state),
+            respondent_military: self.respondent_military.apply(current.respondent_military),
+            has_minor_children: self.has_minor_children.apply(current.has_minor_children),
+            children_count: self.children_count.apply(current.children_count),
+            children_home_state_months: self.children_home_state_months.apply(current.children_home_state_months),
+            pregnant: self.pregnant.apply(current.pregnant),
+            custody_plan_documented: self.custody_plan_documented.apply(current.custody_plan_documented),
+            child_support_worksheet_completed: self.child_support_worksheet_completed.apply(current.child_support_worksheet_completed),
+            child_support_monthly_amount: self.child_support_monthly_amount.apply(current.child_support_monthly_amount),
+            property_division_approach: self.property_division_approach.apply(current.property_division_approach),
+            settlement_agreement_signed: self.settlement_agreement_signed.apply(current.settlement_agreement_signed),
+            financial_disclosure_filed: self.financial_disclosure_filed.apply(current.financial_disclosure_filed),
+            spousal_support_requested: self.spousal_support_requested.apply(current.spousal_support_requested),
+            service_method: self.service_method.apply(current.service_method),
+            service_date: self.service_date.apply(current.service_date),
+            respondent_responded: self.respondent_responded.apply(current.respondent_responded),
+            decree_entered: self.decree_entered.apply(current.decree_entered),
+            decree_date: self.decree_date.apply(current.decree_date),
+            name_restoration_requested: self.name_restoration_requested.apply(current.name_restoration_requested),
+            name_to_restore: self.name_to_restore.apply(current.name_to_restore),
+            certificate_requested: self.certificate_requested.apply(current.certificate_requested),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -278,5 +411,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

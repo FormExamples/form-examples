@@ -287,6 +287,166 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub operating_room: PatchValue<String>,
+    #[serde(default)]
+    pub case_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub case_start_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub case_end_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub planned_procedure: PatchValue<String>,
+    #[serde(default)]
+    pub surgical_specialty: PatchValue<String>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub laterality: PatchValue<String>,
+    #[serde(default)]
+    pub is_paediatric: PatchValue<String>,
+    #[serde(default)]
+    pub abandoned_reason: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_identity_site_procedure_consent: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_site_marked: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_anaesthesia_check_complete: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_pulse_oximeter_on_patient: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_known_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_known_allergy_detail: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_difficult_airway_aspiration_risk: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_blood_loss_risk: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_completed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub time_out_team_introductions_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub time_out_patient_procedure_incision_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub time_out_antibiotic_prophylaxis_within_60min: PatchValue<String>,
+    #[serde(default)]
+    pub time_out_surgeon_critical_steps: PatchValue<String>,
+    #[serde(default)]
+    pub time_out_surgeon_case_duration_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub time_out_surgeon_anticipated_blood_loss_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub time_out_anaesthetist_patient_concerns: PatchValue<String>,
+    #[serde(default)]
+    pub time_out_nursing_sterility_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub time_out_nursing_equipment_concerns: PatchValue<String>,
+    #[serde(default)]
+    pub time_out_essential_imaging_displayed: PatchValue<String>,
+    #[serde(default)]
+    pub time_out_completed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub sign_out_procedure_name_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub sign_out_counts_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub sign_out_specimens_labelled: PatchValue<String>,
+    #[serde(default)]
+    pub sign_out_equipment_problems: PatchValue<String>,
+    #[serde(default)]
+    pub sign_out_recovery_concerns: PatchValue<String>,
+    #[serde(default)]
+    pub sign_out_completed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub surgeon_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub anaesthetist_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub lead_nurse_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub sign_in_coordinator_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub time_out_coordinator_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub sign_out_coordinator_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            operating_room: self.operating_room.apply(current.operating_room),
+            case_date: self.case_date.apply(current.case_date),
+            case_start_at: self.case_start_at.apply(current.case_start_at),
+            case_end_at: self.case_end_at.apply(current.case_end_at),
+            planned_procedure: self.planned_procedure.apply(current.planned_procedure),
+            surgical_specialty: self.surgical_specialty.apply(current.surgical_specialty),
+            urgency: self.urgency.apply(current.urgency),
+            laterality: self.laterality.apply(current.laterality),
+            is_paediatric: self.is_paediatric.apply(current.is_paediatric),
+            abandoned_reason: self.abandoned_reason.apply(current.abandoned_reason),
+            sign_in_identity_site_procedure_consent: self.sign_in_identity_site_procedure_consent.apply(current.sign_in_identity_site_procedure_consent),
+            sign_in_site_marked: self.sign_in_site_marked.apply(current.sign_in_site_marked),
+            sign_in_anaesthesia_check_complete: self.sign_in_anaesthesia_check_complete.apply(current.sign_in_anaesthesia_check_complete),
+            sign_in_pulse_oximeter_on_patient: self.sign_in_pulse_oximeter_on_patient.apply(current.sign_in_pulse_oximeter_on_patient),
+            sign_in_known_allergy: self.sign_in_known_allergy.apply(current.sign_in_known_allergy),
+            sign_in_known_allergy_detail: self.sign_in_known_allergy_detail.apply(current.sign_in_known_allergy_detail),
+            sign_in_difficult_airway_aspiration_risk: self.sign_in_difficult_airway_aspiration_risk.apply(current.sign_in_difficult_airway_aspiration_risk),
+            sign_in_blood_loss_risk: self.sign_in_blood_loss_risk.apply(current.sign_in_blood_loss_risk),
+            sign_in_completed_at: self.sign_in_completed_at.apply(current.sign_in_completed_at),
+            time_out_team_introductions_confirmed: self.time_out_team_introductions_confirmed.apply(current.time_out_team_introductions_confirmed),
+            time_out_patient_procedure_incision_confirmed: self.time_out_patient_procedure_incision_confirmed.apply(current.time_out_patient_procedure_incision_confirmed),
+            time_out_antibiotic_prophylaxis_within_60min: self.time_out_antibiotic_prophylaxis_within_60min.apply(current.time_out_antibiotic_prophylaxis_within_60min),
+            time_out_surgeon_critical_steps: self.time_out_surgeon_critical_steps.apply(current.time_out_surgeon_critical_steps),
+            time_out_surgeon_case_duration_minutes: self.time_out_surgeon_case_duration_minutes.apply(current.time_out_surgeon_case_duration_minutes),
+            time_out_surgeon_anticipated_blood_loss_ml: self.time_out_surgeon_anticipated_blood_loss_ml.apply(current.time_out_surgeon_anticipated_blood_loss_ml),
+            time_out_anaesthetist_patient_concerns: self.time_out_anaesthetist_patient_concerns.apply(current.time_out_anaesthetist_patient_concerns),
+            time_out_nursing_sterility_confirmed: self.time_out_nursing_sterility_confirmed.apply(current.time_out_nursing_sterility_confirmed),
+            time_out_nursing_equipment_concerns: self.time_out_nursing_equipment_concerns.apply(current.time_out_nursing_equipment_concerns),
+            time_out_essential_imaging_displayed: self.time_out_essential_imaging_displayed.apply(current.time_out_essential_imaging_displayed),
+            time_out_completed_at: self.time_out_completed_at.apply(current.time_out_completed_at),
+            sign_out_procedure_name_confirmed: self.sign_out_procedure_name_confirmed.apply(current.sign_out_procedure_name_confirmed),
+            sign_out_counts_confirmed: self.sign_out_counts_confirmed.apply(current.sign_out_counts_confirmed),
+            sign_out_specimens_labelled: self.sign_out_specimens_labelled.apply(current.sign_out_specimens_labelled),
+            sign_out_equipment_problems: self.sign_out_equipment_problems.apply(current.sign_out_equipment_problems),
+            sign_out_recovery_concerns: self.sign_out_recovery_concerns.apply(current.sign_out_recovery_concerns),
+            sign_out_completed_at: self.sign_out_completed_at.apply(current.sign_out_completed_at),
+            patient_id: self.patient_id.apply(current.patient_id),
+            surgeon_id: self.surgeon_id.apply(current.surgeon_id),
+            anaesthetist_id: self.anaesthetist_id.apply(current.anaesthetist_id),
+            lead_nurse_id: self.lead_nurse_id.apply(current.lead_nurse_id),
+            sign_in_coordinator_id: self.sign_in_coordinator_id.apply(current.sign_in_coordinator_id),
+            time_out_coordinator_id: self.time_out_coordinator_id.apply(current.time_out_coordinator_id),
+            sign_out_coordinator_id: self.sign_out_coordinator_id.apply(current.sign_out_coordinator_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -322,5 +482,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

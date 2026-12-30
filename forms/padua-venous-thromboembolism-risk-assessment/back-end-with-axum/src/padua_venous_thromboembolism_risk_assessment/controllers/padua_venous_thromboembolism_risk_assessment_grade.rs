@@ -131,6 +131,85 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub padua_venous_thromboembolism_risk_assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub active_cancer_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub previous_vte_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub reduced_mobility_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub known_thrombophilia_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub recent_trauma_or_surgery_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub elderly_age_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub heart_or_respiratory_failure_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub acute_mi_or_ischaemic_stroke_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub acute_infection_or_rheumatological_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub obesity_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub ongoing_hormonal_treatment_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub prophylaxis_recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            padua_venous_thromboembolism_risk_assessment_id: self.padua_venous_thromboembolism_risk_assessment_id.apply(current.padua_venous_thromboembolism_risk_assessment_id),
+            active_cancer_points: self.active_cancer_points.apply(current.active_cancer_points),
+            previous_vte_points: self.previous_vte_points.apply(current.previous_vte_points),
+            reduced_mobility_points: self.reduced_mobility_points.apply(current.reduced_mobility_points),
+            known_thrombophilia_points: self.known_thrombophilia_points.apply(current.known_thrombophilia_points),
+            recent_trauma_or_surgery_points: self.recent_trauma_or_surgery_points.apply(current.recent_trauma_or_surgery_points),
+            elderly_age_points: self.elderly_age_points.apply(current.elderly_age_points),
+            heart_or_respiratory_failure_points: self.heart_or_respiratory_failure_points.apply(current.heart_or_respiratory_failure_points),
+            acute_mi_or_ischaemic_stroke_points: self.acute_mi_or_ischaemic_stroke_points.apply(current.acute_mi_or_ischaemic_stroke_points),
+            acute_infection_or_rheumatological_points: self.acute_infection_or_rheumatological_points.apply(current.acute_infection_or_rheumatological_points),
+            obesity_points: self.obesity_points.apply(current.obesity_points),
+            ongoing_hormonal_treatment_points: self.ongoing_hormonal_treatment_points.apply(current.ongoing_hormonal_treatment_points),
+            total_score: self.total_score.apply(current.total_score),
+            risk_band: self.risk_band.apply(current.risk_band),
+            prophylaxis_recommendation: self.prophylaxis_recommendation.apply(current.prophylaxis_recommendation),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -162,5 +241,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

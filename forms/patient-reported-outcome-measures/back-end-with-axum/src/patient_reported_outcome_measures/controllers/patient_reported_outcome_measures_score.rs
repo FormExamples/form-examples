@@ -151,6 +151,90 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_reported_outcome_measures_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub sf36_pf: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_rp: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_bp: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_gh: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_vt: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_sf: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_re: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_mh: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_pcs_approx: PatchNullable<f64>,
+    #[serde(default)]
+    pub sf36_mcs_approx: PatchNullable<f64>,
+    #[serde(default)]
+    pub ndi_raw_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_answered_sections: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_percentage_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub ndi_band: PatchValue<String>,
+    #[serde(default)]
+    pub mjoa_total_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub mjoa_band: PatchValue<String>,
+    #[serde(default)]
+    pub eq5d_health_state_descriptor: PatchValue<String>,
+    #[serde(default)]
+    pub eq5d_uk_index_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub eq5d_vas_score: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_reported_outcome_measures_id: self.patient_reported_outcome_measures_id.apply(current.patient_reported_outcome_measures_id),
+            sf36_pf: self.sf36_pf.apply(current.sf36_pf),
+            sf36_rp: self.sf36_rp.apply(current.sf36_rp),
+            sf36_bp: self.sf36_bp.apply(current.sf36_bp),
+            sf36_gh: self.sf36_gh.apply(current.sf36_gh),
+            sf36_vt: self.sf36_vt.apply(current.sf36_vt),
+            sf36_sf: self.sf36_sf.apply(current.sf36_sf),
+            sf36_re: self.sf36_re.apply(current.sf36_re),
+            sf36_mh: self.sf36_mh.apply(current.sf36_mh),
+            sf36_pcs_approx: self.sf36_pcs_approx.apply(current.sf36_pcs_approx),
+            sf36_mcs_approx: self.sf36_mcs_approx.apply(current.sf36_mcs_approx),
+            ndi_raw_score: self.ndi_raw_score.apply(current.ndi_raw_score),
+            ndi_answered_sections: self.ndi_answered_sections.apply(current.ndi_answered_sections),
+            ndi_percentage_score: self.ndi_percentage_score.apply(current.ndi_percentage_score),
+            ndi_band: self.ndi_band.apply(current.ndi_band),
+            mjoa_total_score: self.mjoa_total_score.apply(current.mjoa_total_score),
+            mjoa_band: self.mjoa_band.apply(current.mjoa_band),
+            eq5d_health_state_descriptor: self.eq5d_health_state_descriptor.apply(current.eq5d_health_state_descriptor),
+            eq5d_uk_index_value: self.eq5d_uk_index_value.apply(current.eq5d_uk_index_value),
+            eq5d_vas_score: self.eq5d_vas_score.apply(current.eq5d_vas_score),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -185,5 +269,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

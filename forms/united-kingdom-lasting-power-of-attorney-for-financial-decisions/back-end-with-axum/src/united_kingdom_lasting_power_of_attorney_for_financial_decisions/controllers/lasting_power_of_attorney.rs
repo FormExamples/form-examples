@@ -117,6 +117,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub decision_mode: PatchValue<String>,
+    #[serde(default)]
+    pub decision_mode_mixed_text: PatchValue<String>,
+    #[serde(default)]
+    pub when_attorneys_can_act: PatchValue<String>,
+    #[serde(default)]
+    pub preferences_text: PatchValue<String>,
+    #[serde(default)]
+    pub instructions_text: PatchValue<String>,
+    #[serde(default)]
+    pub legal_rights_acknowledged: PatchValue<bool>,
+    #[serde(default)]
+    pub opg_reference_number: PatchValue<String>,
+    #[serde(default)]
+    pub opg_registration_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub donor_person_id: PatchValue<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            decision_mode: self.decision_mode.apply(current.decision_mode),
+            decision_mode_mixed_text: self.decision_mode_mixed_text.apply(current.decision_mode_mixed_text),
+            when_attorneys_can_act: self.when_attorneys_can_act.apply(current.when_attorneys_can_act),
+            preferences_text: self.preferences_text.apply(current.preferences_text),
+            instructions_text: self.instructions_text.apply(current.instructions_text),
+            legal_rights_acknowledged: self.legal_rights_acknowledged.apply(current.legal_rights_acknowledged),
+            opg_reference_number: self.opg_reference_number.apply(current.opg_reference_number),
+            opg_registration_date: self.opg_registration_date.apply(current.opg_registration_date),
+            status: self.status.apply(current.status),
+            donor_person_id: self.donor_person_id.apply(current.donor_person_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -152,5 +207,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

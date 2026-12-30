@@ -164,6 +164,115 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub test_type: PatchValue<String>,
+    #[serde(default)]
+    pub test_reliability: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub pure_tone_average_right_db: PatchNullable<f64>,
+    #[serde(default)]
+    pub pure_tone_average_left_db: PatchNullable<f64>,
+    #[serde(default)]
+    pub hearing_loss_type_right: PatchValue<String>,
+    #[serde(default)]
+    pub hearing_loss_type_left: PatchValue<String>,
+    #[serde(default)]
+    pub hearing_loss_severity_right: PatchValue<String>,
+    #[serde(default)]
+    pub hearing_loss_severity_left: PatchValue<String>,
+    #[serde(default)]
+    pub tympanometry_type_right: PatchValue<String>,
+    #[serde(default)]
+    pub tympanometry_type_left: PatchValue<String>,
+    #[serde(default)]
+    pub hearing_loss_present: PatchValue<bool>,
+    #[serde(default)]
+    pub asymmetric_loss: PatchValue<bool>,
+    #[serde(default)]
+    pub sudden_sensorineural_loss: PatchValue<bool>,
+    #[serde(default)]
+    pub conductive_component: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_hearing: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            test_type: self.test_type.apply(current.test_type),
+            test_reliability: self.test_reliability.apply(current.test_reliability),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            pure_tone_average_right_db: self.pure_tone_average_right_db.apply(current.pure_tone_average_right_db),
+            pure_tone_average_left_db: self.pure_tone_average_left_db.apply(current.pure_tone_average_left_db),
+            hearing_loss_type_right: self.hearing_loss_type_right.apply(current.hearing_loss_type_right),
+            hearing_loss_type_left: self.hearing_loss_type_left.apply(current.hearing_loss_type_left),
+            hearing_loss_severity_right: self.hearing_loss_severity_right.apply(current.hearing_loss_severity_right),
+            hearing_loss_severity_left: self.hearing_loss_severity_left.apply(current.hearing_loss_severity_left),
+            tympanometry_type_right: self.tympanometry_type_right.apply(current.tympanometry_type_right),
+            tympanometry_type_left: self.tympanometry_type_left.apply(current.tympanometry_type_left),
+            hearing_loss_present: self.hearing_loss_present.apply(current.hearing_loss_present),
+            asymmetric_loss: self.asymmetric_loss.apply(current.asymmetric_loss),
+            sudden_sensorineural_loss: self.sudden_sensorineural_loss.apply(current.sudden_sensorineural_loss),
+            conductive_component: self.conductive_component.apply(current.conductive_component),
+            normal_hearing: self.normal_hearing.apply(current.normal_hearing),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -195,5 +304,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

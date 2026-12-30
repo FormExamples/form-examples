@@ -94,6 +94,60 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub emergency_department_triage_note_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub news2_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub news2_any_parameter_three: PatchValue<String>,
+    #[serde(default)]
+    pub priority_level: PatchNullable<i32>,
+    #[serde(default)]
+    pub priority_colour: PatchValue<String>,
+    #[serde(default)]
+    pub priority_name: PatchValue<String>,
+    #[serde(default)]
+    pub target_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            emergency_department_triage_note_id: self.emergency_department_triage_note_id.apply(current.emergency_department_triage_note_id),
+            news2_total: self.news2_total.apply(current.news2_total),
+            news2_any_parameter_three: self.news2_any_parameter_three.apply(current.news2_any_parameter_three),
+            priority_level: self.priority_level.apply(current.priority_level),
+            priority_colour: self.priority_colour.apply(current.priority_colour),
+            priority_name: self.priority_name.apply(current.priority_name),
+            target_minutes: self.target_minutes.apply(current.target_minutes),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -124,5 +178,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

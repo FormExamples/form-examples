@@ -104,6 +104,67 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub confusion_assessment_method_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub classification: PatchValue<String>,
+    #[serde(default)]
+    pub delirium_present: PatchNullable<bool>,
+    #[serde(default)]
+    pub feature_1_positive: PatchNullable<bool>,
+    #[serde(default)]
+    pub feature_2_positive: PatchNullable<bool>,
+    #[serde(default)]
+    pub feature_3_positive: PatchNullable<bool>,
+    #[serde(default)]
+    pub feature_4_positive: PatchNullable<bool>,
+    #[serde(default)]
+    pub positive_features: PatchValue<String>,
+    #[serde(default)]
+    pub motoric_subtype: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            confusion_assessment_method_id: self.confusion_assessment_method_id.apply(current.confusion_assessment_method_id),
+            classification: self.classification.apply(current.classification),
+            delirium_present: self.delirium_present.apply(current.delirium_present),
+            feature_1_positive: self.feature_1_positive.apply(current.feature_1_positive),
+            feature_2_positive: self.feature_2_positive.apply(current.feature_2_positive),
+            feature_3_positive: self.feature_3_positive.apply(current.feature_3_positive),
+            feature_4_positive: self.feature_4_positive.apply(current.feature_4_positive),
+            positive_features: self.positive_features.apply(current.positive_features),
+            motoric_subtype: self.motoric_subtype.apply(current.motoric_subtype),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -135,5 +196,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

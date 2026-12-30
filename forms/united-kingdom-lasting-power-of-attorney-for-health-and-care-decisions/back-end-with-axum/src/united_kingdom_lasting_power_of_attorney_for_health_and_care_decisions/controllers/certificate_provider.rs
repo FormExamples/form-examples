@@ -119,6 +119,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub title: PatchValue<String>,
+    #[serde(default)]
+    pub given_name: PatchValue<String>,
+    #[serde(default)]
+    pub family_name: PatchValue<String>,
+    #[serde(default)]
+    pub email: PatchValue<String>,
+    #[serde(default)]
+    pub phone: PatchValue<String>,
+    #[serde(default)]
+    pub postal_address_as_full_text: PatchValue<String>,
+    #[serde(default)]
+    pub country_as_iso_3166_1_alpha_2: PatchValue<String>,
+    #[serde(default)]
+    pub postcode: PatchValue<String>,
+    #[serde(default)]
+    pub route: PatchValue<String>,
+    #[serde(default)]
+    pub profession: PatchValue<String>,
+    #[serde(default)]
+    pub profession_registration_number: PatchValue<String>,
+    #[serde(default)]
+    pub years_known_donor: PatchNullable<f64>,
+    #[serde(default)]
+    pub relationship_to_donor: PatchValue<String>,
+    #[serde(default)]
+    pub declared_not_family: PatchValue<String>,
+    #[serde(default)]
+    pub declared_not_employee: PatchValue<String>,
+    #[serde(default)]
+    pub declared_not_attorney: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            title: self.title.apply(current.title),
+            given_name: self.given_name.apply(current.given_name),
+            family_name: self.family_name.apply(current.family_name),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+            postal_address_as_full_text: self.postal_address_as_full_text.apply(current.postal_address_as_full_text),
+            country_as_iso_3166_1_alpha_2: self.country_as_iso_3166_1_alpha_2.apply(current.country_as_iso_3166_1_alpha_2),
+            postcode: self.postcode.apply(current.postcode),
+            route: self.route.apply(current.route),
+            profession: self.profession.apply(current.profession),
+            profession_registration_number: self.profession_registration_number.apply(current.profession_registration_number),
+            years_known_donor: self.years_known_donor.apply(current.years_known_donor),
+            relationship_to_donor: self.relationship_to_donor.apply(current.relationship_to_donor),
+            declared_not_family: self.declared_not_family.apply(current.declared_not_family),
+            declared_not_employee: self.declared_not_employee.apply(current.declared_not_employee),
+            declared_not_attorney: self.declared_not_attorney.apply(current.declared_not_attorney),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -150,5 +223,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

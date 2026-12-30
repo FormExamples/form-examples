@@ -140,6 +140,100 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub organizer_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub title: PatchValue<String>,
+    #[serde(default)]
+    pub purpose: PatchValue<String>,
+    #[serde(default)]
+    pub long_description: PatchValue<String>,
+    #[serde(default)]
+    pub category: PatchValue<String>,
+    #[serde(default)]
+    pub visibility: PatchValue<String>,
+    #[serde(default)]
+    pub scheduled_start_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub scheduled_end_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub timezone: PatchValue<String>,
+    #[serde(default)]
+    pub location: PatchValue<String>,
+    #[serde(default)]
+    pub video_url: PatchValue<String>,
+    #[serde(default)]
+    pub phone_number: PatchValue<String>,
+    #[serde(default)]
+    pub dial_in_code: PatchValue<String>,
+    #[serde(default)]
+    pub joining_instructions: PatchValue<String>,
+    #[serde(default)]
+    pub calendar_uid: PatchValue<String>,
+    #[serde(default)]
+    pub summary: PatchValue<String>,
+    #[serde(default)]
+    pub actual_start_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub actual_end_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub overall_result: PatchValue<String>,
+    #[serde(default)]
+    pub additional_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by_name: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            organizer_id: self.organizer_id.apply(current.organizer_id),
+            status: self.status.apply(current.status),
+            title: self.title.apply(current.title),
+            purpose: self.purpose.apply(current.purpose),
+            long_description: self.long_description.apply(current.long_description),
+            category: self.category.apply(current.category),
+            visibility: self.visibility.apply(current.visibility),
+            scheduled_start_at: self.scheduled_start_at.apply(current.scheduled_start_at),
+            scheduled_end_at: self.scheduled_end_at.apply(current.scheduled_end_at),
+            timezone: self.timezone.apply(current.timezone),
+            location: self.location.apply(current.location),
+            video_url: self.video_url.apply(current.video_url),
+            phone_number: self.phone_number.apply(current.phone_number),
+            dial_in_code: self.dial_in_code.apply(current.dial_in_code),
+            joining_instructions: self.joining_instructions.apply(current.joining_instructions),
+            calendar_uid: self.calendar_uid.apply(current.calendar_uid),
+            summary: self.summary.apply(current.summary),
+            actual_start_at: self.actual_start_at.apply(current.actual_start_at),
+            actual_end_at: self.actual_end_at.apply(current.actual_end_at),
+            overall_result: self.overall_result.apply(current.overall_result),
+            additional_notes: self.additional_notes.apply(current.additional_notes),
+            signed_by_name: self.signed_by_name.apply(current.signed_by_name),
+            signed_at: self.signed_at.apply(current.signed_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -171,5 +265,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

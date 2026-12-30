@@ -115,6 +115,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub patient_name: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_time: PatchNullable<Time>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_name: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_role: PatchValue<String>,
+    #[serde(default)]
+    pub alertness: PatchValue<String>,
+    #[serde(default)]
+    pub amt4: PatchValue<String>,
+    #[serde(default)]
+    pub attention_months: PatchValue<String>,
+    #[serde(default)]
+    pub acute_change: PatchValue<String>,
+    #[serde(default)]
+    pub acute_change_source: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            patient_name: self.patient_name.apply(current.patient_name),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_time: self.assessment_time.apply(current.assessment_time),
+            setting: self.setting.apply(current.setting),
+            assessor_name: self.assessor_name.apply(current.assessor_name),
+            assessor_role: self.assessor_role.apply(current.assessor_role),
+            alertness: self.alertness.apply(current.alertness),
+            amt4: self.amt4.apply(current.amt4),
+            attention_months: self.attention_months.apply(current.attention_months),
+            acute_change: self.acute_change.apply(current.acute_change),
+            acute_change_source: self.acute_change_source.apply(current.acute_change_source),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -146,5 +219,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

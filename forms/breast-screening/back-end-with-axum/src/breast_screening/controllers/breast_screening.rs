@@ -140,6 +140,97 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub reporting_clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub reported_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub screening_unit: PatchValue<String>,
+    #[serde(default)]
+    pub episode_type: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub last_screened_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub higher_risk_surveillance: PatchValue<String>,
+    #[serde(default)]
+    pub symptomatic: PatchValue<String>,
+    #[serde(default)]
+    pub consent_given: PatchValue<String>,
+    #[serde(default)]
+    pub views_taken: PatchValue<String>,
+    #[serde(default)]
+    pub image_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub first_read_opinion: PatchValue<String>,
+    #[serde(default)]
+    pub second_read_opinion: PatchValue<String>,
+    #[serde(default)]
+    pub arbitration_outcome: PatchValue<String>,
+    #[serde(default)]
+    pub reading_outcome: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_performed: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_modalities: PatchValue<String>,
+    #[serde(default)]
+    pub imaging_classification: PatchNullable<i32>,
+    #[serde(default)]
+    pub clinical_context: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            reporting_clinician_role: self.reporting_clinician_role.apply(current.reporting_clinician_role),
+            reported_at: self.reported_at.apply(current.reported_at),
+            screening_unit: self.screening_unit.apply(current.screening_unit),
+            episode_type: self.episode_type.apply(current.episode_type),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_years: self.age_years.apply(current.age_years),
+            last_screened_date: self.last_screened_date.apply(current.last_screened_date),
+            higher_risk_surveillance: self.higher_risk_surveillance.apply(current.higher_risk_surveillance),
+            symptomatic: self.symptomatic.apply(current.symptomatic),
+            consent_given: self.consent_given.apply(current.consent_given),
+            views_taken: self.views_taken.apply(current.views_taken),
+            image_adequacy: self.image_adequacy.apply(current.image_adequacy),
+            first_read_opinion: self.first_read_opinion.apply(current.first_read_opinion),
+            second_read_opinion: self.second_read_opinion.apply(current.second_read_opinion),
+            arbitration_outcome: self.arbitration_outcome.apply(current.arbitration_outcome),
+            reading_outcome: self.reading_outcome.apply(current.reading_outcome),
+            assessment_performed: self.assessment_performed.apply(current.assessment_performed),
+            assessment_modalities: self.assessment_modalities.apply(current.assessment_modalities),
+            imaging_classification: self.imaging_classification.apply(current.imaging_classification),
+            clinical_context: self.clinical_context.apply(current.clinical_context),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -171,5 +262,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -124,6 +124,67 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub application_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub outcome: PatchValue<String>,
+    #[serde(default)]
+    pub redirect_to: PatchValue<String>,
+    #[serde(default)]
+    pub result_category: PatchValue<String>,
+    #[serde(default)]
+    pub result_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub result_notes: PatchValue<String>,
+    #[serde(default)]
+    pub valid_from: PatchNullable<Date>,
+    #[serde(default)]
+    pub valid_until: PatchNullable<Date>,
+    #[serde(default)]
+    pub validity_years: PatchValue<i32>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            application_id: self.application_id.apply(current.application_id),
+            outcome: self.outcome.apply(current.outcome),
+            redirect_to: self.redirect_to.apply(current.redirect_to),
+            result_category: self.result_category.apply(current.result_category),
+            result_score: self.result_score.apply(current.result_score),
+            result_notes: self.result_notes.apply(current.result_notes),
+            valid_from: self.valid_from.apply(current.valid_from),
+            valid_until: self.valid_until.apply(current.valid_until),
+            validity_years: self.validity_years.apply(current.validity_years),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -159,5 +220,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

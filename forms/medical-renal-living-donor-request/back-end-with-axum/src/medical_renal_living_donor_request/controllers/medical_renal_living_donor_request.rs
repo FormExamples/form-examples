@@ -199,6 +199,115 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub donor_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub recipient_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub request_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub donation_pathway: PatchValue<String>,
+    #[serde(default)]
+    pub relationship_of_donor_to_recipient: PatchValue<String>,
+    #[serde(default)]
+    pub recipient_transplant_centre_name: PatchValue<String>,
+    #[serde(default)]
+    pub donor_abo_group: PatchValue<String>,
+    #[serde(default)]
+    pub recipient_abo_group: PatchValue<String>,
+    #[serde(default)]
+    pub urgent_testing: PatchValue<bool>,
+    #[serde(default)]
+    pub urgent_testing_reason: PatchValue<String>,
+    #[serde(default)]
+    pub transplant_centre_name: PatchValue<String>,
+    #[serde(default)]
+    pub requested_by_signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub consent_and_identity_confirmed: PatchValue<bool>,
+    #[serde(default)]
+    pub sample_collector_name: PatchValue<String>,
+    #[serde(default)]
+    pub sample_collected_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub identifiers_on_sample_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub identifiers_on_form_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub sample_and_form_details_match: PatchValue<bool>,
+    #[serde(default)]
+    pub samples_edta_purple_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub samples_edta_pink_hand_labelled_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub samples_other_description: PatchValue<String>,
+    #[serde(default)]
+    pub laboratory_donor_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub laboratory_recipient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub laboratory_sample_number: PatchValue<String>,
+    #[serde(default)]
+    pub laboratory_sample_received_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub laboratory_identifiers_checked_by: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            donor_id: self.donor_id.apply(current.donor_id),
+            recipient_id: self.recipient_id.apply(current.recipient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            request_date: self.request_date.apply(current.request_date),
+            donation_pathway: self.donation_pathway.apply(current.donation_pathway),
+            relationship_of_donor_to_recipient: self.relationship_of_donor_to_recipient.apply(current.relationship_of_donor_to_recipient),
+            recipient_transplant_centre_name: self.recipient_transplant_centre_name.apply(current.recipient_transplant_centre_name),
+            donor_abo_group: self.donor_abo_group.apply(current.donor_abo_group),
+            recipient_abo_group: self.recipient_abo_group.apply(current.recipient_abo_group),
+            urgent_testing: self.urgent_testing.apply(current.urgent_testing),
+            urgent_testing_reason: self.urgent_testing_reason.apply(current.urgent_testing_reason),
+            transplant_centre_name: self.transplant_centre_name.apply(current.transplant_centre_name),
+            requested_by_signed_at: self.requested_by_signed_at.apply(current.requested_by_signed_at),
+            consent_and_identity_confirmed: self.consent_and_identity_confirmed.apply(current.consent_and_identity_confirmed),
+            sample_collector_name: self.sample_collector_name.apply(current.sample_collector_name),
+            sample_collected_at: self.sample_collected_at.apply(current.sample_collected_at),
+            identifiers_on_sample_count: self.identifiers_on_sample_count.apply(current.identifiers_on_sample_count),
+            identifiers_on_form_count: self.identifiers_on_form_count.apply(current.identifiers_on_form_count),
+            sample_and_form_details_match: self.sample_and_form_details_match.apply(current.sample_and_form_details_match),
+            samples_edta_purple_count: self.samples_edta_purple_count.apply(current.samples_edta_purple_count),
+            samples_edta_pink_hand_labelled_count: self.samples_edta_pink_hand_labelled_count.apply(current.samples_edta_pink_hand_labelled_count),
+            samples_other_description: self.samples_other_description.apply(current.samples_other_description),
+            laboratory_donor_identifier: self.laboratory_donor_identifier.apply(current.laboratory_donor_identifier),
+            laboratory_recipient_identifier: self.laboratory_recipient_identifier.apply(current.laboratory_recipient_identifier),
+            laboratory_sample_number: self.laboratory_sample_number.apply(current.laboratory_sample_number),
+            laboratory_sample_received_at: self.laboratory_sample_received_at.apply(current.laboratory_sample_received_at),
+            laboratory_identifiers_checked_by: self.laboratory_identifiers_checked_by.apply(current.laboratory_identifiers_checked_by),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -234,5 +343,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

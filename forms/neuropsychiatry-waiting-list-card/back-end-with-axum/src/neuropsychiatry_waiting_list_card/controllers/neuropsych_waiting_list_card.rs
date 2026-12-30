@@ -158,6 +158,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub practitioner_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub entry_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub entry_time: PatchNullable<String>,
+    #[serde(default)]
+    pub referral_source: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub referral_letter_reference: PatchValue<String>,
+    #[serde(default)]
+    pub reason_for_referral: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_condition: PatchValue<String>,
+    #[serde(default)]
+    pub icd_10_code: PatchValue<String>,
+    #[serde(default)]
+    pub snomed_ct_code: PatchValue<String>,
+    #[serde(default)]
+    pub suspected_cancer: PatchValue<String>,
+    #[serde(default)]
+    pub list_name: PatchValue<String>,
+    #[serde(default)]
+    pub specialty: PatchValue<String>,
+    #[serde(default)]
+    pub sub_specialty: PatchValue<String>,
+    #[serde(default)]
+    pub procedure_description: PatchValue<String>,
+    #[serde(default)]
+    pub opcs_4_code: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_priority: PatchValue<String>,
+    #[serde(default)]
+    pub rtt_clock_start_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub expected_procedure_type: PatchValue<String>,
+    #[serde(default)]
+    pub expected_wait_weeks: PatchNullable<i32>,
+    #[serde(default)]
+    pub consent_to_reminders: PatchValue<String>,
+    #[serde(default)]
+    pub communication_notes: PatchValue<String>,
+    #[serde(default)]
+    pub additional_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            practitioner_id: self.practitioner_id.apply(current.practitioner_id),
+            status: self.status.apply(current.status),
+            entry_date: self.entry_date.apply(current.entry_date),
+            entry_time: self.entry_time.apply(current.entry_time),
+            referral_source: self.referral_source.apply(current.referral_source),
+            referral_date: self.referral_date.apply(current.referral_date),
+            referral_letter_reference: self.referral_letter_reference.apply(current.referral_letter_reference),
+            reason_for_referral: self.reason_for_referral.apply(current.reason_for_referral),
+            presenting_condition: self.presenting_condition.apply(current.presenting_condition),
+            icd_10_code: self.icd_10_code.apply(current.icd_10_code),
+            snomed_ct_code: self.snomed_ct_code.apply(current.snomed_ct_code),
+            suspected_cancer: self.suspected_cancer.apply(current.suspected_cancer),
+            list_name: self.list_name.apply(current.list_name),
+            specialty: self.specialty.apply(current.specialty),
+            sub_specialty: self.sub_specialty.apply(current.sub_specialty),
+            procedure_description: self.procedure_description.apply(current.procedure_description),
+            opcs_4_code: self.opcs_4_code.apply(current.opcs_4_code),
+            clinical_priority: self.clinical_priority.apply(current.clinical_priority),
+            rtt_clock_start_date: self.rtt_clock_start_date.apply(current.rtt_clock_start_date),
+            expected_procedure_type: self.expected_procedure_type.apply(current.expected_procedure_type),
+            expected_wait_weeks: self.expected_wait_weeks.apply(current.expected_wait_weeks),
+            consent_to_reminders: self.consent_to_reminders.apply(current.consent_to_reminders),
+            communication_notes: self.communication_notes.apply(current.communication_notes),
+            additional_notes: self.additional_notes.apply(current.additional_notes),
+            signed_at: self.signed_at.apply(current.signed_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -189,5 +292,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

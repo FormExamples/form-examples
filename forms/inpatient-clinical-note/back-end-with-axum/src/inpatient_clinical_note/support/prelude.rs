@@ -15,6 +15,7 @@ pub use validator::Validate;
 pub use super::{
     cursor_page, db,
     model::{ModelError, ModelResult},
+    patch::{PatchNullable, PatchValue},
     PAGE_LIMITS,
 };
 

@@ -128,6 +128,88 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub symptomatic_leg: PatchValue<String>,
+    #[serde(default)]
+    pub active_cancer: PatchValue<String>,
+    #[serde(default)]
+    pub paralysis_or_immobilisation: PatchValue<String>,
+    #[serde(default)]
+    pub recently_bedridden_or_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub localised_tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub entire_leg_swollen: PatchValue<String>,
+    #[serde(default)]
+    pub calf_swelling_over_3cm: PatchValue<String>,
+    #[serde(default)]
+    pub pitting_oedema: PatchValue<String>,
+    #[serde(default)]
+    pub collateral_superficial_veins: PatchValue<String>,
+    #[serde(default)]
+    pub previously_documented_dvt: PatchValue<String>,
+    #[serde(default)]
+    pub alternative_diagnosis_as_likely: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            age_band: self.age_band.apply(current.age_band),
+            symptomatic_leg: self.symptomatic_leg.apply(current.symptomatic_leg),
+            active_cancer: self.active_cancer.apply(current.active_cancer),
+            paralysis_or_immobilisation: self.paralysis_or_immobilisation.apply(current.paralysis_or_immobilisation),
+            recently_bedridden_or_surgery: self.recently_bedridden_or_surgery.apply(current.recently_bedridden_or_surgery),
+            localised_tenderness: self.localised_tenderness.apply(current.localised_tenderness),
+            entire_leg_swollen: self.entire_leg_swollen.apply(current.entire_leg_swollen),
+            calf_swelling_over_3cm: self.calf_swelling_over_3cm.apply(current.calf_swelling_over_3cm),
+            pitting_oedema: self.pitting_oedema.apply(current.pitting_oedema),
+            collateral_superficial_veins: self.collateral_superficial_veins.apply(current.collateral_superficial_veins),
+            previously_documented_dvt: self.previously_documented_dvt.apply(current.previously_documented_dvt),
+            alternative_diagnosis_as_likely: self.alternative_diagnosis_as_likely.apply(current.alternative_diagnosis_as_likely),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -159,5 +241,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -257,6 +257,181 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub checked_on: PatchNullable<Date>,
+    #[serde(default)]
+    pub practice_name: PatchValue<String>,
+    #[serde(default)]
+    pub easy_read_invitation_sent: PatchValue<String>,
+    #[serde(default)]
+    pub pre_check_done: PatchValue<String>,
+    #[serde(default)]
+    pub person_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub ld_register_status: PatchValue<String>,
+    #[serde(default)]
+    pub main_carer: PatchValue<String>,
+    #[serde(default)]
+    pub communication_needs: PatchValue<String>,
+    #[serde(default)]
+    pub reasonable_adjustments_recorded: PatchValue<String>,
+    #[serde(default)]
+    pub health_passport: PatchValue<String>,
+    #[serde(default)]
+    pub consent_capacity_note: PatchValue<String>,
+    #[serde(default)]
+    pub weight_bmi_status: PatchValue<String>,
+    #[serde(default)]
+    pub bmi: PatchNullable<f64>,
+    #[serde(default)]
+    pub blood_pressure_status: PatchValue<String>,
+    #[serde(default)]
+    pub epilepsy_status: PatchValue<String>,
+    #[serde(default)]
+    pub constipation_status: PatchValue<String>,
+    #[serde(default)]
+    pub dysphagia_status: PatchValue<String>,
+    #[serde(default)]
+    pub continence_status: PatchValue<String>,
+    #[serde(default)]
+    pub mobility_falls_status: PatchValue<String>,
+    #[serde(default)]
+    pub dental_status: PatchValue<String>,
+    #[serde(default)]
+    pub vision_status: PatchValue<String>,
+    #[serde(default)]
+    pub hearing_status: PatchValue<String>,
+    #[serde(default)]
+    pub foot_health_status: PatchValue<String>,
+    #[serde(default)]
+    pub skin_status: PatchValue<String>,
+    #[serde(default)]
+    pub physical_health_actions: PatchValue<String>,
+    #[serde(default)]
+    pub cancer_screening_status: PatchValue<String>,
+    #[serde(default)]
+    pub other_screening_status: PatchValue<String>,
+    #[serde(default)]
+    pub immunisation_status: PatchValue<String>,
+    #[serde(default)]
+    pub medication_reconciled: PatchValue<String>,
+    #[serde(default)]
+    pub psychotropic_prescribed: PatchValue<String>,
+    #[serde(default)]
+    pub psychotropic_indication: PatchValue<String>,
+    #[serde(default)]
+    pub psychotropic_last_reviewed: PatchNullable<Date>,
+    #[serde(default)]
+    pub stomp_discussed: PatchValue<String>,
+    #[serde(default)]
+    pub medication_side_effects: PatchValue<String>,
+    #[serde(default)]
+    pub mental_health_status: PatchValue<String>,
+    #[serde(default)]
+    pub behaviour_status: PatchValue<String>,
+    #[serde(default)]
+    pub behaviour_triggers: PatchValue<String>,
+    #[serde(default)]
+    pub syndrome_specific_status: PatchValue<String>,
+    #[serde(default)]
+    pub carer_needs_status: PatchValue<String>,
+    #[serde(default)]
+    pub social_circumstances: PatchValue<String>,
+    #[serde(default)]
+    pub health_action_plan_produced: PatchValue<String>,
+    #[serde(default)]
+    pub health_action_plan_shared: PatchValue<String>,
+    #[serde(default)]
+    pub health_action_plan_actions: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            checked_on: self.checked_on.apply(current.checked_on),
+            practice_name: self.practice_name.apply(current.practice_name),
+            easy_read_invitation_sent: self.easy_read_invitation_sent.apply(current.easy_read_invitation_sent),
+            pre_check_done: self.pre_check_done.apply(current.pre_check_done),
+            person_identifier: self.person_identifier.apply(current.person_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            ld_register_status: self.ld_register_status.apply(current.ld_register_status),
+            main_carer: self.main_carer.apply(current.main_carer),
+            communication_needs: self.communication_needs.apply(current.communication_needs),
+            reasonable_adjustments_recorded: self.reasonable_adjustments_recorded.apply(current.reasonable_adjustments_recorded),
+            health_passport: self.health_passport.apply(current.health_passport),
+            consent_capacity_note: self.consent_capacity_note.apply(current.consent_capacity_note),
+            weight_bmi_status: self.weight_bmi_status.apply(current.weight_bmi_status),
+            bmi: self.bmi.apply(current.bmi),
+            blood_pressure_status: self.blood_pressure_status.apply(current.blood_pressure_status),
+            epilepsy_status: self.epilepsy_status.apply(current.epilepsy_status),
+            constipation_status: self.constipation_status.apply(current.constipation_status),
+            dysphagia_status: self.dysphagia_status.apply(current.dysphagia_status),
+            continence_status: self.continence_status.apply(current.continence_status),
+            mobility_falls_status: self.mobility_falls_status.apply(current.mobility_falls_status),
+            dental_status: self.dental_status.apply(current.dental_status),
+            vision_status: self.vision_status.apply(current.vision_status),
+            hearing_status: self.hearing_status.apply(current.hearing_status),
+            foot_health_status: self.foot_health_status.apply(current.foot_health_status),
+            skin_status: self.skin_status.apply(current.skin_status),
+            physical_health_actions: self.physical_health_actions.apply(current.physical_health_actions),
+            cancer_screening_status: self.cancer_screening_status.apply(current.cancer_screening_status),
+            other_screening_status: self.other_screening_status.apply(current.other_screening_status),
+            immunisation_status: self.immunisation_status.apply(current.immunisation_status),
+            medication_reconciled: self.medication_reconciled.apply(current.medication_reconciled),
+            psychotropic_prescribed: self.psychotropic_prescribed.apply(current.psychotropic_prescribed),
+            psychotropic_indication: self.psychotropic_indication.apply(current.psychotropic_indication),
+            psychotropic_last_reviewed: self.psychotropic_last_reviewed.apply(current.psychotropic_last_reviewed),
+            stomp_discussed: self.stomp_discussed.apply(current.stomp_discussed),
+            medication_side_effects: self.medication_side_effects.apply(current.medication_side_effects),
+            mental_health_status: self.mental_health_status.apply(current.mental_health_status),
+            behaviour_status: self.behaviour_status.apply(current.behaviour_status),
+            behaviour_triggers: self.behaviour_triggers.apply(current.behaviour_triggers),
+            syndrome_specific_status: self.syndrome_specific_status.apply(current.syndrome_specific_status),
+            carer_needs_status: self.carer_needs_status.apply(current.carer_needs_status),
+            social_circumstances: self.social_circumstances.apply(current.social_circumstances),
+            health_action_plan_produced: self.health_action_plan_produced.apply(current.health_action_plan_produced),
+            health_action_plan_shared: self.health_action_plan_shared.apply(current.health_action_plan_shared),
+            health_action_plan_actions: self.health_action_plan_actions.apply(current.health_action_plan_actions),
+            clinician_note: self.clinician_note.apply(current.clinician_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -288,5 +463,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

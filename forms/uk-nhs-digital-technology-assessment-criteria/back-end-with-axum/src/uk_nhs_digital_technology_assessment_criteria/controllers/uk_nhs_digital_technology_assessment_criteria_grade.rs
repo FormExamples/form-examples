@@ -151,6 +151,87 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub uk_nhs_digital_technology_assessment_criteria_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub outcome: PatchValue<String>,
+    #[serde(default)]
+    pub mandatory_total: PatchValue<i32>,
+    #[serde(default)]
+    pub mandatory_met: PatchValue<i32>,
+    #[serde(default)]
+    pub advisory_total: PatchValue<i32>,
+    #[serde(default)]
+    pub advisory_met: PatchValue<i32>,
+    #[serde(default)]
+    pub section_a_result: PatchValue<String>,
+    #[serde(default)]
+    pub section_b_result: PatchValue<String>,
+    #[serde(default)]
+    pub section_c_result: PatchValue<String>,
+    #[serde(default)]
+    pub section_d_result: PatchValue<String>,
+    #[serde(default)]
+    pub section_e_result: PatchValue<String>,
+    #[serde(default)]
+    pub section_f_result: PatchValue<String>,
+    #[serde(default)]
+    pub section_g_result: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub final_outcome: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            uk_nhs_digital_technology_assessment_criteria_id: self.uk_nhs_digital_technology_assessment_criteria_id.apply(current.uk_nhs_digital_technology_assessment_criteria_id),
+            outcome: self.outcome.apply(current.outcome),
+            mandatory_total: self.mandatory_total.apply(current.mandatory_total),
+            mandatory_met: self.mandatory_met.apply(current.mandatory_met),
+            advisory_total: self.advisory_total.apply(current.advisory_total),
+            advisory_met: self.advisory_met.apply(current.advisory_met),
+            section_a_result: self.section_a_result.apply(current.section_a_result),
+            section_b_result: self.section_b_result.apply(current.section_b_result),
+            section_c_result: self.section_c_result.apply(current.section_c_result),
+            section_d_result: self.section_d_result.apply(current.section_d_result),
+            section_e_result: self.section_e_result.apply(current.section_e_result),
+            section_f_result: self.section_f_result.apply(current.section_f_result),
+            section_g_result: self.section_g_result.apply(current.section_g_result),
+            assessor_override_reason: self.assessor_override_reason.apply(current.assessor_override_reason),
+            final_outcome: self.final_outcome.apply(current.final_outcome),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -185,5 +266,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -165,6 +165,118 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub procedure: PatchValue<String>,
+    #[serde(default)]
+    pub extent_reached: PatchValue<String>,
+    #[serde(default)]
+    pub bowel_preparation_quality: PatchValue<String>,
+    #[serde(default)]
+    pub sedation_used: PatchValue<bool>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub polyps_found: PatchValue<bool>,
+    #[serde(default)]
+    pub mass_lesion: PatchValue<bool>,
+    #[serde(default)]
+    pub diverticulosis: PatchValue<bool>,
+    #[serde(default)]
+    pub inflammation_ibd: PatchValue<bool>,
+    #[serde(default)]
+    pub angiodysplasia: PatchValue<bool>,
+    #[serde(default)]
+    pub bleeding_source_identified: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_examination: PatchValue<bool>,
+    #[serde(default)]
+    pub polyp_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub largest_polyp_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub biopsy_taken: PatchValue<bool>,
+    #[serde(default)]
+    pub polypectomy_performed: PatchValue<bool>,
+    #[serde(default)]
+    pub complication: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            procedure: self.procedure.apply(current.procedure),
+            extent_reached: self.extent_reached.apply(current.extent_reached),
+            bowel_preparation_quality: self.bowel_preparation_quality.apply(current.bowel_preparation_quality),
+            sedation_used: self.sedation_used.apply(current.sedation_used),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            polyps_found: self.polyps_found.apply(current.polyps_found),
+            mass_lesion: self.mass_lesion.apply(current.mass_lesion),
+            diverticulosis: self.diverticulosis.apply(current.diverticulosis),
+            inflammation_ibd: self.inflammation_ibd.apply(current.inflammation_ibd),
+            angiodysplasia: self.angiodysplasia.apply(current.angiodysplasia),
+            bleeding_source_identified: self.bleeding_source_identified.apply(current.bleeding_source_identified),
+            normal_examination: self.normal_examination.apply(current.normal_examination),
+            polyp_count: self.polyp_count.apply(current.polyp_count),
+            largest_polyp_mm: self.largest_polyp_mm.apply(current.largest_polyp_mm),
+            biopsy_taken: self.biopsy_taken.apply(current.biopsy_taken),
+            polypectomy_performed: self.polypectomy_performed.apply(current.polypectomy_performed),
+            complication: self.complication.apply(current.complication),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -196,5 +308,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

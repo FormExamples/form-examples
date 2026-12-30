@@ -121,6 +121,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub sort_order: PatchValue<i32>,
+    #[serde(default)]
+    pub drug_name: PatchValue<String>,
+    #[serde(default)]
+    pub action: PatchValue<String>,
+    #[serde(default)]
+    pub dose: PatchValue<String>,
+    #[serde(default)]
+    pub route: PatchValue<String>,
+    #[serde(default)]
+    pub frequency: PatchValue<String>,
+    #[serde(default)]
+    pub indication: PatchValue<String>,
+    #[serde(default)]
+    pub is_antimicrobial: PatchValue<String>,
+    #[serde(default)]
+    pub review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub stop_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub dmd_code: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub inpatient_clinical_note_id: PatchValue<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            sort_order: self.sort_order.apply(current.sort_order),
+            drug_name: self.drug_name.apply(current.drug_name),
+            action: self.action.apply(current.action),
+            dose: self.dose.apply(current.dose),
+            route: self.route.apply(current.route),
+            frequency: self.frequency.apply(current.frequency),
+            indication: self.indication.apply(current.indication),
+            is_antimicrobial: self.is_antimicrobial.apply(current.is_antimicrobial),
+            review_date: self.review_date.apply(current.review_date),
+            stop_date: self.stop_date.apply(current.stop_date),
+            dmd_code: self.dmd_code.apply(current.dmd_code),
+            notes: self.notes.apply(current.notes),
+            inpatient_clinical_note_id: self.inpatient_clinical_note_id.apply(current.inpatient_clinical_note_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update the inpatient clinical note medication change record identified by `id`.
 #[debug_handler]
 pub async fn update(
@@ -156,5 +220,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

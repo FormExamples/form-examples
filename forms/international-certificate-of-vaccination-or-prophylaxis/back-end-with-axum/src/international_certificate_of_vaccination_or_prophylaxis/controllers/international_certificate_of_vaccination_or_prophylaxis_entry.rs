@@ -234,6 +234,133 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub international_certificate_of_vaccination_or_prophylaxis_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub entry_index: PatchValue<i32>,
+    #[serde(default)]
+    pub disease: PatchValue<String>,
+    #[serde(default)]
+    pub disease_other_label: PatchValue<String>,
+    #[serde(default)]
+    pub disease_as_snomed_ct: PatchValue<String>,
+    #[serde(default)]
+    pub disease_as_icd_11: PatchValue<String>,
+    #[serde(default)]
+    pub vaccine_or_prophylaxis_name: PatchValue<String>,
+    #[serde(default)]
+    pub vaccine_as_snomed_ct: PatchValue<String>,
+    #[serde(default)]
+    pub vaccine_as_atc: PatchValue<String>,
+    #[serde(default)]
+    pub manufacturer: PatchValue<String>,
+    #[serde(default)]
+    pub manufacturer_country_as_iso_3166_1_alpha_3: PatchValue<String>,
+    #[serde(default)]
+    pub batch_number: PatchValue<String>,
+    #[serde(default)]
+    pub lot_expiry_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub route: PatchValue<String>,
+    #[serde(default)]
+    pub anatomical_site: PatchValue<String>,
+    #[serde(default)]
+    pub dose_amount_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub dose_amount_unit: PatchValue<String>,
+    #[serde(default)]
+    pub dose_sequence: PatchNullable<i32>,
+    #[serde(default)]
+    pub dose_sequence_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub vaccination_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub vaccination_time: PatchNullable<Time>,
+    #[serde(default)]
+    pub administered_by_clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub administering_clinician_signature_data_url: PatchValue<String>,
+    #[serde(default)]
+    pub administering_clinician_professional_status: PatchValue<String>,
+    #[serde(default)]
+    pub validity_starts_on: PatchNullable<Date>,
+    #[serde(default)]
+    pub validity_ends_on: PatchNullable<Date>,
+    #[serde(default)]
+    pub validity_is_lifetime: PatchValue<String>,
+    #[serde(default)]
+    pub centre_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub centre_stamp_image_data_url: PatchValue<String>,
+    #[serde(default)]
+    pub centre_stamp_applied: PatchValue<String>,
+    #[serde(default)]
+    pub adverse_event: PatchValue<String>,
+    #[serde(default)]
+    pub adverse_event_notes: PatchValue<String>,
+    #[serde(default)]
+    pub entry_valid: PatchValue<String>,
+    #[serde(default)]
+    pub entry_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            international_certificate_of_vaccination_or_prophylaxis_id: self.international_certificate_of_vaccination_or_prophylaxis_id.apply(current.international_certificate_of_vaccination_or_prophylaxis_id),
+            entry_index: self.entry_index.apply(current.entry_index),
+            disease: self.disease.apply(current.disease),
+            disease_other_label: self.disease_other_label.apply(current.disease_other_label),
+            disease_as_snomed_ct: self.disease_as_snomed_ct.apply(current.disease_as_snomed_ct),
+            disease_as_icd_11: self.disease_as_icd_11.apply(current.disease_as_icd_11),
+            vaccine_or_prophylaxis_name: self.vaccine_or_prophylaxis_name.apply(current.vaccine_or_prophylaxis_name),
+            vaccine_as_snomed_ct: self.vaccine_as_snomed_ct.apply(current.vaccine_as_snomed_ct),
+            vaccine_as_atc: self.vaccine_as_atc.apply(current.vaccine_as_atc),
+            manufacturer: self.manufacturer.apply(current.manufacturer),
+            manufacturer_country_as_iso_3166_1_alpha_3: self.manufacturer_country_as_iso_3166_1_alpha_3.apply(current.manufacturer_country_as_iso_3166_1_alpha_3),
+            batch_number: self.batch_number.apply(current.batch_number),
+            lot_expiry_date: self.lot_expiry_date.apply(current.lot_expiry_date),
+            route: self.route.apply(current.route),
+            anatomical_site: self.anatomical_site.apply(current.anatomical_site),
+            dose_amount_value: self.dose_amount_value.apply(current.dose_amount_value),
+            dose_amount_unit: self.dose_amount_unit.apply(current.dose_amount_unit),
+            dose_sequence: self.dose_sequence.apply(current.dose_sequence),
+            dose_sequence_total: self.dose_sequence_total.apply(current.dose_sequence_total),
+            vaccination_date: self.vaccination_date.apply(current.vaccination_date),
+            vaccination_time: self.vaccination_time.apply(current.vaccination_time),
+            administered_by_clinician_id: self.administered_by_clinician_id.apply(current.administered_by_clinician_id),
+            administering_clinician_signature_data_url: self.administering_clinician_signature_data_url.apply(current.administering_clinician_signature_data_url),
+            administering_clinician_professional_status: self.administering_clinician_professional_status.apply(current.administering_clinician_professional_status),
+            validity_starts_on: self.validity_starts_on.apply(current.validity_starts_on),
+            validity_ends_on: self.validity_ends_on.apply(current.validity_ends_on),
+            validity_is_lifetime: self.validity_is_lifetime.apply(current.validity_is_lifetime),
+            centre_id: self.centre_id.apply(current.centre_id),
+            centre_stamp_image_data_url: self.centre_stamp_image_data_url.apply(current.centre_stamp_image_data_url),
+            centre_stamp_applied: self.centre_stamp_applied.apply(current.centre_stamp_applied),
+            adverse_event: self.adverse_event.apply(current.adverse_event),
+            adverse_event_notes: self.adverse_event_notes.apply(current.adverse_event_notes),
+            entry_valid: self.entry_valid.apply(current.entry_valid),
+            entry_notes: self.entry_notes.apply(current.entry_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -269,5 +396,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -133,6 +133,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub eye_prescription_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub lens_type: PatchValue<String>,
+    #[serde(default)]
+    pub material: PatchValue<String>,
+    #[serde(default)]
+    pub refractive_index: PatchNullable<f64>,
+    #[serde(default)]
+    pub aspheric: PatchValue<bool>,
+    #[serde(default)]
+    pub coating_anti_reflective: PatchValue<bool>,
+    #[serde(default)]
+    pub coating_scratch_resistant: PatchValue<bool>,
+    #[serde(default)]
+    pub coating_hydrophobic: PatchValue<bool>,
+    #[serde(default)]
+    pub coating_blue_light: PatchValue<bool>,
+    #[serde(default)]
+    pub coating_photochromic: PatchValue<bool>,
+    #[serde(default)]
+    pub coating_polarised: PatchValue<bool>,
+    #[serde(default)]
+    pub coating_uv_400: PatchValue<bool>,
+    #[serde(default)]
+    pub tint_description: PatchValue<String>,
+    #[serde(default)]
+    pub tint_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub dispenser_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            eye_prescription_id: self.eye_prescription_id.apply(current.eye_prescription_id),
+            lens_type: self.lens_type.apply(current.lens_type),
+            material: self.material.apply(current.material),
+            refractive_index: self.refractive_index.apply(current.refractive_index),
+            aspheric: self.aspheric.apply(current.aspheric),
+            coating_anti_reflective: self.coating_anti_reflective.apply(current.coating_anti_reflective),
+            coating_scratch_resistant: self.coating_scratch_resistant.apply(current.coating_scratch_resistant),
+            coating_hydrophobic: self.coating_hydrophobic.apply(current.coating_hydrophobic),
+            coating_blue_light: self.coating_blue_light.apply(current.coating_blue_light),
+            coating_photochromic: self.coating_photochromic.apply(current.coating_photochromic),
+            coating_polarised: self.coating_polarised.apply(current.coating_polarised),
+            coating_uv_400: self.coating_uv_400.apply(current.coating_uv_400),
+            tint_description: self.tint_description.apply(current.tint_description),
+            tint_percent: self.tint_percent.apply(current.tint_percent),
+            dispenser_notes: self.dispenser_notes.apply(current.dispenser_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -168,5 +238,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -265,6 +265,181 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub testator_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub attorney_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub state: PatchValue<String>,
+    #[serde(default)]
+    pub testator_name: PatchValue<String>,
+    #[serde(default)]
+    pub testator_date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub sound_mind: PatchValue<String>,
+    #[serde(default)]
+    pub undue_influence_concern: PatchValue<String>,
+    #[serde(default)]
+    pub marital_status: PatchValue<String>,
+    #[serde(default)]
+    pub spouse_name: PatchValue<String>,
+    #[serde(default)]
+    pub spouse_inheritance_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub spouse_waived_elective_share: PatchValue<String>,
+    #[serde(default)]
+    pub has_minor_children: PatchValue<String>,
+    #[serde(default)]
+    pub guardian_for_minors_name: PatchValue<String>,
+    #[serde(default)]
+    pub disinherits_child: PatchValue<String>,
+    #[serde(default)]
+    pub disinherited_child_named: PatchValue<String>,
+    #[serde(default)]
+    pub estimated_estate_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub specific_bequests_total: PatchNullable<f64>,
+    #[serde(default)]
+    pub specific_bequests_summary: PatchValue<String>,
+    #[serde(default)]
+    pub residuary_clause_present: PatchValue<String>,
+    #[serde(default)]
+    pub residuary_1_name: PatchValue<String>,
+    #[serde(default)]
+    pub residuary_1_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub residuary_2_name: PatchValue<String>,
+    #[serde(default)]
+    pub residuary_2_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub residuary_3_name: PatchValue<String>,
+    #[serde(default)]
+    pub residuary_3_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub contingent_beneficiary_named: PatchValue<String>,
+    #[serde(default)]
+    pub personal_representative_name: PatchValue<String>,
+    #[serde(default)]
+    pub successor_personal_representative_name: PatchValue<String>,
+    #[serde(default)]
+    pub bond_waived: PatchValue<String>,
+    #[serde(default)]
+    pub revokes_prior_wills_clause: PatchValue<String>,
+    #[serde(default)]
+    pub no_contest_clause: PatchValue<String>,
+    #[serde(default)]
+    pub digital_assets_clause: PatchValue<String>,
+    #[serde(default)]
+    pub estate_tax_reviewed: PatchValue<String>,
+    #[serde(default)]
+    pub original_will_location: PatchValue<String>,
+    #[serde(default)]
+    pub drafter_note: PatchValue<String>,
+    #[serde(default)]
+    pub execution_form: PatchValue<String>,
+    #[serde(default)]
+    pub execution_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub signed_at_end: PatchValue<String>,
+    #[serde(default)]
+    pub signed_in_witness_presence: PatchValue<String>,
+    #[serde(default)]
+    pub witnesses_signed_in_testator_presence: PatchValue<String>,
+    #[serde(default)]
+    pub holographic_entirely_handwritten: PatchValue<String>,
+    #[serde(default)]
+    pub witness_1_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness_1_beneficiary: PatchValue<String>,
+    #[serde(default)]
+    pub witness_2_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness_2_beneficiary: PatchValue<String>,
+    #[serde(default)]
+    pub witness_3_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness_3_beneficiary: PatchValue<String>,
+    #[serde(default)]
+    pub self_proving_affidavit: PatchValue<String>,
+    #[serde(default)]
+    pub notary_name: PatchValue<String>,
+    #[serde(default)]
+    pub notary_acknowledged: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            testator_id: self.testator_id.apply(current.testator_id),
+            attorney_id: self.attorney_id.apply(current.attorney_id),
+            state: self.state.apply(current.state),
+            testator_name: self.testator_name.apply(current.testator_name),
+            testator_date_of_birth: self.testator_date_of_birth.apply(current.testator_date_of_birth),
+            sound_mind: self.sound_mind.apply(current.sound_mind),
+            undue_influence_concern: self.undue_influence_concern.apply(current.undue_influence_concern),
+            marital_status: self.marital_status.apply(current.marital_status),
+            spouse_name: self.spouse_name.apply(current.spouse_name),
+            spouse_inheritance_value: self.spouse_inheritance_value.apply(current.spouse_inheritance_value),
+            spouse_waived_elective_share: self.spouse_waived_elective_share.apply(current.spouse_waived_elective_share),
+            has_minor_children: self.has_minor_children.apply(current.has_minor_children),
+            guardian_for_minors_name: self.guardian_for_minors_name.apply(current.guardian_for_minors_name),
+            disinherits_child: self.disinherits_child.apply(current.disinherits_child),
+            disinherited_child_named: self.disinherited_child_named.apply(current.disinherited_child_named),
+            estimated_estate_value: self.estimated_estate_value.apply(current.estimated_estate_value),
+            specific_bequests_total: self.specific_bequests_total.apply(current.specific_bequests_total),
+            specific_bequests_summary: self.specific_bequests_summary.apply(current.specific_bequests_summary),
+            residuary_clause_present: self.residuary_clause_present.apply(current.residuary_clause_present),
+            residuary_1_name: self.residuary_1_name.apply(current.residuary_1_name),
+            residuary_1_percent: self.residuary_1_percent.apply(current.residuary_1_percent),
+            residuary_2_name: self.residuary_2_name.apply(current.residuary_2_name),
+            residuary_2_percent: self.residuary_2_percent.apply(current.residuary_2_percent),
+            residuary_3_name: self.residuary_3_name.apply(current.residuary_3_name),
+            residuary_3_percent: self.residuary_3_percent.apply(current.residuary_3_percent),
+            contingent_beneficiary_named: self.contingent_beneficiary_named.apply(current.contingent_beneficiary_named),
+            personal_representative_name: self.personal_representative_name.apply(current.personal_representative_name),
+            successor_personal_representative_name: self.successor_personal_representative_name.apply(current.successor_personal_representative_name),
+            bond_waived: self.bond_waived.apply(current.bond_waived),
+            revokes_prior_wills_clause: self.revokes_prior_wills_clause.apply(current.revokes_prior_wills_clause),
+            no_contest_clause: self.no_contest_clause.apply(current.no_contest_clause),
+            digital_assets_clause: self.digital_assets_clause.apply(current.digital_assets_clause),
+            estate_tax_reviewed: self.estate_tax_reviewed.apply(current.estate_tax_reviewed),
+            original_will_location: self.original_will_location.apply(current.original_will_location),
+            drafter_note: self.drafter_note.apply(current.drafter_note),
+            execution_form: self.execution_form.apply(current.execution_form),
+            execution_date: self.execution_date.apply(current.execution_date),
+            signed_at_end: self.signed_at_end.apply(current.signed_at_end),
+            signed_in_witness_presence: self.signed_in_witness_presence.apply(current.signed_in_witness_presence),
+            witnesses_signed_in_testator_presence: self.witnesses_signed_in_testator_presence.apply(current.witnesses_signed_in_testator_presence),
+            holographic_entirely_handwritten: self.holographic_entirely_handwritten.apply(current.holographic_entirely_handwritten),
+            witness_1_name: self.witness_1_name.apply(current.witness_1_name),
+            witness_1_beneficiary: self.witness_1_beneficiary.apply(current.witness_1_beneficiary),
+            witness_2_name: self.witness_2_name.apply(current.witness_2_name),
+            witness_2_beneficiary: self.witness_2_beneficiary.apply(current.witness_2_beneficiary),
+            witness_3_name: self.witness_3_name.apply(current.witness_3_name),
+            witness_3_beneficiary: self.witness_3_beneficiary.apply(current.witness_3_beneficiary),
+            self_proving_affidavit: self.self_proving_affidavit.apply(current.self_proving_affidavit),
+            notary_name: self.notary_name.apply(current.notary_name),
+            notary_acknowledged: self.notary_acknowledged.apply(current.notary_acknowledged),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -296,5 +471,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

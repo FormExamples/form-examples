@@ -122,6 +122,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub structured_medication_review_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub drug_name: PatchValue<String>,
+    #[serde(default)]
+    pub form_strength: PatchValue<String>,
+    #[serde(default)]
+    pub dose_regimen: PatchValue<String>,
+    #[serde(default)]
+    pub indication: PatchValue<String>,
+    #[serde(default)]
+    pub indication_recorded: PatchValue<String>,
+    #[serde(default)]
+    pub is_regular: PatchValue<String>,
+    #[serde(default)]
+    pub is_high_risk: PatchValue<String>,
+    #[serde(default)]
+    pub high_risk_class: PatchValue<String>,
+    #[serde(default)]
+    pub adherence: PatchValue<String>,
+    #[serde(default)]
+    pub anticholinergic_burden_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub monitoring_required: PatchValue<String>,
+    #[serde(default)]
+    pub monitoring_up_to_date: PatchValue<String>,
+    #[serde(default)]
+    pub deprescribing_candidate: PatchValue<String>,
+    #[serde(default)]
+    pub stopp_criterion: PatchValue<String>,
+    #[serde(default)]
+    pub start_criterion: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            structured_medication_review_id: self.structured_medication_review_id.apply(current.structured_medication_review_id),
+            drug_name: self.drug_name.apply(current.drug_name),
+            form_strength: self.form_strength.apply(current.form_strength),
+            dose_regimen: self.dose_regimen.apply(current.dose_regimen),
+            indication: self.indication.apply(current.indication),
+            indication_recorded: self.indication_recorded.apply(current.indication_recorded),
+            is_regular: self.is_regular.apply(current.is_regular),
+            is_high_risk: self.is_high_risk.apply(current.is_high_risk),
+            high_risk_class: self.high_risk_class.apply(current.high_risk_class),
+            adherence: self.adherence.apply(current.adherence),
+            anticholinergic_burden_points: self.anticholinergic_burden_points.apply(current.anticholinergic_burden_points),
+            monitoring_required: self.monitoring_required.apply(current.monitoring_required),
+            monitoring_up_to_date: self.monitoring_up_to_date.apply(current.monitoring_up_to_date),
+            deprescribing_candidate: self.deprescribing_candidate.apply(current.deprescribing_candidate),
+            stopp_criterion: self.stopp_criterion.apply(current.stopp_criterion),
+            start_criterion: self.start_criterion.apply(current.start_criterion),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -153,5 +226,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

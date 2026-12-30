@@ -322,6 +322,226 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub assessor_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub screening_purpose: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_mode: PatchValue<String>,
+    #[serde(default)]
+    pub usual_activity_level: PatchValue<String>,
+    #[serde(default)]
+    pub moderate_exercise_days_per_week: PatchNullable<i32>,
+    #[serde(default)]
+    pub fruit_and_vegetable_portions_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub diet_notes: PatchValue<String>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub cigarettes_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub audit_c_frequency: PatchNullable<i32>,
+    #[serde(default)]
+    pub audit_c_typical_quantity: PatchNullable<i32>,
+    #[serde(default)]
+    pub audit_c_binge_frequency: PatchNullable<i32>,
+    #[serde(default)]
+    pub condition_diabetes: PatchValue<String>,
+    #[serde(default)]
+    pub condition_hypertension: PatchValue<String>,
+    #[serde(default)]
+    pub condition_asthma: PatchValue<String>,
+    #[serde(default)]
+    pub condition_copd: PatchValue<String>,
+    #[serde(default)]
+    pub condition_heart_disease: PatchValue<String>,
+    #[serde(default)]
+    pub condition_kidney_disease: PatchValue<String>,
+    #[serde(default)]
+    pub condition_thyroid: PatchValue<String>,
+    #[serde(default)]
+    pub condition_other: PatchValue<String>,
+    #[serde(default)]
+    pub past_surgeries: PatchValue<String>,
+    #[serde(default)]
+    pub current_medications: PatchValue<String>,
+    #[serde(default)]
+    pub known_drug_allergies: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_premature_cardiac_event: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_other: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_unexplained_chest_pain: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_dizzy_spells_or_fainting: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_persistent_cough_over_3_weeks: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_unexplained_weight_loss: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_joint_pain_restricting_movement: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_shortness_of_breath_on_exertion: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_palpitations: PatchValue<String>,
+    #[serde(default)]
+    pub parq_diagnosed_heart_condition: PatchValue<String>,
+    #[serde(default)]
+    pub parq_chest_pain_at_rest: PatchValue<String>,
+    #[serde(default)]
+    pub parq_chest_pain_during_activity: PatchValue<String>,
+    #[serde(default)]
+    pub parq_dizziness_or_loss_of_consciousness: PatchValue<String>,
+    #[serde(default)]
+    pub parq_other_chronic_medical_condition: PatchValue<String>,
+    #[serde(default)]
+    pub parq_prescribed_medication_for_chronic_condition: PatchValue<String>,
+    #[serde(default)]
+    pub parq_bone_or_joint_problem: PatchValue<String>,
+    #[serde(default)]
+    pub height_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_as_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub body_mass_index: PatchNullable<f64>,
+    #[serde(default)]
+    pub resting_blood_pressure_systolic: PatchNullable<i32>,
+    #[serde(default)]
+    pub resting_blood_pressure_diastolic: PatchNullable<i32>,
+    #[serde(default)]
+    pub resting_heart_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub job_role: PatchValue<String>,
+    #[serde(default)]
+    pub physical_demands_of_role: PatchValue<String>,
+    #[serde(default)]
+    pub exposure_noise: PatchValue<String>,
+    #[serde(default)]
+    pub exposure_chemicals: PatchValue<String>,
+    #[serde(default)]
+    pub exposure_manual_handling: PatchValue<String>,
+    #[serde(default)]
+    pub exposure_other: PatchValue<String>,
+    #[serde(default)]
+    pub exposure_other_detail: PatchValue<String>,
+    #[serde(default)]
+    pub stress_level: PatchNullable<i32>,
+    #[serde(default)]
+    pub sleep_quality: PatchNullable<i32>,
+    #[serde(default)]
+    pub mental_health_concern: PatchValue<String>,
+    #[serde(default)]
+    pub mental_health_concern_note: PatchValue<String>,
+    #[serde(default)]
+    pub vaccination_up_to_date: PatchValue<String>,
+    #[serde(default)]
+    pub vaccination_gaps_note: PatchValue<String>,
+    #[serde(default)]
+    pub consent_to_screening: PatchValue<String>,
+    #[serde(default)]
+    pub information_accurate_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub interpreter_required: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            assessor_id: self.assessor_id.apply(current.assessor_id),
+            status: self.status.apply(current.status),
+            screening_purpose: self.screening_purpose.apply(current.screening_purpose),
+            site_name: self.site_name.apply(current.site_name),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_mode: self.assessment_mode.apply(current.assessment_mode),
+            usual_activity_level: self.usual_activity_level.apply(current.usual_activity_level),
+            moderate_exercise_days_per_week: self.moderate_exercise_days_per_week.apply(current.moderate_exercise_days_per_week),
+            fruit_and_vegetable_portions_per_day: self.fruit_and_vegetable_portions_per_day.apply(current.fruit_and_vegetable_portions_per_day),
+            diet_notes: self.diet_notes.apply(current.diet_notes),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            cigarettes_per_day: self.cigarettes_per_day.apply(current.cigarettes_per_day),
+            audit_c_frequency: self.audit_c_frequency.apply(current.audit_c_frequency),
+            audit_c_typical_quantity: self.audit_c_typical_quantity.apply(current.audit_c_typical_quantity),
+            audit_c_binge_frequency: self.audit_c_binge_frequency.apply(current.audit_c_binge_frequency),
+            condition_diabetes: self.condition_diabetes.apply(current.condition_diabetes),
+            condition_hypertension: self.condition_hypertension.apply(current.condition_hypertension),
+            condition_asthma: self.condition_asthma.apply(current.condition_asthma),
+            condition_copd: self.condition_copd.apply(current.condition_copd),
+            condition_heart_disease: self.condition_heart_disease.apply(current.condition_heart_disease),
+            condition_kidney_disease: self.condition_kidney_disease.apply(current.condition_kidney_disease),
+            condition_thyroid: self.condition_thyroid.apply(current.condition_thyroid),
+            condition_other: self.condition_other.apply(current.condition_other),
+            past_surgeries: self.past_surgeries.apply(current.past_surgeries),
+            current_medications: self.current_medications.apply(current.current_medications),
+            known_drug_allergies: self.known_drug_allergies.apply(current.known_drug_allergies),
+            family_history_premature_cardiac_event: self.family_history_premature_cardiac_event.apply(current.family_history_premature_cardiac_event),
+            family_history_other: self.family_history_other.apply(current.family_history_other),
+            symptom_unexplained_chest_pain: self.symptom_unexplained_chest_pain.apply(current.symptom_unexplained_chest_pain),
+            symptom_dizzy_spells_or_fainting: self.symptom_dizzy_spells_or_fainting.apply(current.symptom_dizzy_spells_or_fainting),
+            symptom_persistent_cough_over_3_weeks: self.symptom_persistent_cough_over_3_weeks.apply(current.symptom_persistent_cough_over_3_weeks),
+            symptom_unexplained_weight_loss: self.symptom_unexplained_weight_loss.apply(current.symptom_unexplained_weight_loss),
+            symptom_joint_pain_restricting_movement: self.symptom_joint_pain_restricting_movement.apply(current.symptom_joint_pain_restricting_movement),
+            symptom_shortness_of_breath_on_exertion: self.symptom_shortness_of_breath_on_exertion.apply(current.symptom_shortness_of_breath_on_exertion),
+            symptom_palpitations: self.symptom_palpitations.apply(current.symptom_palpitations),
+            parq_diagnosed_heart_condition: self.parq_diagnosed_heart_condition.apply(current.parq_diagnosed_heart_condition),
+            parq_chest_pain_at_rest: self.parq_chest_pain_at_rest.apply(current.parq_chest_pain_at_rest),
+            parq_chest_pain_during_activity: self.parq_chest_pain_during_activity.apply(current.parq_chest_pain_during_activity),
+            parq_dizziness_or_loss_of_consciousness: self.parq_dizziness_or_loss_of_consciousness.apply(current.parq_dizziness_or_loss_of_consciousness),
+            parq_other_chronic_medical_condition: self.parq_other_chronic_medical_condition.apply(current.parq_other_chronic_medical_condition),
+            parq_prescribed_medication_for_chronic_condition: self.parq_prescribed_medication_for_chronic_condition.apply(current.parq_prescribed_medication_for_chronic_condition),
+            parq_bone_or_joint_problem: self.parq_bone_or_joint_problem.apply(current.parq_bone_or_joint_problem),
+            height_as_cm: self.height_as_cm.apply(current.height_as_cm),
+            weight_as_kg: self.weight_as_kg.apply(current.weight_as_kg),
+            body_mass_index: self.body_mass_index.apply(current.body_mass_index),
+            resting_blood_pressure_systolic: self.resting_blood_pressure_systolic.apply(current.resting_blood_pressure_systolic),
+            resting_blood_pressure_diastolic: self.resting_blood_pressure_diastolic.apply(current.resting_blood_pressure_diastolic),
+            resting_heart_rate: self.resting_heart_rate.apply(current.resting_heart_rate),
+            job_role: self.job_role.apply(current.job_role),
+            physical_demands_of_role: self.physical_demands_of_role.apply(current.physical_demands_of_role),
+            exposure_noise: self.exposure_noise.apply(current.exposure_noise),
+            exposure_chemicals: self.exposure_chemicals.apply(current.exposure_chemicals),
+            exposure_manual_handling: self.exposure_manual_handling.apply(current.exposure_manual_handling),
+            exposure_other: self.exposure_other.apply(current.exposure_other),
+            exposure_other_detail: self.exposure_other_detail.apply(current.exposure_other_detail),
+            stress_level: self.stress_level.apply(current.stress_level),
+            sleep_quality: self.sleep_quality.apply(current.sleep_quality),
+            mental_health_concern: self.mental_health_concern.apply(current.mental_health_concern),
+            mental_health_concern_note: self.mental_health_concern_note.apply(current.mental_health_concern_note),
+            vaccination_up_to_date: self.vaccination_up_to_date.apply(current.vaccination_up_to_date),
+            vaccination_gaps_note: self.vaccination_gaps_note.apply(current.vaccination_gaps_note),
+            consent_to_screening: self.consent_to_screening.apply(current.consent_to_screening),
+            information_accurate_confirmed: self.information_accurate_confirmed.apply(current.information_accurate_confirmed),
+            interpreter_required: self.interpreter_required.apply(current.interpreter_required),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -353,5 +573,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

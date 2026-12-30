@@ -137,6 +137,78 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub eye_prescription_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub distance_right_unaided: PatchValue<String>,
+    #[serde(default)]
+    pub distance_left_unaided: PatchValue<String>,
+    #[serde(default)]
+    pub distance_binocular_unaided: PatchValue<String>,
+    #[serde(default)]
+    pub distance_right_corrected: PatchValue<String>,
+    #[serde(default)]
+    pub distance_left_corrected: PatchValue<String>,
+    #[serde(default)]
+    pub distance_binocular_corrected: PatchValue<String>,
+    #[serde(default)]
+    pub near_right_unaided: PatchValue<String>,
+    #[serde(default)]
+    pub near_left_unaided: PatchValue<String>,
+    #[serde(default)]
+    pub near_binocular_unaided: PatchValue<String>,
+    #[serde(default)]
+    pub near_right_corrected: PatchValue<String>,
+    #[serde(default)]
+    pub near_left_corrected: PatchValue<String>,
+    #[serde(default)]
+    pub near_binocular_corrected: PatchValue<String>,
+    #[serde(default)]
+    pub pinhole_right: PatchValue<String>,
+    #[serde(default)]
+    pub pinhole_left: PatchValue<String>,
+    #[serde(default)]
+    pub dominant_eye: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            eye_prescription_id: self.eye_prescription_id.apply(current.eye_prescription_id),
+            distance_right_unaided: self.distance_right_unaided.apply(current.distance_right_unaided),
+            distance_left_unaided: self.distance_left_unaided.apply(current.distance_left_unaided),
+            distance_binocular_unaided: self.distance_binocular_unaided.apply(current.distance_binocular_unaided),
+            distance_right_corrected: self.distance_right_corrected.apply(current.distance_right_corrected),
+            distance_left_corrected: self.distance_left_corrected.apply(current.distance_left_corrected),
+            distance_binocular_corrected: self.distance_binocular_corrected.apply(current.distance_binocular_corrected),
+            near_right_unaided: self.near_right_unaided.apply(current.near_right_unaided),
+            near_left_unaided: self.near_left_unaided.apply(current.near_left_unaided),
+            near_binocular_unaided: self.near_binocular_unaided.apply(current.near_binocular_unaided),
+            near_right_corrected: self.near_right_corrected.apply(current.near_right_corrected),
+            near_left_corrected: self.near_left_corrected.apply(current.near_left_corrected),
+            near_binocular_corrected: self.near_binocular_corrected.apply(current.near_binocular_corrected),
+            pinhole_right: self.pinhole_right.apply(current.pinhole_right),
+            pinhole_left: self.pinhole_left.apply(current.pinhole_left),
+            dominant_eye: self.dominant_eye.apply(current.dominant_eye),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -171,5 +243,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

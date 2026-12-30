@@ -151,6 +151,103 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub agile_checklist_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub answered_count: PatchValue<i32>,
+    #[serde(default)]
+    pub teams_yes_count: PatchValue<i32>,
+    #[serde(default)]
+    pub teams_applicable_count: PatchValue<i32>,
+    #[serde(default)]
+    pub teams_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub stakeholders_yes_count: PatchValue<i32>,
+    #[serde(default)]
+    pub stakeholders_applicable_count: PatchValue<i32>,
+    #[serde(default)]
+    pub stakeholders_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub practices_yes_count: PatchValue<i32>,
+    #[serde(default)]
+    pub practices_applicable_count: PatchValue<i32>,
+    #[serde(default)]
+    pub practices_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub overall_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub teams_band: PatchValue<String>,
+    #[serde(default)]
+    pub stakeholders_band: PatchValue<String>,
+    #[serde(default)]
+    pub practices_band: PatchValue<String>,
+    #[serde(default)]
+    pub maturity: PatchValue<String>,
+    #[serde(default)]
+    pub top_action_1: PatchValue<String>,
+    #[serde(default)]
+    pub top_action_2: PatchValue<String>,
+    #[serde(default)]
+    pub top_action_3: PatchValue<String>,
+    #[serde(default)]
+    pub coach_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            agile_checklist_id: self.agile_checklist_id.apply(current.agile_checklist_id),
+            answered_count: self.answered_count.apply(current.answered_count),
+            teams_yes_count: self.teams_yes_count.apply(current.teams_yes_count),
+            teams_applicable_count: self.teams_applicable_count.apply(current.teams_applicable_count),
+            teams_percent: self.teams_percent.apply(current.teams_percent),
+            stakeholders_yes_count: self.stakeholders_yes_count.apply(current.stakeholders_yes_count),
+            stakeholders_applicable_count: self.stakeholders_applicable_count.apply(current.stakeholders_applicable_count),
+            stakeholders_percent: self.stakeholders_percent.apply(current.stakeholders_percent),
+            practices_yes_count: self.practices_yes_count.apply(current.practices_yes_count),
+            practices_applicable_count: self.practices_applicable_count.apply(current.practices_applicable_count),
+            practices_percent: self.practices_percent.apply(current.practices_percent),
+            overall_percent: self.overall_percent.apply(current.overall_percent),
+            teams_band: self.teams_band.apply(current.teams_band),
+            stakeholders_band: self.stakeholders_band.apply(current.stakeholders_band),
+            practices_band: self.practices_band.apply(current.practices_band),
+            maturity: self.maturity.apply(current.maturity),
+            top_action_1: self.top_action_1.apply(current.top_action_1),
+            top_action_2: self.top_action_2.apply(current.top_action_2),
+            top_action_3: self.top_action_3.apply(current.top_action_3),
+            coach_notes: self.coach_notes.apply(current.coach_notes),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -182,5 +279,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

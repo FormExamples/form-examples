@@ -188,6 +188,136 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub nurse_name: PatchValue<String>,
+    #[serde(default)]
+    pub triaged_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub arrival_mode: PatchValue<String>,
+    #[serde(default)]
+    pub arrived_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub referral_source: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_complaint: PatchValue<String>,
+    #[serde(default)]
+    pub brief_history: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_onset: PatchValue<String>,
+    #[serde(default)]
+    pub respiratory_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub spo2: PatchNullable<i32>,
+    #[serde(default)]
+    pub on_oxygen: PatchValue<String>,
+    #[serde(default)]
+    pub systolic_bp: PatchNullable<i32>,
+    #[serde(default)]
+    pub pulse: PatchNullable<i32>,
+    #[serde(default)]
+    pub consciousness_acvpu: PatchValue<String>,
+    #[serde(default)]
+    pub temperature: PatchNullable<f64>,
+    #[serde(default)]
+    pub glasgow_coma_scale: PatchNullable<i32>,
+    #[serde(default)]
+    pub pain_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub airway_threat: PatchValue<String>,
+    #[serde(default)]
+    pub breathing_inadequate: PatchValue<String>,
+    #[serde(default)]
+    pub circulation_shock: PatchValue<String>,
+    #[serde(default)]
+    pub haemorrhage_major: PatchValue<String>,
+    #[serde(default)]
+    pub consciousness_reduced: PatchValue<String>,
+    #[serde(default)]
+    pub seizure_active: PatchValue<String>,
+    #[serde(default)]
+    pub focal_neurology: PatchValue<String>,
+    #[serde(default)]
+    pub sepsis_features: PatchValue<String>,
+    #[serde(default)]
+    pub chest_pain_cardiac: PatchValue<String>,
+    #[serde(default)]
+    pub stroke_features: PatchValue<String>,
+    #[serde(default)]
+    pub paediatric_red_flag: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            nurse_name: self.nurse_name.apply(current.nurse_name),
+            triaged_at: self.triaged_at.apply(current.triaged_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            arrival_mode: self.arrival_mode.apply(current.arrival_mode),
+            arrived_at: self.arrived_at.apply(current.arrived_at),
+            referral_source: self.referral_source.apply(current.referral_source),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            presenting_complaint: self.presenting_complaint.apply(current.presenting_complaint),
+            brief_history: self.brief_history.apply(current.brief_history),
+            symptom_onset: self.symptom_onset.apply(current.symptom_onset),
+            respiratory_rate: self.respiratory_rate.apply(current.respiratory_rate),
+            spo2: self.spo2.apply(current.spo2),
+            on_oxygen: self.on_oxygen.apply(current.on_oxygen),
+            systolic_bp: self.systolic_bp.apply(current.systolic_bp),
+            pulse: self.pulse.apply(current.pulse),
+            consciousness_acvpu: self.consciousness_acvpu.apply(current.consciousness_acvpu),
+            temperature: self.temperature.apply(current.temperature),
+            glasgow_coma_scale: self.glasgow_coma_scale.apply(current.glasgow_coma_scale),
+            pain_score: self.pain_score.apply(current.pain_score),
+            airway_threat: self.airway_threat.apply(current.airway_threat),
+            breathing_inadequate: self.breathing_inadequate.apply(current.breathing_inadequate),
+            circulation_shock: self.circulation_shock.apply(current.circulation_shock),
+            haemorrhage_major: self.haemorrhage_major.apply(current.haemorrhage_major),
+            consciousness_reduced: self.consciousness_reduced.apply(current.consciousness_reduced),
+            seizure_active: self.seizure_active.apply(current.seizure_active),
+            focal_neurology: self.focal_neurology.apply(current.focal_neurology),
+            sepsis_features: self.sepsis_features.apply(current.sepsis_features),
+            chest_pain_cardiac: self.chest_pain_cardiac.apply(current.chest_pain_cardiac),
+            stroke_features: self.stroke_features.apply(current.stroke_features),
+            paediatric_red_flag: self.paediatric_red_flag.apply(current.paediatric_red_flag),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -219,5 +349,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

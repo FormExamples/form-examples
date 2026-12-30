@@ -138,6 +138,94 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub reviewed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub screening_hub: PatchValue<String>,
+    #[serde(default)]
+    pub participant_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age: PatchNullable<i32>,
+    #[serde(default)]
+    pub within_age_range: PatchValue<String>,
+    #[serde(default)]
+    pub recall_interval: PatchValue<String>,
+    #[serde(default)]
+    pub invitation_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub previous_outcome: PatchValue<String>,
+    #[serde(default)]
+    pub last_screen_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub kit_returned: PatchValue<String>,
+    #[serde(default)]
+    pub return_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sample_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub spoilt_reason: PatchValue<String>,
+    #[serde(default)]
+    pub faecal_haemoglobin_ug_g: PatchNullable<f64>,
+    #[serde(default)]
+    pub assay: PatchValue<String>,
+    #[serde(default)]
+    pub threshold_applied: PatchNullable<f64>,
+    #[serde(default)]
+    pub red_flag_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+    #[serde(default)]
+    pub context: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            reviewed_at: self.reviewed_at.apply(current.reviewed_at),
+            screening_hub: self.screening_hub.apply(current.screening_hub),
+            participant_identifier: self.participant_identifier.apply(current.participant_identifier),
+            age: self.age.apply(current.age),
+            within_age_range: self.within_age_range.apply(current.within_age_range),
+            recall_interval: self.recall_interval.apply(current.recall_interval),
+            invitation_date: self.invitation_date.apply(current.invitation_date),
+            previous_outcome: self.previous_outcome.apply(current.previous_outcome),
+            last_screen_date: self.last_screen_date.apply(current.last_screen_date),
+            kit_returned: self.kit_returned.apply(current.kit_returned),
+            return_date: self.return_date.apply(current.return_date),
+            sample_adequacy: self.sample_adequacy.apply(current.sample_adequacy),
+            spoilt_reason: self.spoilt_reason.apply(current.spoilt_reason),
+            faecal_haemoglobin_ug_g: self.faecal_haemoglobin_ug_g.apply(current.faecal_haemoglobin_ug_g),
+            assay: self.assay.apply(current.assay),
+            threshold_applied: self.threshold_applied.apply(current.threshold_applied),
+            red_flag_symptoms: self.red_flag_symptoms.apply(current.red_flag_symptoms),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+            context: self.context.apply(current.context),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -169,5 +257,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

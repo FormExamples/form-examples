@@ -148,6 +148,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub eye_prescription_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub slit_lamp_right: PatchValue<String>,
+    #[serde(default)]
+    pub slit_lamp_left: PatchValue<String>,
+    #[serde(default)]
+    pub fundus_right: PatchValue<String>,
+    #[serde(default)]
+    pub fundus_left: PatchValue<String>,
+    #[serde(default)]
+    pub intraocular_pressure_right_mmhg: PatchNullable<f64>,
+    #[serde(default)]
+    pub intraocular_pressure_left_mmhg: PatchNullable<f64>,
+    #[serde(default)]
+    pub cup_to_disc_ratio_right: PatchNullable<f64>,
+    #[serde(default)]
+    pub cup_to_disc_ratio_left: PatchNullable<f64>,
+    #[serde(default)]
+    pub oct_performed: PatchValue<bool>,
+    #[serde(default)]
+    pub oct_findings: PatchValue<String>,
+    #[serde(default)]
+    pub fields_performed: PatchValue<bool>,
+    #[serde(default)]
+    pub fields_findings: PatchValue<String>,
+    #[serde(default)]
+    pub pathology_flag: PatchValue<bool>,
+    #[serde(default)]
+    pub refer_ophthalmology: PatchValue<bool>,
+    #[serde(default)]
+    pub referral_reason: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            eye_prescription_id: self.eye_prescription_id.apply(current.eye_prescription_id),
+            slit_lamp_right: self.slit_lamp_right.apply(current.slit_lamp_right),
+            slit_lamp_left: self.slit_lamp_left.apply(current.slit_lamp_left),
+            fundus_right: self.fundus_right.apply(current.fundus_right),
+            fundus_left: self.fundus_left.apply(current.fundus_left),
+            intraocular_pressure_right_mmhg: self.intraocular_pressure_right_mmhg.apply(current.intraocular_pressure_right_mmhg),
+            intraocular_pressure_left_mmhg: self.intraocular_pressure_left_mmhg.apply(current.intraocular_pressure_left_mmhg),
+            cup_to_disc_ratio_right: self.cup_to_disc_ratio_right.apply(current.cup_to_disc_ratio_right),
+            cup_to_disc_ratio_left: self.cup_to_disc_ratio_left.apply(current.cup_to_disc_ratio_left),
+            oct_performed: self.oct_performed.apply(current.oct_performed),
+            oct_findings: self.oct_findings.apply(current.oct_findings),
+            fields_performed: self.fields_performed.apply(current.fields_performed),
+            fields_findings: self.fields_findings.apply(current.fields_findings),
+            pathology_flag: self.pathology_flag.apply(current.pathology_flag),
+            refer_ophthalmology: self.refer_ophthalmology.apply(current.refer_ophthalmology),
+            referral_reason: self.referral_reason.apply(current.referral_reason),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -183,5 +256,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

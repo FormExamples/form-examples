@@ -238,6 +238,175 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_procedure: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_dysphagia: PatchValue<bool>,
+    #[serde(default)]
+    pub red_flag_weight_loss: PatchValue<bool>,
+    #[serde(default)]
+    pub red_flag_anaemia: PatchValue<bool>,
+    #[serde(default)]
+    pub red_flag_gi_bleeding: PatchValue<bool>,
+    #[serde(default)]
+    pub red_flag_abdominal_mass: PatchValue<bool>,
+    #[serde(default)]
+    pub red_flag_age_over_55: PatchValue<bool>,
+    #[serde(default)]
+    pub fit_result_ug_g: PatchNullable<f64>,
+    #[serde(default)]
+    pub haemoglobin_g_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub ferritin_ug_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub taking_anticoagulant: PatchValue<bool>,
+    #[serde(default)]
+    pub anticoagulant_agent: PatchValue<String>,
+    #[serde(default)]
+    pub taking_antiplatelet: PatchValue<bool>,
+    #[serde(default)]
+    pub antiplatelet_agent: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_medication: PatchValue<String>,
+    #[serde(default)]
+    pub allergies: PatchValue<String>,
+    #[serde(default)]
+    pub latex_allergy: PatchValue<bool>,
+    #[serde(default)]
+    pub cardiac_nyha_class: PatchValue<String>,
+    #[serde(default)]
+    pub pacemaker_icd: PatchValue<bool>,
+    #[serde(default)]
+    pub chronic_kidney_disease: PatchValue<bool>,
+    #[serde(default)]
+    pub egfr_ml_min: PatchNullable<f64>,
+    #[serde(default)]
+    pub sleep_apnoea: PatchValue<bool>,
+    #[serde(default)]
+    pub neutropenia: PatchValue<bool>,
+    #[serde(default)]
+    pub asa_grade: PatchValue<String>,
+    #[serde(default)]
+    pub vcjd_risk: PatchValue<bool>,
+    #[serde(default)]
+    pub cpe_carriage: PatchValue<bool>,
+    #[serde(default)]
+    pub mrsa: PatchValue<bool>,
+    #[serde(default)]
+    pub blood_borne_virus: PatchValue<bool>,
+    #[serde(default)]
+    pub fit_for_bowel_prep: PatchValue<bool>,
+    #[serde(default)]
+    pub bowel_prep_agent: PatchValue<String>,
+    #[serde(default)]
+    pub sedation: PatchValue<String>,
+    #[serde(default)]
+    pub escort_available: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub interpreter_required: PatchValue<bool>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            requested_procedure: self.requested_procedure.apply(current.requested_procedure),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            red_flag_dysphagia: self.red_flag_dysphagia.apply(current.red_flag_dysphagia),
+            red_flag_weight_loss: self.red_flag_weight_loss.apply(current.red_flag_weight_loss),
+            red_flag_anaemia: self.red_flag_anaemia.apply(current.red_flag_anaemia),
+            red_flag_gi_bleeding: self.red_flag_gi_bleeding.apply(current.red_flag_gi_bleeding),
+            red_flag_abdominal_mass: self.red_flag_abdominal_mass.apply(current.red_flag_abdominal_mass),
+            red_flag_age_over_55: self.red_flag_age_over_55.apply(current.red_flag_age_over_55),
+            fit_result_ug_g: self.fit_result_ug_g.apply(current.fit_result_ug_g),
+            haemoglobin_g_l: self.haemoglobin_g_l.apply(current.haemoglobin_g_l),
+            ferritin_ug_l: self.ferritin_ug_l.apply(current.ferritin_ug_l),
+            taking_anticoagulant: self.taking_anticoagulant.apply(current.taking_anticoagulant),
+            anticoagulant_agent: self.anticoagulant_agent.apply(current.anticoagulant_agent),
+            taking_antiplatelet: self.taking_antiplatelet.apply(current.taking_antiplatelet),
+            antiplatelet_agent: self.antiplatelet_agent.apply(current.antiplatelet_agent),
+            diabetes_medication: self.diabetes_medication.apply(current.diabetes_medication),
+            allergies: self.allergies.apply(current.allergies),
+            latex_allergy: self.latex_allergy.apply(current.latex_allergy),
+            cardiac_nyha_class: self.cardiac_nyha_class.apply(current.cardiac_nyha_class),
+            pacemaker_icd: self.pacemaker_icd.apply(current.pacemaker_icd),
+            chronic_kidney_disease: self.chronic_kidney_disease.apply(current.chronic_kidney_disease),
+            egfr_ml_min: self.egfr_ml_min.apply(current.egfr_ml_min),
+            sleep_apnoea: self.sleep_apnoea.apply(current.sleep_apnoea),
+            neutropenia: self.neutropenia.apply(current.neutropenia),
+            asa_grade: self.asa_grade.apply(current.asa_grade),
+            vcjd_risk: self.vcjd_risk.apply(current.vcjd_risk),
+            cpe_carriage: self.cpe_carriage.apply(current.cpe_carriage),
+            mrsa: self.mrsa.apply(current.mrsa),
+            blood_borne_virus: self.blood_borne_virus.apply(current.blood_borne_virus),
+            fit_for_bowel_prep: self.fit_for_bowel_prep.apply(current.fit_for_bowel_prep),
+            bowel_prep_agent: self.bowel_prep_agent.apply(current.bowel_prep_agent),
+            sedation: self.sedation.apply(current.sedation),
+            escort_available: self.escort_available.apply(current.escort_available),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            interpreter_required: self.interpreter_required.apply(current.interpreter_required),
+            notes: self.notes.apply(current.notes),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -269,5 +438,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

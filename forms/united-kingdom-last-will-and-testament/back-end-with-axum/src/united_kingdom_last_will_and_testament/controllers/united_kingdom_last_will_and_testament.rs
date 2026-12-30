@@ -393,6 +393,220 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub testator_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub testator_name: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub testator_address: PatchValue<String>,
+    #[serde(default)]
+    pub domicile: PatchValue<String>,
+    #[serde(default)]
+    pub marital_status: PatchValue<String>,
+    #[serde(default)]
+    pub marriage_expected: PatchValue<String>,
+    #[serde(default)]
+    pub contemplation_of_marriage_clause: PatchValue<String>,
+    #[serde(default)]
+    pub has_mental_capacity: PatchValue<String>,
+    #[serde(default)]
+    pub made_voluntarily: PatchValue<String>,
+    #[serde(default)]
+    pub previous_will: PatchValue<String>,
+    #[serde(default)]
+    pub revocation_clause: PatchValue<String>,
+    #[serde(default)]
+    pub estate_value_band: PatchValue<String>,
+    #[serde(default)]
+    pub owns_home: PatchValue<String>,
+    #[serde(default)]
+    pub home_to_direct_descendants: PatchValue<String>,
+    #[serde(default)]
+    pub charity_gift_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub estate_other_jurisdictions: PatchValue<String>,
+    #[serde(default)]
+    pub other_jurisdictions_detail: PatchValue<String>,
+    #[serde(default)]
+    pub specific_gifts_notes: PatchValue<String>,
+    #[serde(default)]
+    pub executor_first_name: PatchValue<String>,
+    #[serde(default)]
+    pub executor_first_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub executor_second_name: PatchValue<String>,
+    #[serde(default)]
+    pub executor_second_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub executors_adult_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_first_name: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_first_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_first_share_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub beneficiary_first_is_minor: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_first_has_trustee: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_second_name: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_second_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_second_share_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub beneficiary_second_is_minor: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_second_has_trustee: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_third_name: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_third_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_third_share_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub beneficiary_third_is_minor: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_third_has_trustee: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_fourth_name: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_fourth_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_fourth_share_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub beneficiary_fourth_is_minor: PatchValue<String>,
+    #[serde(default)]
+    pub beneficiary_fourth_has_trustee: PatchValue<String>,
+    #[serde(default)]
+    pub residuary_clause: PatchValue<String>,
+    #[serde(default)]
+    pub dependants_considered: PatchValue<String>,
+    #[serde(default)]
+    pub has_children_under_18: PatchValue<String>,
+    #[serde(default)]
+    pub guardian_name: PatchValue<String>,
+    #[serde(default)]
+    pub funeral_wishes: PatchValue<String>,
+    #[serde(default)]
+    pub funeral_wishes_note: PatchValue<String>,
+    #[serde(default)]
+    pub execution_status: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_will: PatchNullable<Date>,
+    #[serde(default)]
+    pub will_in_writing: PatchValue<String>,
+    #[serde(default)]
+    pub testator_signed: PatchValue<String>,
+    #[serde(default)]
+    pub witnesses_present_together: PatchValue<String>,
+    #[serde(default)]
+    pub witnesses_signed: PatchValue<String>,
+    #[serde(default)]
+    pub witness_first_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness_first_over_18: PatchValue<String>,
+    #[serde(default)]
+    pub witness_first_is_beneficiary_or_spouse: PatchValue<String>,
+    #[serde(default)]
+    pub witness_second_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness_second_over_18: PatchValue<String>,
+    #[serde(default)]
+    pub witness_second_is_beneficiary_or_spouse: PatchValue<String>,
+    #[serde(default)]
+    pub drafter_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            testator_id: self.testator_id.apply(current.testator_id),
+            testator_name: self.testator_name.apply(current.testator_name),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            testator_address: self.testator_address.apply(current.testator_address),
+            domicile: self.domicile.apply(current.domicile),
+            marital_status: self.marital_status.apply(current.marital_status),
+            marriage_expected: self.marriage_expected.apply(current.marriage_expected),
+            contemplation_of_marriage_clause: self.contemplation_of_marriage_clause.apply(current.contemplation_of_marriage_clause),
+            has_mental_capacity: self.has_mental_capacity.apply(current.has_mental_capacity),
+            made_voluntarily: self.made_voluntarily.apply(current.made_voluntarily),
+            previous_will: self.previous_will.apply(current.previous_will),
+            revocation_clause: self.revocation_clause.apply(current.revocation_clause),
+            estate_value_band: self.estate_value_band.apply(current.estate_value_band),
+            owns_home: self.owns_home.apply(current.owns_home),
+            home_to_direct_descendants: self.home_to_direct_descendants.apply(current.home_to_direct_descendants),
+            charity_gift_percent: self.charity_gift_percent.apply(current.charity_gift_percent),
+            estate_other_jurisdictions: self.estate_other_jurisdictions.apply(current.estate_other_jurisdictions),
+            other_jurisdictions_detail: self.other_jurisdictions_detail.apply(current.other_jurisdictions_detail),
+            specific_gifts_notes: self.specific_gifts_notes.apply(current.specific_gifts_notes),
+            executor_first_name: self.executor_first_name.apply(current.executor_first_name),
+            executor_first_relationship: self.executor_first_relationship.apply(current.executor_first_relationship),
+            executor_second_name: self.executor_second_name.apply(current.executor_second_name),
+            executor_second_relationship: self.executor_second_relationship.apply(current.executor_second_relationship),
+            executors_adult_confirmed: self.executors_adult_confirmed.apply(current.executors_adult_confirmed),
+            beneficiary_first_name: self.beneficiary_first_name.apply(current.beneficiary_first_name),
+            beneficiary_first_relationship: self.beneficiary_first_relationship.apply(current.beneficiary_first_relationship),
+            beneficiary_first_share_percent: self.beneficiary_first_share_percent.apply(current.beneficiary_first_share_percent),
+            beneficiary_first_is_minor: self.beneficiary_first_is_minor.apply(current.beneficiary_first_is_minor),
+            beneficiary_first_has_trustee: self.beneficiary_first_has_trustee.apply(current.beneficiary_first_has_trustee),
+            beneficiary_second_name: self.beneficiary_second_name.apply(current.beneficiary_second_name),
+            beneficiary_second_relationship: self.beneficiary_second_relationship.apply(current.beneficiary_second_relationship),
+            beneficiary_second_share_percent: self.beneficiary_second_share_percent.apply(current.beneficiary_second_share_percent),
+            beneficiary_second_is_minor: self.beneficiary_second_is_minor.apply(current.beneficiary_second_is_minor),
+            beneficiary_second_has_trustee: self.beneficiary_second_has_trustee.apply(current.beneficiary_second_has_trustee),
+            beneficiary_third_name: self.beneficiary_third_name.apply(current.beneficiary_third_name),
+            beneficiary_third_relationship: self.beneficiary_third_relationship.apply(current.beneficiary_third_relationship),
+            beneficiary_third_share_percent: self.beneficiary_third_share_percent.apply(current.beneficiary_third_share_percent),
+            beneficiary_third_is_minor: self.beneficiary_third_is_minor.apply(current.beneficiary_third_is_minor),
+            beneficiary_third_has_trustee: self.beneficiary_third_has_trustee.apply(current.beneficiary_third_has_trustee),
+            beneficiary_fourth_name: self.beneficiary_fourth_name.apply(current.beneficiary_fourth_name),
+            beneficiary_fourth_relationship: self.beneficiary_fourth_relationship.apply(current.beneficiary_fourth_relationship),
+            beneficiary_fourth_share_percent: self.beneficiary_fourth_share_percent.apply(current.beneficiary_fourth_share_percent),
+            beneficiary_fourth_is_minor: self.beneficiary_fourth_is_minor.apply(current.beneficiary_fourth_is_minor),
+            beneficiary_fourth_has_trustee: self.beneficiary_fourth_has_trustee.apply(current.beneficiary_fourth_has_trustee),
+            residuary_clause: self.residuary_clause.apply(current.residuary_clause),
+            dependants_considered: self.dependants_considered.apply(current.dependants_considered),
+            has_children_under_18: self.has_children_under_18.apply(current.has_children_under_18),
+            guardian_name: self.guardian_name.apply(current.guardian_name),
+            funeral_wishes: self.funeral_wishes.apply(current.funeral_wishes),
+            funeral_wishes_note: self.funeral_wishes_note.apply(current.funeral_wishes_note),
+            execution_status: self.execution_status.apply(current.execution_status),
+            date_of_will: self.date_of_will.apply(current.date_of_will),
+            will_in_writing: self.will_in_writing.apply(current.will_in_writing),
+            testator_signed: self.testator_signed.apply(current.testator_signed),
+            witnesses_present_together: self.witnesses_present_together.apply(current.witnesses_present_together),
+            witnesses_signed: self.witnesses_signed.apply(current.witnesses_signed),
+            witness_first_name: self.witness_first_name.apply(current.witness_first_name),
+            witness_first_over_18: self.witness_first_over_18.apply(current.witness_first_over_18),
+            witness_first_is_beneficiary_or_spouse: self.witness_first_is_beneficiary_or_spouse.apply(current.witness_first_is_beneficiary_or_spouse),
+            witness_second_name: self.witness_second_name.apply(current.witness_second_name),
+            witness_second_over_18: self.witness_second_over_18.apply(current.witness_second_over_18),
+            witness_second_is_beneficiary_or_spouse: self.witness_second_is_beneficiary_or_spouse.apply(current.witness_second_is_beneficiary_or_spouse),
+            drafter_note: self.drafter_note.apply(current.drafter_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -428,5 +642,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

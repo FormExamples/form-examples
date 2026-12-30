@@ -183,6 +183,139 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub practitioner_name: PatchValue<String>,
+    #[serde(default)]
+    pub practitioner_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub instrument_form: PatchValue<String>,
+    #[serde(default)]
+    pub carer_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub carer_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub carer_co_resident: PatchValue<String>,
+    #[serde(default)]
+    pub care_hours_per_week: PatchNullable<f64>,
+    #[serde(default)]
+    pub recipient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub recipient_condition: PatchValue<String>,
+    #[serde(default)]
+    pub item_1: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_2: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_3: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_4: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_5: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_6: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_7: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_8: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_9: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_11: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_12: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_13: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_14: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_15: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_16: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_17: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_18: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_19: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_20: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_21: PatchNullable<i32>,
+    #[serde(default)]
+    pub item_22: PatchNullable<i32>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            practitioner_name: self.practitioner_name.apply(current.practitioner_name),
+            practitioner_role: self.practitioner_role.apply(current.practitioner_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            instrument_form: self.instrument_form.apply(current.instrument_form),
+            carer_identifier: self.carer_identifier.apply(current.carer_identifier),
+            carer_relationship: self.carer_relationship.apply(current.carer_relationship),
+            carer_co_resident: self.carer_co_resident.apply(current.carer_co_resident),
+            care_hours_per_week: self.care_hours_per_week.apply(current.care_hours_per_week),
+            recipient_identifier: self.recipient_identifier.apply(current.recipient_identifier),
+            recipient_condition: self.recipient_condition.apply(current.recipient_condition),
+            item_1: self.item_1.apply(current.item_1),
+            item_2: self.item_2.apply(current.item_2),
+            item_3: self.item_3.apply(current.item_3),
+            item_4: self.item_4.apply(current.item_4),
+            item_5: self.item_5.apply(current.item_5),
+            item_6: self.item_6.apply(current.item_6),
+            item_7: self.item_7.apply(current.item_7),
+            item_8: self.item_8.apply(current.item_8),
+            item_9: self.item_9.apply(current.item_9),
+            item_10: self.item_10.apply(current.item_10),
+            item_11: self.item_11.apply(current.item_11),
+            item_12: self.item_12.apply(current.item_12),
+            item_13: self.item_13.apply(current.item_13),
+            item_14: self.item_14.apply(current.item_14),
+            item_15: self.item_15.apply(current.item_15),
+            item_16: self.item_16.apply(current.item_16),
+            item_17: self.item_17.apply(current.item_17),
+            item_18: self.item_18.apply(current.item_18),
+            item_19: self.item_19.apply(current.item_19),
+            item_20: self.item_20.apply(current.item_20),
+            item_21: self.item_21.apply(current.item_21),
+            item_22: self.item_22.apply(current.item_22),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -214,5 +347,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

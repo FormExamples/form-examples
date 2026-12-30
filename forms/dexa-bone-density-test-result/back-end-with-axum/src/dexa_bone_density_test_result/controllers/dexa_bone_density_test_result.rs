@@ -166,6 +166,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub scan_region: PatchValue<String>,
+    #[serde(default)]
+    pub examination_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub lumbar_spine_t_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub lumbar_spine_z_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub femoral_neck_t_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub femoral_neck_z_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub total_hip_t_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub lowest_t_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub bone_mineral_density_g_cm2: PatchNullable<f64>,
+    #[serde(default)]
+    pub who_classification: PatchValue<String>,
+    #[serde(default)]
+    pub frax_major_fracture_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub frax_hip_fracture_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub vertebral_fracture_identified: PatchValue<bool>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub percent_change_since_previous: PatchNullable<f64>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            scan_region: self.scan_region.apply(current.scan_region),
+            examination_adequacy: self.examination_adequacy.apply(current.examination_adequacy),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            lumbar_spine_t_score: self.lumbar_spine_t_score.apply(current.lumbar_spine_t_score),
+            lumbar_spine_z_score: self.lumbar_spine_z_score.apply(current.lumbar_spine_z_score),
+            femoral_neck_t_score: self.femoral_neck_t_score.apply(current.femoral_neck_t_score),
+            femoral_neck_z_score: self.femoral_neck_z_score.apply(current.femoral_neck_z_score),
+            total_hip_t_score: self.total_hip_t_score.apply(current.total_hip_t_score),
+            lowest_t_score: self.lowest_t_score.apply(current.lowest_t_score),
+            bone_mineral_density_g_cm2: self.bone_mineral_density_g_cm2.apply(current.bone_mineral_density_g_cm2),
+            who_classification: self.who_classification.apply(current.who_classification),
+            frax_major_fracture_percent: self.frax_major_fracture_percent.apply(current.frax_major_fracture_percent),
+            frax_hip_fracture_percent: self.frax_hip_fracture_percent.apply(current.frax_hip_fracture_percent),
+            vertebral_fracture_identified: self.vertebral_fracture_identified.apply(current.vertebral_fracture_identified),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            percent_change_since_previous: self.percent_change_since_previous.apply(current.percent_change_since_previous),
+            impression: self.impression.apply(current.impression),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -197,5 +300,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

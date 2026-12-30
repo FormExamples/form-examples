@@ -222,6 +222,157 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub application_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub request_type: PatchValue<String>,
+    #[serde(default)]
+    pub channel: PatchValue<String>,
+    #[serde(default)]
+    pub previously_applied: PatchValue<String>,
+    #[serde(default)]
+    pub name_change: PatchValue<String>,
+    #[serde(default)]
+    pub name_change_reason: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth_correction: PatchValue<String>,
+    #[serde(default)]
+    pub replacements_this_year: PatchNullable<i32>,
+    #[serde(default)]
+    pub replacements_lifetime: PatchNullable<i32>,
+    #[serde(default)]
+    pub limit_exception_reason: PatchValue<String>,
+    #[serde(default)]
+    pub limit_exception_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub name_on_card: PatchValue<String>,
+    #[serde(default)]
+    pub name_at_birth: PatchValue<String>,
+    #[serde(default)]
+    pub other_names_used: PatchValue<String>,
+    #[serde(default)]
+    pub name_on_most_recent_card: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub place_of_birth_city: PatchValue<String>,
+    #[serde(default)]
+    pub place_of_birth_region: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub citizenship: PatchValue<String>,
+    #[serde(default)]
+    pub non_work_reason_valid: PatchValue<String>,
+    #[serde(default)]
+    pub mother_name_at_birth: PatchValue<String>,
+    #[serde(default)]
+    pub father_name: PatchValue<String>,
+    #[serde(default)]
+    pub state_of_residence: PatchValue<String>,
+    #[serde(default)]
+    pub mailing_address: PatchValue<String>,
+    #[serde(default)]
+    pub phone: PatchValue<String>,
+    #[serde(default)]
+    pub identity_document: PatchValue<String>,
+    #[serde(default)]
+    pub identity_document_expired: PatchValue<String>,
+    #[serde(default)]
+    pub age_document: PatchValue<String>,
+    #[serde(default)]
+    pub citizenship_document: PatchValue<String>,
+    #[serde(default)]
+    pub citizenship_on_file: PatchValue<String>,
+    #[serde(default)]
+    pub name_change_document: PatchValue<String>,
+    #[serde(default)]
+    pub documents_original_or_certified: PatchValue<String>,
+    #[serde(default)]
+    pub signer_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub signer_name: PatchValue<String>,
+    #[serde(default)]
+    pub signer_identity_document: PatchValue<String>,
+    #[serde(default)]
+    pub signature_present: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_deceased: PatchValue<String>,
+    #[serde(default)]
+    pub death_reported_to_ssa: PatchValue<String>,
+    #[serde(default)]
+    pub preparer_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            application_date: self.application_date.apply(current.application_date),
+            request_type: self.request_type.apply(current.request_type),
+            channel: self.channel.apply(current.channel),
+            previously_applied: self.previously_applied.apply(current.previously_applied),
+            name_change: self.name_change.apply(current.name_change),
+            name_change_reason: self.name_change_reason.apply(current.name_change_reason),
+            date_of_birth_correction: self.date_of_birth_correction.apply(current.date_of_birth_correction),
+            replacements_this_year: self.replacements_this_year.apply(current.replacements_this_year),
+            replacements_lifetime: self.replacements_lifetime.apply(current.replacements_lifetime),
+            limit_exception_reason: self.limit_exception_reason.apply(current.limit_exception_reason),
+            limit_exception_evidence: self.limit_exception_evidence.apply(current.limit_exception_evidence),
+            name_on_card: self.name_on_card.apply(current.name_on_card),
+            name_at_birth: self.name_at_birth.apply(current.name_at_birth),
+            other_names_used: self.other_names_used.apply(current.other_names_used),
+            name_on_most_recent_card: self.name_on_most_recent_card.apply(current.name_on_most_recent_card),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            place_of_birth_city: self.place_of_birth_city.apply(current.place_of_birth_city),
+            place_of_birth_region: self.place_of_birth_region.apply(current.place_of_birth_region),
+            sex: self.sex.apply(current.sex),
+            citizenship: self.citizenship.apply(current.citizenship),
+            non_work_reason_valid: self.non_work_reason_valid.apply(current.non_work_reason_valid),
+            mother_name_at_birth: self.mother_name_at_birth.apply(current.mother_name_at_birth),
+            father_name: self.father_name.apply(current.father_name),
+            state_of_residence: self.state_of_residence.apply(current.state_of_residence),
+            mailing_address: self.mailing_address.apply(current.mailing_address),
+            phone: self.phone.apply(current.phone),
+            identity_document: self.identity_document.apply(current.identity_document),
+            identity_document_expired: self.identity_document_expired.apply(current.identity_document_expired),
+            age_document: self.age_document.apply(current.age_document),
+            citizenship_document: self.citizenship_document.apply(current.citizenship_document),
+            citizenship_on_file: self.citizenship_on_file.apply(current.citizenship_on_file),
+            name_change_document: self.name_change_document.apply(current.name_change_document),
+            documents_original_or_certified: self.documents_original_or_certified.apply(current.documents_original_or_certified),
+            signer_relationship: self.signer_relationship.apply(current.signer_relationship),
+            signer_name: self.signer_name.apply(current.signer_name),
+            signer_identity_document: self.signer_identity_document.apply(current.signer_identity_document),
+            signature_present: self.signature_present.apply(current.signature_present),
+            applicant_deceased: self.applicant_deceased.apply(current.applicant_deceased),
+            death_reported_to_ssa: self.death_reported_to_ssa.apply(current.death_reported_to_ssa),
+            preparer_note: self.preparer_note.apply(current.preparer_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -253,5 +404,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

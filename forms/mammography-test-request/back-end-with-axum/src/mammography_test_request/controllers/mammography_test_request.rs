@@ -163,6 +163,115 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub exam_type: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub laterality: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_lump: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_pain: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_nipple_discharge: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_skin_change: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_nipple_inversion: PatchValue<bool>,
+    #[serde(default)]
+    pub previous_mammogram: PatchValue<String>,
+    #[serde(default)]
+    pub previous_mammogram_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub family_history_breast_cancer: PatchValue<bool>,
+    #[serde(default)]
+    pub breast_implants: PatchValue<bool>,
+    #[serde(default)]
+    pub pregnancy_or_lactating: PatchValue<String>,
+    #[serde(default)]
+    pub hormone_replacement_therapy: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            exam_type: self.exam_type.apply(current.exam_type),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            laterality: self.laterality.apply(current.laterality),
+            symptom_lump: self.symptom_lump.apply(current.symptom_lump),
+            symptom_pain: self.symptom_pain.apply(current.symptom_pain),
+            symptom_nipple_discharge: self.symptom_nipple_discharge.apply(current.symptom_nipple_discharge),
+            symptom_skin_change: self.symptom_skin_change.apply(current.symptom_skin_change),
+            symptom_nipple_inversion: self.symptom_nipple_inversion.apply(current.symptom_nipple_inversion),
+            previous_mammogram: self.previous_mammogram.apply(current.previous_mammogram),
+            previous_mammogram_date: self.previous_mammogram_date.apply(current.previous_mammogram_date),
+            family_history_breast_cancer: self.family_history_breast_cancer.apply(current.family_history_breast_cancer),
+            breast_implants: self.breast_implants.apply(current.breast_implants),
+            pregnancy_or_lactating: self.pregnancy_or_lactating.apply(current.pregnancy_or_lactating),
+            hormone_replacement_therapy: self.hormone_replacement_therapy.apply(current.hormone_replacement_therapy),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -194,5 +303,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

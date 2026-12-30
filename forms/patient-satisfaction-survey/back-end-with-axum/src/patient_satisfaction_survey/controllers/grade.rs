@@ -116,6 +116,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub normalized_score: PatchValue<f64>,
+    #[serde(default)]
+    pub satisfaction_category: PatchValue<String>,
+    #[serde(default)]
+    pub domain_access_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub domain_communication_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub domain_clinical_care_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub domain_staff_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub domain_environment_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub domain_discharge_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub domain_overall_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            normalized_score: self.normalized_score.apply(current.normalized_score),
+            satisfaction_category: self.satisfaction_category.apply(current.satisfaction_category),
+            domain_access_score: self.domain_access_score.apply(current.domain_access_score),
+            domain_communication_score: self.domain_communication_score.apply(current.domain_communication_score),
+            domain_clinical_care_score: self.domain_clinical_care_score.apply(current.domain_clinical_care_score),
+            domain_staff_score: self.domain_staff_score.apply(current.domain_staff_score),
+            domain_environment_score: self.domain_environment_score.apply(current.domain_environment_score),
+            domain_discharge_score: self.domain_discharge_score.apply(current.domain_discharge_score),
+            domain_overall_score: self.domain_overall_score.apply(current.domain_overall_score),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -147,5 +211,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

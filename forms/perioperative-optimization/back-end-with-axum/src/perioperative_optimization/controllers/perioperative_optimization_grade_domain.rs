@@ -104,6 +104,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub perioperative_optimization_grade_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub domain: PatchValue<String>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub triggered: PatchValue<bool>,
+    #[serde(default)]
+    pub lead_time_weeks: PatchValue<i32>,
+    #[serde(default)]
+    pub weeks_shortfall: PatchNullable<i32>,
+    #[serde(default)]
+    pub rule_id: PatchValue<String>,
+    #[serde(default)]
+    pub finding: PatchValue<String>,
+    #[serde(default)]
+    pub intervention: PatchValue<String>,
+    #[serde(default)]
+    pub intervention_started: PatchValue<bool>,
+    #[serde(default)]
+    pub referral_made: PatchValue<bool>,
+    #[serde(default)]
+    pub target_value: PatchValue<String>,
+    #[serde(default)]
+    pub start_date: PatchNullable<Date>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            perioperative_optimization_grade_id: self.perioperative_optimization_grade_id.apply(current.perioperative_optimization_grade_id),
+            domain: self.domain.apply(current.domain),
+            status: self.status.apply(current.status),
+            triggered: self.triggered.apply(current.triggered),
+            lead_time_weeks: self.lead_time_weeks.apply(current.lead_time_weeks),
+            weeks_shortfall: self.weeks_shortfall.apply(current.weeks_shortfall),
+            rule_id: self.rule_id.apply(current.rule_id),
+            finding: self.finding.apply(current.finding),
+            intervention: self.intervention.apply(current.intervention),
+            intervention_started: self.intervention_started.apply(current.intervention_started),
+            referral_made: self.referral_made.apply(current.referral_made),
+            target_value: self.target_value.apply(current.target_value),
+            start_date: self.start_date.apply(current.start_date),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -135,5 +199,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

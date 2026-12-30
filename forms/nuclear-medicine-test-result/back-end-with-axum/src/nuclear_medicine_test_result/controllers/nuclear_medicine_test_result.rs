@@ -163,6 +163,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub scan_type: PatchValue<String>,
+    #[serde(default)]
+    pub radiopharmaceutical: PatchValue<String>,
+    #[serde(default)]
+    pub injected_activity_mbq: PatchNullable<f64>,
+    #[serde(default)]
+    pub examination_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal_uptake: PatchValue<bool>,
+    #[serde(default)]
+    pub metastatic_pattern: PatchValue<bool>,
+    #[serde(default)]
+    pub perfusion_defect: PatchValue<bool>,
+    #[serde(default)]
+    pub photopenic_area: PatchValue<bool>,
+    #[serde(default)]
+    pub no_significant_abnormality: PatchValue<bool>,
+    #[serde(default)]
+    pub incidental_finding: PatchValue<bool>,
+    #[serde(default)]
+    pub ejection_fraction_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub split_function_left_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub split_function_right_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            scan_type: self.scan_type.apply(current.scan_type),
+            radiopharmaceutical: self.radiopharmaceutical.apply(current.radiopharmaceutical),
+            injected_activity_mbq: self.injected_activity_mbq.apply(current.injected_activity_mbq),
+            examination_adequacy: self.examination_adequacy.apply(current.examination_adequacy),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            abnormal_uptake: self.abnormal_uptake.apply(current.abnormal_uptake),
+            metastatic_pattern: self.metastatic_pattern.apply(current.metastatic_pattern),
+            perfusion_defect: self.perfusion_defect.apply(current.perfusion_defect),
+            photopenic_area: self.photopenic_area.apply(current.photopenic_area),
+            no_significant_abnormality: self.no_significant_abnormality.apply(current.no_significant_abnormality),
+            incidental_finding: self.incidental_finding.apply(current.incidental_finding),
+            ejection_fraction_percent: self.ejection_fraction_percent.apply(current.ejection_fraction_percent),
+            split_function_left_percent: self.split_function_left_percent.apply(current.split_function_left_percent),
+            split_function_right_percent: self.split_function_right_percent.apply(current.split_function_right_percent),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -194,5 +300,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

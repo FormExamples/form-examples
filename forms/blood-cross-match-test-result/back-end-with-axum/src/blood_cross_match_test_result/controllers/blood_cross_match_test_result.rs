@@ -153,6 +153,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub request_type: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub abo_group: PatchValue<String>,
+    #[serde(default)]
+    pub rhd_group: PatchValue<String>,
+    #[serde(default)]
+    pub antibody_screen_result: PatchValue<String>,
+    #[serde(default)]
+    pub antibodies_identified: PatchValue<String>,
+    #[serde(default)]
+    pub crossmatch_result: PatchValue<String>,
+    #[serde(default)]
+    pub component: PatchValue<String>,
+    #[serde(default)]
+    pub units_crossmatched: PatchNullable<i32>,
+    #[serde(default)]
+    pub units_available: PatchNullable<i32>,
+    #[serde(default)]
+    pub two_sample_rule_met: PatchValue<bool>,
+    #[serde(default)]
+    pub special_requirements: PatchValue<String>,
+    #[serde(default)]
+    pub historical_group_concordant: PatchValue<bool>,
+    #[serde(default)]
+    pub overall_result_status: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            request_type: self.request_type.apply(current.request_type),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            abo_group: self.abo_group.apply(current.abo_group),
+            rhd_group: self.rhd_group.apply(current.rhd_group),
+            antibody_screen_result: self.antibody_screen_result.apply(current.antibody_screen_result),
+            antibodies_identified: self.antibodies_identified.apply(current.antibodies_identified),
+            crossmatch_result: self.crossmatch_result.apply(current.crossmatch_result),
+            component: self.component.apply(current.component),
+            units_crossmatched: self.units_crossmatched.apply(current.units_crossmatched),
+            units_available: self.units_available.apply(current.units_available),
+            two_sample_rule_met: self.two_sample_rule_met.apply(current.two_sample_rule_met),
+            special_requirements: self.special_requirements.apply(current.special_requirements),
+            historical_group_concordant: self.historical_group_concordant.apply(current.historical_group_concordant),
+            overall_result_status: self.overall_result_status.apply(current.overall_result_status),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -184,5 +287,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

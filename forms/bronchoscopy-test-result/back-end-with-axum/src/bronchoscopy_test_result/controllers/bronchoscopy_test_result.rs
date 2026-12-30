@@ -152,6 +152,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub procedure: PatchValue<String>,
+    #[serde(default)]
+    pub sedation_used: PatchValue<String>,
+    #[serde(default)]
+    pub extent_examined: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub endobronchial_lesion: PatchValue<bool>,
+    #[serde(default)]
+    pub mucosal_abnormality: PatchValue<bool>,
+    #[serde(default)]
+    pub extrinsic_compression: PatchValue<bool>,
+    #[serde(default)]
+    pub bleeding: PatchValue<bool>,
+    #[serde(default)]
+    pub foreign_body: PatchValue<bool>,
+    #[serde(default)]
+    pub secretions_purulent: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_examination: PatchValue<bool>,
+    #[serde(default)]
+    pub lesion_location: PatchValue<String>,
+    #[serde(default)]
+    pub samples_taken: PatchValue<String>,
+    #[serde(default)]
+    pub complication: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            procedure: self.procedure.apply(current.procedure),
+            sedation_used: self.sedation_used.apply(current.sedation_used),
+            extent_examined: self.extent_examined.apply(current.extent_examined),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            endobronchial_lesion: self.endobronchial_lesion.apply(current.endobronchial_lesion),
+            mucosal_abnormality: self.mucosal_abnormality.apply(current.mucosal_abnormality),
+            extrinsic_compression: self.extrinsic_compression.apply(current.extrinsic_compression),
+            bleeding: self.bleeding.apply(current.bleeding),
+            foreign_body: self.foreign_body.apply(current.foreign_body),
+            secretions_purulent: self.secretions_purulent.apply(current.secretions_purulent),
+            normal_examination: self.normal_examination.apply(current.normal_examination),
+            lesion_location: self.lesion_location.apply(current.lesion_location),
+            samples_taken: self.samples_taken.apply(current.samples_taken),
+            complication: self.complication.apply(current.complication),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -183,5 +286,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

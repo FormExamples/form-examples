@@ -172,6 +172,124 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub building_name_or_number: PatchValue<String>,
+    #[serde(default)]
+    pub room_name_or_number: PatchValue<String>,
+    #[serde(default)]
+    pub patient_cot_mattress_side_railings: PatchValue<bool>,
+    #[serde(default)]
+    pub attendant_cot_mattress: PatchValue<bool>,
+    #[serde(default)]
+    pub call_bell: PatchValue<bool>,
+    #[serde(default)]
+    pub cardiac_table_iv_stand: PatchValue<bool>,
+    #[serde(default)]
+    pub hot_kettle_glasses: PatchValue<bool>,
+    #[serde(default)]
+    pub linen_patient_dress: PatchValue<bool>,
+    #[serde(default)]
+    pub landline_numbers: PatchValue<bool>,
+    #[serde(default)]
+    pub refrigerator_fan: PatchValue<bool>,
+    #[serde(default)]
+    pub television_remote: PatchValue<bool>,
+    #[serde(default)]
+    pub dustbin: PatchValue<bool>,
+    #[serde(default)]
+    pub bath_towel_handtowels: PatchValue<bool>,
+    #[serde(default)]
+    pub wc_dustbins: PatchValue<bool>,
+    #[serde(default)]
+    pub washbasin_and_fittings: PatchValue<bool>,
+    #[serde(default)]
+    pub bucket_and_mug: PatchValue<bool>,
+    #[serde(default)]
+    pub geyser: PatchValue<bool>,
+    #[serde(default)]
+    pub soap_dispenser: PatchValue<bool>,
+    #[serde(default)]
+    pub toilet_kit: PatchValue<bool>,
+    #[serde(default)]
+    pub window_glass_grooves: PatchValue<bool>,
+    #[serde(default)]
+    pub sidewalls: PatchValue<bool>,
+    #[serde(default)]
+    pub curtain_blind: PatchValue<bool>,
+    #[serde(default)]
+    pub chair_sofa: PatchValue<bool>,
+    #[serde(default)]
+    pub wall_seepage_water_leakage: PatchValue<bool>,
+    #[serde(default)]
+    pub electricity_points_lights: PatchValue<bool>,
+    #[serde(default)]
+    pub ceiling_tiles: PatchValue<bool>,
+    #[serde(default)]
+    pub door_knobs_stopper: PatchValue<bool>,
+    #[serde(default)]
+    pub inspector_name: PatchValue<String>,
+    #[serde(default)]
+    pub inspector_email: PatchValue<String>,
+    #[serde(default)]
+    pub inspection_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub inspection_time: PatchNullable<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            building_name_or_number: self.building_name_or_number.apply(current.building_name_or_number),
+            room_name_or_number: self.room_name_or_number.apply(current.room_name_or_number),
+            patient_cot_mattress_side_railings: self.patient_cot_mattress_side_railings.apply(current.patient_cot_mattress_side_railings),
+            attendant_cot_mattress: self.attendant_cot_mattress.apply(current.attendant_cot_mattress),
+            call_bell: self.call_bell.apply(current.call_bell),
+            cardiac_table_iv_stand: self.cardiac_table_iv_stand.apply(current.cardiac_table_iv_stand),
+            hot_kettle_glasses: self.hot_kettle_glasses.apply(current.hot_kettle_glasses),
+            linen_patient_dress: self.linen_patient_dress.apply(current.linen_patient_dress),
+            landline_numbers: self.landline_numbers.apply(current.landline_numbers),
+            refrigerator_fan: self.refrigerator_fan.apply(current.refrigerator_fan),
+            television_remote: self.television_remote.apply(current.television_remote),
+            dustbin: self.dustbin.apply(current.dustbin),
+            bath_towel_handtowels: self.bath_towel_handtowels.apply(current.bath_towel_handtowels),
+            wc_dustbins: self.wc_dustbins.apply(current.wc_dustbins),
+            washbasin_and_fittings: self.washbasin_and_fittings.apply(current.washbasin_and_fittings),
+            bucket_and_mug: self.bucket_and_mug.apply(current.bucket_and_mug),
+            geyser: self.geyser.apply(current.geyser),
+            soap_dispenser: self.soap_dispenser.apply(current.soap_dispenser),
+            toilet_kit: self.toilet_kit.apply(current.toilet_kit),
+            window_glass_grooves: self.window_glass_grooves.apply(current.window_glass_grooves),
+            sidewalls: self.sidewalls.apply(current.sidewalls),
+            curtain_blind: self.curtain_blind.apply(current.curtain_blind),
+            chair_sofa: self.chair_sofa.apply(current.chair_sofa),
+            wall_seepage_water_leakage: self.wall_seepage_water_leakage.apply(current.wall_seepage_water_leakage),
+            electricity_points_lights: self.electricity_points_lights.apply(current.electricity_points_lights),
+            ceiling_tiles: self.ceiling_tiles.apply(current.ceiling_tiles),
+            door_knobs_stopper: self.door_knobs_stopper.apply(current.door_knobs_stopper),
+            inspector_name: self.inspector_name.apply(current.inspector_name),
+            inspector_email: self.inspector_email.apply(current.inspector_email),
+            inspection_date: self.inspection_date.apply(current.inspection_date),
+            inspection_time: self.inspection_time.apply(current.inspection_time),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -203,5 +321,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -104,6 +104,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub born_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub gestational_age_weeks: PatchNullable<f64>,
+    #[serde(default)]
+    pub mode_of_delivery: PatchValue<String>,
+    #[serde(default)]
+    pub newborn_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub birth_order: PatchNullable<i32>,
+    #[serde(default)]
+    pub resuscitation_measures: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            born_at: self.born_at.apply(current.born_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            gestational_age_weeks: self.gestational_age_weeks.apply(current.gestational_age_weeks),
+            mode_of_delivery: self.mode_of_delivery.apply(current.mode_of_delivery),
+            newborn_identifier: self.newborn_identifier.apply(current.newborn_identifier),
+            sex: self.sex.apply(current.sex),
+            birth_order: self.birth_order.apply(current.birth_order),
+            resuscitation_measures: self.resuscitation_measures.apply(current.resuscitation_measures),
+            clinician_note: self.clinician_note.apply(current.clinician_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -135,5 +199,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

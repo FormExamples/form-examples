@@ -103,6 +103,57 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub severity_level: PatchValue<String>,
+    #[serde(default)]
+    pub total_symptom_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub menstrual_domain_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub pelvic_symptom_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub urogenital_symptom_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            severity_level: self.severity_level.apply(current.severity_level),
+            total_symptom_score: self.total_symptom_score.apply(current.total_symptom_score),
+            menstrual_domain_score: self.menstrual_domain_score.apply(current.menstrual_domain_score),
+            pelvic_symptom_score: self.pelvic_symptom_score.apply(current.pelvic_symptom_score),
+            urogenital_symptom_score: self.urogenital_symptom_score.apply(current.urogenital_symptom_score),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -137,5 +188,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

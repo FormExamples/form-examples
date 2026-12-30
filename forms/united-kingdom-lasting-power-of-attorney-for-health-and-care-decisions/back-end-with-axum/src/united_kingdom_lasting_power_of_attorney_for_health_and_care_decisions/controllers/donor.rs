@@ -115,6 +115,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub title: PatchValue<String>,
+    #[serde(default)]
+    pub given_name: PatchValue<String>,
+    #[serde(default)]
+    pub family_name: PatchValue<String>,
+    #[serde(default)]
+    pub other_names_used: PatchValue<String>,
+    #[serde(default)]
+    pub birth_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub email: PatchValue<String>,
+    #[serde(default)]
+    pub phone: PatchValue<String>,
+    #[serde(default)]
+    pub postal_address_as_full_text: PatchValue<String>,
+    #[serde(default)]
+    pub country_as_iso_3166_1_alpha_2: PatchValue<String>,
+    #[serde(default)]
+    pub postcode: PatchValue<String>,
+    #[serde(default)]
+    pub united_kingdom_nhs_number: PatchNullable<String>,
+    #[serde(default)]
+    pub jurisdiction: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_language: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_declared: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_declared_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            title: self.title.apply(current.title),
+            given_name: self.given_name.apply(current.given_name),
+            family_name: self.family_name.apply(current.family_name),
+            other_names_used: self.other_names_used.apply(current.other_names_used),
+            birth_date: self.birth_date.apply(current.birth_date),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+            postal_address_as_full_text: self.postal_address_as_full_text.apply(current.postal_address_as_full_text),
+            country_as_iso_3166_1_alpha_2: self.country_as_iso_3166_1_alpha_2.apply(current.country_as_iso_3166_1_alpha_2),
+            postcode: self.postcode.apply(current.postcode),
+            united_kingdom_nhs_number: self.united_kingdom_nhs_number.apply(current.united_kingdom_nhs_number),
+            jurisdiction: self.jurisdiction.apply(current.jurisdiction),
+            preferred_language: self.preferred_language.apply(current.preferred_language),
+            capacity_declared: self.capacity_declared.apply(current.capacity_declared),
+            capacity_declared_at: self.capacity_declared_at.apply(current.capacity_declared_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -146,5 +216,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

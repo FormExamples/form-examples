@@ -91,6 +91,57 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub chronic_obstructive_pulmonary_disease_review_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub gold_airflow_grade: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_burden: PatchValue<String>,
+    #[serde(default)]
+    pub exacerbation_risk: PatchValue<String>,
+    #[serde(default)]
+    pub abe_group: PatchNullable<String>,
+    #[serde(default)]
+    pub review_status: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            chronic_obstructive_pulmonary_disease_review_id: self.chronic_obstructive_pulmonary_disease_review_id.apply(current.chronic_obstructive_pulmonary_disease_review_id),
+            gold_airflow_grade: self.gold_airflow_grade.apply(current.gold_airflow_grade),
+            symptom_burden: self.symptom_burden.apply(current.symptom_burden),
+            exacerbation_risk: self.exacerbation_risk.apply(current.exacerbation_risk),
+            abe_group: self.abe_group.apply(current.abe_group),
+            review_status: self.review_status.apply(current.review_status),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -121,5 +172,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

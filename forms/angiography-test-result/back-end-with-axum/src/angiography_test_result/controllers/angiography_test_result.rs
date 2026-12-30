@@ -161,6 +161,115 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub angiography_type: PatchValue<String>,
+    #[serde(default)]
+    pub body_region: PatchValue<String>,
+    #[serde(default)]
+    pub contrast_used: PatchValue<String>,
+    #[serde(default)]
+    pub examination_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub significant_stenosis: PatchValue<bool>,
+    #[serde(default)]
+    pub occlusion: PatchValue<bool>,
+    #[serde(default)]
+    pub aneurysm: PatchValue<bool>,
+    #[serde(default)]
+    pub dissection: PatchValue<bool>,
+    #[serde(default)]
+    pub active_extravasation: PatchValue<bool>,
+    #[serde(default)]
+    pub thrombus: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_vessels: PatchValue<bool>,
+    #[serde(default)]
+    pub incidental_finding: PatchValue<bool>,
+    #[serde(default)]
+    pub max_stenosis_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub intervention_performed: PatchValue<bool>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            angiography_type: self.angiography_type.apply(current.angiography_type),
+            body_region: self.body_region.apply(current.body_region),
+            contrast_used: self.contrast_used.apply(current.contrast_used),
+            examination_adequacy: self.examination_adequacy.apply(current.examination_adequacy),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            significant_stenosis: self.significant_stenosis.apply(current.significant_stenosis),
+            occlusion: self.occlusion.apply(current.occlusion),
+            aneurysm: self.aneurysm.apply(current.aneurysm),
+            dissection: self.dissection.apply(current.dissection),
+            active_extravasation: self.active_extravasation.apply(current.active_extravasation),
+            thrombus: self.thrombus.apply(current.thrombus),
+            normal_vessels: self.normal_vessels.apply(current.normal_vessels),
+            incidental_finding: self.incidental_finding.apply(current.incidental_finding),
+            max_stenosis_percent: self.max_stenosis_percent.apply(current.max_stenosis_percent),
+            intervention_performed: self.intervention_performed.apply(current.intervention_performed),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -192,5 +301,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

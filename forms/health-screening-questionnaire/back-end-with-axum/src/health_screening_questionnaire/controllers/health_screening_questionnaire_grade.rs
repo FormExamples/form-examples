@@ -116,6 +116,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub health_screening_questionnaire_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub parq_plus_clearance: PatchValue<String>,
+    #[serde(default)]
+    pub audit_c_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub audit_c_band: PatchValue<String>,
+    #[serde(default)]
+    pub computed_risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub final_risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub computed_recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub final_recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by_name: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            health_screening_questionnaire_id: self.health_screening_questionnaire_id.apply(current.health_screening_questionnaire_id),
+            parq_plus_clearance: self.parq_plus_clearance.apply(current.parq_plus_clearance),
+            audit_c_score: self.audit_c_score.apply(current.audit_c_score),
+            audit_c_band: self.audit_c_band.apply(current.audit_c_band),
+            computed_risk_band: self.computed_risk_band.apply(current.computed_risk_band),
+            final_risk_band: self.final_risk_band.apply(current.final_risk_band),
+            computed_recommendation: self.computed_recommendation.apply(current.computed_recommendation),
+            final_recommendation: self.final_recommendation.apply(current.final_recommendation),
+            override_reason: self.override_reason.apply(current.override_reason),
+            notes: self.notes.apply(current.notes),
+            signed_by_name: self.signed_by_name.apply(current.signed_by_name),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -147,5 +217,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

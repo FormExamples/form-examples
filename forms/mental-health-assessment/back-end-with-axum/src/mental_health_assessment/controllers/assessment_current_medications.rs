@@ -90,6 +90,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub taking_psychotropic_medication: PatchValue<String>,
+    #[serde(default)]
+    pub medication_adherence: PatchValue<String>,
+    #[serde(default)]
+    pub side_effects: PatchValue<String>,
+    #[serde(default)]
+    pub side_effects_details: PatchValue<String>,
+    #[serde(default)]
+    pub over_the_counter_medications: PatchValue<String>,
+    #[serde(default)]
+    pub supplements: PatchValue<String>,
+    #[serde(default)]
+    pub medication_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            taking_psychotropic_medication: self.taking_psychotropic_medication.apply(current.taking_psychotropic_medication),
+            medication_adherence: self.medication_adherence.apply(current.medication_adherence),
+            side_effects: self.side_effects.apply(current.side_effects),
+            side_effects_details: self.side_effects_details.apply(current.side_effects_details),
+            over_the_counter_medications: self.over_the_counter_medications.apply(current.over_the_counter_medications),
+            supplements: self.supplements.apply(current.supplements),
+            medication_notes: self.medication_notes.apply(current.medication_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -121,5 +170,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

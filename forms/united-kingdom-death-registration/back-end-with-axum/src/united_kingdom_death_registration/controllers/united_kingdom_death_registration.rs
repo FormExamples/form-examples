@@ -228,6 +228,124 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub informant_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub deceased_name: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub date_of_death: PatchNullable<Date>,
+    #[serde(default)]
+    pub place_of_death: PatchValue<String>,
+    #[serde(default)]
+    pub death_jurisdiction: PatchValue<String>,
+    #[serde(default)]
+    pub deceased_particulars_known: PatchValue<String>,
+    #[serde(default)]
+    pub mccd_received: PatchValue<String>,
+    #[serde(default)]
+    pub medical_examiner_status: PatchValue<String>,
+    #[serde(default)]
+    pub medical_examiner_confirmation_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub referred_to_coroner: PatchValue<String>,
+    #[serde(default)]
+    pub coroner_stage: PatchValue<String>,
+    #[serde(default)]
+    pub coroner_certificate_received: PatchValue<String>,
+    #[serde(default)]
+    pub informant_name: PatchValue<String>,
+    #[serde(default)]
+    pub informant_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub informant_address: PatchValue<String>,
+    #[serde(default)]
+    pub register_office: PatchValue<String>,
+    #[serde(default)]
+    pub appointment_booked: PatchValue<String>,
+    #[serde(default)]
+    pub supporting_documents_available: PatchValue<String>,
+    #[serde(default)]
+    pub registration_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub as_of_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub disposal_method: PatchValue<String>,
+    #[serde(default)]
+    pub disposal_certificate_issued: PatchValue<String>,
+    #[serde(default)]
+    pub tell_us_once_status: PatchValue<String>,
+    #[serde(default)]
+    pub tell_us_once_reference: PatchValue<String>,
+    #[serde(default)]
+    pub copies_requested: PatchNullable<i32>,
+    #[serde(default)]
+    pub copy_order_channel: PatchValue<String>,
+    #[serde(default)]
+    pub gro_index_reference: PatchValue<String>,
+    #[serde(default)]
+    pub priority_service: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            informant_id: self.informant_id.apply(current.informant_id),
+            deceased_name: Some(self.deceased_name.apply(current.deceased_name)),
+            sex: Some(self.sex.apply(current.sex)),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            date_of_death: self.date_of_death.apply(current.date_of_death),
+            place_of_death: Some(self.place_of_death.apply(current.place_of_death)),
+            death_jurisdiction: Some(self.death_jurisdiction.apply(current.death_jurisdiction)),
+            deceased_particulars_known: Some(self.deceased_particulars_known.apply(current.deceased_particulars_known)),
+            mccd_received: Some(self.mccd_received.apply(current.mccd_received)),
+            medical_examiner_status: Some(self.medical_examiner_status.apply(current.medical_examiner_status)),
+            medical_examiner_confirmation_date: self.medical_examiner_confirmation_date.apply(current.medical_examiner_confirmation_date),
+            referred_to_coroner: Some(self.referred_to_coroner.apply(current.referred_to_coroner)),
+            coroner_stage: Some(self.coroner_stage.apply(current.coroner_stage)),
+            coroner_certificate_received: Some(self.coroner_certificate_received.apply(current.coroner_certificate_received)),
+            informant_name: Some(self.informant_name.apply(current.informant_name)),
+            informant_relationship: Some(self.informant_relationship.apply(current.informant_relationship)),
+            informant_address: Some(self.informant_address.apply(current.informant_address)),
+            register_office: Some(self.register_office.apply(current.register_office)),
+            appointment_booked: Some(self.appointment_booked.apply(current.appointment_booked)),
+            supporting_documents_available: Some(self.supporting_documents_available.apply(current.supporting_documents_available)),
+            registration_date: self.registration_date.apply(current.registration_date),
+            as_of_date: self.as_of_date.apply(current.as_of_date),
+            disposal_method: Some(self.disposal_method.apply(current.disposal_method)),
+            disposal_certificate_issued: Some(self.disposal_certificate_issued.apply(current.disposal_certificate_issued)),
+            tell_us_once_status: Some(self.tell_us_once_status.apply(current.tell_us_once_status)),
+            tell_us_once_reference: Some(self.tell_us_once_reference.apply(current.tell_us_once_reference)),
+            copies_requested: self.copies_requested.apply(current.copies_requested),
+            copy_order_channel: Some(self.copy_order_channel.apply(current.copy_order_channel)),
+            gro_index_reference: Some(self.gro_index_reference.apply(current.gro_index_reference)),
+            priority_service: Some(self.priority_service.apply(current.priority_service)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -259,5 +377,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

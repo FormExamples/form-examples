@@ -124,6 +124,82 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub given_name: PatchValue<String>,
+    #[serde(default)]
+    pub family_name: PatchValue<String>,
+    #[serde(default)]
+    pub birth_date: PatchValue<Date>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub email: PatchNullable<String>,
+    #[serde(default)]
+    pub phone: PatchNullable<String>,
+    #[serde(default)]
+    pub postal_address_as_full_text: PatchNullable<String>,
+    #[serde(default)]
+    pub country_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    #[serde(default)]
+    pub postcode: PatchNullable<String>,
+    #[serde(default)]
+    pub united_kingdom_nhs_number: PatchNullable<String>,
+    #[serde(default)]
+    pub job_title: PatchValue<String>,
+    #[serde(default)]
+    pub role_description: PatchValue<String>,
+    #[serde(default)]
+    pub contracted_hours_per_week: PatchNullable<f64>,
+    #[serde(default)]
+    pub shift_pattern: PatchValue<String>,
+    #[serde(default)]
+    pub safety_critical_role: PatchValue<String>,
+    #[serde(default)]
+    pub dvla_group_1_licence_held: PatchValue<String>,
+    #[serde(default)]
+    pub dvla_group_2_licence_held: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            given_name: self.given_name.apply(current.given_name),
+            family_name: self.family_name.apply(current.family_name),
+            birth_date: self.birth_date.apply(current.birth_date),
+            sex: self.sex.apply(current.sex),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+            postal_address_as_full_text: self.postal_address_as_full_text.apply(current.postal_address_as_full_text),
+            country_as_iso_3166_1_alpha_2: self.country_as_iso_3166_1_alpha_2.apply(current.country_as_iso_3166_1_alpha_2),
+            postcode: self.postcode.apply(current.postcode),
+            united_kingdom_nhs_number: self.united_kingdom_nhs_number.apply(current.united_kingdom_nhs_number),
+            job_title: self.job_title.apply(current.job_title),
+            role_description: self.role_description.apply(current.role_description),
+            contracted_hours_per_week: self.contracted_hours_per_week.apply(current.contracted_hours_per_week),
+            shift_pattern: self.shift_pattern.apply(current.shift_pattern),
+            safety_critical_role: self.safety_critical_role.apply(current.safety_critical_role),
+            dvla_group_1_licence_held: self.dvla_group_1_licence_held.apply(current.dvla_group_1_licence_held),
+            dvla_group_2_licence_held: self.dvla_group_2_licence_held.apply(current.dvla_group_2_licence_held),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -155,5 +231,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

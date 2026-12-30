@@ -103,6 +103,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub family_pedigree_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub relationship: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub age: PatchNullable<i32>,
+    #[serde(default)]
+    pub alive: PatchValue<String>,
+    #[serde(default)]
+    pub age_at_death: PatchNullable<i32>,
+    #[serde(default)]
+    pub cause_of_death: PatchValue<String>,
+    #[serde(default)]
+    pub medical_conditions: PatchValue<String>,
+    #[serde(default)]
+    pub sort_order: PatchValue<i32>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            family_pedigree_id: self.family_pedigree_id.apply(current.family_pedigree_id),
+            relationship: self.relationship.apply(current.relationship),
+            sex: self.sex.apply(current.sex),
+            age: self.age.apply(current.age),
+            alive: self.alive.apply(current.alive),
+            age_at_death: self.age_at_death.apply(current.age_at_death),
+            cause_of_death: self.cause_of_death.apply(current.cause_of_death),
+            medical_conditions: self.medical_conditions.apply(current.medical_conditions),
+            sort_order: self.sort_order.apply(current.sort_order),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -138,5 +190,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

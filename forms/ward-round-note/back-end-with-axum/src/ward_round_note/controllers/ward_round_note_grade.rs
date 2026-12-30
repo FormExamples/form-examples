@@ -108,6 +108,72 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub ward_round_note_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub header_documented: PatchValue<String>,
+    #[serde(default)]
+    pub problems_documented: PatchValue<String>,
+    #[serde(default)]
+    pub examination_documented: PatchValue<String>,
+    #[serde(default)]
+    pub investigations_documented: PatchValue<String>,
+    #[serde(default)]
+    pub vte_documented: PatchValue<String>,
+    #[serde(default)]
+    pub medication_documented: PatchValue<String>,
+    #[serde(default)]
+    pub plan_documented: PatchValue<String>,
+    #[serde(default)]
+    pub escalation_documented: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            ward_round_note_id: self.ward_round_note_id.apply(current.ward_round_note_id),
+            status: self.status.apply(current.status),
+            completeness_percent: self.completeness_percent.apply(current.completeness_percent),
+            header_documented: self.header_documented.apply(current.header_documented),
+            problems_documented: self.problems_documented.apply(current.problems_documented),
+            examination_documented: self.examination_documented.apply(current.examination_documented),
+            investigations_documented: self.investigations_documented.apply(current.investigations_documented),
+            vte_documented: self.vte_documented.apply(current.vte_documented),
+            medication_documented: self.medication_documented.apply(current.medication_documented),
+            plan_documented: self.plan_documented.apply(current.plan_documented),
+            escalation_documented: self.escalation_documented.apply(current.escalation_documented),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -138,5 +204,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -110,6 +110,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub outpatient_outcome_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub overall_grade: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_grade: PatchValue<String>,
+    #[serde(default)]
+    pub prom_grade: PatchValue<String>,
+    #[serde(default)]
+    pub prem_grade: PatchValue<String>,
+    #[serde(default)]
+    pub operational_grade: PatchValue<String>,
+    #[serde(default)]
+    pub result_notes: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            outpatient_outcome_id: self.outpatient_outcome_id.apply(current.outpatient_outcome_id),
+            overall_grade: self.overall_grade.apply(current.overall_grade),
+            clinical_grade: self.clinical_grade.apply(current.clinical_grade),
+            prom_grade: self.prom_grade.apply(current.prom_grade),
+            prem_grade: self.prem_grade.apply(current.prem_grade),
+            operational_grade: self.operational_grade.apply(current.operational_grade),
+            result_notes: self.result_notes.apply(current.result_notes),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -145,5 +200,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

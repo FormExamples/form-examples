@@ -162,6 +162,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub scan_type: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub blood_glucose_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub injected_activity_mbq: PatchNullable<f64>,
+    #[serde(default)]
+    pub examination_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub hypermetabolic_lesion: PatchValue<bool>,
+    #[serde(default)]
+    pub nodal_uptake: PatchValue<bool>,
+    #[serde(default)]
+    pub distant_metastasis: PatchValue<bool>,
+    #[serde(default)]
+    pub no_abnormal_uptake: PatchValue<bool>,
+    #[serde(default)]
+    pub physiological_uptake_only: PatchValue<bool>,
+    #[serde(default)]
+    pub incidental_finding: PatchValue<bool>,
+    #[serde(default)]
+    pub suv_max: PatchNullable<f64>,
+    #[serde(default)]
+    pub largest_lesion_size_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub treatment_response: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            scan_type: self.scan_type.apply(current.scan_type),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            blood_glucose_mmol_l: self.blood_glucose_mmol_l.apply(current.blood_glucose_mmol_l),
+            injected_activity_mbq: self.injected_activity_mbq.apply(current.injected_activity_mbq),
+            examination_adequacy: self.examination_adequacy.apply(current.examination_adequacy),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            hypermetabolic_lesion: self.hypermetabolic_lesion.apply(current.hypermetabolic_lesion),
+            nodal_uptake: self.nodal_uptake.apply(current.nodal_uptake),
+            distant_metastasis: self.distant_metastasis.apply(current.distant_metastasis),
+            no_abnormal_uptake: self.no_abnormal_uptake.apply(current.no_abnormal_uptake),
+            physiological_uptake_only: self.physiological_uptake_only.apply(current.physiological_uptake_only),
+            incidental_finding: self.incidental_finding.apply(current.incidental_finding),
+            suv_max: self.suv_max.apply(current.suv_max),
+            largest_lesion_size_mm: self.largest_lesion_size_mm.apply(current.largest_lesion_size_mm),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            treatment_response: self.treatment_response.apply(current.treatment_response),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -193,5 +299,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

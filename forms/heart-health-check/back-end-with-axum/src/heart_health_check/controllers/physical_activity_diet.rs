@@ -88,6 +88,48 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub physical_activity_minutes_per_week: PatchNullable<i32>,
+    #[serde(default)]
+    pub activity_intensity: PatchValue<String>,
+    #[serde(default)]
+    pub fruit_veg_portions_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub diet_quality: PatchValue<String>,
+    #[serde(default)]
+    pub salt_intake: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            physical_activity_minutes_per_week: self.physical_activity_minutes_per_week.apply(current.physical_activity_minutes_per_week),
+            activity_intensity: self.activity_intensity.apply(current.activity_intensity),
+            fruit_veg_portions_per_day: self.fruit_veg_portions_per_day.apply(current.fruit_veg_portions_per_day),
+            diet_quality: self.diet_quality.apply(current.diet_quality),
+            salt_intake: self.salt_intake.apply(current.salt_intake),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -122,5 +164,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

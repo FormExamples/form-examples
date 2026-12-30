@@ -166,6 +166,115 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub assessor_name: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_registration_number: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_location: PatchValue<String>,
+    #[serde(default)]
+    pub hours_since_admission: PatchNullable<i32>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub admission_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub suspected_infection: PatchValue<String>,
+    #[serde(default)]
+    pub baseline_sofa_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub pao2: PatchNullable<f64>,
+    #[serde(default)]
+    pub fio2: PatchNullable<f64>,
+    #[serde(default)]
+    pub pao2_fio2_ratio: PatchNullable<f64>,
+    #[serde(default)]
+    pub respiratory_support: PatchValue<String>,
+    #[serde(default)]
+    pub platelets: PatchNullable<f64>,
+    #[serde(default)]
+    pub bilirubin: PatchNullable<f64>,
+    #[serde(default)]
+    pub map: PatchNullable<f64>,
+    #[serde(default)]
+    pub vasopressor: PatchValue<String>,
+    #[serde(default)]
+    pub vasopressor_dose: PatchNullable<f64>,
+    #[serde(default)]
+    pub glasgow_coma_scale: PatchNullable<i32>,
+    #[serde(default)]
+    pub sedated: PatchValue<bool>,
+    #[serde(default)]
+    pub creatinine: PatchNullable<f64>,
+    #[serde(default)]
+    pub urine_output: PatchNullable<i32>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            assessor_name: self.assessor_name.apply(current.assessor_name),
+            assessor_role: self.assessor_role.apply(current.assessor_role),
+            assessor_registration_number: self.assessor_registration_number.apply(current.assessor_registration_number),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_location: self.care_location.apply(current.care_location),
+            hours_since_admission: self.hours_since_admission.apply(current.hours_since_admission),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_years: self.age_years.apply(current.age_years),
+            sex: self.sex.apply(current.sex),
+            admission_diagnosis: self.admission_diagnosis.apply(current.admission_diagnosis),
+            suspected_infection: self.suspected_infection.apply(current.suspected_infection),
+            baseline_sofa_total: self.baseline_sofa_total.apply(current.baseline_sofa_total),
+            pao2: self.pao2.apply(current.pao2),
+            fio2: self.fio2.apply(current.fio2),
+            pao2_fio2_ratio: self.pao2_fio2_ratio.apply(current.pao2_fio2_ratio),
+            respiratory_support: self.respiratory_support.apply(current.respiratory_support),
+            platelets: self.platelets.apply(current.platelets),
+            bilirubin: self.bilirubin.apply(current.bilirubin),
+            map: self.map.apply(current.map),
+            vasopressor: self.vasopressor.apply(current.vasopressor),
+            vasopressor_dose: self.vasopressor_dose.apply(current.vasopressor_dose),
+            glasgow_coma_scale: self.glasgow_coma_scale.apply(current.glasgow_coma_scale),
+            sedated: self.sedated.apply(current.sedated),
+            creatinine: self.creatinine.apply(current.creatinine),
+            urine_output: self.urine_output.apply(current.urine_output),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -197,5 +306,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

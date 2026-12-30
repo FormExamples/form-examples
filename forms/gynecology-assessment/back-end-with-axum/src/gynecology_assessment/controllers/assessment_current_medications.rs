@@ -89,6 +89,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub takes_regular_medications: PatchValue<String>,
+    #[serde(default)]
+    pub takes_over_the_counter: PatchValue<String>,
+    #[serde(default)]
+    pub takes_herbal_supplements: PatchValue<String>,
+    #[serde(default)]
+    pub herbal_supplement_details: PatchValue<String>,
+    #[serde(default)]
+    pub hormone_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub hormone_therapy_details: PatchValue<String>,
+    #[serde(default)]
+    pub medication_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            takes_regular_medications: self.takes_regular_medications.apply(current.takes_regular_medications),
+            takes_over_the_counter: self.takes_over_the_counter.apply(current.takes_over_the_counter),
+            takes_herbal_supplements: self.takes_herbal_supplements.apply(current.takes_herbal_supplements),
+            herbal_supplement_details: self.herbal_supplement_details.apply(current.herbal_supplement_details),
+            hormone_therapy: self.hormone_therapy.apply(current.hormone_therapy),
+            hormone_therapy_details: self.hormone_therapy_details.apply(current.hormone_therapy_details),
+            medication_notes: self.medication_notes.apply(current.medication_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -120,5 +169,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

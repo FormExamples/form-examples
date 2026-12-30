@@ -112,6 +112,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub eye_prescription_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub distance_total_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub distance_right_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub distance_left_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub near_total_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub near_right_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub near_left_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub segment_height_right_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub segment_height_left_mm: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            eye_prescription_id: self.eye_prescription_id.apply(current.eye_prescription_id),
+            distance_total_mm: self.distance_total_mm.apply(current.distance_total_mm),
+            distance_right_mm: self.distance_right_mm.apply(current.distance_right_mm),
+            distance_left_mm: self.distance_left_mm.apply(current.distance_left_mm),
+            near_total_mm: self.near_total_mm.apply(current.near_total_mm),
+            near_right_mm: self.near_right_mm.apply(current.near_right_mm),
+            near_left_mm: self.near_left_mm.apply(current.near_left_mm),
+            segment_height_right_mm: self.segment_height_right_mm.apply(current.segment_height_right_mm),
+            segment_height_left_mm: self.segment_height_left_mm.apply(current.segment_height_left_mm),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -147,5 +199,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

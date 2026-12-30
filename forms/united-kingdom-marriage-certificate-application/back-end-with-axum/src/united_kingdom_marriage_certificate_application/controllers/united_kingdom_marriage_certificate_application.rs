@@ -200,6 +200,133 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub applicant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub registrar_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub notice_type: PatchValue<String>,
+    #[serde(default)]
+    pub notice_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub registration_district: PatchValue<String>,
+    #[serde(default)]
+    pub notice_given_together: PatchValue<String>,
+    #[serde(default)]
+    pub ceremony_type: PatchValue<String>,
+    #[serde(default)]
+    pub ceremony_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub venue_name: PatchValue<String>,
+    #[serde(default)]
+    pub venue_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub closely_related: PatchValue<String>,
+    #[serde(default)]
+    pub witness_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub party_one_name: PatchValue<String>,
+    #[serde(default)]
+    pub party_one_date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub party_one_days_resident_in_district: PatchNullable<i32>,
+    #[serde(default)]
+    pub party_one_nationality_status: PatchValue<String>,
+    #[serde(default)]
+    pub party_one_marital_status: PatchValue<String>,
+    #[serde(default)]
+    pub party_one_identity_provided: PatchValue<String>,
+    #[serde(default)]
+    pub party_one_address_proof_provided: PatchValue<String>,
+    #[serde(default)]
+    pub party_one_prior_end_evidence_provided: PatchValue<String>,
+    #[serde(default)]
+    pub party_one_immigration_evidence_provided: PatchValue<String>,
+    #[serde(default)]
+    pub party_two_name: PatchValue<String>,
+    #[serde(default)]
+    pub party_two_date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub party_two_days_resident_in_district: PatchNullable<i32>,
+    #[serde(default)]
+    pub party_two_nationality_status: PatchValue<String>,
+    #[serde(default)]
+    pub party_two_marital_status: PatchValue<String>,
+    #[serde(default)]
+    pub party_two_identity_provided: PatchValue<String>,
+    #[serde(default)]
+    pub party_two_address_proof_provided: PatchValue<String>,
+    #[serde(default)]
+    pub party_two_prior_end_evidence_provided: PatchValue<String>,
+    #[serde(default)]
+    pub party_two_immigration_evidence_provided: PatchValue<String>,
+    #[serde(default)]
+    pub certificate_copies: PatchNullable<i32>,
+    #[serde(default)]
+    pub certificate_service: PatchValue<String>,
+    #[serde(default)]
+    pub gro_index_reference: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            applicant_id: self.applicant_id.apply(current.applicant_id),
+            registrar_id: self.registrar_id.apply(current.registrar_id),
+            notice_type: self.notice_type.apply(current.notice_type),
+            notice_date: self.notice_date.apply(current.notice_date),
+            registration_district: self.registration_district.apply(current.registration_district),
+            notice_given_together: self.notice_given_together.apply(current.notice_given_together),
+            ceremony_type: self.ceremony_type.apply(current.ceremony_type),
+            ceremony_date: self.ceremony_date.apply(current.ceremony_date),
+            venue_name: self.venue_name.apply(current.venue_name),
+            venue_confirmed: self.venue_confirmed.apply(current.venue_confirmed),
+            closely_related: self.closely_related.apply(current.closely_related),
+            witness_count: self.witness_count.apply(current.witness_count),
+            party_one_name: self.party_one_name.apply(current.party_one_name),
+            party_one_date_of_birth: self.party_one_date_of_birth.apply(current.party_one_date_of_birth),
+            party_one_days_resident_in_district: self.party_one_days_resident_in_district.apply(current.party_one_days_resident_in_district),
+            party_one_nationality_status: self.party_one_nationality_status.apply(current.party_one_nationality_status),
+            party_one_marital_status: self.party_one_marital_status.apply(current.party_one_marital_status),
+            party_one_identity_provided: self.party_one_identity_provided.apply(current.party_one_identity_provided),
+            party_one_address_proof_provided: self.party_one_address_proof_provided.apply(current.party_one_address_proof_provided),
+            party_one_prior_end_evidence_provided: self.party_one_prior_end_evidence_provided.apply(current.party_one_prior_end_evidence_provided),
+            party_one_immigration_evidence_provided: self.party_one_immigration_evidence_provided.apply(current.party_one_immigration_evidence_provided),
+            party_two_name: self.party_two_name.apply(current.party_two_name),
+            party_two_date_of_birth: self.party_two_date_of_birth.apply(current.party_two_date_of_birth),
+            party_two_days_resident_in_district: self.party_two_days_resident_in_district.apply(current.party_two_days_resident_in_district),
+            party_two_nationality_status: self.party_two_nationality_status.apply(current.party_two_nationality_status),
+            party_two_marital_status: self.party_two_marital_status.apply(current.party_two_marital_status),
+            party_two_identity_provided: self.party_two_identity_provided.apply(current.party_two_identity_provided),
+            party_two_address_proof_provided: self.party_two_address_proof_provided.apply(current.party_two_address_proof_provided),
+            party_two_prior_end_evidence_provided: self.party_two_prior_end_evidence_provided.apply(current.party_two_prior_end_evidence_provided),
+            party_two_immigration_evidence_provided: self.party_two_immigration_evidence_provided.apply(current.party_two_immigration_evidence_provided),
+            certificate_copies: self.certificate_copies.apply(current.certificate_copies),
+            certificate_service: self.certificate_service.apply(current.certificate_service),
+            gro_index_reference: self.gro_index_reference.apply(current.gro_index_reference),
+            applicant_note: self.applicant_note.apply(current.applicant_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -231,5 +358,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

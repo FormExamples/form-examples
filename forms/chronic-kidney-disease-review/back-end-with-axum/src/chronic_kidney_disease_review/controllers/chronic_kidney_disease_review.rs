@@ -204,6 +204,142 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub reviewed_at: PatchNullable<Date>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub review_type: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_status: PatchValue<String>,
+    #[serde(default)]
+    pub primary_cause: PatchValue<String>,
+    #[serde(default)]
+    pub months_since_diagnosis: PatchNullable<i32>,
+    #[serde(default)]
+    pub egfr: PatchNullable<f64>,
+    #[serde(default)]
+    pub egfr_sample_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub previous_egfr: PatchNullable<f64>,
+    #[serde(default)]
+    pub previous_egfr_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub acr: PatchNullable<f64>,
+    #[serde(default)]
+    pub acr_sample_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub acr_measured: PatchValue<String>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub diastolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub acei_or_arb_prescribed: PatchValue<String>,
+    #[serde(default)]
+    pub sglt2i_prescribed: PatchValue<String>,
+    #[serde(default)]
+    pub statin_prescribed: PatchValue<String>,
+    #[serde(default)]
+    pub nephrotoxic_drug_present: PatchValue<String>,
+    #[serde(default)]
+    pub nephrotoxic_dose_adjusted: PatchValue<String>,
+    #[serde(default)]
+    pub medication_review_completed: PatchValue<String>,
+    #[serde(default)]
+    pub hba1c: PatchNullable<f64>,
+    #[serde(default)]
+    pub potassium: PatchNullable<f64>,
+    #[serde(default)]
+    pub bicarbonate: PatchNullable<f64>,
+    #[serde(default)]
+    pub calcium: PatchNullable<f64>,
+    #[serde(default)]
+    pub phosphate: PatchNullable<f64>,
+    #[serde(default)]
+    pub pth: PatchNullable<f64>,
+    #[serde(default)]
+    pub haemoglobin: PatchNullable<f64>,
+    #[serde(default)]
+    pub referral_decision: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            reviewed_at: self.reviewed_at.apply(current.reviewed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            review_type: self.review_type.apply(current.review_type),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            diabetes_status: self.diabetes_status.apply(current.diabetes_status),
+            primary_cause: self.primary_cause.apply(current.primary_cause),
+            months_since_diagnosis: self.months_since_diagnosis.apply(current.months_since_diagnosis),
+            egfr: self.egfr.apply(current.egfr),
+            egfr_sample_date: self.egfr_sample_date.apply(current.egfr_sample_date),
+            previous_egfr: self.previous_egfr.apply(current.previous_egfr),
+            previous_egfr_date: self.previous_egfr_date.apply(current.previous_egfr_date),
+            acr: self.acr.apply(current.acr),
+            acr_sample_date: self.acr_sample_date.apply(current.acr_sample_date),
+            acr_measured: self.acr_measured.apply(current.acr_measured),
+            systolic_blood_pressure: self.systolic_blood_pressure.apply(current.systolic_blood_pressure),
+            diastolic_blood_pressure: self.diastolic_blood_pressure.apply(current.diastolic_blood_pressure),
+            acei_or_arb_prescribed: self.acei_or_arb_prescribed.apply(current.acei_or_arb_prescribed),
+            sglt2i_prescribed: self.sglt2i_prescribed.apply(current.sglt2i_prescribed),
+            statin_prescribed: self.statin_prescribed.apply(current.statin_prescribed),
+            nephrotoxic_drug_present: self.nephrotoxic_drug_present.apply(current.nephrotoxic_drug_present),
+            nephrotoxic_dose_adjusted: self.nephrotoxic_dose_adjusted.apply(current.nephrotoxic_dose_adjusted),
+            medication_review_completed: self.medication_review_completed.apply(current.medication_review_completed),
+            hba1c: self.hba1c.apply(current.hba1c),
+            potassium: self.potassium.apply(current.potassium),
+            bicarbonate: self.bicarbonate.apply(current.bicarbonate),
+            calcium: self.calcium.apply(current.calcium),
+            phosphate: self.phosphate.apply(current.phosphate),
+            pth: self.pth.apply(current.pth),
+            haemoglobin: self.haemoglobin.apply(current.haemoglobin),
+            referral_decision: self.referral_decision.apply(current.referral_decision),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -235,5 +371,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

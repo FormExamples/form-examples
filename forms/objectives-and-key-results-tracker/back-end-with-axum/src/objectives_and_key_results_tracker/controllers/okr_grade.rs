@@ -157,6 +157,85 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub okr_objective_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub score_by_progress_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub score_by_confidence_decile: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_stretch_tier: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_alignment_grade: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_impact_tier: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_smart_quality: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_pace_deviation_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub computed_composite_rag: PatchValue<String>,
+    #[serde(default)]
+    pub final_composite_rag: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub triage_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            okr_objective_id: self.okr_objective_id.apply(current.okr_objective_id),
+            score_by_progress_percent: self.score_by_progress_percent.apply(current.score_by_progress_percent),
+            score_by_confidence_decile: self.score_by_confidence_decile.apply(current.score_by_confidence_decile),
+            score_by_stretch_tier: self.score_by_stretch_tier.apply(current.score_by_stretch_tier),
+            score_by_alignment_grade: self.score_by_alignment_grade.apply(current.score_by_alignment_grade),
+            score_by_impact_tier: self.score_by_impact_tier.apply(current.score_by_impact_tier),
+            score_by_smart_quality: self.score_by_smart_quality.apply(current.score_by_smart_quality),
+            score_by_pace_deviation_percent: self.score_by_pace_deviation_percent.apply(current.score_by_pace_deviation_percent),
+            computed_composite_rag: self.computed_composite_rag.apply(current.computed_composite_rag),
+            final_composite_rag: self.final_composite_rag.apply(current.final_composite_rag),
+            override_reason: self.override_reason.apply(current.override_reason),
+            recommendation: self.recommendation.apply(current.recommendation),
+            triage_notes: self.triage_notes.apply(current.triage_notes),
+            signed_by: self.signed_by.apply(current.signed_by),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -192,5 +271,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

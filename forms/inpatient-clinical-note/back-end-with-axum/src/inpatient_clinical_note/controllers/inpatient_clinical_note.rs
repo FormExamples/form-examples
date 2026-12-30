@@ -676,6 +676,397 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub note_type: PatchValue<String>,
+    #[serde(default)]
+    pub hospital_name: PatchValue<String>,
+    #[serde(default)]
+    pub ward_name: PatchValue<String>,
+    #[serde(default)]
+    pub bed_number: PatchValue<String>,
+    #[serde(default)]
+    pub note_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub author_name: PatchValue<String>,
+    #[serde(default)]
+    pub author_grade: PatchValue<String>,
+    #[serde(default)]
+    pub author_registration_number: PatchValue<String>,
+    #[serde(default)]
+    pub parent_specialty: PatchValue<String>,
+    #[serde(default)]
+    pub responsible_consultant_name: PatchValue<String>,
+    #[serde(default)]
+    pub consult_question: PatchValue<String>,
+    #[serde(default)]
+    pub consult_requesting_team: PatchValue<String>,
+    #[serde(default)]
+    pub procedure_performed: PatchValue<String>,
+    #[serde(default)]
+    pub procedure_detail: PatchValue<String>,
+    #[serde(default)]
+    pub procedure_consent: PatchValue<String>,
+    #[serde(default)]
+    pub procedure_complications: PatchValue<String>,
+    #[serde(default)]
+    pub transfer_from_ward: PatchValue<String>,
+    #[serde(default)]
+    pub transfer_to_ward: PatchValue<String>,
+    #[serde(default)]
+    pub transfer_reason: PatchValue<String>,
+    #[serde(default)]
+    pub admission_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub admitting_specialty: PatchValue<String>,
+    #[serde(default)]
+    pub admission_method: PatchValue<String>,
+    #[serde(default)]
+    pub admission_reason: PatchValue<String>,
+    #[serde(default)]
+    pub interval_history: PatchValue<String>,
+    #[serde(default)]
+    pub no_interval_events: PatchValue<String>,
+    #[serde(default)]
+    pub overnight_events: PatchValue<String>,
+    #[serde(default)]
+    pub patient_reported_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub nursing_concerns: PatchValue<String>,
+    #[serde(default)]
+    pub pain_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub sleep_quality: PatchValue<String>,
+    #[serde(default)]
+    pub oral_intake: PatchValue<String>,
+    #[serde(default)]
+    pub bowels_last_opened: PatchNullable<Date>,
+    #[serde(default)]
+    pub mobility_status: PatchValue<String>,
+    #[serde(default)]
+    pub observed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub respiratory_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub oxygen_saturation: PatchNullable<i32>,
+    #[serde(default)]
+    pub spo2_scale: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_delivery: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_flow_litres_per_minute: PatchNullable<Decimal>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub diastolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub pulse_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub acvpu: PatchValue<String>,
+    #[serde(default)]
+    pub temperature_celsius: PatchNullable<Decimal>,
+    #[serde(default)]
+    pub news2_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub news2_derived_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub news2_trend: PatchValue<String>,
+    #[serde(default)]
+    pub news2_applicable: PatchValue<String>,
+    #[serde(default)]
+    pub news2_not_applicable_reason: PatchValue<String>,
+    #[serde(default)]
+    pub examination_general: PatchValue<String>,
+    #[serde(default)]
+    pub examination_cardiovascular: PatchValue<String>,
+    #[serde(default)]
+    pub examination_respiratory: PatchValue<String>,
+    #[serde(default)]
+    pub examination_abdominal: PatchValue<String>,
+    #[serde(default)]
+    pub examination_neurological: PatchValue<String>,
+    #[serde(default)]
+    pub examination_musculoskeletal: PatchValue<String>,
+    #[serde(default)]
+    pub examination_skin_and_wounds: PatchValue<String>,
+    #[serde(default)]
+    pub examination_lines_and_drains: PatchValue<String>,
+    #[serde(default)]
+    pub examination_other: PatchValue<String>,
+    #[serde(default)]
+    pub no_investigations_reviewed: PatchValue<String>,
+    #[serde(default)]
+    pub no_medication_changes: PatchValue<String>,
+    #[serde(default)]
+    pub allergy_checked: PatchValue<String>,
+    #[serde(default)]
+    pub medicines_reconciliation_status: PatchValue<String>,
+    #[serde(default)]
+    pub antimicrobial_review_status: PatchValue<String>,
+    #[serde(default)]
+    pub antimicrobial_review_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub vte_status: PatchValue<String>,
+    #[serde(default)]
+    pub vte_prophylaxis: PatchValue<String>,
+    #[serde(default)]
+    pub vte_assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub vte_notes: PatchValue<String>,
+    #[serde(default)]
+    pub falls_risk: PatchValue<String>,
+    #[serde(default)]
+    pub falls_interventions: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_risk: PatchValue<String>,
+    #[serde(default)]
+    pub skin_integrity: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_grade: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_sites: PatchValue<String>,
+    #[serde(default)]
+    pub delirium_screen: PatchValue<String>,
+    #[serde(default)]
+    pub delirium_4at_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub delirium_notes: PatchValue<String>,
+    #[serde(default)]
+    pub nutrition_screen: PatchValue<String>,
+    #[serde(default)]
+    pub must_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub nutrition_plan: PatchValue<String>,
+    #[serde(default)]
+    pub infection_status: PatchValue<String>,
+    #[serde(default)]
+    pub isolation_status: PatchValue<String>,
+    #[serde(default)]
+    pub organism: PatchValue<String>,
+    #[serde(default)]
+    pub infection_precautions: PatchValue<String>,
+    #[serde(default)]
+    pub safeguarding_concern: PatchValue<String>,
+    #[serde(default)]
+    pub safeguarding_notes: PatchValue<String>,
+    #[serde(default)]
+    pub safeguarding_referral_made: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_impression: PatchValue<String>,
+    #[serde(default)]
+    pub differential_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub response_to_treatment: PatchValue<String>,
+    #[serde(default)]
+    pub new_oxygen_requirement: PatchValue<String>,
+    #[serde(default)]
+    pub new_confusion: PatchValue<String>,
+    #[serde(default)]
+    pub sepsis_screen: PatchValue<String>,
+    #[serde(default)]
+    pub arrest_call: PatchValue<String>,
+    #[serde(default)]
+    pub critical_care_referral: PatchValue<String>,
+    #[serde(default)]
+    pub new_organ_support: PatchValue<String>,
+    #[serde(default)]
+    pub plan: PatchValue<String>,
+    #[serde(default)]
+    pub escalation_status: PatchValue<String>,
+    #[serde(default)]
+    pub escalation_action: PatchValue<String>,
+    #[serde(default)]
+    pub ceiling_of_care: PatchValue<String>,
+    #[serde(default)]
+    pub respect_status: PatchValue<String>,
+    #[serde(default)]
+    pub dnacpr_status: PatchValue<String>,
+    #[serde(default)]
+    pub senior_review_needed: PatchValue<String>,
+    #[serde(default)]
+    pub senior_review_by: PatchValue<String>,
+    #[serde(default)]
+    pub senior_review_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub estimated_discharge_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub discharge_planning_notes: PatchValue<String>,
+    #[serde(default)]
+    pub family_communication: PatchValue<String>,
+    #[serde(default)]
+    pub patient_communication: PatchValue<String>,
+    #[serde(default)]
+    pub team_handover: PatchValue<String>,
+    #[serde(default)]
+    pub consent_status: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_assessed: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_notes: PatchValue<String>,
+    #[serde(default)]
+    pub author_override_acuity: PatchValue<String>,
+    #[serde(default)]
+    pub author_override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub attestation_text: PatchValue<String>,
+    #[serde(default)]
+    pub electronic_signature: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub author_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub responsible_consultant_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            note_type: self.note_type.apply(current.note_type),
+            hospital_name: self.hospital_name.apply(current.hospital_name),
+            ward_name: self.ward_name.apply(current.ward_name),
+            bed_number: self.bed_number.apply(current.bed_number),
+            note_at: self.note_at.apply(current.note_at),
+            author_name: self.author_name.apply(current.author_name),
+            author_grade: self.author_grade.apply(current.author_grade),
+            author_registration_number: self.author_registration_number.apply(current.author_registration_number),
+            parent_specialty: self.parent_specialty.apply(current.parent_specialty),
+            responsible_consultant_name: self.responsible_consultant_name.apply(current.responsible_consultant_name),
+            consult_question: self.consult_question.apply(current.consult_question),
+            consult_requesting_team: self.consult_requesting_team.apply(current.consult_requesting_team),
+            procedure_performed: self.procedure_performed.apply(current.procedure_performed),
+            procedure_detail: self.procedure_detail.apply(current.procedure_detail),
+            procedure_consent: self.procedure_consent.apply(current.procedure_consent),
+            procedure_complications: self.procedure_complications.apply(current.procedure_complications),
+            transfer_from_ward: self.transfer_from_ward.apply(current.transfer_from_ward),
+            transfer_to_ward: self.transfer_to_ward.apply(current.transfer_to_ward),
+            transfer_reason: self.transfer_reason.apply(current.transfer_reason),
+            admission_at: self.admission_at.apply(current.admission_at),
+            admitting_specialty: self.admitting_specialty.apply(current.admitting_specialty),
+            admission_method: self.admission_method.apply(current.admission_method),
+            admission_reason: self.admission_reason.apply(current.admission_reason),
+            interval_history: self.interval_history.apply(current.interval_history),
+            no_interval_events: self.no_interval_events.apply(current.no_interval_events),
+            overnight_events: self.overnight_events.apply(current.overnight_events),
+            patient_reported_symptoms: self.patient_reported_symptoms.apply(current.patient_reported_symptoms),
+            nursing_concerns: self.nursing_concerns.apply(current.nursing_concerns),
+            pain_score: self.pain_score.apply(current.pain_score),
+            sleep_quality: self.sleep_quality.apply(current.sleep_quality),
+            oral_intake: self.oral_intake.apply(current.oral_intake),
+            bowels_last_opened: self.bowels_last_opened.apply(current.bowels_last_opened),
+            mobility_status: self.mobility_status.apply(current.mobility_status),
+            observed_at: self.observed_at.apply(current.observed_at),
+            respiratory_rate: self.respiratory_rate.apply(current.respiratory_rate),
+            oxygen_saturation: self.oxygen_saturation.apply(current.oxygen_saturation),
+            spo2_scale: self.spo2_scale.apply(current.spo2_scale),
+            oxygen_delivery: self.oxygen_delivery.apply(current.oxygen_delivery),
+            oxygen_flow_litres_per_minute: self.oxygen_flow_litres_per_minute.apply(current.oxygen_flow_litres_per_minute),
+            systolic_blood_pressure: self.systolic_blood_pressure.apply(current.systolic_blood_pressure),
+            diastolic_blood_pressure: self.diastolic_blood_pressure.apply(current.diastolic_blood_pressure),
+            pulse_rate: self.pulse_rate.apply(current.pulse_rate),
+            acvpu: self.acvpu.apply(current.acvpu),
+            temperature_celsius: self.temperature_celsius.apply(current.temperature_celsius),
+            news2_total: self.news2_total.apply(current.news2_total),
+            news2_derived_total: self.news2_derived_total.apply(current.news2_derived_total),
+            news2_trend: self.news2_trend.apply(current.news2_trend),
+            news2_applicable: self.news2_applicable.apply(current.news2_applicable),
+            news2_not_applicable_reason: self.news2_not_applicable_reason.apply(current.news2_not_applicable_reason),
+            examination_general: self.examination_general.apply(current.examination_general),
+            examination_cardiovascular: self.examination_cardiovascular.apply(current.examination_cardiovascular),
+            examination_respiratory: self.examination_respiratory.apply(current.examination_respiratory),
+            examination_abdominal: self.examination_abdominal.apply(current.examination_abdominal),
+            examination_neurological: self.examination_neurological.apply(current.examination_neurological),
+            examination_musculoskeletal: self.examination_musculoskeletal.apply(current.examination_musculoskeletal),
+            examination_skin_and_wounds: self.examination_skin_and_wounds.apply(current.examination_skin_and_wounds),
+            examination_lines_and_drains: self.examination_lines_and_drains.apply(current.examination_lines_and_drains),
+            examination_other: self.examination_other.apply(current.examination_other),
+            no_investigations_reviewed: self.no_investigations_reviewed.apply(current.no_investigations_reviewed),
+            no_medication_changes: self.no_medication_changes.apply(current.no_medication_changes),
+            allergy_checked: self.allergy_checked.apply(current.allergy_checked),
+            medicines_reconciliation_status: self.medicines_reconciliation_status.apply(current.medicines_reconciliation_status),
+            antimicrobial_review_status: self.antimicrobial_review_status.apply(current.antimicrobial_review_status),
+            antimicrobial_review_at: self.antimicrobial_review_at.apply(current.antimicrobial_review_at),
+            vte_status: self.vte_status.apply(current.vte_status),
+            vte_prophylaxis: self.vte_prophylaxis.apply(current.vte_prophylaxis),
+            vte_assessed_at: self.vte_assessed_at.apply(current.vte_assessed_at),
+            vte_notes: self.vte_notes.apply(current.vte_notes),
+            falls_risk: self.falls_risk.apply(current.falls_risk),
+            falls_interventions: self.falls_interventions.apply(current.falls_interventions),
+            pressure_ulcer_risk: self.pressure_ulcer_risk.apply(current.pressure_ulcer_risk),
+            skin_integrity: self.skin_integrity.apply(current.skin_integrity),
+            pressure_ulcer_grade: self.pressure_ulcer_grade.apply(current.pressure_ulcer_grade),
+            pressure_ulcer_sites: self.pressure_ulcer_sites.apply(current.pressure_ulcer_sites),
+            delirium_screen: self.delirium_screen.apply(current.delirium_screen),
+            delirium_4at_score: self.delirium_4at_score.apply(current.delirium_4at_score),
+            delirium_notes: self.delirium_notes.apply(current.delirium_notes),
+            nutrition_screen: self.nutrition_screen.apply(current.nutrition_screen),
+            must_score: self.must_score.apply(current.must_score),
+            nutrition_plan: self.nutrition_plan.apply(current.nutrition_plan),
+            infection_status: self.infection_status.apply(current.infection_status),
+            isolation_status: self.isolation_status.apply(current.isolation_status),
+            organism: self.organism.apply(current.organism),
+            infection_precautions: self.infection_precautions.apply(current.infection_precautions),
+            safeguarding_concern: self.safeguarding_concern.apply(current.safeguarding_concern),
+            safeguarding_notes: self.safeguarding_notes.apply(current.safeguarding_notes),
+            safeguarding_referral_made: self.safeguarding_referral_made.apply(current.safeguarding_referral_made),
+            clinical_impression: self.clinical_impression.apply(current.clinical_impression),
+            differential_diagnosis: self.differential_diagnosis.apply(current.differential_diagnosis),
+            response_to_treatment: self.response_to_treatment.apply(current.response_to_treatment),
+            new_oxygen_requirement: self.new_oxygen_requirement.apply(current.new_oxygen_requirement),
+            new_confusion: self.new_confusion.apply(current.new_confusion),
+            sepsis_screen: self.sepsis_screen.apply(current.sepsis_screen),
+            arrest_call: self.arrest_call.apply(current.arrest_call),
+            critical_care_referral: self.critical_care_referral.apply(current.critical_care_referral),
+            new_organ_support: self.new_organ_support.apply(current.new_organ_support),
+            plan: self.plan.apply(current.plan),
+            escalation_status: self.escalation_status.apply(current.escalation_status),
+            escalation_action: self.escalation_action.apply(current.escalation_action),
+            ceiling_of_care: self.ceiling_of_care.apply(current.ceiling_of_care),
+            respect_status: self.respect_status.apply(current.respect_status),
+            dnacpr_status: self.dnacpr_status.apply(current.dnacpr_status),
+            senior_review_needed: self.senior_review_needed.apply(current.senior_review_needed),
+            senior_review_by: self.senior_review_by.apply(current.senior_review_by),
+            senior_review_at: self.senior_review_at.apply(current.senior_review_at),
+            estimated_discharge_date: self.estimated_discharge_date.apply(current.estimated_discharge_date),
+            discharge_planning_notes: self.discharge_planning_notes.apply(current.discharge_planning_notes),
+            family_communication: self.family_communication.apply(current.family_communication),
+            patient_communication: self.patient_communication.apply(current.patient_communication),
+            team_handover: self.team_handover.apply(current.team_handover),
+            consent_status: self.consent_status.apply(current.consent_status),
+            capacity_assessed: self.capacity_assessed.apply(current.capacity_assessed),
+            capacity_notes: self.capacity_notes.apply(current.capacity_notes),
+            author_override_acuity: self.author_override_acuity.apply(current.author_override_acuity),
+            author_override_reason: self.author_override_reason.apply(current.author_override_reason),
+            attestation_text: self.attestation_text.apply(current.attestation_text),
+            electronic_signature: self.electronic_signature.apply(current.electronic_signature),
+            signed_at: self.signed_at.apply(current.signed_at),
+            patient_id: self.patient_id.apply(current.patient_id),
+            author_id: self.author_id.apply(current.author_id),
+            responsible_consultant_id: self.responsible_consultant_id.apply(current.responsible_consultant_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update the inpatient clinical note record identified by `id`.
 #[debug_handler]
 pub async fn update(
@@ -752,7 +1143,7 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
         .add("{id}/grade", post(grade))
         .add("{id}/grade", get(get_grade))
 }

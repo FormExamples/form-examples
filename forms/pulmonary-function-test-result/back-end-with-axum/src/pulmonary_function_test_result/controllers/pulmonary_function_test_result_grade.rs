@@ -113,6 +113,73 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub pulmonary_function_test_result_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub result_classification: PatchValue<String>,
+    #[serde(default)]
+    pub abnormality_severity: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub report_completeness_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub follow_up_urgency: PatchValue<String>,
+    #[serde(default)]
+    pub target_timeframe: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_action: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            pulmonary_function_test_result_id: self.pulmonary_function_test_result_id.apply(current.pulmonary_function_test_result_id),
+            result_classification: self.result_classification.apply(current.result_classification),
+            abnormality_severity: self.abnormality_severity.apply(current.abnormality_severity),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            report_completeness_percent: self.report_completeness_percent.apply(current.report_completeness_percent),
+            follow_up_urgency: self.follow_up_urgency.apply(current.follow_up_urgency),
+            target_timeframe: self.target_timeframe.apply(current.target_timeframe),
+            recommended_action: self.recommended_action.apply(current.recommended_action),
+            recommendation: self.recommendation.apply(current.recommendation),
+            clinician_notes: self.clinician_notes.apply(current.clinician_notes),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -144,5 +211,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

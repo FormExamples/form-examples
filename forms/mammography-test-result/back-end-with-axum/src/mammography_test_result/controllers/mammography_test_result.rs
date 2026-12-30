@@ -153,6 +153,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub exam_type: PatchValue<String>,
+    #[serde(default)]
+    pub laterality: PatchValue<String>,
+    #[serde(default)]
+    pub examination_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub breast_density: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub mass: PatchValue<bool>,
+    #[serde(default)]
+    pub calcifications: PatchValue<bool>,
+    #[serde(default)]
+    pub architectural_distortion: PatchValue<bool>,
+    #[serde(default)]
+    pub asymmetry: PatchValue<bool>,
+    #[serde(default)]
+    pub skin_or_nipple_change: PatchValue<bool>,
+    #[serde(default)]
+    pub lymphadenopathy: PatchValue<bool>,
+    #[serde(default)]
+    pub incidental_finding: PatchValue<bool>,
+    #[serde(default)]
+    pub largest_lesion_size_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub bi_rads_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            exam_type: self.exam_type.apply(current.exam_type),
+            laterality: self.laterality.apply(current.laterality),
+            examination_adequacy: self.examination_adequacy.apply(current.examination_adequacy),
+            breast_density: self.breast_density.apply(current.breast_density),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            mass: self.mass.apply(current.mass),
+            calcifications: self.calcifications.apply(current.calcifications),
+            architectural_distortion: self.architectural_distortion.apply(current.architectural_distortion),
+            asymmetry: self.asymmetry.apply(current.asymmetry),
+            skin_or_nipple_change: self.skin_or_nipple_change.apply(current.skin_or_nipple_change),
+            lymphadenopathy: self.lymphadenopathy.apply(current.lymphadenopathy),
+            incidental_finding: self.incidental_finding.apply(current.incidental_finding),
+            largest_lesion_size_mm: self.largest_lesion_size_mm.apply(current.largest_lesion_size_mm),
+            impression: self.impression.apply(current.impression),
+            bi_rads_category: self.bi_rads_category.apply(current.bi_rads_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -184,5 +287,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

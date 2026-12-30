@@ -131,6 +131,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub injured_side: PatchValue<String>,
+    #[serde(default)]
+    pub hours_since_injury: PatchNullable<f64>,
+    #[serde(default)]
+    pub age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_reliable: PatchValue<String>,
+    #[serde(default)]
+    pub malleolar_zone_pain: PatchValue<String>,
+    #[serde(default)]
+    pub lateral_malleolus_tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub medial_malleolus_tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub midfoot_zone_pain: PatchValue<String>,
+    #[serde(default)]
+    pub fifth_metatarsal_base_tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub navicular_tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub able_to_bear_weight_immediately: PatchValue<String>,
+    #[serde(default)]
+    pub able_to_bear_weight_now: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            injured_side: self.injured_side.apply(current.injured_side),
+            hours_since_injury: self.hours_since_injury.apply(current.hours_since_injury),
+            age_years: self.age_years.apply(current.age_years),
+            sex: self.sex.apply(current.sex),
+            assessment_reliable: self.assessment_reliable.apply(current.assessment_reliable),
+            malleolar_zone_pain: self.malleolar_zone_pain.apply(current.malleolar_zone_pain),
+            lateral_malleolus_tenderness: self.lateral_malleolus_tenderness.apply(current.lateral_malleolus_tenderness),
+            medial_malleolus_tenderness: self.medial_malleolus_tenderness.apply(current.medial_malleolus_tenderness),
+            midfoot_zone_pain: self.midfoot_zone_pain.apply(current.midfoot_zone_pain),
+            fifth_metatarsal_base_tenderness: self.fifth_metatarsal_base_tenderness.apply(current.fifth_metatarsal_base_tenderness),
+            navicular_tenderness: self.navicular_tenderness.apply(current.navicular_tenderness),
+            able_to_bear_weight_immediately: self.able_to_bear_weight_immediately.apply(current.able_to_bear_weight_immediately),
+            able_to_bear_weight_now: self.able_to_bear_weight_now.apply(current.able_to_bear_weight_now),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -162,5 +247,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

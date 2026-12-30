@@ -227,6 +227,160 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub reviewed_at: PatchNullable<Date>,
+    #[serde(default)]
+    pub review_type: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_year: PatchNullable<i32>,
+    #[serde(default)]
+    pub spirometry_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub exposure_notes: PatchValue<String>,
+    #[serde(default)]
+    pub fev1_litres: PatchNullable<f64>,
+    #[serde(default)]
+    pub fev1_percent_predicted: PatchNullable<f64>,
+    #[serde(default)]
+    pub fvc_litres: PatchNullable<f64>,
+    #[serde(default)]
+    pub fev1_fvc_ratio: PatchNullable<f64>,
+    #[serde(default)]
+    pub spirometry_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub mrc_grade: PatchNullable<i32>,
+    #[serde(default)]
+    pub mmrc_grade: PatchNullable<i32>,
+    #[serde(default)]
+    pub cat_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub exacerbations_last_12m: PatchNullable<i32>,
+    #[serde(default)]
+    pub hospitalisations_last_12m: PatchNullable<i32>,
+    #[serde(default)]
+    pub last_exacerbation_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub rescue_pack_courses: PatchNullable<i32>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub pack_years: PatchNullable<f64>,
+    #[serde(default)]
+    pub cessation_support_offered: PatchValue<String>,
+    #[serde(default)]
+    pub inhaled_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub device_type: PatchValue<String>,
+    #[serde(default)]
+    pub inhaler_technique_checked: PatchValue<String>,
+    #[serde(default)]
+    pub inhaler_technique_adequate: PatchValue<String>,
+    #[serde(default)]
+    pub adherence: PatchValue<String>,
+    #[serde(default)]
+    pub influenza_vaccine: PatchValue<String>,
+    #[serde(default)]
+    pub pneumococcal_vaccine: PatchValue<String>,
+    #[serde(default)]
+    pub covid_vaccine: PatchValue<String>,
+    #[serde(default)]
+    pub pulmonary_rehab_status: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_use: PatchValue<String>,
+    #[serde(default)]
+    pub resting_spo2: PatchNullable<i32>,
+    #[serde(default)]
+    pub comorbidities: PatchValue<String>,
+    #[serde(default)]
+    pub self_management_plan: PatchValue<String>,
+    #[serde(default)]
+    pub rescue_pack_supplied: PatchValue<String>,
+    #[serde(default)]
+    pub next_review_interval: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            reviewed_at: self.reviewed_at.apply(current.reviewed_at),
+            review_type: self.review_type.apply(current.review_type),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            diagnosis_year: self.diagnosis_year.apply(current.diagnosis_year),
+            spirometry_confirmed: self.spirometry_confirmed.apply(current.spirometry_confirmed),
+            exposure_notes: self.exposure_notes.apply(current.exposure_notes),
+            fev1_litres: self.fev1_litres.apply(current.fev1_litres),
+            fev1_percent_predicted: self.fev1_percent_predicted.apply(current.fev1_percent_predicted),
+            fvc_litres: self.fvc_litres.apply(current.fvc_litres),
+            fev1_fvc_ratio: self.fev1_fvc_ratio.apply(current.fev1_fvc_ratio),
+            spirometry_date: self.spirometry_date.apply(current.spirometry_date),
+            mrc_grade: self.mrc_grade.apply(current.mrc_grade),
+            mmrc_grade: self.mmrc_grade.apply(current.mmrc_grade),
+            cat_score: self.cat_score.apply(current.cat_score),
+            exacerbations_last_12m: self.exacerbations_last_12m.apply(current.exacerbations_last_12m),
+            hospitalisations_last_12m: self.hospitalisations_last_12m.apply(current.hospitalisations_last_12m),
+            last_exacerbation_date: self.last_exacerbation_date.apply(current.last_exacerbation_date),
+            rescue_pack_courses: self.rescue_pack_courses.apply(current.rescue_pack_courses),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            pack_years: self.pack_years.apply(current.pack_years),
+            cessation_support_offered: self.cessation_support_offered.apply(current.cessation_support_offered),
+            inhaled_therapy: self.inhaled_therapy.apply(current.inhaled_therapy),
+            device_type: self.device_type.apply(current.device_type),
+            inhaler_technique_checked: self.inhaler_technique_checked.apply(current.inhaler_technique_checked),
+            inhaler_technique_adequate: self.inhaler_technique_adequate.apply(current.inhaler_technique_adequate),
+            adherence: self.adherence.apply(current.adherence),
+            influenza_vaccine: self.influenza_vaccine.apply(current.influenza_vaccine),
+            pneumococcal_vaccine: self.pneumococcal_vaccine.apply(current.pneumococcal_vaccine),
+            covid_vaccine: self.covid_vaccine.apply(current.covid_vaccine),
+            pulmonary_rehab_status: self.pulmonary_rehab_status.apply(current.pulmonary_rehab_status),
+            oxygen_use: self.oxygen_use.apply(current.oxygen_use),
+            resting_spo2: self.resting_spo2.apply(current.resting_spo2),
+            comorbidities: self.comorbidities.apply(current.comorbidities),
+            self_management_plan: self.self_management_plan.apply(current.self_management_plan),
+            rescue_pack_supplied: self.rescue_pack_supplied.apply(current.rescue_pack_supplied),
+            next_review_interval: self.next_review_interval.apply(current.next_review_interval),
+            clinician_note: self.clinician_note.apply(current.clinician_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -258,5 +412,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

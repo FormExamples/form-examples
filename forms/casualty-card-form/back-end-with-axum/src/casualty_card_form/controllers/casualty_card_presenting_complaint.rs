@@ -120,6 +120,73 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub casualty_card_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub chief_complaint: PatchValue<String>,
+    #[serde(default)]
+    pub history_of_presenting_complaint: PatchValue<String>,
+    #[serde(default)]
+    pub onset: PatchValue<String>,
+    #[serde(default)]
+    pub duration: PatchValue<String>,
+    #[serde(default)]
+    pub character: PatchValue<String>,
+    #[serde(default)]
+    pub severity: PatchValue<String>,
+    #[serde(default)]
+    pub location: PatchValue<String>,
+    #[serde(default)]
+    pub radiation: PatchValue<String>,
+    #[serde(default)]
+    pub aggravating_factors: PatchValue<String>,
+    #[serde(default)]
+    pub relieving_factors: PatchValue<String>,
+    #[serde(default)]
+    pub associated_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub previous_episodes: PatchValue<String>,
+    #[serde(default)]
+    pub treatment_prior_to_arrival: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            casualty_card_id: self.casualty_card_id.apply(current.casualty_card_id),
+            chief_complaint: self.chief_complaint.apply(current.chief_complaint),
+            history_of_presenting_complaint: self.history_of_presenting_complaint.apply(current.history_of_presenting_complaint),
+            onset: self.onset.apply(current.onset),
+            duration: self.duration.apply(current.duration),
+            character: self.character.apply(current.character),
+            severity: self.severity.apply(current.severity),
+            location: self.location.apply(current.location),
+            radiation: self.radiation.apply(current.radiation),
+            aggravating_factors: self.aggravating_factors.apply(current.aggravating_factors),
+            relieving_factors: self.relieving_factors.apply(current.relieving_factors),
+            associated_symptoms: self.associated_symptoms.apply(current.associated_symptoms),
+            previous_episodes: self.previous_episodes.apply(current.previous_episodes),
+            treatment_prior_to_arrival: self.treatment_prior_to_arrival.apply(current.treatment_prior_to_arrival),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -151,5 +218,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

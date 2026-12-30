@@ -299,6 +299,211 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub employer_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub statement_kind: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_time: PatchNullable<String>,
+    #[serde(default)]
+    pub absence_first_day: PatchNullable<Date>,
+    #[serde(default)]
+    pub absence_total_calendar_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub prior_med3_reference: PatchValue<String>,
+    #[serde(default)]
+    pub prior_self_certification_reference: PatchValue<String>,
+    #[serde(default)]
+    pub primary_diagnosis_text: PatchValue<String>,
+    #[serde(default)]
+    pub primary_diagnosis_snomed: PatchValue<String>,
+    #[serde(default)]
+    pub primary_diagnosis_icd10: PatchValue<String>,
+    #[serde(default)]
+    pub comorbid_conditions: PatchValue<String>,
+    #[serde(default)]
+    pub mechanism: PatchValue<String>,
+    #[serde(default)]
+    pub workplace_cause: PatchValue<String>,
+    #[serde(default)]
+    pub riddor_reference: PatchValue<String>,
+    #[serde(default)]
+    pub current_medications: PatchValue<String>,
+    #[serde(default)]
+    pub ongoing_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub last_consultation_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub anticipated_recovery_trajectory: PatchValue<String>,
+    #[serde(default)]
+    pub specialist_followup_required: PatchValue<String>,
+    #[serde(default)]
+    pub mobility: PatchValue<String>,
+    #[serde(default)]
+    pub manual_handling_capacity_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub cognition: PatchValue<String>,
+    #[serde(default)]
+    pub mood: PatchValue<String>,
+    #[serde(default)]
+    pub sleep: PatchValue<String>,
+    #[serde(default)]
+    pub pain_score_0_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub driving_capacity: PatchValue<String>,
+    #[serde(default)]
+    pub standing_tolerance_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub sitting_tolerance_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub screen_tolerance_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub adl_independence: PatchValue<String>,
+    #[serde(default)]
+    pub fitness_statement_computed: PatchValue<String>,
+    #[serde(default)]
+    pub fitness_statement_final: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_override: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_confidence: PatchValue<String>,
+    #[serde(default)]
+    pub valid_from: PatchNullable<Date>,
+    #[serde(default)]
+    pub valid_until: PatchNullable<Date>,
+    #[serde(default)]
+    pub validity_weeks: PatchNullable<i32>,
+    #[serde(default)]
+    pub reassessment_required: PatchValue<String>,
+    #[serde(default)]
+    pub phased_return_applicable: PatchValue<String>,
+    #[serde(default)]
+    pub phased_return_template: PatchValue<String>,
+    #[serde(default)]
+    pub phased_return_target_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub phased_return_schedule_json: PatchValue<serde_json::Value>,
+    #[serde(default)]
+    pub phased_return_support_contact: PatchValue<String>,
+    #[serde(default)]
+    pub workstation_review_required: PatchValue<String>,
+    #[serde(default)]
+    pub additional_adjustments_text: PatchValue<String>,
+    #[serde(default)]
+    pub review_location: PatchValue<String>,
+    #[serde(default)]
+    pub review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub occupational_health_referral_made: PatchValue<String>,
+    #[serde(default)]
+    pub dvla_notification_required: PatchValue<String>,
+    #[serde(default)]
+    pub employer_oh_notified: PatchValue<String>,
+    #[serde(default)]
+    pub return_to_work_meeting_scheduled: PatchValue<String>,
+    #[serde(default)]
+    pub maternity_certificate_reference: PatchValue<String>,
+    #[serde(default)]
+    pub final_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signature_svg: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            employer_id: self.employer_id.apply(current.employer_id),
+            status: self.status.apply(current.status),
+            statement_kind: self.statement_kind.apply(current.statement_kind),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_time: self.assessment_time.apply(current.assessment_time),
+            absence_first_day: self.absence_first_day.apply(current.absence_first_day),
+            absence_total_calendar_days: self.absence_total_calendar_days.apply(current.absence_total_calendar_days),
+            prior_med3_reference: self.prior_med3_reference.apply(current.prior_med3_reference),
+            prior_self_certification_reference: self.prior_self_certification_reference.apply(current.prior_self_certification_reference),
+            primary_diagnosis_text: self.primary_diagnosis_text.apply(current.primary_diagnosis_text),
+            primary_diagnosis_snomed: self.primary_diagnosis_snomed.apply(current.primary_diagnosis_snomed),
+            primary_diagnosis_icd10: self.primary_diagnosis_icd10.apply(current.primary_diagnosis_icd10),
+            comorbid_conditions: self.comorbid_conditions.apply(current.comorbid_conditions),
+            mechanism: self.mechanism.apply(current.mechanism),
+            workplace_cause: self.workplace_cause.apply(current.workplace_cause),
+            riddor_reference: self.riddor_reference.apply(current.riddor_reference),
+            current_medications: self.current_medications.apply(current.current_medications),
+            ongoing_therapy: self.ongoing_therapy.apply(current.ongoing_therapy),
+            last_consultation_date: self.last_consultation_date.apply(current.last_consultation_date),
+            anticipated_recovery_trajectory: self.anticipated_recovery_trajectory.apply(current.anticipated_recovery_trajectory),
+            specialist_followup_required: self.specialist_followup_required.apply(current.specialist_followup_required),
+            mobility: self.mobility.apply(current.mobility),
+            manual_handling_capacity_kg: self.manual_handling_capacity_kg.apply(current.manual_handling_capacity_kg),
+            cognition: self.cognition.apply(current.cognition),
+            mood: self.mood.apply(current.mood),
+            sleep: self.sleep.apply(current.sleep),
+            pain_score_0_10: self.pain_score_0_10.apply(current.pain_score_0_10),
+            driving_capacity: self.driving_capacity.apply(current.driving_capacity),
+            standing_tolerance_minutes: self.standing_tolerance_minutes.apply(current.standing_tolerance_minutes),
+            sitting_tolerance_minutes: self.sitting_tolerance_minutes.apply(current.sitting_tolerance_minutes),
+            screen_tolerance_minutes: self.screen_tolerance_minutes.apply(current.screen_tolerance_minutes),
+            adl_independence: self.adl_independence.apply(current.adl_independence),
+            fitness_statement_computed: self.fitness_statement_computed.apply(current.fitness_statement_computed),
+            fitness_statement_final: self.fitness_statement_final.apply(current.fitness_statement_final),
+            clinician_override: self.clinician_override.apply(current.clinician_override),
+            clinician_override_reason: self.clinician_override_reason.apply(current.clinician_override_reason),
+            clinician_confidence: self.clinician_confidence.apply(current.clinician_confidence),
+            valid_from: self.valid_from.apply(current.valid_from),
+            valid_until: self.valid_until.apply(current.valid_until),
+            validity_weeks: self.validity_weeks.apply(current.validity_weeks),
+            reassessment_required: self.reassessment_required.apply(current.reassessment_required),
+            phased_return_applicable: self.phased_return_applicable.apply(current.phased_return_applicable),
+            phased_return_template: self.phased_return_template.apply(current.phased_return_template),
+            phased_return_target_date: self.phased_return_target_date.apply(current.phased_return_target_date),
+            phased_return_schedule_json: self.phased_return_schedule_json.apply(current.phased_return_schedule_json),
+            phased_return_support_contact: self.phased_return_support_contact.apply(current.phased_return_support_contact),
+            workstation_review_required: self.workstation_review_required.apply(current.workstation_review_required),
+            additional_adjustments_text: self.additional_adjustments_text.apply(current.additional_adjustments_text),
+            review_location: self.review_location.apply(current.review_location),
+            review_date: self.review_date.apply(current.review_date),
+            occupational_health_referral_made: self.occupational_health_referral_made.apply(current.occupational_health_referral_made),
+            dvla_notification_required: self.dvla_notification_required.apply(current.dvla_notification_required),
+            employer_oh_notified: self.employer_oh_notified.apply(current.employer_oh_notified),
+            return_to_work_meeting_scheduled: self.return_to_work_meeting_scheduled.apply(current.return_to_work_meeting_scheduled),
+            maternity_certificate_reference: self.maternity_certificate_reference.apply(current.maternity_certificate_reference),
+            final_notes: self.final_notes.apply(current.final_notes),
+            signature_svg: self.signature_svg.apply(current.signature_svg),
+            signed_at: self.signed_at.apply(current.signed_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -330,5 +535,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

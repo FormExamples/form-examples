@@ -174,6 +174,127 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub dipstick: PatchValue<bool>,
+    #[serde(default)]
+    pub microscopy_culture_sensitivity: PatchValue<bool>,
+    #[serde(default)]
+    pub albumin_creatinine_ratio: PatchValue<bool>,
+    #[serde(default)]
+    pub protein_creatinine_ratio: PatchValue<bool>,
+    #[serde(default)]
+    pub pregnancy_test: PatchValue<bool>,
+    #[serde(default)]
+    pub drug_screen: PatchValue<bool>,
+    #[serde(default)]
+    pub cytology: PatchValue<bool>,
+    #[serde(default)]
+    pub twenty_four_hour_collection: PatchValue<bool>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_details: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_dysuria: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_frequency: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_visible_haematuria: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_loin_pain: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_fever: PatchValue<bool>,
+    #[serde(default)]
+    pub specimen_type: PatchValue<String>,
+    #[serde(default)]
+    pub specimen_collected: PatchValue<String>,
+    #[serde(default)]
+    pub collection_datetime: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub pregnant: PatchValue<bool>,
+    #[serde(default)]
+    pub catheterised: PatchValue<bool>,
+    #[serde(default)]
+    pub current_antibiotics: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            dipstick: self.dipstick.apply(current.dipstick),
+            microscopy_culture_sensitivity: self.microscopy_culture_sensitivity.apply(current.microscopy_culture_sensitivity),
+            albumin_creatinine_ratio: self.albumin_creatinine_ratio.apply(current.albumin_creatinine_ratio),
+            protein_creatinine_ratio: self.protein_creatinine_ratio.apply(current.protein_creatinine_ratio),
+            pregnancy_test: self.pregnancy_test.apply(current.pregnancy_test),
+            drug_screen: self.drug_screen.apply(current.drug_screen),
+            cytology: self.cytology.apply(current.cytology),
+            twenty_four_hour_collection: self.twenty_four_hour_collection.apply(current.twenty_four_hour_collection),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_details: self.clinical_details.apply(current.clinical_details),
+            symptom_dysuria: self.symptom_dysuria.apply(current.symptom_dysuria),
+            symptom_frequency: self.symptom_frequency.apply(current.symptom_frequency),
+            symptom_visible_haematuria: self.symptom_visible_haematuria.apply(current.symptom_visible_haematuria),
+            symptom_loin_pain: self.symptom_loin_pain.apply(current.symptom_loin_pain),
+            symptom_fever: self.symptom_fever.apply(current.symptom_fever),
+            specimen_type: self.specimen_type.apply(current.specimen_type),
+            specimen_collected: self.specimen_collected.apply(current.specimen_collected),
+            collection_datetime: self.collection_datetime.apply(current.collection_datetime),
+            pregnant: self.pregnant.apply(current.pregnant),
+            catheterised: self.catheterised.apply(current.catheterised),
+            current_antibiotics: self.current_antibiotics.apply(current.current_antibiotics),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -205,5 +326,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

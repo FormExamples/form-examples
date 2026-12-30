@@ -334,6 +334,196 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub applicant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub lienholder_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub state: PatchValue<String>,
+    #[serde(default)]
+    pub transaction_type: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_condition: PatchValue<String>,
+    #[serde(default)]
+    pub acquisition_method: PatchValue<String>,
+    #[serde(default)]
+    pub out_of_state_transfer: PatchValue<String>,
+    #[serde(default)]
+    pub previous_state: PatchValue<String>,
+    #[serde(default)]
+    pub acquisition_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub application_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub owner_name: PatchValue<String>,
+    #[serde(default)]
+    pub co_owner_name: PatchValue<String>,
+    #[serde(default)]
+    pub co_owner_conjunction: PatchValue<String>,
+    #[serde(default)]
+    pub owner_type: PatchValue<String>,
+    #[serde(default)]
+    pub identification_type: PatchValue<String>,
+    #[serde(default)]
+    pub identification_number: PatchValue<String>,
+    #[serde(default)]
+    pub mailing_address: PatchValue<String>,
+    #[serde(default)]
+    pub owner_signed: PatchValue<String>,
+    #[serde(default)]
+    pub co_owner_signed: PatchValue<String>,
+    #[serde(default)]
+    pub vin: PatchValue<String>,
+    #[serde(default)]
+    pub model_year: PatchNullable<i32>,
+    #[serde(default)]
+    pub make: PatchValue<String>,
+    #[serde(default)]
+    pub model: PatchValue<String>,
+    #[serde(default)]
+    pub body_type: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_class: PatchValue<String>,
+    #[serde(default)]
+    pub fuel_type: PatchValue<String>,
+    #[serde(default)]
+    pub gvwr_lbs: PatchNullable<i32>,
+    #[serde(default)]
+    pub color: PatchValue<String>,
+    #[serde(default)]
+    pub odometer_reading: PatchNullable<i32>,
+    #[serde(default)]
+    pub odometer_status: PatchValue<String>,
+    #[serde(default)]
+    pub seller_odometer_statement: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_odometer_acknowledged: PatchValue<String>,
+    #[serde(default)]
+    pub title_document: PatchValue<String>,
+    #[serde(default)]
+    pub prior_title_surrendered: PatchValue<String>,
+    #[serde(default)]
+    pub title_brand: PatchValue<String>,
+    #[serde(default)]
+    pub brand_disclosed: PatchValue<String>,
+    #[serde(default)]
+    pub nmvtis_check: PatchValue<String>,
+    #[serde(default)]
+    pub brand_inspection: PatchValue<String>,
+    #[serde(default)]
+    pub lien_status: PatchValue<String>,
+    #[serde(default)]
+    pub lienholder_name: PatchValue<String>,
+    #[serde(default)]
+    pub lien_electronic: PatchValue<String>,
+    #[serde(default)]
+    pub insurance_proof: PatchValue<String>,
+    #[serde(default)]
+    pub insurance_expiry_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub emissions_inspection: PatchValue<String>,
+    #[serde(default)]
+    pub safety_inspection: PatchValue<String>,
+    #[serde(default)]
+    pub vin_verification: PatchValue<String>,
+    #[serde(default)]
+    pub purchase_price_usd: PatchNullable<f64>,
+    #[serde(default)]
+    pub sales_tax_status: PatchValue<String>,
+    #[serde(default)]
+    pub sales_tax_rate_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub sales_tax_amount_usd: PatchNullable<f64>,
+    #[serde(default)]
+    pub tax_exemption_reason: PatchValue<String>,
+    #[serde(default)]
+    pub title_fee_usd: PatchNullable<f64>,
+    #[serde(default)]
+    pub registration_fee_usd: PatchNullable<f64>,
+    #[serde(default)]
+    pub fees_tendered: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            applicant_id: self.applicant_id.apply(current.applicant_id),
+            lienholder_id: self.lienholder_id.apply(current.lienholder_id),
+            state: self.state.apply(current.state),
+            transaction_type: self.transaction_type.apply(current.transaction_type),
+            vehicle_condition: self.vehicle_condition.apply(current.vehicle_condition),
+            acquisition_method: self.acquisition_method.apply(current.acquisition_method),
+            out_of_state_transfer: self.out_of_state_transfer.apply(current.out_of_state_transfer),
+            previous_state: self.previous_state.apply(current.previous_state),
+            acquisition_date: self.acquisition_date.apply(current.acquisition_date),
+            application_date: self.application_date.apply(current.application_date),
+            owner_name: self.owner_name.apply(current.owner_name),
+            co_owner_name: self.co_owner_name.apply(current.co_owner_name),
+            co_owner_conjunction: self.co_owner_conjunction.apply(current.co_owner_conjunction),
+            owner_type: self.owner_type.apply(current.owner_type),
+            identification_type: self.identification_type.apply(current.identification_type),
+            identification_number: self.identification_number.apply(current.identification_number),
+            mailing_address: self.mailing_address.apply(current.mailing_address),
+            owner_signed: self.owner_signed.apply(current.owner_signed),
+            co_owner_signed: self.co_owner_signed.apply(current.co_owner_signed),
+            vin: self.vin.apply(current.vin),
+            model_year: self.model_year.apply(current.model_year),
+            make: self.make.apply(current.make),
+            model: self.model.apply(current.model),
+            body_type: self.body_type.apply(current.body_type),
+            vehicle_class: self.vehicle_class.apply(current.vehicle_class),
+            fuel_type: self.fuel_type.apply(current.fuel_type),
+            gvwr_lbs: self.gvwr_lbs.apply(current.gvwr_lbs),
+            color: self.color.apply(current.color),
+            odometer_reading: self.odometer_reading.apply(current.odometer_reading),
+            odometer_status: self.odometer_status.apply(current.odometer_status),
+            seller_odometer_statement: self.seller_odometer_statement.apply(current.seller_odometer_statement),
+            buyer_odometer_acknowledged: self.buyer_odometer_acknowledged.apply(current.buyer_odometer_acknowledged),
+            title_document: self.title_document.apply(current.title_document),
+            prior_title_surrendered: self.prior_title_surrendered.apply(current.prior_title_surrendered),
+            title_brand: self.title_brand.apply(current.title_brand),
+            brand_disclosed: self.brand_disclosed.apply(current.brand_disclosed),
+            nmvtis_check: self.nmvtis_check.apply(current.nmvtis_check),
+            brand_inspection: self.brand_inspection.apply(current.brand_inspection),
+            lien_status: self.lien_status.apply(current.lien_status),
+            lienholder_name: self.lienholder_name.apply(current.lienholder_name),
+            lien_electronic: self.lien_electronic.apply(current.lien_electronic),
+            insurance_proof: self.insurance_proof.apply(current.insurance_proof),
+            insurance_expiry_date: self.insurance_expiry_date.apply(current.insurance_expiry_date),
+            emissions_inspection: self.emissions_inspection.apply(current.emissions_inspection),
+            safety_inspection: self.safety_inspection.apply(current.safety_inspection),
+            vin_verification: self.vin_verification.apply(current.vin_verification),
+            purchase_price_usd: self.purchase_price_usd.apply(current.purchase_price_usd),
+            sales_tax_status: self.sales_tax_status.apply(current.sales_tax_status),
+            sales_tax_rate_percent: self.sales_tax_rate_percent.apply(current.sales_tax_rate_percent),
+            sales_tax_amount_usd: self.sales_tax_amount_usd.apply(current.sales_tax_amount_usd),
+            tax_exemption_reason: self.tax_exemption_reason.apply(current.tax_exemption_reason),
+            title_fee_usd: self.title_fee_usd.apply(current.title_fee_usd),
+            registration_fee_usd: self.registration_fee_usd.apply(current.registration_fee_usd),
+            fees_tendered: self.fees_tendered.apply(current.fees_tendered),
+            applicant_note: self.applicant_note.apply(current.applicant_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -369,5 +559,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

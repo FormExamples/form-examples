@@ -169,6 +169,121 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub nurse_name: PatchValue<String>,
+    #[serde(default)]
+    pub nurse_role: PatchValue<String>,
+    #[serde(default)]
+    pub anaesthetist_name: PatchValue<String>,
+    #[serde(default)]
+    pub admitted_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub anaesthetic_technique: PatchValue<String>,
+    #[serde(default)]
+    pub procedure: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub asa_status: PatchValue<String>,
+    #[serde(default)]
+    pub baseline_systolic_bp: PatchNullable<f64>,
+    #[serde(default)]
+    pub ambulatory_case: PatchValue<String>,
+    #[serde(default)]
+    pub activity: PatchValue<String>,
+    #[serde(default)]
+    pub respiration: PatchValue<String>,
+    #[serde(default)]
+    pub circulation: PatchValue<String>,
+    #[serde(default)]
+    pub consciousness: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_saturation: PatchValue<String>,
+    #[serde(default)]
+    pub airway_status: PatchValue<String>,
+    #[serde(default)]
+    pub pain_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub ponv_severity: PatchValue<String>,
+    #[serde(default)]
+    pub analgesia_given: PatchValue<String>,
+    #[serde(default)]
+    pub antiemetics_given: PatchValue<String>,
+    #[serde(default)]
+    pub padss_vital_signs: PatchValue<String>,
+    #[serde(default)]
+    pub padss_ambulation: PatchValue<String>,
+    #[serde(default)]
+    pub padss_nausea_vomiting: PatchValue<String>,
+    #[serde(default)]
+    pub padss_pain: PatchValue<String>,
+    #[serde(default)]
+    pub padss_surgical_bleeding: PatchValue<String>,
+    #[serde(default)]
+    pub recovery_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            nurse_name: self.nurse_name.apply(current.nurse_name),
+            nurse_role: self.nurse_role.apply(current.nurse_role),
+            anaesthetist_name: self.anaesthetist_name.apply(current.anaesthetist_name),
+            admitted_at: self.admitted_at.apply(current.admitted_at),
+            anaesthetic_technique: self.anaesthetic_technique.apply(current.anaesthetic_technique),
+            procedure: self.procedure.apply(current.procedure),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            asa_status: self.asa_status.apply(current.asa_status),
+            baseline_systolic_bp: self.baseline_systolic_bp.apply(current.baseline_systolic_bp),
+            ambulatory_case: self.ambulatory_case.apply(current.ambulatory_case),
+            activity: self.activity.apply(current.activity),
+            respiration: self.respiration.apply(current.respiration),
+            circulation: self.circulation.apply(current.circulation),
+            consciousness: self.consciousness.apply(current.consciousness),
+            oxygen_saturation: self.oxygen_saturation.apply(current.oxygen_saturation),
+            airway_status: self.airway_status.apply(current.airway_status),
+            pain_score: self.pain_score.apply(current.pain_score),
+            ponv_severity: self.ponv_severity.apply(current.ponv_severity),
+            analgesia_given: self.analgesia_given.apply(current.analgesia_given),
+            antiemetics_given: self.antiemetics_given.apply(current.antiemetics_given),
+            padss_vital_signs: self.padss_vital_signs.apply(current.padss_vital_signs),
+            padss_ambulation: self.padss_ambulation.apply(current.padss_ambulation),
+            padss_nausea_vomiting: self.padss_nausea_vomiting.apply(current.padss_nausea_vomiting),
+            padss_pain: self.padss_pain.apply(current.padss_pain),
+            padss_surgical_bleeding: self.padss_surgical_bleeding.apply(current.padss_surgical_bleeding),
+            recovery_note: self.recovery_note.apply(current.recovery_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -200,5 +315,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

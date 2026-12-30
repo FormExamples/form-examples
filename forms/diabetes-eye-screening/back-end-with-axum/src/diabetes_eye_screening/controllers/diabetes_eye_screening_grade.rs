@@ -97,6 +97,63 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub diabetes_eye_screening_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub worst_retinopathy: PatchValue<String>,
+    #[serde(default)]
+    pub worst_maculopathy: PatchValue<String>,
+    #[serde(default)]
+    pub any_ungradable: PatchValue<String>,
+    #[serde(default)]
+    pub outcome: PatchValue<String>,
+    #[serde(default)]
+    pub referral: PatchValue<String>,
+    #[serde(default)]
+    pub recall_interval_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            diabetes_eye_screening_id: self.diabetes_eye_screening_id.apply(current.diabetes_eye_screening_id),
+            worst_retinopathy: self.worst_retinopathy.apply(current.worst_retinopathy),
+            worst_maculopathy: self.worst_maculopathy.apply(current.worst_maculopathy),
+            any_ungradable: self.any_ungradable.apply(current.any_ungradable),
+            outcome: self.outcome.apply(current.outcome),
+            referral: self.referral.apply(current.referral),
+            recall_interval_months: self.recall_interval_months.apply(current.recall_interval_months),
+            status: self.status.apply(current.status),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -127,5 +184,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

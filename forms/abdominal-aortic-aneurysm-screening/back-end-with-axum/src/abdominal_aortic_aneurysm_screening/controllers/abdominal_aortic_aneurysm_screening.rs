@@ -143,6 +143,97 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub technician_name: PatchValue<String>,
+    #[serde(default)]
+    pub technician_role: PatchValue<String>,
+    #[serde(default)]
+    pub clinic_site: PatchValue<String>,
+    #[serde(default)]
+    pub scanned_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub device_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age: PatchNullable<i32>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub eligibility_route: PatchValue<String>,
+    #[serde(default)]
+    pub scan_type: PatchValue<String>,
+    #[serde(default)]
+    pub consent_given: PatchValue<String>,
+    #[serde(default)]
+    pub leaflet_provided: PatchValue<String>,
+    #[serde(default)]
+    pub consent_note: PatchValue<String>,
+    #[serde(default)]
+    pub aorta_visualised: PatchValue<String>,
+    #[serde(default)]
+    pub max_aortic_diameter_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub prior_max_diameter_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub prior_scan_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub symptomatic: PatchValue<String>,
+    #[serde(default)]
+    pub incidental_findings: PatchValue<String>,
+    #[serde(default)]
+    pub result_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            technician_name: self.technician_name.apply(current.technician_name),
+            technician_role: self.technician_role.apply(current.technician_role),
+            clinic_site: self.clinic_site.apply(current.clinic_site),
+            scanned_at: self.scanned_at.apply(current.scanned_at),
+            device_identifier: self.device_identifier.apply(current.device_identifier),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age: self.age.apply(current.age),
+            sex: self.sex.apply(current.sex),
+            eligibility_route: self.eligibility_route.apply(current.eligibility_route),
+            scan_type: self.scan_type.apply(current.scan_type),
+            consent_given: self.consent_given.apply(current.consent_given),
+            leaflet_provided: self.leaflet_provided.apply(current.leaflet_provided),
+            consent_note: self.consent_note.apply(current.consent_note),
+            aorta_visualised: self.aorta_visualised.apply(current.aorta_visualised),
+            max_aortic_diameter_cm: self.max_aortic_diameter_cm.apply(current.max_aortic_diameter_cm),
+            prior_max_diameter_cm: self.prior_max_diameter_cm.apply(current.prior_max_diameter_cm),
+            prior_scan_date: self.prior_scan_date.apply(current.prior_scan_date),
+            symptomatic: self.symptomatic.apply(current.symptomatic),
+            incidental_findings: self.incidental_findings.apply(current.incidental_findings),
+            result_note: self.result_note.apply(current.result_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -174,5 +265,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

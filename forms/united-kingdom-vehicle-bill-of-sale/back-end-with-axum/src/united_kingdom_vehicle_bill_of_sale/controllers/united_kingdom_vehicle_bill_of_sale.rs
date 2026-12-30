@@ -227,6 +227,133 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub seller_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub buyer_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub sale_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sale_place: PatchValue<String>,
+    #[serde(default)]
+    pub seller_capacity: PatchValue<String>,
+    #[serde(default)]
+    pub seller_is_registered_keeper: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_registration: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_make: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_model: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_colour: PatchValue<String>,
+    #[serde(default)]
+    pub vehicle_vin: PatchValue<String>,
+    #[serde(default)]
+    pub first_registered_year: PatchNullable<i32>,
+    #[serde(default)]
+    pub fuel_type: PatchValue<String>,
+    #[serde(default)]
+    pub mileage: PatchNullable<i32>,
+    #[serde(default)]
+    pub mileage_accuracy: PatchValue<String>,
+    #[serde(default)]
+    pub v5c_present: PatchValue<String>,
+    #[serde(default)]
+    pub v5c_details_match: PatchValue<String>,
+    #[serde(default)]
+    pub mot_status: PatchValue<String>,
+    #[serde(default)]
+    pub mot_expiry_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub finance_status: PatchValue<String>,
+    #[serde(default)]
+    pub finance_check_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub price_as_gbp: PatchNullable<f64>,
+    #[serde(default)]
+    pub deposit_as_gbp: PatchNullable<f64>,
+    #[serde(default)]
+    pub payment_method: PatchValue<String>,
+    #[serde(default)]
+    pub payment_received: PatchValue<String>,
+    #[serde(default)]
+    pub sale_terms: PatchValue<String>,
+    #[serde(default)]
+    pub known_faults: PatchValue<String>,
+    #[serde(default)]
+    pub description_matches_advert: PatchValue<String>,
+    #[serde(default)]
+    pub new_keeper_slip_given: PatchValue<String>,
+    #[serde(default)]
+    pub dvla_notification: PatchValue<String>,
+    #[serde(default)]
+    pub seller_signed: PatchValue<String>,
+    #[serde(default)]
+    pub buyer_signed: PatchValue<String>,
+    #[serde(default)]
+    pub signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            seller_id: self.seller_id.apply(current.seller_id),
+            buyer_id: self.buyer_id.apply(current.buyer_id),
+            sale_date: self.sale_date.apply(current.sale_date),
+            sale_place: self.sale_place.apply(current.sale_place),
+            seller_capacity: self.seller_capacity.apply(current.seller_capacity),
+            seller_is_registered_keeper: self.seller_is_registered_keeper.apply(current.seller_is_registered_keeper),
+            vehicle_registration: self.vehicle_registration.apply(current.vehicle_registration),
+            vehicle_make: self.vehicle_make.apply(current.vehicle_make),
+            vehicle_model: self.vehicle_model.apply(current.vehicle_model),
+            vehicle_colour: self.vehicle_colour.apply(current.vehicle_colour),
+            vehicle_vin: self.vehicle_vin.apply(current.vehicle_vin),
+            first_registered_year: self.first_registered_year.apply(current.first_registered_year),
+            fuel_type: self.fuel_type.apply(current.fuel_type),
+            mileage: self.mileage.apply(current.mileage),
+            mileage_accuracy: self.mileage_accuracy.apply(current.mileage_accuracy),
+            v5c_present: self.v5c_present.apply(current.v5c_present),
+            v5c_details_match: self.v5c_details_match.apply(current.v5c_details_match),
+            mot_status: self.mot_status.apply(current.mot_status),
+            mot_expiry_date: self.mot_expiry_date.apply(current.mot_expiry_date),
+            finance_status: self.finance_status.apply(current.finance_status),
+            finance_check_date: self.finance_check_date.apply(current.finance_check_date),
+            price_as_gbp: self.price_as_gbp.apply(current.price_as_gbp),
+            deposit_as_gbp: self.deposit_as_gbp.apply(current.deposit_as_gbp),
+            payment_method: self.payment_method.apply(current.payment_method),
+            payment_received: self.payment_received.apply(current.payment_received),
+            sale_terms: self.sale_terms.apply(current.sale_terms),
+            known_faults: self.known_faults.apply(current.known_faults),
+            description_matches_advert: self.description_matches_advert.apply(current.description_matches_advert),
+            new_keeper_slip_given: self.new_keeper_slip_given.apply(current.new_keeper_slip_given),
+            dvla_notification: self.dvla_notification.apply(current.dvla_notification),
+            seller_signed: self.seller_signed.apply(current.seller_signed),
+            buyer_signed: self.buyer_signed.apply(current.buyer_signed),
+            signature_date: self.signature_date.apply(current.signature_date),
+            note: self.note.apply(current.note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -262,5 +389,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

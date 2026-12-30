@@ -352,6 +352,214 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub subject_id: PatchValue<String>,
+    #[serde(default)]
+    pub visit: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub general_health: PatchNullable<i32>,
+    #[serde(default)]
+    pub health_change_vs_year_ago: PatchNullable<i32>,
+    #[serde(default)]
+    pub vigorous_activities: PatchNullable<i32>,
+    #[serde(default)]
+    pub moderate_activities: PatchNullable<i32>,
+    #[serde(default)]
+    pub lifting_carrying_groceries: PatchNullable<i32>,
+    #[serde(default)]
+    pub climbing_several_flights: PatchNullable<i32>,
+    #[serde(default)]
+    pub climbing_one_flight: PatchNullable<i32>,
+    #[serde(default)]
+    pub bending_kneeling_stooping: PatchNullable<i32>,
+    #[serde(default)]
+    pub walking_more_than_mile: PatchNullable<i32>,
+    #[serde(default)]
+    pub walking_several_hundred_yards: PatchNullable<i32>,
+    #[serde(default)]
+    pub walking_one_hundred_yards: PatchNullable<i32>,
+    #[serde(default)]
+    pub bathing_dressing: PatchNullable<i32>,
+    #[serde(default)]
+    pub cut_down_time_physical: PatchNullable<i32>,
+    #[serde(default)]
+    pub accomplished_less_physical: PatchNullable<i32>,
+    #[serde(default)]
+    pub limited_in_kind_physical: PatchNullable<i32>,
+    #[serde(default)]
+    pub difficulty_performing_physical: PatchNullable<i32>,
+    #[serde(default)]
+    pub cut_down_time_emotional: PatchNullable<i32>,
+    #[serde(default)]
+    pub accomplished_less_emotional: PatchNullable<i32>,
+    #[serde(default)]
+    pub less_careful_than_usual: PatchNullable<i32>,
+    #[serde(default)]
+    pub social_activities_interference: PatchNullable<i32>,
+    #[serde(default)]
+    pub bodily_pain: PatchNullable<i32>,
+    #[serde(default)]
+    pub pain_interference_with_work: PatchNullable<i32>,
+    #[serde(default)]
+    pub felt_full_of_life: PatchNullable<i32>,
+    #[serde(default)]
+    pub very_nervous: PatchNullable<i32>,
+    #[serde(default)]
+    pub so_down_in_dumps: PatchNullable<i32>,
+    #[serde(default)]
+    pub felt_calm_peaceful: PatchNullable<i32>,
+    #[serde(default)]
+    pub lot_of_energy: PatchNullable<i32>,
+    #[serde(default)]
+    pub downhearted_depressed: PatchNullable<i32>,
+    #[serde(default)]
+    pub felt_worn_out: PatchNullable<i32>,
+    #[serde(default)]
+    pub been_happy: PatchNullable<i32>,
+    #[serde(default)]
+    pub felt_tired: PatchNullable<i32>,
+    #[serde(default)]
+    pub social_activities_interference_time: PatchNullable<i32>,
+    #[serde(default)]
+    pub get_sick_easier: PatchNullable<i32>,
+    #[serde(default)]
+    pub as_healthy_as_anybody: PatchNullable<i32>,
+    #[serde(default)]
+    pub expect_health_worse: PatchNullable<i32>,
+    #[serde(default)]
+    pub health_excellent: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_pain_intensity: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_personal_care: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_lifting: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_reading: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_headache: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_concentration: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_work: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_driving: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_sleeping: PatchNullable<i32>,
+    #[serde(default)]
+    pub ndi_recreation: PatchNullable<i32>,
+    #[serde(default)]
+    pub mjoa_motor_arms: PatchNullable<i32>,
+    #[serde(default)]
+    pub mjoa_motor_legs: PatchNullable<i32>,
+    #[serde(default)]
+    pub mjoa_sensation_arms: PatchNullable<i32>,
+    #[serde(default)]
+    pub mjoa_sensation_legs: PatchNullable<i32>,
+    #[serde(default)]
+    pub mjoa_sensation_trunk: PatchNullable<i32>,
+    #[serde(default)]
+    pub mjoa_bladder_function: PatchNullable<i32>,
+    #[serde(default)]
+    pub eq5d_mobility: PatchNullable<i32>,
+    #[serde(default)]
+    pub eq5d_self_care: PatchNullable<i32>,
+    #[serde(default)]
+    pub eq5d_usual_activities: PatchNullable<i32>,
+    #[serde(default)]
+    pub eq5d_pain_discomfort: PatchNullable<i32>,
+    #[serde(default)]
+    pub eq5d_anxiety_depression: PatchNullable<i32>,
+    #[serde(default)]
+    pub eq5d_vas_score: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            subject_id: self.subject_id.apply(current.subject_id),
+            visit: self.visit.apply(current.visit),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            general_health: self.general_health.apply(current.general_health),
+            health_change_vs_year_ago: self.health_change_vs_year_ago.apply(current.health_change_vs_year_ago),
+            vigorous_activities: self.vigorous_activities.apply(current.vigorous_activities),
+            moderate_activities: self.moderate_activities.apply(current.moderate_activities),
+            lifting_carrying_groceries: self.lifting_carrying_groceries.apply(current.lifting_carrying_groceries),
+            climbing_several_flights: self.climbing_several_flights.apply(current.climbing_several_flights),
+            climbing_one_flight: self.climbing_one_flight.apply(current.climbing_one_flight),
+            bending_kneeling_stooping: self.bending_kneeling_stooping.apply(current.bending_kneeling_stooping),
+            walking_more_than_mile: self.walking_more_than_mile.apply(current.walking_more_than_mile),
+            walking_several_hundred_yards: self.walking_several_hundred_yards.apply(current.walking_several_hundred_yards),
+            walking_one_hundred_yards: self.walking_one_hundred_yards.apply(current.walking_one_hundred_yards),
+            bathing_dressing: self.bathing_dressing.apply(current.bathing_dressing),
+            cut_down_time_physical: self.cut_down_time_physical.apply(current.cut_down_time_physical),
+            accomplished_less_physical: self.accomplished_less_physical.apply(current.accomplished_less_physical),
+            limited_in_kind_physical: self.limited_in_kind_physical.apply(current.limited_in_kind_physical),
+            difficulty_performing_physical: self.difficulty_performing_physical.apply(current.difficulty_performing_physical),
+            cut_down_time_emotional: self.cut_down_time_emotional.apply(current.cut_down_time_emotional),
+            accomplished_less_emotional: self.accomplished_less_emotional.apply(current.accomplished_less_emotional),
+            less_careful_than_usual: self.less_careful_than_usual.apply(current.less_careful_than_usual),
+            social_activities_interference: self.social_activities_interference.apply(current.social_activities_interference),
+            bodily_pain: self.bodily_pain.apply(current.bodily_pain),
+            pain_interference_with_work: self.pain_interference_with_work.apply(current.pain_interference_with_work),
+            felt_full_of_life: self.felt_full_of_life.apply(current.felt_full_of_life),
+            very_nervous: self.very_nervous.apply(current.very_nervous),
+            so_down_in_dumps: self.so_down_in_dumps.apply(current.so_down_in_dumps),
+            felt_calm_peaceful: self.felt_calm_peaceful.apply(current.felt_calm_peaceful),
+            lot_of_energy: self.lot_of_energy.apply(current.lot_of_energy),
+            downhearted_depressed: self.downhearted_depressed.apply(current.downhearted_depressed),
+            felt_worn_out: self.felt_worn_out.apply(current.felt_worn_out),
+            been_happy: self.been_happy.apply(current.been_happy),
+            felt_tired: self.felt_tired.apply(current.felt_tired),
+            social_activities_interference_time: self.social_activities_interference_time.apply(current.social_activities_interference_time),
+            get_sick_easier: self.get_sick_easier.apply(current.get_sick_easier),
+            as_healthy_as_anybody: self.as_healthy_as_anybody.apply(current.as_healthy_as_anybody),
+            expect_health_worse: self.expect_health_worse.apply(current.expect_health_worse),
+            health_excellent: self.health_excellent.apply(current.health_excellent),
+            ndi_pain_intensity: self.ndi_pain_intensity.apply(current.ndi_pain_intensity),
+            ndi_personal_care: self.ndi_personal_care.apply(current.ndi_personal_care),
+            ndi_lifting: self.ndi_lifting.apply(current.ndi_lifting),
+            ndi_reading: self.ndi_reading.apply(current.ndi_reading),
+            ndi_headache: self.ndi_headache.apply(current.ndi_headache),
+            ndi_concentration: self.ndi_concentration.apply(current.ndi_concentration),
+            ndi_work: self.ndi_work.apply(current.ndi_work),
+            ndi_driving: self.ndi_driving.apply(current.ndi_driving),
+            ndi_sleeping: self.ndi_sleeping.apply(current.ndi_sleeping),
+            ndi_recreation: self.ndi_recreation.apply(current.ndi_recreation),
+            mjoa_motor_arms: self.mjoa_motor_arms.apply(current.mjoa_motor_arms),
+            mjoa_motor_legs: self.mjoa_motor_legs.apply(current.mjoa_motor_legs),
+            mjoa_sensation_arms: self.mjoa_sensation_arms.apply(current.mjoa_sensation_arms),
+            mjoa_sensation_legs: self.mjoa_sensation_legs.apply(current.mjoa_sensation_legs),
+            mjoa_sensation_trunk: self.mjoa_sensation_trunk.apply(current.mjoa_sensation_trunk),
+            mjoa_bladder_function: self.mjoa_bladder_function.apply(current.mjoa_bladder_function),
+            eq5d_mobility: self.eq5d_mobility.apply(current.eq5d_mobility),
+            eq5d_self_care: self.eq5d_self_care.apply(current.eq5d_self_care),
+            eq5d_usual_activities: self.eq5d_usual_activities.apply(current.eq5d_usual_activities),
+            eq5d_pain_discomfort: self.eq5d_pain_discomfort.apply(current.eq5d_pain_discomfort),
+            eq5d_anxiety_depression: self.eq5d_anxiety_depression.apply(current.eq5d_anxiety_depression),
+            eq5d_vas_score: self.eq5d_vas_score.apply(current.eq5d_vas_score),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -387,5 +595,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

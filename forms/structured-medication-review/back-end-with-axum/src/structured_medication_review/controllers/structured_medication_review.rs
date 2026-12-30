@@ -146,6 +146,97 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub reviewed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub consultation_mode: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub frailty_status: PatchValue<String>,
+    #[serde(default)]
+    pub lives_in_care_home: PatchValue<String>,
+    #[serde(default)]
+    pub long_term_conditions: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_problems: PatchValue<String>,
+    #[serde(default)]
+    pub patient_reported_issues: PatchValue<String>,
+    #[serde(default)]
+    pub what_matters_to_patient: PatchValue<String>,
+    #[serde(default)]
+    pub shared_decisions: PatchValue<String>,
+    #[serde(default)]
+    pub monitoring_due: PatchValue<String>,
+    #[serde(default)]
+    pub overdue_monitoring_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub follow_up_plan: PatchValue<String>,
+    #[serde(default)]
+    pub follow_up_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub review_completed: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            reviewed_at: self.reviewed_at.apply(current.reviewed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            consultation_mode: self.consultation_mode.apply(current.consultation_mode),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            frailty_status: self.frailty_status.apply(current.frailty_status),
+            lives_in_care_home: self.lives_in_care_home.apply(current.lives_in_care_home),
+            long_term_conditions: self.long_term_conditions.apply(current.long_term_conditions),
+            presenting_problems: self.presenting_problems.apply(current.presenting_problems),
+            patient_reported_issues: self.patient_reported_issues.apply(current.patient_reported_issues),
+            what_matters_to_patient: self.what_matters_to_patient.apply(current.what_matters_to_patient),
+            shared_decisions: self.shared_decisions.apply(current.shared_decisions),
+            monitoring_due: self.monitoring_due.apply(current.monitoring_due),
+            overdue_monitoring_count: self.overdue_monitoring_count.apply(current.overdue_monitoring_count),
+            follow_up_plan: self.follow_up_plan.apply(current.follow_up_plan),
+            follow_up_date: self.follow_up_date.apply(current.follow_up_date),
+            review_completed: self.review_completed.apply(current.review_completed),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -177,5 +268,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

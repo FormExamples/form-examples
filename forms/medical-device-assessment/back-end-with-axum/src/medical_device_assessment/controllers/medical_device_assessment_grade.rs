@@ -126,6 +126,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub medical_device_assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub computed_device_class: PatchValue<String>,
+    #[serde(default)]
+    pub final_device_class: PatchValue<String>,
+    #[serde(default)]
+    pub class_suffix: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub conformity_route: PatchValue<String>,
+    #[serde(default)]
+    pub determining_rule: PatchValue<String>,
+    #[serde(default)]
+    pub regulatory_readiness: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            medical_device_assessment_id: self.medical_device_assessment_id.apply(current.medical_device_assessment_id),
+            computed_device_class: self.computed_device_class.apply(current.computed_device_class),
+            final_device_class: self.final_device_class.apply(current.final_device_class),
+            class_suffix: self.class_suffix.apply(current.class_suffix),
+            override_reason: self.override_reason.apply(current.override_reason),
+            conformity_route: self.conformity_route.apply(current.conformity_route),
+            determining_rule: self.determining_rule.apply(current.determining_rule),
+            regulatory_readiness: self.regulatory_readiness.apply(current.regulatory_readiness),
+            assessor_notes: self.assessor_notes.apply(current.assessor_notes),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -161,5 +225,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

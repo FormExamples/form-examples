@@ -147,6 +147,97 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub worker_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub manager_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub claim_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub claim_period_start_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub claim_period_end_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub claim_title: PatchValue<String>,
+    #[serde(default)]
+    pub business_purpose: PatchValue<String>,
+    #[serde(default)]
+    pub project_or_cost_code: PatchValue<String>,
+    #[serde(default)]
+    pub currency_as_iso_4217: PatchValue<String>,
+    #[serde(default)]
+    pub total_amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub total_vat_amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub advance_already_received_amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub amount_to_repay: PatchNullable<f64>,
+    #[serde(default)]
+    pub repayment_method: PatchValue<String>,
+    #[serde(default)]
+    pub bank_account_name: PatchValue<String>,
+    #[serde(default)]
+    pub bank_account_last_four: PatchNullable<String>,
+    #[serde(default)]
+    pub declaration_expenses_were_incurred_wholly_for_work: PatchValue<bool>,
+    #[serde(default)]
+    pub declaration_no_duplicate_claim: PatchValue<bool>,
+    #[serde(default)]
+    pub declaration_receipts_attached: PatchValue<bool>,
+    #[serde(default)]
+    pub declaration_signed_name: PatchValue<String>,
+    #[serde(default)]
+    pub declaration_signed_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            worker_id: self.worker_id.apply(current.worker_id),
+            manager_id: self.manager_id.apply(current.manager_id),
+            status: self.status.apply(current.status),
+            claim_date: self.claim_date.apply(current.claim_date),
+            claim_period_start_date: self.claim_period_start_date.apply(current.claim_period_start_date),
+            claim_period_end_date: self.claim_period_end_date.apply(current.claim_period_end_date),
+            claim_title: self.claim_title.apply(current.claim_title),
+            business_purpose: self.business_purpose.apply(current.business_purpose),
+            project_or_cost_code: self.project_or_cost_code.apply(current.project_or_cost_code),
+            currency_as_iso_4217: self.currency_as_iso_4217.apply(current.currency_as_iso_4217),
+            total_amount: self.total_amount.apply(current.total_amount),
+            total_vat_amount: self.total_vat_amount.apply(current.total_vat_amount),
+            advance_already_received_amount: self.advance_already_received_amount.apply(current.advance_already_received_amount),
+            amount_to_repay: self.amount_to_repay.apply(current.amount_to_repay),
+            repayment_method: self.repayment_method.apply(current.repayment_method),
+            bank_account_name: self.bank_account_name.apply(current.bank_account_name),
+            bank_account_last_four: self.bank_account_last_four.apply(current.bank_account_last_four),
+            declaration_expenses_were_incurred_wholly_for_work: self.declaration_expenses_were_incurred_wholly_for_work.apply(current.declaration_expenses_were_incurred_wholly_for_work),
+            declaration_no_duplicate_claim: self.declaration_no_duplicate_claim.apply(current.declaration_no_duplicate_claim),
+            declaration_receipts_attached: self.declaration_receipts_attached.apply(current.declaration_receipts_attached),
+            declaration_signed_name: self.declaration_signed_name.apply(current.declaration_signed_name),
+            declaration_signed_at: self.declaration_signed_at.apply(current.declaration_signed_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -178,5 +269,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -152,6 +152,103 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub grader_name: PatchValue<String>,
+    #[serde(default)]
+    pub grader_role: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchNullable<Date>,
+    #[serde(default)]
+    pub image_captured_at: PatchNullable<Date>,
+    #[serde(default)]
+    pub imaging_media: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_type: PatchValue<String>,
+    #[serde(default)]
+    pub years_since_diagnosis: PatchNullable<f64>,
+    #[serde(default)]
+    pub previous_screen_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub previous_screen_result: PatchValue<String>,
+    #[serde(default)]
+    pub right_retinopathy_grade: PatchValue<String>,
+    #[serde(default)]
+    pub right_maculopathy_grade: PatchValue<String>,
+    #[serde(default)]
+    pub right_photocoagulation: PatchValue<String>,
+    #[serde(default)]
+    pub right_ungradable: PatchValue<String>,
+    #[serde(default)]
+    pub right_visual_acuity: PatchValue<String>,
+    #[serde(default)]
+    pub left_retinopathy_grade: PatchValue<String>,
+    #[serde(default)]
+    pub left_maculopathy_grade: PatchValue<String>,
+    #[serde(default)]
+    pub left_photocoagulation: PatchValue<String>,
+    #[serde(default)]
+    pub left_ungradable: PatchValue<String>,
+    #[serde(default)]
+    pub left_visual_acuity: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_context: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            grader_name: self.grader_name.apply(current.grader_name),
+            grader_role: self.grader_role.apply(current.grader_role),
+            graded_at: self.graded_at.apply(current.graded_at),
+            image_captured_at: self.image_captured_at.apply(current.image_captured_at),
+            imaging_media: self.imaging_media.apply(current.imaging_media),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            diabetes_type: self.diabetes_type.apply(current.diabetes_type),
+            years_since_diagnosis: self.years_since_diagnosis.apply(current.years_since_diagnosis),
+            previous_screen_date: self.previous_screen_date.apply(current.previous_screen_date),
+            previous_screen_result: self.previous_screen_result.apply(current.previous_screen_result),
+            right_retinopathy_grade: self.right_retinopathy_grade.apply(current.right_retinopathy_grade),
+            right_maculopathy_grade: self.right_maculopathy_grade.apply(current.right_maculopathy_grade),
+            right_photocoagulation: self.right_photocoagulation.apply(current.right_photocoagulation),
+            right_ungradable: self.right_ungradable.apply(current.right_ungradable),
+            right_visual_acuity: self.right_visual_acuity.apply(current.right_visual_acuity),
+            left_retinopathy_grade: self.left_retinopathy_grade.apply(current.left_retinopathy_grade),
+            left_maculopathy_grade: self.left_maculopathy_grade.apply(current.left_maculopathy_grade),
+            left_photocoagulation: self.left_photocoagulation.apply(current.left_photocoagulation),
+            left_ungradable: self.left_ungradable.apply(current.left_ungradable),
+            left_visual_acuity: self.left_visual_acuity.apply(current.left_visual_acuity),
+            clinical_context: self.clinical_context.apply(current.clinical_context),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -183,5 +280,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

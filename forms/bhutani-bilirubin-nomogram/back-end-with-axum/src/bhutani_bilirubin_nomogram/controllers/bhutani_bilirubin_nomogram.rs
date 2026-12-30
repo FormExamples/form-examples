@@ -132,6 +132,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub infant_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub born_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub gestational_age_weeks: PatchNullable<f64>,
+    #[serde(default)]
+    pub age_hours: PatchNullable<f64>,
+    #[serde(default)]
+    pub total_serum_bilirubin_umol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub measurement_method: PatchValue<String>,
+    #[serde(default)]
+    pub preterm_under_38: PatchValue<String>,
+    #[serde(default)]
+    pub previous_sibling_jaundice: PatchValue<String>,
+    #[serde(default)]
+    pub exclusive_breastfeeding: PatchValue<String>,
+    #[serde(default)]
+    pub bruising: PatchValue<String>,
+    #[serde(default)]
+    pub blood_group_incompatibility: PatchValue<String>,
+    #[serde(default)]
+    pub early_onset_under_24h: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            infant_identifier: self.infant_identifier.apply(current.infant_identifier),
+            sex: self.sex.apply(current.sex),
+            born_at: self.born_at.apply(current.born_at),
+            gestational_age_weeks: self.gestational_age_weeks.apply(current.gestational_age_weeks),
+            age_hours: self.age_hours.apply(current.age_hours),
+            total_serum_bilirubin_umol_l: self.total_serum_bilirubin_umol_l.apply(current.total_serum_bilirubin_umol_l),
+            measurement_method: self.measurement_method.apply(current.measurement_method),
+            preterm_under_38: self.preterm_under_38.apply(current.preterm_under_38),
+            previous_sibling_jaundice: self.previous_sibling_jaundice.apply(current.previous_sibling_jaundice),
+            exclusive_breastfeeding: self.exclusive_breastfeeding.apply(current.exclusive_breastfeeding),
+            bruising: self.bruising.apply(current.bruising),
+            blood_group_incompatibility: self.blood_group_incompatibility.apply(current.blood_group_incompatibility),
+            early_onset_under_24h: self.early_onset_under_24h.apply(current.early_onset_under_24h),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -163,5 +248,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

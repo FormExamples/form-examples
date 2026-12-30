@@ -80,6 +80,49 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub outpatient_outcome_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub appointment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub wait_time_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub service_target_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub nhs_attendance_outcome: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            outpatient_outcome_id: self.outpatient_outcome_id.apply(current.outpatient_outcome_id),
+            referral_date: self.referral_date.apply(current.referral_date),
+            appointment_date: self.appointment_date.apply(current.appointment_date),
+            wait_time_days: self.wait_time_days.apply(current.wait_time_days),
+            service_target_days: self.service_target_days.apply(current.service_target_days),
+            nhs_attendance_outcome: self.nhs_attendance_outcome.apply(current.nhs_attendance_outcome),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -111,5 +154,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

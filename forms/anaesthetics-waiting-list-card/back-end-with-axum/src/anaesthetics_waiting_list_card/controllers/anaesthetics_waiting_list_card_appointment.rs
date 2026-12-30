@@ -112,6 +112,73 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub anaesthetics_waiting_list_card_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub appointment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub appointment_time: PatchNullable<String>,
+    #[serde(default)]
+    pub duration_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub appointment_type: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub site_address: PatchValue<String>,
+    #[serde(default)]
+    pub clinic_name: PatchValue<String>,
+    #[serde(default)]
+    pub room: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_team: PatchValue<String>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub travel_notes: PatchValue<String>,
+    #[serde(default)]
+    pub access_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            anaesthetics_waiting_list_card_id: self.anaesthetics_waiting_list_card_id.apply(current.anaesthetics_waiting_list_card_id),
+            appointment_date: self.appointment_date.apply(current.appointment_date),
+            appointment_time: self.appointment_time.apply(current.appointment_time),
+            duration_minutes: self.duration_minutes.apply(current.duration_minutes),
+            appointment_type: self.appointment_type.apply(current.appointment_type),
+            site_name: self.site_name.apply(current.site_name),
+            site_address: self.site_address.apply(current.site_address),
+            clinic_name: self.clinic_name.apply(current.clinic_name),
+            room: self.room.apply(current.room),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_team: self.clinician_team.apply(current.clinician_team),
+            status: self.status.apply(current.status),
+            travel_notes: self.travel_notes.apply(current.travel_notes),
+            access_notes: self.access_notes.apply(current.access_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -143,5 +210,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

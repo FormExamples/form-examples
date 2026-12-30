@@ -119,6 +119,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub calculated_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_context: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub sodium_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub potassium_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub chloride_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub bicarbonate_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub albumin_g_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub include_potassium: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            calculated_at: self.calculated_at.apply(current.calculated_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            clinical_context: self.clinical_context.apply(current.clinical_context),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            sodium_mmol_l: self.sodium_mmol_l.apply(current.sodium_mmol_l),
+            potassium_mmol_l: self.potassium_mmol_l.apply(current.potassium_mmol_l),
+            chloride_mmol_l: self.chloride_mmol_l.apply(current.chloride_mmol_l),
+            bicarbonate_mmol_l: self.bicarbonate_mmol_l.apply(current.bicarbonate_mmol_l),
+            albumin_g_l: self.albumin_g_l.apply(current.albumin_g_l),
+            include_potassium: self.include_potassium.apply(current.include_potassium),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -150,5 +223,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

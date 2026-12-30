@@ -187,6 +187,130 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub opening_pressure_cmh2o: PatchNullable<f64>,
+    #[serde(default)]
+    pub csf_appearance: PatchValue<String>,
+    #[serde(default)]
+    pub csf_white_cell_count: PatchNullable<f64>,
+    #[serde(default)]
+    pub csf_red_cell_count: PatchNullable<f64>,
+    #[serde(default)]
+    pub csf_protein_g_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub csf_glucose_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub csf_serum_glucose_ratio: PatchNullable<f64>,
+    #[serde(default)]
+    pub csf_lactate_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub gram_stain_result: PatchValue<String>,
+    #[serde(default)]
+    pub culture_result: PatchValue<String>,
+    #[serde(default)]
+    pub pcr_result: PatchValue<String>,
+    #[serde(default)]
+    pub oligoclonal_bands: PatchValue<String>,
+    #[serde(default)]
+    pub xanthochromia: PatchValue<String>,
+    #[serde(default)]
+    pub raised_protein: PatchValue<bool>,
+    #[serde(default)]
+    pub pleocytosis: PatchValue<bool>,
+    #[serde(default)]
+    pub low_glucose: PatchValue<bool>,
+    #[serde(default)]
+    pub bacterial_meningitis_pattern: PatchValue<bool>,
+    #[serde(default)]
+    pub viral_pattern: PatchValue<bool>,
+    #[serde(default)]
+    pub subarachnoid_haemorrhage_suggested: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_csf: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            opening_pressure_cmh2o: self.opening_pressure_cmh2o.apply(current.opening_pressure_cmh2o),
+            csf_appearance: self.csf_appearance.apply(current.csf_appearance),
+            csf_white_cell_count: self.csf_white_cell_count.apply(current.csf_white_cell_count),
+            csf_red_cell_count: self.csf_red_cell_count.apply(current.csf_red_cell_count),
+            csf_protein_g_l: self.csf_protein_g_l.apply(current.csf_protein_g_l),
+            csf_glucose_mmol_l: self.csf_glucose_mmol_l.apply(current.csf_glucose_mmol_l),
+            csf_serum_glucose_ratio: self.csf_serum_glucose_ratio.apply(current.csf_serum_glucose_ratio),
+            csf_lactate_mmol_l: self.csf_lactate_mmol_l.apply(current.csf_lactate_mmol_l),
+            gram_stain_result: self.gram_stain_result.apply(current.gram_stain_result),
+            culture_result: self.culture_result.apply(current.culture_result),
+            pcr_result: self.pcr_result.apply(current.pcr_result),
+            oligoclonal_bands: self.oligoclonal_bands.apply(current.oligoclonal_bands),
+            xanthochromia: self.xanthochromia.apply(current.xanthochromia),
+            raised_protein: self.raised_protein.apply(current.raised_protein),
+            pleocytosis: self.pleocytosis.apply(current.pleocytosis),
+            low_glucose: self.low_glucose.apply(current.low_glucose),
+            bacterial_meningitis_pattern: self.bacterial_meningitis_pattern.apply(current.bacterial_meningitis_pattern),
+            viral_pattern: self.viral_pattern.apply(current.viral_pattern),
+            subarachnoid_haemorrhage_suggested: self.subarachnoid_haemorrhage_suggested.apply(current.subarachnoid_haemorrhage_suggested),
+            normal_csf: self.normal_csf.apply(current.normal_csf),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -218,5 +342,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

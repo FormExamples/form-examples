@@ -94,6 +94,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub birth_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub identifier_type: PatchValue<String>,
+    #[serde(default)]
+    pub identifier_value: PatchValue<String>,
+    #[serde(default)]
+    pub email: PatchNullable<String>,
+    #[serde(default)]
+    pub phone: PatchNullable<String>,
+    #[serde(default)]
+    pub emergency_contact_name: PatchValue<String>,
+    #[serde(default)]
+    pub emergency_contact_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub emergency_contact_phone: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            name: self.name.apply(current.name),
+            birth_date: self.birth_date.apply(current.birth_date),
+            sex: self.sex.apply(current.sex),
+            identifier_type: self.identifier_type.apply(current.identifier_type),
+            identifier_value: self.identifier_value.apply(current.identifier_value),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+            emergency_contact_name: self.emergency_contact_name.apply(current.emergency_contact_name),
+            emergency_contact_relationship: self.emergency_contact_relationship.apply(current.emergency_contact_relationship),
+            emergency_contact_phone: self.emergency_contact_phone.apply(current.emergency_contact_phone),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -125,5 +180,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

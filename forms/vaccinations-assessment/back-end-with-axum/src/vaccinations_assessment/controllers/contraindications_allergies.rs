@@ -93,6 +93,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub egg_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub gelatin_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub latex_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub neomycin_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub pregnant: PatchValue<String>,
+    #[serde(default)]
+    pub pregnancy_weeks: PatchValue<String>,
+    #[serde(default)]
+    pub severe_illness: PatchValue<String>,
+    #[serde(default)]
+    pub previous_anaphylaxis: PatchValue<String>,
+    #[serde(default)]
+    pub anaphylaxis_details: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            egg_allergy: self.egg_allergy.apply(current.egg_allergy),
+            gelatin_allergy: self.gelatin_allergy.apply(current.gelatin_allergy),
+            latex_allergy: self.latex_allergy.apply(current.latex_allergy),
+            neomycin_allergy: self.neomycin_allergy.apply(current.neomycin_allergy),
+            pregnant: self.pregnant.apply(current.pregnant),
+            pregnancy_weeks: self.pregnancy_weeks.apply(current.pregnancy_weeks),
+            severe_illness: self.severe_illness.apply(current.severe_illness),
+            previous_anaphylaxis: self.previous_anaphylaxis.apply(current.previous_anaphylaxis),
+            anaphylaxis_details: self.anaphylaxis_details.apply(current.anaphylaxis_details),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -124,5 +179,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

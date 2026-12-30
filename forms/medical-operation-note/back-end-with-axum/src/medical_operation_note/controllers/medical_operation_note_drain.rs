@@ -107,6 +107,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub device_type: PatchValue<String>,
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub site: PatchValue<String>,
+    #[serde(default)]
+    pub size_or_gauge: PatchValue<String>,
+    #[serde(default)]
+    pub output_target: PatchValue<String>,
+    #[serde(default)]
+    pub removal_plan: PatchValue<String>,
+    #[serde(default)]
+    pub removal_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub quantity: PatchValue<i32>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub medical_operation_note_id: PatchValue<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            device_type: self.device_type.apply(current.device_type),
+            name: self.name.apply(current.name),
+            site: self.site.apply(current.site),
+            size_or_gauge: self.size_or_gauge.apply(current.size_or_gauge),
+            output_target: self.output_target.apply(current.output_target),
+            removal_plan: self.removal_plan.apply(current.removal_plan),
+            removal_by_date: self.removal_by_date.apply(current.removal_by_date),
+            quantity: self.quantity.apply(current.quantity),
+            notes: self.notes.apply(current.notes),
+            medical_operation_note_id: self.medical_operation_note_id.apply(current.medical_operation_note_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update the medical operation note drain record identified by `id`.
 #[debug_handler]
 pub async fn update(
@@ -142,5 +197,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

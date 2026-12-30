@@ -119,6 +119,82 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub injury_mechanism: PatchValue<String>,
+    #[serde(default)]
+    pub hours_since_injury: PatchNullable<f64>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub injured_side: PatchValue<String>,
+    #[serde(default)]
+    pub age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub patellar_tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub other_bony_tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub fibular_head_tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub unable_to_flex_90: PatchValue<String>,
+    #[serde(default)]
+    pub unable_to_bear_weight: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            injury_mechanism: self.injury_mechanism.apply(current.injury_mechanism),
+            hours_since_injury: self.hours_since_injury.apply(current.hours_since_injury),
+            sex: self.sex.apply(current.sex),
+            injured_side: self.injured_side.apply(current.injured_side),
+            age_years: self.age_years.apply(current.age_years),
+            patellar_tenderness: self.patellar_tenderness.apply(current.patellar_tenderness),
+            other_bony_tenderness: self.other_bony_tenderness.apply(current.other_bony_tenderness),
+            fibular_head_tenderness: self.fibular_head_tenderness.apply(current.fibular_head_tenderness),
+            unable_to_flex_90: self.unable_to_flex_90.apply(current.unable_to_flex_90),
+            unable_to_bear_weight: self.unable_to_bear_weight.apply(current.unable_to_bear_weight),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -150,5 +226,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

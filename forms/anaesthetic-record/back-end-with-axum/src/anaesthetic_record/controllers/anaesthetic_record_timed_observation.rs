@@ -100,6 +100,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub anaesthetic_record_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub observed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<f64>,
+    #[serde(default)]
+    pub diastolic_blood_pressure: PatchNullable<f64>,
+    #[serde(default)]
+    pub heart_rate: PatchNullable<f64>,
+    #[serde(default)]
+    pub spo2: PatchNullable<f64>,
+    #[serde(default)]
+    pub end_tidal_co2: PatchNullable<f64>,
+    #[serde(default)]
+    pub temperature: PatchNullable<f64>,
+    #[serde(default)]
+    pub agent_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub fresh_gas_flow_l: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            anaesthetic_record_id: self.anaesthetic_record_id.apply(current.anaesthetic_record_id),
+            observed_at: self.observed_at.apply(current.observed_at),
+            systolic_blood_pressure: self.systolic_blood_pressure.apply(current.systolic_blood_pressure),
+            diastolic_blood_pressure: self.diastolic_blood_pressure.apply(current.diastolic_blood_pressure),
+            heart_rate: self.heart_rate.apply(current.heart_rate),
+            spo2: self.spo2.apply(current.spo2),
+            end_tidal_co2: self.end_tidal_co2.apply(current.end_tidal_co2),
+            temperature: self.temperature.apply(current.temperature),
+            agent_percent: self.agent_percent.apply(current.agent_percent),
+            fresh_gas_flow_l: self.fresh_gas_flow_l.apply(current.fresh_gas_flow_l),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -131,5 +186,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

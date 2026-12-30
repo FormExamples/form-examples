@@ -139,6 +139,85 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub architecture_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub author_name: PatchValue<String>,
+    #[serde(default)]
+    pub author_role: PatchValue<String>,
+    #[serde(default)]
+    pub document_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub introduction: PatchValue<String>,
+    #[serde(default)]
+    pub business_context_description: PatchValue<String>,
+    #[serde(default)]
+    pub technical_context_description: PatchValue<String>,
+    #[serde(default)]
+    pub solution_strategy_summary: PatchValue<String>,
+    #[serde(default)]
+    pub top_level_decomposition_summary: PatchValue<String>,
+    #[serde(default)]
+    pub building_block_overview: PatchValue<String>,
+    #[serde(default)]
+    pub runtime_overview: PatchValue<String>,
+    #[serde(default)]
+    pub deployment_overview: PatchValue<String>,
+    #[serde(default)]
+    pub crosscutting_overview: PatchValue<String>,
+    #[serde(default)]
+    pub quality_tree_summary: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub additional_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            architecture_id: self.architecture_id.apply(current.architecture_id),
+            author_name: self.author_name.apply(current.author_name),
+            author_role: self.author_role.apply(current.author_role),
+            document_date: self.document_date.apply(current.document_date),
+            introduction: self.introduction.apply(current.introduction),
+            business_context_description: self.business_context_description.apply(current.business_context_description),
+            technical_context_description: self.technical_context_description.apply(current.technical_context_description),
+            solution_strategy_summary: self.solution_strategy_summary.apply(current.solution_strategy_summary),
+            top_level_decomposition_summary: self.top_level_decomposition_summary.apply(current.top_level_decomposition_summary),
+            building_block_overview: self.building_block_overview.apply(current.building_block_overview),
+            runtime_overview: self.runtime_overview.apply(current.runtime_overview),
+            deployment_overview: self.deployment_overview.apply(current.deployment_overview),
+            crosscutting_overview: self.crosscutting_overview.apply(current.crosscutting_overview),
+            quality_tree_summary: self.quality_tree_summary.apply(current.quality_tree_summary),
+            recommendation: self.recommendation.apply(current.recommendation),
+            additional_notes: self.additional_notes.apply(current.additional_notes),
+            signed_by: self.signed_by.apply(current.signed_by),
+            signed_at: self.signed_at.apply(current.signed_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -170,5 +249,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

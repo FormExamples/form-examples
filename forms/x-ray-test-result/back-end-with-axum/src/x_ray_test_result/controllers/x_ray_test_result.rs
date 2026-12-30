@@ -155,6 +155,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub body_region: PatchValue<String>,
+    #[serde(default)]
+    pub laterality: PatchValue<String>,
+    #[serde(default)]
+    pub projections: PatchValue<String>,
+    #[serde(default)]
+    pub examination_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub fracture: PatchValue<bool>,
+    #[serde(default)]
+    pub dislocation: PatchValue<bool>,
+    #[serde(default)]
+    pub consolidation: PatchValue<bool>,
+    #[serde(default)]
+    pub pneumothorax: PatchValue<bool>,
+    #[serde(default)]
+    pub pleural_effusion: PatchValue<bool>,
+    #[serde(default)]
+    pub foreign_body: PatchValue<bool>,
+    #[serde(default)]
+    pub free_air: PatchValue<bool>,
+    #[serde(default)]
+    pub bony_lesion: PatchValue<bool>,
+    #[serde(default)]
+    pub incidental_finding: PatchValue<bool>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            body_region: self.body_region.apply(current.body_region),
+            laterality: self.laterality.apply(current.laterality),
+            projections: self.projections.apply(current.projections),
+            examination_adequacy: self.examination_adequacy.apply(current.examination_adequacy),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            fracture: self.fracture.apply(current.fracture),
+            dislocation: self.dislocation.apply(current.dislocation),
+            consolidation: self.consolidation.apply(current.consolidation),
+            pneumothorax: self.pneumothorax.apply(current.pneumothorax),
+            pleural_effusion: self.pleural_effusion.apply(current.pleural_effusion),
+            foreign_body: self.foreign_body.apply(current.foreign_body),
+            free_air: self.free_air.apply(current.free_air),
+            bony_lesion: self.bony_lesion.apply(current.bony_lesion),
+            incidental_finding: self.incidental_finding.apply(current.incidental_finding),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -186,5 +292,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

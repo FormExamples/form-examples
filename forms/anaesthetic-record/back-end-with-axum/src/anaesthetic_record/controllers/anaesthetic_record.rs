@@ -284,6 +284,199 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub theatre: PatchValue<String>,
+    #[serde(default)]
+    pub operation_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub anaesthetist_name: PatchValue<String>,
+    #[serde(default)]
+    pub assistant_name: PatchValue<String>,
+    #[serde(default)]
+    pub surgeon_name: PatchValue<String>,
+    #[serde(default)]
+    pub planned_procedure: PatchValue<String>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub machine_checked: PatchValue<String>,
+    #[serde(default)]
+    pub who_sign_in: PatchValue<String>,
+    #[serde(default)]
+    pub who_time_out: PatchValue<String>,
+    #[serde(default)]
+    pub consent_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub fasting_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub iv_access: PatchValue<String>,
+    #[serde(default)]
+    pub allergy_band_checked: PatchValue<String>,
+    #[serde(default)]
+    pub documented_allergies: PatchValue<String>,
+    #[serde(default)]
+    pub asa_status: PatchValue<String>,
+    #[serde(default)]
+    pub asa_emergency_modifier: PatchValue<String>,
+    #[serde(default)]
+    pub mallampati_class: PatchNullable<i32>,
+    #[serde(default)]
+    pub mouth_opening_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub thyromental_distance_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub dentition: PatchValue<String>,
+    #[serde(default)]
+    pub anticipated_difficult_airway: PatchValue<String>,
+    #[serde(default)]
+    pub prior_difficult_intubation: PatchValue<String>,
+    #[serde(default)]
+    pub airway_technique: PatchValue<String>,
+    #[serde(default)]
+    pub device_size: PatchValue<String>,
+    #[serde(default)]
+    pub tube_depth_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub cuffed: PatchValue<String>,
+    #[serde(default)]
+    pub cormack_lehane_grade: PatchNullable<i32>,
+    #[serde(default)]
+    pub intubation_attempts: PatchNullable<i32>,
+    #[serde(default)]
+    pub capnography_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub monitoring_modalities: PatchValue<String>,
+    #[serde(default)]
+    pub anaesthetic_technique: PatchValue<String>,
+    #[serde(default)]
+    pub crystalloid_ml: PatchNullable<f64>,
+    #[serde(default)]
+    pub colloid_ml: PatchNullable<f64>,
+    #[serde(default)]
+    pub blood_products_ml: PatchNullable<f64>,
+    #[serde(default)]
+    pub estimated_blood_loss_ml: PatchNullable<f64>,
+    #[serde(default)]
+    pub urine_output_ml: PatchNullable<f64>,
+    #[serde(default)]
+    pub cell_salvage_ml: PatchNullable<f64>,
+    #[serde(default)]
+    pub regional_technique: PatchValue<String>,
+    #[serde(default)]
+    pub regional_level: PatchValue<String>,
+    #[serde(default)]
+    pub regional_drug: PatchValue<String>,
+    #[serde(default)]
+    pub regional_dose_mg: PatchNullable<f64>,
+    #[serde(default)]
+    pub block_height: PatchValue<String>,
+    #[serde(default)]
+    pub regional_complications: PatchValue<String>,
+    #[serde(default)]
+    pub recovery_destination: PatchValue<String>,
+    #[serde(default)]
+    pub handover_airway_status: PatchValue<String>,
+    #[serde(default)]
+    pub analgesia_plan: PatchValue<String>,
+    #[serde(default)]
+    pub antiemetic_plan: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_plan: PatchValue<String>,
+    #[serde(default)]
+    pub outstanding_tasks: PatchValue<String>,
+    #[serde(default)]
+    pub handover_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub receiving_practitioner: PatchValue<String>,
+    #[serde(default)]
+    pub anaesthetist_signature: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            theatre: self.theatre.apply(current.theatre),
+            operation_date: self.operation_date.apply(current.operation_date),
+            anaesthetist_name: self.anaesthetist_name.apply(current.anaesthetist_name),
+            assistant_name: self.assistant_name.apply(current.assistant_name),
+            surgeon_name: self.surgeon_name.apply(current.surgeon_name),
+            planned_procedure: self.planned_procedure.apply(current.planned_procedure),
+            urgency: self.urgency.apply(current.urgency),
+            machine_checked: self.machine_checked.apply(current.machine_checked),
+            who_sign_in: self.who_sign_in.apply(current.who_sign_in),
+            who_time_out: self.who_time_out.apply(current.who_time_out),
+            consent_confirmed: self.consent_confirmed.apply(current.consent_confirmed),
+            fasting_confirmed: self.fasting_confirmed.apply(current.fasting_confirmed),
+            iv_access: self.iv_access.apply(current.iv_access),
+            allergy_band_checked: self.allergy_band_checked.apply(current.allergy_band_checked),
+            documented_allergies: self.documented_allergies.apply(current.documented_allergies),
+            asa_status: self.asa_status.apply(current.asa_status),
+            asa_emergency_modifier: self.asa_emergency_modifier.apply(current.asa_emergency_modifier),
+            mallampati_class: self.mallampati_class.apply(current.mallampati_class),
+            mouth_opening_cm: self.mouth_opening_cm.apply(current.mouth_opening_cm),
+            thyromental_distance_cm: self.thyromental_distance_cm.apply(current.thyromental_distance_cm),
+            dentition: self.dentition.apply(current.dentition),
+            anticipated_difficult_airway: self.anticipated_difficult_airway.apply(current.anticipated_difficult_airway),
+            prior_difficult_intubation: self.prior_difficult_intubation.apply(current.prior_difficult_intubation),
+            airway_technique: self.airway_technique.apply(current.airway_technique),
+            device_size: self.device_size.apply(current.device_size),
+            tube_depth_cm: self.tube_depth_cm.apply(current.tube_depth_cm),
+            cuffed: self.cuffed.apply(current.cuffed),
+            cormack_lehane_grade: self.cormack_lehane_grade.apply(current.cormack_lehane_grade),
+            intubation_attempts: self.intubation_attempts.apply(current.intubation_attempts),
+            capnography_confirmed: self.capnography_confirmed.apply(current.capnography_confirmed),
+            monitoring_modalities: self.monitoring_modalities.apply(current.monitoring_modalities),
+            anaesthetic_technique: self.anaesthetic_technique.apply(current.anaesthetic_technique),
+            crystalloid_ml: self.crystalloid_ml.apply(current.crystalloid_ml),
+            colloid_ml: self.colloid_ml.apply(current.colloid_ml),
+            blood_products_ml: self.blood_products_ml.apply(current.blood_products_ml),
+            estimated_blood_loss_ml: self.estimated_blood_loss_ml.apply(current.estimated_blood_loss_ml),
+            urine_output_ml: self.urine_output_ml.apply(current.urine_output_ml),
+            cell_salvage_ml: self.cell_salvage_ml.apply(current.cell_salvage_ml),
+            regional_technique: self.regional_technique.apply(current.regional_technique),
+            regional_level: self.regional_level.apply(current.regional_level),
+            regional_drug: self.regional_drug.apply(current.regional_drug),
+            regional_dose_mg: self.regional_dose_mg.apply(current.regional_dose_mg),
+            block_height: self.block_height.apply(current.block_height),
+            regional_complications: self.regional_complications.apply(current.regional_complications),
+            recovery_destination: self.recovery_destination.apply(current.recovery_destination),
+            handover_airway_status: self.handover_airway_status.apply(current.handover_airway_status),
+            analgesia_plan: self.analgesia_plan.apply(current.analgesia_plan),
+            antiemetic_plan: self.antiemetic_plan.apply(current.antiemetic_plan),
+            oxygen_plan: self.oxygen_plan.apply(current.oxygen_plan),
+            outstanding_tasks: self.outstanding_tasks.apply(current.outstanding_tasks),
+            handover_at: self.handover_at.apply(current.handover_at),
+            receiving_practitioner: self.receiving_practitioner.apply(current.receiving_practitioner),
+            anaesthetist_signature: self.anaesthetist_signature.apply(current.anaesthetist_signature),
+            signed_at: self.signed_at.apply(current.signed_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -315,5 +508,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -103,6 +103,67 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub medication_reconciliation_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub list_source: PatchValue<String>,
+    #[serde(default)]
+    pub drug_name: PatchValue<String>,
+    #[serde(default)]
+    pub form: PatchValue<String>,
+    #[serde(default)]
+    pub dose: PatchValue<String>,
+    #[serde(default)]
+    pub route: PatchValue<String>,
+    #[serde(default)]
+    pub frequency: PatchValue<String>,
+    #[serde(default)]
+    pub indication: PatchValue<String>,
+    #[serde(default)]
+    pub high_risk_class: PatchValue<String>,
+    #[serde(default)]
+    pub adherence: PatchValue<String>,
+    #[serde(default)]
+    pub source_type: PatchValue<String>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            medication_reconciliation_id: self.medication_reconciliation_id.apply(current.medication_reconciliation_id),
+            list_source: self.list_source.apply(current.list_source),
+            drug_name: self.drug_name.apply(current.drug_name),
+            form: self.form.apply(current.form),
+            dose: self.dose.apply(current.dose),
+            route: self.route.apply(current.route),
+            frequency: self.frequency.apply(current.frequency),
+            indication: self.indication.apply(current.indication),
+            high_risk_class: self.high_risk_class.apply(current.high_risk_class),
+            adherence: self.adherence.apply(current.adherence),
+            source_type: self.source_type.apply(current.source_type),
+            status: self.status.apply(current.status),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -134,5 +195,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

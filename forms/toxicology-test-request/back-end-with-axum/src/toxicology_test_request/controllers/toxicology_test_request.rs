@@ -164,6 +164,118 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub paracetamol_level: PatchValue<bool>,
+    #[serde(default)]
+    pub salicylate_level: PatchValue<bool>,
+    #[serde(default)]
+    pub alcohol_level: PatchValue<bool>,
+    #[serde(default)]
+    pub drugs_of_abuse_screen: PatchValue<bool>,
+    #[serde(default)]
+    pub lithium_level: PatchValue<bool>,
+    #[serde(default)]
+    pub digoxin_level: PatchValue<bool>,
+    #[serde(default)]
+    pub antiepileptic_drug_level: PatchValue<bool>,
+    #[serde(default)]
+    pub carboxyhaemoglobin: PatchValue<bool>,
+    #[serde(default)]
+    pub heavy_metals: PatchValue<bool>,
+    #[serde(default)]
+    pub specific_drug_level: PatchValue<bool>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_details: PatchValue<String>,
+    #[serde(default)]
+    pub suspected_agent: PatchValue<String>,
+    #[serde(default)]
+    pub time_since_ingestion_hours: PatchNullable<f64>,
+    #[serde(default)]
+    pub deliberate_overdose: PatchValue<bool>,
+    #[serde(default)]
+    pub symptomatic: PatchValue<bool>,
+    #[serde(default)]
+    pub specimen_collected: PatchValue<String>,
+    #[serde(default)]
+    pub collection_datetime: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            paracetamol_level: self.paracetamol_level.apply(current.paracetamol_level),
+            salicylate_level: self.salicylate_level.apply(current.salicylate_level),
+            alcohol_level: self.alcohol_level.apply(current.alcohol_level),
+            drugs_of_abuse_screen: self.drugs_of_abuse_screen.apply(current.drugs_of_abuse_screen),
+            lithium_level: self.lithium_level.apply(current.lithium_level),
+            digoxin_level: self.digoxin_level.apply(current.digoxin_level),
+            antiepileptic_drug_level: self.antiepileptic_drug_level.apply(current.antiepileptic_drug_level),
+            carboxyhaemoglobin: self.carboxyhaemoglobin.apply(current.carboxyhaemoglobin),
+            heavy_metals: self.heavy_metals.apply(current.heavy_metals),
+            specific_drug_level: self.specific_drug_level.apply(current.specific_drug_level),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_details: self.clinical_details.apply(current.clinical_details),
+            suspected_agent: self.suspected_agent.apply(current.suspected_agent),
+            time_since_ingestion_hours: self.time_since_ingestion_hours.apply(current.time_since_ingestion_hours),
+            deliberate_overdose: self.deliberate_overdose.apply(current.deliberate_overdose),
+            symptomatic: self.symptomatic.apply(current.symptomatic),
+            specimen_collected: self.specimen_collected.apply(current.specimen_collected),
+            collection_datetime: self.collection_datetime.apply(current.collection_datetime),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -195,5 +307,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

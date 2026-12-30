@@ -86,6 +86,57 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub travel_planned: PatchValue<String>,
+    #[serde(default)]
+    pub travel_destination: PatchValue<String>,
+    #[serde(default)]
+    pub hepatitis_a: PatchNullable<i32>,
+    #[serde(default)]
+    pub hepatitis_b: PatchNullable<i32>,
+    #[serde(default)]
+    pub typhoid: PatchNullable<i32>,
+    #[serde(default)]
+    pub yellow_fever: PatchNullable<i32>,
+    #[serde(default)]
+    pub rabies: PatchNullable<i32>,
+    #[serde(default)]
+    pub japanese_encephalitis: PatchNullable<i32>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            travel_planned: self.travel_planned.apply(current.travel_planned),
+            travel_destination: self.travel_destination.apply(current.travel_destination),
+            hepatitis_a: self.hepatitis_a.apply(current.hepatitis_a),
+            hepatitis_b: self.hepatitis_b.apply(current.hepatitis_b),
+            typhoid: self.typhoid.apply(current.typhoid),
+            yellow_fever: self.yellow_fever.apply(current.yellow_fever),
+            rabies: self.rabies.apply(current.rabies),
+            japanese_encephalitis: self.japanese_encephalitis.apply(current.japanese_encephalitis),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -116,5 +167,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

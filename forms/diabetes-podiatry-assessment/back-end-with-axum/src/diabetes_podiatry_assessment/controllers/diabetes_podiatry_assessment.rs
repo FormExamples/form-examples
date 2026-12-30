@@ -175,6 +175,124 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_setting: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes_type: PatchValue<String>,
+    #[serde(default)]
+    pub years_since_diagnosis: PatchNullable<f64>,
+    #[serde(default)]
+    pub on_renal_replacement_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub visual_acuity_impairment: PatchValue<String>,
+    #[serde(default)]
+    pub self_care_ability: PatchValue<String>,
+    #[serde(default)]
+    pub footwear_appropriate: PatchValue<String>,
+    #[serde(default)]
+    pub right_neuropathy_status: PatchValue<String>,
+    #[serde(default)]
+    pub right_pulses_status: PatchValue<String>,
+    #[serde(default)]
+    pub right_deformity: PatchValue<String>,
+    #[serde(default)]
+    pub right_callus: PatchValue<String>,
+    #[serde(default)]
+    pub right_skin_breakdown: PatchValue<String>,
+    #[serde(default)]
+    pub right_active_ulcer: PatchValue<String>,
+    #[serde(default)]
+    pub right_ulcer_severity: PatchValue<String>,
+    #[serde(default)]
+    pub right_previous_ulcer: PatchValue<String>,
+    #[serde(default)]
+    pub right_previous_amputation: PatchValue<String>,
+    #[serde(default)]
+    pub right_suspected_charcot: PatchValue<String>,
+    #[serde(default)]
+    pub left_neuropathy_status: PatchValue<String>,
+    #[serde(default)]
+    pub left_pulses_status: PatchValue<String>,
+    #[serde(default)]
+    pub left_deformity: PatchValue<String>,
+    #[serde(default)]
+    pub left_callus: PatchValue<String>,
+    #[serde(default)]
+    pub left_skin_breakdown: PatchValue<String>,
+    #[serde(default)]
+    pub left_active_ulcer: PatchValue<String>,
+    #[serde(default)]
+    pub left_ulcer_severity: PatchValue<String>,
+    #[serde(default)]
+    pub left_previous_ulcer: PatchValue<String>,
+    #[serde(default)]
+    pub left_previous_amputation: PatchValue<String>,
+    #[serde(default)]
+    pub left_suspected_charcot: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_context: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            assessment_setting: self.assessment_setting.apply(current.assessment_setting),
+            diabetes_type: self.diabetes_type.apply(current.diabetes_type),
+            years_since_diagnosis: self.years_since_diagnosis.apply(current.years_since_diagnosis),
+            on_renal_replacement_therapy: self.on_renal_replacement_therapy.apply(current.on_renal_replacement_therapy),
+            visual_acuity_impairment: self.visual_acuity_impairment.apply(current.visual_acuity_impairment),
+            self_care_ability: self.self_care_ability.apply(current.self_care_ability),
+            footwear_appropriate: self.footwear_appropriate.apply(current.footwear_appropriate),
+            right_neuropathy_status: self.right_neuropathy_status.apply(current.right_neuropathy_status),
+            right_pulses_status: self.right_pulses_status.apply(current.right_pulses_status),
+            right_deformity: self.right_deformity.apply(current.right_deformity),
+            right_callus: self.right_callus.apply(current.right_callus),
+            right_skin_breakdown: self.right_skin_breakdown.apply(current.right_skin_breakdown),
+            right_active_ulcer: self.right_active_ulcer.apply(current.right_active_ulcer),
+            right_ulcer_severity: self.right_ulcer_severity.apply(current.right_ulcer_severity),
+            right_previous_ulcer: self.right_previous_ulcer.apply(current.right_previous_ulcer),
+            right_previous_amputation: self.right_previous_amputation.apply(current.right_previous_amputation),
+            right_suspected_charcot: self.right_suspected_charcot.apply(current.right_suspected_charcot),
+            left_neuropathy_status: self.left_neuropathy_status.apply(current.left_neuropathy_status),
+            left_pulses_status: self.left_pulses_status.apply(current.left_pulses_status),
+            left_deformity: self.left_deformity.apply(current.left_deformity),
+            left_callus: self.left_callus.apply(current.left_callus),
+            left_skin_breakdown: self.left_skin_breakdown.apply(current.left_skin_breakdown),
+            left_active_ulcer: self.left_active_ulcer.apply(current.left_active_ulcer),
+            left_ulcer_severity: self.left_ulcer_severity.apply(current.left_ulcer_severity),
+            left_previous_ulcer: self.left_previous_ulcer.apply(current.left_previous_ulcer),
+            left_previous_amputation: self.left_previous_amputation.apply(current.left_previous_amputation),
+            left_suspected_charcot: self.left_suspected_charcot.apply(current.left_suspected_charcot),
+            clinical_context: self.clinical_context.apply(current.clinical_context),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -206,5 +324,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

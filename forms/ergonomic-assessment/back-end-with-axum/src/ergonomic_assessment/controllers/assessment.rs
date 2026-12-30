@@ -128,6 +128,73 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub neck_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub trunk_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub leg_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub upper_arm_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub lower_arm_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub wrist_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub load_weight_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub shock_force: PatchValue<String>,
+    #[serde(default)]
+    pub coupling_quality: PatchValue<String>,
+    #[serde(default)]
+    pub static_posture: PatchValue<String>,
+    #[serde(default)]
+    pub repeated_small_movements: PatchValue<String>,
+    #[serde(default)]
+    pub rapid_posture_change: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            status: self.status.apply(current.status),
+            neck_score: self.neck_score.apply(current.neck_score),
+            trunk_score: self.trunk_score.apply(current.trunk_score),
+            leg_score: self.leg_score.apply(current.leg_score),
+            upper_arm_score: self.upper_arm_score.apply(current.upper_arm_score),
+            lower_arm_score: self.lower_arm_score.apply(current.lower_arm_score),
+            wrist_score: self.wrist_score.apply(current.wrist_score),
+            load_weight_kg: self.load_weight_kg.apply(current.load_weight_kg),
+            shock_force: Some(self.shock_force.apply(current.shock_force)),
+            coupling_quality: Some(self.coupling_quality.apply(current.coupling_quality)),
+            static_posture: Some(self.static_posture.apply(current.static_posture)),
+            repeated_small_movements: Some(self.repeated_small_movements.apply(current.repeated_small_movements)),
+            rapid_posture_change: Some(self.rapid_posture_change.apply(current.rapid_posture_change)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -159,5 +226,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

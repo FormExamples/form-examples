@@ -117,6 +117,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub family_name: PatchValue<String>,
+    #[serde(default)]
+    pub given_name: PatchValue<String>,
+    #[serde(default)]
+    pub birth_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub nationality_as_iso_3166_1_alpha_3: PatchValue<String>,
+    #[serde(default)]
+    pub travel_document_kind: PatchValue<String>,
+    #[serde(default)]
+    pub travel_document_number: PatchValue<String>,
+    #[serde(default)]
+    pub travel_document_issuer_as_iso_3166_1_alpha_3: PatchValue<String>,
+    #[serde(default)]
+    pub email: PatchNullable<String>,
+    #[serde(default)]
+    pub phone: PatchNullable<String>,
+    #[serde(default)]
+    pub postal_address_as_full_text: PatchNullable<String>,
+    #[serde(default)]
+    pub country_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    #[serde(default)]
+    pub postcode: PatchNullable<String>,
+    #[serde(default)]
+    pub consented_to_data_sharing: PatchValue<String>,
+    #[serde(default)]
+    pub signature_image_data_url: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            family_name: self.family_name.apply(current.family_name),
+            given_name: self.given_name.apply(current.given_name),
+            birth_date: self.birth_date.apply(current.birth_date),
+            sex: self.sex.apply(current.sex),
+            nationality_as_iso_3166_1_alpha_3: self.nationality_as_iso_3166_1_alpha_3.apply(current.nationality_as_iso_3166_1_alpha_3),
+            travel_document_kind: self.travel_document_kind.apply(current.travel_document_kind),
+            travel_document_number: self.travel_document_number.apply(current.travel_document_number),
+            travel_document_issuer_as_iso_3166_1_alpha_3: self.travel_document_issuer_as_iso_3166_1_alpha_3.apply(current.travel_document_issuer_as_iso_3166_1_alpha_3),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+            postal_address_as_full_text: self.postal_address_as_full_text.apply(current.postal_address_as_full_text),
+            country_as_iso_3166_1_alpha_2: self.country_as_iso_3166_1_alpha_2.apply(current.country_as_iso_3166_1_alpha_2),
+            postcode: self.postcode.apply(current.postcode),
+            consented_to_data_sharing: self.consented_to_data_sharing.apply(current.consented_to_data_sharing),
+            signature_image_data_url: self.signature_image_data_url.apply(current.signature_image_data_url),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -148,5 +218,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -281,6 +281,157 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub first_applicant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub second_applicant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub county_clerk_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub state: PatchValue<String>,
+    #[serde(default)]
+    pub county: PatchValue<String>,
+    #[serde(default)]
+    pub application_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub license_type: PatchValue<String>,
+    #[serde(default)]
+    pub first_applicant_name: PatchValue<String>,
+    #[serde(default)]
+    pub first_applicant_sex: PatchValue<String>,
+    #[serde(default)]
+    pub first_applicant_date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub first_applicant_place_of_birth: PatchValue<String>,
+    #[serde(default)]
+    pub first_applicant_residence_state: PatchValue<String>,
+    #[serde(default)]
+    pub first_applicant_id_presented: PatchValue<String>,
+    #[serde(default)]
+    pub first_applicant_ssn_status: PatchValue<String>,
+    #[serde(default)]
+    pub first_applicant_marital_status: PatchValue<String>,
+    #[serde(default)]
+    pub first_applicant_prior_marriage_ended_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub second_applicant_name: PatchValue<String>,
+    #[serde(default)]
+    pub second_applicant_sex: PatchValue<String>,
+    #[serde(default)]
+    pub second_applicant_date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub second_applicant_place_of_birth: PatchValue<String>,
+    #[serde(default)]
+    pub second_applicant_residence_state: PatchValue<String>,
+    #[serde(default)]
+    pub second_applicant_id_presented: PatchValue<String>,
+    #[serde(default)]
+    pub second_applicant_ssn_status: PatchValue<String>,
+    #[serde(default)]
+    pub second_applicant_marital_status: PatchValue<String>,
+    #[serde(default)]
+    pub second_applicant_prior_marriage_ended_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub relationship_between_applicants: PatchValue<String>,
+    #[serde(default)]
+    pub minor_consent: PatchValue<String>,
+    #[serde(default)]
+    pub active_duty_military: PatchValue<String>,
+    #[serde(default)]
+    pub appear_in_person: PatchValue<String>,
+    #[serde(default)]
+    pub proxy_requested: PatchValue<String>,
+    #[serde(default)]
+    pub premarital_course_completed: PatchValue<String>,
+    #[serde(default)]
+    pub blood_test_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub fee_paid_usd: PatchNullable<f64>,
+    #[serde(default)]
+    pub license_issued_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub ceremony_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub officiant_type: PatchValue<String>,
+    #[serde(default)]
+    pub officiant_name: PatchValue<String>,
+    #[serde(default)]
+    pub officiant_authorized: PatchValue<String>,
+    #[serde(default)]
+    pub witness_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub license_returned_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub certified_copies_requested: PatchNullable<i32>,
+    #[serde(default)]
+    pub clerk_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            first_applicant_id: self.first_applicant_id.apply(current.first_applicant_id),
+            second_applicant_id: self.second_applicant_id.apply(current.second_applicant_id),
+            county_clerk_id: self.county_clerk_id.apply(current.county_clerk_id),
+            state: self.state.apply(current.state),
+            county: self.county.apply(current.county),
+            application_date: self.application_date.apply(current.application_date),
+            license_type: self.license_type.apply(current.license_type),
+            first_applicant_name: self.first_applicant_name.apply(current.first_applicant_name),
+            first_applicant_sex: self.first_applicant_sex.apply(current.first_applicant_sex),
+            first_applicant_date_of_birth: self.first_applicant_date_of_birth.apply(current.first_applicant_date_of_birth),
+            first_applicant_place_of_birth: self.first_applicant_place_of_birth.apply(current.first_applicant_place_of_birth),
+            first_applicant_residence_state: self.first_applicant_residence_state.apply(current.first_applicant_residence_state),
+            first_applicant_id_presented: self.first_applicant_id_presented.apply(current.first_applicant_id_presented),
+            first_applicant_ssn_status: self.first_applicant_ssn_status.apply(current.first_applicant_ssn_status),
+            first_applicant_marital_status: self.first_applicant_marital_status.apply(current.first_applicant_marital_status),
+            first_applicant_prior_marriage_ended_date: self.first_applicant_prior_marriage_ended_date.apply(current.first_applicant_prior_marriage_ended_date),
+            second_applicant_name: self.second_applicant_name.apply(current.second_applicant_name),
+            second_applicant_sex: self.second_applicant_sex.apply(current.second_applicant_sex),
+            second_applicant_date_of_birth: self.second_applicant_date_of_birth.apply(current.second_applicant_date_of_birth),
+            second_applicant_place_of_birth: self.second_applicant_place_of_birth.apply(current.second_applicant_place_of_birth),
+            second_applicant_residence_state: self.second_applicant_residence_state.apply(current.second_applicant_residence_state),
+            second_applicant_id_presented: self.second_applicant_id_presented.apply(current.second_applicant_id_presented),
+            second_applicant_ssn_status: self.second_applicant_ssn_status.apply(current.second_applicant_ssn_status),
+            second_applicant_marital_status: self.second_applicant_marital_status.apply(current.second_applicant_marital_status),
+            second_applicant_prior_marriage_ended_date: self.second_applicant_prior_marriage_ended_date.apply(current.second_applicant_prior_marriage_ended_date),
+            relationship_between_applicants: self.relationship_between_applicants.apply(current.relationship_between_applicants),
+            minor_consent: self.minor_consent.apply(current.minor_consent),
+            active_duty_military: self.active_duty_military.apply(current.active_duty_military),
+            appear_in_person: self.appear_in_person.apply(current.appear_in_person),
+            proxy_requested: self.proxy_requested.apply(current.proxy_requested),
+            premarital_course_completed: self.premarital_course_completed.apply(current.premarital_course_completed),
+            blood_test_evidence: self.blood_test_evidence.apply(current.blood_test_evidence),
+            fee_paid_usd: self.fee_paid_usd.apply(current.fee_paid_usd),
+            license_issued_date: self.license_issued_date.apply(current.license_issued_date),
+            ceremony_date: self.ceremony_date.apply(current.ceremony_date),
+            officiant_type: self.officiant_type.apply(current.officiant_type),
+            officiant_name: self.officiant_name.apply(current.officiant_name),
+            officiant_authorized: self.officiant_authorized.apply(current.officiant_authorized),
+            witness_count: self.witness_count.apply(current.witness_count),
+            license_returned_date: self.license_returned_date.apply(current.license_returned_date),
+            certified_copies_requested: self.certified_copies_requested.apply(current.certified_copies_requested),
+            clerk_note: self.clerk_note.apply(current.clerk_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -316,5 +467,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

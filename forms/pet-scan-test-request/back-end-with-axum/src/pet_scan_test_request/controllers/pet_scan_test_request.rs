@@ -156,6 +156,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub scan_type: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub primary_tumour_site: PatchValue<String>,
+    #[serde(default)]
+    pub diabetes: PatchValue<bool>,
+    #[serde(default)]
+    pub blood_glucose_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub pregnancy_status: PatchValue<String>,
+    #[serde(default)]
+    pub breastfeeding: PatchValue<bool>,
+    #[serde(default)]
+    pub egfr: PatchNullable<f64>,
+    #[serde(default)]
+    pub recent_chemo_radiotherapy: PatchValue<String>,
+    #[serde(default)]
+    pub claustrophobia: PatchValue<bool>,
+    #[serde(default)]
+    pub weight_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub ir_me_r_justification: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            scan_type: self.scan_type.apply(current.scan_type),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            primary_tumour_site: self.primary_tumour_site.apply(current.primary_tumour_site),
+            diabetes: self.diabetes.apply(current.diabetes),
+            blood_glucose_mmol_l: self.blood_glucose_mmol_l.apply(current.blood_glucose_mmol_l),
+            pregnancy_status: self.pregnancy_status.apply(current.pregnancy_status),
+            breastfeeding: self.breastfeeding.apply(current.breastfeeding),
+            egfr: self.egfr.apply(current.egfr),
+            recent_chemo_radiotherapy: self.recent_chemo_radiotherapy.apply(current.recent_chemo_radiotherapy),
+            claustrophobia: self.claustrophobia.apply(current.claustrophobia),
+            weight_kg: self.weight_kg.apply(current.weight_kg),
+            urgency: self.urgency.apply(current.urgency),
+            ir_me_r_justification: self.ir_me_r_justification.apply(current.ir_me_r_justification),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -187,5 +290,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

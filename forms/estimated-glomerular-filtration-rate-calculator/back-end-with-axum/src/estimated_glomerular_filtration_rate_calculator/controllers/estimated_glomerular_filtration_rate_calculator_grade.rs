@@ -92,6 +92,55 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub estimated_glomerular_filtration_rate_calculator_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub serum_creatinine_mg_dl: PatchNullable<f64>,
+    #[serde(default)]
+    pub egfr_ml_min_1_73m2: PatchNullable<f64>,
+    #[serde(default)]
+    pub g_stage: PatchNullable<String>,
+    #[serde(default)]
+    pub g_stage_label: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            estimated_glomerular_filtration_rate_calculator_id: self.estimated_glomerular_filtration_rate_calculator_id.apply(current.estimated_glomerular_filtration_rate_calculator_id),
+            serum_creatinine_mg_dl: self.serum_creatinine_mg_dl.apply(current.serum_creatinine_mg_dl),
+            egfr_ml_min_1_73m2: self.egfr_ml_min_1_73m2.apply(current.egfr_ml_min_1_73m2),
+            g_stage: self.g_stage.apply(current.g_stage),
+            g_stage_label: self.g_stage_label.apply(current.g_stage_label),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -123,5 +172,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

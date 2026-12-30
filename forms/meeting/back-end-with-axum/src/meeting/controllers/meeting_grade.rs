@@ -152,6 +152,88 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub meeting_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub duration_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub agenda_item_count: PatchValue<i32>,
+    #[serde(default)]
+    pub participant_count: PatchValue<i32>,
+    #[serde(default)]
+    pub accepted_count: PatchValue<i32>,
+    #[serde(default)]
+    pub declined_count: PatchValue<i32>,
+    #[serde(default)]
+    pub attended_count: PatchValue<i32>,
+    #[serde(default)]
+    pub action_item_count: PatchValue<i32>,
+    #[serde(default)]
+    pub output_count: PatchValue<i32>,
+    #[serde(default)]
+    pub outcome_count: PatchValue<i32>,
+    #[serde(default)]
+    pub completion_status: PatchValue<String>,
+    #[serde(default)]
+    pub overall_health: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            meeting_id: self.meeting_id.apply(current.meeting_id),
+            duration_minutes: self.duration_minutes.apply(current.duration_minutes),
+            agenda_item_count: self.agenda_item_count.apply(current.agenda_item_count),
+            participant_count: self.participant_count.apply(current.participant_count),
+            accepted_count: self.accepted_count.apply(current.accepted_count),
+            declined_count: self.declined_count.apply(current.declined_count),
+            attended_count: self.attended_count.apply(current.attended_count),
+            action_item_count: self.action_item_count.apply(current.action_item_count),
+            output_count: self.output_count.apply(current.output_count),
+            outcome_count: self.outcome_count.apply(current.outcome_count),
+            completion_status: self.completion_status.apply(current.completion_status),
+            overall_health: self.overall_health.apply(current.overall_health),
+            override_reason: self.override_reason.apply(current.override_reason),
+            notes: self.notes.apply(current.notes),
+            signed_by: self.signed_by.apply(current.signed_by),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -187,5 +269,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

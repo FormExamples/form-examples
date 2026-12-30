@@ -235,6 +235,175 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub admission_type: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub minor_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub recent_major_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub varicose_veins: PatchValue<String>,
+    #[serde(default)]
+    pub inflammatory_bowel_disease: PatchValue<String>,
+    #[serde(default)]
+    pub swollen_legs: PatchValue<String>,
+    #[serde(default)]
+    pub obesity: PatchValue<String>,
+    #[serde(default)]
+    pub acute_myocardial_infarction: PatchValue<String>,
+    #[serde(default)]
+    pub congestive_heart_failure: PatchValue<String>,
+    #[serde(default)]
+    pub sepsis: PatchValue<String>,
+    #[serde(default)]
+    pub serious_lung_disease: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal_pulmonary_function: PatchValue<String>,
+    #[serde(default)]
+    pub medical_patient_bed_rest: PatchValue<String>,
+    #[serde(default)]
+    pub oral_contraceptive_or_hrt: PatchValue<String>,
+    #[serde(default)]
+    pub pregnancy_or_postpartum: PatchValue<String>,
+    #[serde(default)]
+    pub adverse_pregnancy_history: PatchValue<String>,
+    #[serde(default)]
+    pub arthroscopic_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub major_open_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub laparoscopic_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub malignancy: PatchValue<String>,
+    #[serde(default)]
+    pub confined_to_bed: PatchValue<String>,
+    #[serde(default)]
+    pub immobilising_cast: PatchValue<String>,
+    #[serde(default)]
+    pub central_venous_access: PatchValue<String>,
+    #[serde(default)]
+    pub history_of_vte: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_of_thrombosis: PatchValue<String>,
+    #[serde(default)]
+    pub factor_v_leiden: PatchValue<String>,
+    #[serde(default)]
+    pub prothrombin_20210a: PatchValue<String>,
+    #[serde(default)]
+    pub lupus_anticoagulant: PatchValue<String>,
+    #[serde(default)]
+    pub anticardiolipin_antibodies: PatchValue<String>,
+    #[serde(default)]
+    pub elevated_homocysteine: PatchValue<String>,
+    #[serde(default)]
+    pub heparin_induced_thrombocytopenia: PatchValue<String>,
+    #[serde(default)]
+    pub other_thrombophilia: PatchValue<String>,
+    #[serde(default)]
+    pub stroke: PatchValue<String>,
+    #[serde(default)]
+    pub elective_arthroplasty: PatchValue<String>,
+    #[serde(default)]
+    pub hip_pelvis_leg_fracture: PatchValue<String>,
+    #[serde(default)]
+    pub acute_spinal_cord_injury: PatchValue<String>,
+    #[serde(default)]
+    pub multiple_trauma: PatchValue<String>,
+    #[serde(default)]
+    pub high_bleeding_risk: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            admission_type: self.admission_type.apply(current.admission_type),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            minor_surgery: self.minor_surgery.apply(current.minor_surgery),
+            recent_major_surgery: self.recent_major_surgery.apply(current.recent_major_surgery),
+            varicose_veins: self.varicose_veins.apply(current.varicose_veins),
+            inflammatory_bowel_disease: self.inflammatory_bowel_disease.apply(current.inflammatory_bowel_disease),
+            swollen_legs: self.swollen_legs.apply(current.swollen_legs),
+            obesity: self.obesity.apply(current.obesity),
+            acute_myocardial_infarction: self.acute_myocardial_infarction.apply(current.acute_myocardial_infarction),
+            congestive_heart_failure: self.congestive_heart_failure.apply(current.congestive_heart_failure),
+            sepsis: self.sepsis.apply(current.sepsis),
+            serious_lung_disease: self.serious_lung_disease.apply(current.serious_lung_disease),
+            abnormal_pulmonary_function: self.abnormal_pulmonary_function.apply(current.abnormal_pulmonary_function),
+            medical_patient_bed_rest: self.medical_patient_bed_rest.apply(current.medical_patient_bed_rest),
+            oral_contraceptive_or_hrt: self.oral_contraceptive_or_hrt.apply(current.oral_contraceptive_or_hrt),
+            pregnancy_or_postpartum: self.pregnancy_or_postpartum.apply(current.pregnancy_or_postpartum),
+            adverse_pregnancy_history: self.adverse_pregnancy_history.apply(current.adverse_pregnancy_history),
+            arthroscopic_surgery: self.arthroscopic_surgery.apply(current.arthroscopic_surgery),
+            major_open_surgery: self.major_open_surgery.apply(current.major_open_surgery),
+            laparoscopic_surgery: self.laparoscopic_surgery.apply(current.laparoscopic_surgery),
+            malignancy: self.malignancy.apply(current.malignancy),
+            confined_to_bed: self.confined_to_bed.apply(current.confined_to_bed),
+            immobilising_cast: self.immobilising_cast.apply(current.immobilising_cast),
+            central_venous_access: self.central_venous_access.apply(current.central_venous_access),
+            history_of_vte: self.history_of_vte.apply(current.history_of_vte),
+            family_history_of_thrombosis: self.family_history_of_thrombosis.apply(current.family_history_of_thrombosis),
+            factor_v_leiden: self.factor_v_leiden.apply(current.factor_v_leiden),
+            prothrombin_20210a: self.prothrombin_20210a.apply(current.prothrombin_20210a),
+            lupus_anticoagulant: self.lupus_anticoagulant.apply(current.lupus_anticoagulant),
+            anticardiolipin_antibodies: self.anticardiolipin_antibodies.apply(current.anticardiolipin_antibodies),
+            elevated_homocysteine: self.elevated_homocysteine.apply(current.elevated_homocysteine),
+            heparin_induced_thrombocytopenia: self.heparin_induced_thrombocytopenia.apply(current.heparin_induced_thrombocytopenia),
+            other_thrombophilia: self.other_thrombophilia.apply(current.other_thrombophilia),
+            stroke: self.stroke.apply(current.stroke),
+            elective_arthroplasty: self.elective_arthroplasty.apply(current.elective_arthroplasty),
+            hip_pelvis_leg_fracture: self.hip_pelvis_leg_fracture.apply(current.hip_pelvis_leg_fracture),
+            acute_spinal_cord_injury: self.acute_spinal_cord_injury.apply(current.acute_spinal_cord_injury),
+            multiple_trauma: self.multiple_trauma.apply(current.multiple_trauma),
+            high_bleeding_risk: self.high_bleeding_risk.apply(current.high_bleeding_risk),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -266,5 +435,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

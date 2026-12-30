@@ -108,6 +108,64 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub casualty_card_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub safeguarding_concern: PatchValue<String>,
+    #[serde(default)]
+    pub safeguarding_type: PatchValue<String>,
+    #[serde(default)]
+    pub referral_made: PatchValue<String>,
+    #[serde(default)]
+    pub mental_capacity_assessment: PatchValue<String>,
+    #[serde(default)]
+    pub mental_health_act_status: PatchValue<String>,
+    #[serde(default)]
+    pub consent_for_treatment: PatchValue<String>,
+    #[serde(default)]
+    pub completed_by_name: PatchValue<String>,
+    #[serde(default)]
+    pub completed_by_role: PatchValue<String>,
+    #[serde(default)]
+    pub completed_by_gmc_number: PatchValue<String>,
+    #[serde(default)]
+    pub senior_reviewing_clinician: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            casualty_card_id: self.casualty_card_id.apply(current.casualty_card_id),
+            safeguarding_concern: self.safeguarding_concern.apply(current.safeguarding_concern),
+            safeguarding_type: self.safeguarding_type.apply(current.safeguarding_type),
+            referral_made: self.referral_made.apply(current.referral_made),
+            mental_capacity_assessment: self.mental_capacity_assessment.apply(current.mental_capacity_assessment),
+            mental_health_act_status: self.mental_health_act_status.apply(current.mental_health_act_status),
+            consent_for_treatment: self.consent_for_treatment.apply(current.consent_for_treatment),
+            completed_by_name: self.completed_by_name.apply(current.completed_by_name),
+            completed_by_role: self.completed_by_role.apply(current.completed_by_role),
+            completed_by_gmc_number: self.completed_by_gmc_number.apply(current.completed_by_gmc_number),
+            senior_reviewing_clinician: self.senior_reviewing_clinician.apply(current.senior_reviewing_clinician),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -139,5 +197,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -96,6 +96,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub family_cancer_history: PatchValue<String>,
+    #[serde(default)]
+    pub multiple_family_cancers: PatchValue<String>,
+    #[serde(default)]
+    pub early_onset_cancer: PatchValue<String>,
+    #[serde(default)]
+    pub bilateral_cancer: PatchValue<String>,
+    #[serde(default)]
+    pub rare_tumour_types: PatchValue<String>,
+    #[serde(default)]
+    pub rare_tumour_details: PatchValue<String>,
+    #[serde(default)]
+    pub known_cancer_syndrome: PatchValue<String>,
+    #[serde(default)]
+    pub cancer_syndrome_details: PatchValue<String>,
+    #[serde(default)]
+    pub cancer_risk_score: PatchNullable<i32>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            family_cancer_history: self.family_cancer_history.apply(current.family_cancer_history),
+            multiple_family_cancers: self.multiple_family_cancers.apply(current.multiple_family_cancers),
+            early_onset_cancer: self.early_onset_cancer.apply(current.early_onset_cancer),
+            bilateral_cancer: self.bilateral_cancer.apply(current.bilateral_cancer),
+            rare_tumour_types: self.rare_tumour_types.apply(current.rare_tumour_types),
+            rare_tumour_details: self.rare_tumour_details.apply(current.rare_tumour_details),
+            known_cancer_syndrome: self.known_cancer_syndrome.apply(current.known_cancer_syndrome),
+            cancer_syndrome_details: self.cancer_syndrome_details.apply(current.cancer_syndrome_details),
+            cancer_risk_score: self.cancer_risk_score.apply(current.cancer_risk_score),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -127,5 +182,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

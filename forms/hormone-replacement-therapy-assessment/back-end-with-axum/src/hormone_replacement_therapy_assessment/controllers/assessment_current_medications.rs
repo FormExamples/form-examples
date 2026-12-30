@@ -114,6 +114,73 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub takes_regular_medications: PatchValue<String>,
+    #[serde(default)]
+    pub current_hrt: PatchValue<String>,
+    #[serde(default)]
+    pub current_hrt_type: PatchValue<String>,
+    #[serde(default)]
+    pub current_hrt_route: PatchValue<String>,
+    #[serde(default)]
+    pub current_hrt_duration: PatchValue<String>,
+    #[serde(default)]
+    pub previous_hrt: PatchValue<String>,
+    #[serde(default)]
+    pub previous_hrt_details: PatchValue<String>,
+    #[serde(default)]
+    pub reason_for_stopping_hrt: PatchValue<String>,
+    #[serde(default)]
+    pub takes_herbal_supplements: PatchValue<String>,
+    #[serde(default)]
+    pub herbal_supplement_details: PatchValue<String>,
+    #[serde(default)]
+    pub takes_anticoagulants: PatchValue<String>,
+    #[serde(default)]
+    pub anticoagulant_details: PatchValue<String>,
+    #[serde(default)]
+    pub medication_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            takes_regular_medications: self.takes_regular_medications.apply(current.takes_regular_medications),
+            current_hrt: self.current_hrt.apply(current.current_hrt),
+            current_hrt_type: self.current_hrt_type.apply(current.current_hrt_type),
+            current_hrt_route: self.current_hrt_route.apply(current.current_hrt_route),
+            current_hrt_duration: self.current_hrt_duration.apply(current.current_hrt_duration),
+            previous_hrt: self.previous_hrt.apply(current.previous_hrt),
+            previous_hrt_details: self.previous_hrt_details.apply(current.previous_hrt_details),
+            reason_for_stopping_hrt: self.reason_for_stopping_hrt.apply(current.reason_for_stopping_hrt),
+            takes_herbal_supplements: self.takes_herbal_supplements.apply(current.takes_herbal_supplements),
+            herbal_supplement_details: self.herbal_supplement_details.apply(current.herbal_supplement_details),
+            takes_anticoagulants: self.takes_anticoagulants.apply(current.takes_anticoagulants),
+            anticoagulant_details: self.anticoagulant_details.apply(current.anticoagulant_details),
+            medication_notes: self.medication_notes.apply(current.medication_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -145,5 +212,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

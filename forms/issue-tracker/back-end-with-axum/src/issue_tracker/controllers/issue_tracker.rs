@@ -314,6 +314,223 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub reporter_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub reported_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub discovered_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub started_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub resolved_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub issue_category: PatchValue<String>,
+    #[serde(default)]
+    pub environment: PatchValue<String>,
+    #[serde(default)]
+    pub system_name: PatchValue<String>,
+    #[serde(default)]
+    pub component: PatchValue<String>,
+    #[serde(default)]
+    pub customer_or_project_tag: PatchValue<String>,
+    #[serde(default)]
+    pub external_reference: PatchValue<String>,
+    #[serde(default)]
+    pub cc_summary: PatchValue<String>,
+    #[serde(default)]
+    pub cc_long_description: PatchValue<String>,
+    #[serde(default)]
+    pub cc_reported_by_name: PatchValue<String>,
+    #[serde(default)]
+    pub cc_reported_via: PatchValue<String>,
+    #[serde(default)]
+    pub pt_discoverer_name: PatchValue<String>,
+    #[serde(default)]
+    pub pt_affected_users_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub pt_affected_user_groups: PatchValue<String>,
+    #[serde(default)]
+    pub pt_assignees: PatchValue<String>,
+    #[serde(default)]
+    pub pt_stakeholders_to_inform: PatchValue<String>,
+    #[serde(default)]
+    pub pt_observers: PatchValue<String>,
+    #[serde(default)]
+    pub sx_external_signals: PatchValue<String>,
+    #[serde(default)]
+    pub sx_alert_ids: PatchValue<String>,
+    #[serde(default)]
+    pub sx_error_messages: PatchValue<String>,
+    #[serde(default)]
+    pub sx_screenshots_url: PatchValue<String>,
+    #[serde(default)]
+    pub sx_logs_url: PatchValue<String>,
+    #[serde(default)]
+    pub sx_first_observed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub fx_broken_components: PatchValue<String>,
+    #[serde(default)]
+    pub fx_failed_services: PatchValue<String>,
+    #[serde(default)]
+    pub fx_stuck_processes: PatchValue<String>,
+    #[serde(default)]
+    pub fx_hardware_faults: PatchValue<String>,
+    #[serde(default)]
+    pub fx_data_corruption: PatchValue<String>,
+    #[serde(default)]
+    pub hx_related_issues: PatchValue<String>,
+    #[serde(default)]
+    pub hx_prior_occurrences: PatchNullable<i32>,
+    #[serde(default)]
+    pub hx_recent_change_url: PatchValue<String>,
+    #[serde(default)]
+    pub hx_references: PatchValue<String>,
+    #[serde(default)]
+    pub hx_timeline: PatchValue<String>,
+    #[serde(default)]
+    pub ix_hypotheses: PatchValue<String>,
+    #[serde(default)]
+    pub ix_repro_steps: PatchValue<String>,
+    #[serde(default)]
+    pub ix_diagnostic_queries: PatchValue<String>,
+    #[serde(default)]
+    pub ix_tests_run: PatchValue<String>,
+    #[serde(default)]
+    pub ix_blocking_unknowns: PatchValue<String>,
+    #[serde(default)]
+    pub dx_root_cause: PatchValue<String>,
+    #[serde(default)]
+    pub dx_contributing_causes: PatchValue<String>,
+    #[serde(default)]
+    pub dx_scope: PatchValue<String>,
+    #[serde(default)]
+    pub dx_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub tx_mitigation_steps: PatchValue<String>,
+    #[serde(default)]
+    pub tx_fix_plan: PatchValue<String>,
+    #[serde(default)]
+    pub tx_workaround: PatchValue<String>,
+    #[serde(default)]
+    pub tx_rollback_plan: PatchValue<String>,
+    #[serde(default)]
+    pub tx_communication_plan: PatchValue<String>,
+    #[serde(default)]
+    pub px_expected_resolution_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub px_residual_risk: PatchValue<String>,
+    #[serde(default)]
+    pub px_monitoring_plan: PatchValue<String>,
+    #[serde(default)]
+    pub px_recurrence_likelihood: PatchValue<String>,
+    #[serde(default)]
+    pub px_lessons_learned: PatchValue<String>,
+    #[serde(default)]
+    pub score_by_priority_rank: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_severity_of_impact: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_magnitude_of_damage: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_harm_grade: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_failure_condition: PatchValue<String>,
+    #[serde(default)]
+    pub score_by_moscow_requirement: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_by_frequency_percent: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            reporter_id: self.reporter_id.apply(current.reporter_id),
+            status: self.status.apply(current.status),
+            reported_at: self.reported_at.apply(current.reported_at),
+            discovered_at: self.discovered_at.apply(current.discovered_at),
+            started_at: self.started_at.apply(current.started_at),
+            resolved_at: self.resolved_at.apply(current.resolved_at),
+            issue_category: self.issue_category.apply(current.issue_category),
+            environment: self.environment.apply(current.environment),
+            system_name: self.system_name.apply(current.system_name),
+            component: self.component.apply(current.component),
+            customer_or_project_tag: self.customer_or_project_tag.apply(current.customer_or_project_tag),
+            external_reference: self.external_reference.apply(current.external_reference),
+            cc_summary: self.cc_summary.apply(current.cc_summary),
+            cc_long_description: self.cc_long_description.apply(current.cc_long_description),
+            cc_reported_by_name: self.cc_reported_by_name.apply(current.cc_reported_by_name),
+            cc_reported_via: self.cc_reported_via.apply(current.cc_reported_via),
+            pt_discoverer_name: self.pt_discoverer_name.apply(current.pt_discoverer_name),
+            pt_affected_users_count: self.pt_affected_users_count.apply(current.pt_affected_users_count),
+            pt_affected_user_groups: self.pt_affected_user_groups.apply(current.pt_affected_user_groups),
+            pt_assignees: self.pt_assignees.apply(current.pt_assignees),
+            pt_stakeholders_to_inform: self.pt_stakeholders_to_inform.apply(current.pt_stakeholders_to_inform),
+            pt_observers: self.pt_observers.apply(current.pt_observers),
+            sx_external_signals: self.sx_external_signals.apply(current.sx_external_signals),
+            sx_alert_ids: self.sx_alert_ids.apply(current.sx_alert_ids),
+            sx_error_messages: self.sx_error_messages.apply(current.sx_error_messages),
+            sx_screenshots_url: self.sx_screenshots_url.apply(current.sx_screenshots_url),
+            sx_logs_url: self.sx_logs_url.apply(current.sx_logs_url),
+            sx_first_observed_at: self.sx_first_observed_at.apply(current.sx_first_observed_at),
+            fx_broken_components: self.fx_broken_components.apply(current.fx_broken_components),
+            fx_failed_services: self.fx_failed_services.apply(current.fx_failed_services),
+            fx_stuck_processes: self.fx_stuck_processes.apply(current.fx_stuck_processes),
+            fx_hardware_faults: self.fx_hardware_faults.apply(current.fx_hardware_faults),
+            fx_data_corruption: self.fx_data_corruption.apply(current.fx_data_corruption),
+            hx_related_issues: self.hx_related_issues.apply(current.hx_related_issues),
+            hx_prior_occurrences: self.hx_prior_occurrences.apply(current.hx_prior_occurrences),
+            hx_recent_change_url: self.hx_recent_change_url.apply(current.hx_recent_change_url),
+            hx_references: self.hx_references.apply(current.hx_references),
+            hx_timeline: self.hx_timeline.apply(current.hx_timeline),
+            ix_hypotheses: self.ix_hypotheses.apply(current.ix_hypotheses),
+            ix_repro_steps: self.ix_repro_steps.apply(current.ix_repro_steps),
+            ix_diagnostic_queries: self.ix_diagnostic_queries.apply(current.ix_diagnostic_queries),
+            ix_tests_run: self.ix_tests_run.apply(current.ix_tests_run),
+            ix_blocking_unknowns: self.ix_blocking_unknowns.apply(current.ix_blocking_unknowns),
+            dx_root_cause: self.dx_root_cause.apply(current.dx_root_cause),
+            dx_contributing_causes: self.dx_contributing_causes.apply(current.dx_contributing_causes),
+            dx_scope: self.dx_scope.apply(current.dx_scope),
+            dx_confirmed: self.dx_confirmed.apply(current.dx_confirmed),
+            tx_mitigation_steps: self.tx_mitigation_steps.apply(current.tx_mitigation_steps),
+            tx_fix_plan: self.tx_fix_plan.apply(current.tx_fix_plan),
+            tx_workaround: self.tx_workaround.apply(current.tx_workaround),
+            tx_rollback_plan: self.tx_rollback_plan.apply(current.tx_rollback_plan),
+            tx_communication_plan: self.tx_communication_plan.apply(current.tx_communication_plan),
+            px_expected_resolution_at: self.px_expected_resolution_at.apply(current.px_expected_resolution_at),
+            px_residual_risk: self.px_residual_risk.apply(current.px_residual_risk),
+            px_monitoring_plan: self.px_monitoring_plan.apply(current.px_monitoring_plan),
+            px_recurrence_likelihood: self.px_recurrence_likelihood.apply(current.px_recurrence_likelihood),
+            px_lessons_learned: self.px_lessons_learned.apply(current.px_lessons_learned),
+            score_by_priority_rank: self.score_by_priority_rank.apply(current.score_by_priority_rank),
+            score_by_severity_of_impact: self.score_by_severity_of_impact.apply(current.score_by_severity_of_impact),
+            score_by_magnitude_of_damage: self.score_by_magnitude_of_damage.apply(current.score_by_magnitude_of_damage),
+            score_by_harm_grade: self.score_by_harm_grade.apply(current.score_by_harm_grade),
+            score_by_failure_condition: self.score_by_failure_condition.apply(current.score_by_failure_condition),
+            score_by_moscow_requirement: self.score_by_moscow_requirement.apply(current.score_by_moscow_requirement),
+            score_by_frequency_percent: self.score_by_frequency_percent.apply(current.score_by_frequency_percent),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -345,5 +562,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

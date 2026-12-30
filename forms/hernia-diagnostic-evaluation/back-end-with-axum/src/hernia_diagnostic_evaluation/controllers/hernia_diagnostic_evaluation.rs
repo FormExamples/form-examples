@@ -384,6 +384,280 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_time: PatchNullable<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub duration_of_bulge: PatchValue<String>,
+    #[serde(default)]
+    pub pain_score_0_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub pain_onset: PatchValue<String>,
+    #[serde(default)]
+    pub aggravated_by_straining: PatchValue<String>,
+    #[serde(default)]
+    pub aggravated_by_lifting: PatchValue<String>,
+    #[serde(default)]
+    pub aggravated_by_coughing: PatchValue<String>,
+    #[serde(default)]
+    pub prior_hernia_history: PatchValue<String>,
+    #[serde(default)]
+    pub prior_hernia_repair: PatchValue<String>,
+    #[serde(default)]
+    pub prior_hernia_repair_mesh: PatchValue<String>,
+    #[serde(default)]
+    pub prior_hernia_repair_site: PatchValue<String>,
+    #[serde(default)]
+    pub history_notes: PatchValue<String>,
+    #[serde(default)]
+    pub risk_chronic_cough: PatchValue<String>,
+    #[serde(default)]
+    pub risk_constipation_or_straining: PatchValue<String>,
+    #[serde(default)]
+    pub risk_heavy_lifting_occupation: PatchValue<String>,
+    #[serde(default)]
+    pub risk_obesity: PatchValue<String>,
+    #[serde(default)]
+    pub risk_smoking: PatchValue<String>,
+    #[serde(default)]
+    pub risk_family_history: PatchValue<String>,
+    #[serde(default)]
+    pub risk_prior_abdominal_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub risk_pregnancy: PatchValue<String>,
+    #[serde(default)]
+    pub risk_connective_tissue_disorder: PatchValue<String>,
+    #[serde(default)]
+    pub risk_ascites: PatchValue<String>,
+    #[serde(default)]
+    pub risk_factors_notes: PatchValue<String>,
+    #[serde(default)]
+    pub inspection_location: PatchValue<String>,
+    #[serde(default)]
+    pub inspection_location_other: PatchValue<String>,
+    #[serde(default)]
+    pub bulge_visible_at_rest: PatchValue<String>,
+    #[serde(default)]
+    pub bulge_enlarges_on_standing_or_straining: PatchValue<String>,
+    #[serde(default)]
+    pub skin_changes: PatchValue<String>,
+    #[serde(default)]
+    pub inspection_notes: PatchValue<String>,
+    #[serde(default)]
+    pub palpable_mass: PatchValue<String>,
+    #[serde(default)]
+    pub cough_impulse_positive: PatchValue<String>,
+    #[serde(default)]
+    pub tenderness: PatchValue<String>,
+    #[serde(default)]
+    pub mass_size_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub palpation_notes: PatchValue<String>,
+    #[serde(default)]
+    pub reducibility_status: PatchValue<String>,
+    #[serde(default)]
+    pub reduces_spontaneously: PatchValue<String>,
+    #[serde(default)]
+    pub reduces_with_manual_pressure: PatchValue<String>,
+    #[serde(default)]
+    pub does_not_reduce: PatchValue<String>,
+    #[serde(default)]
+    pub reducibility_notes: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_severe_pain: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_vomiting: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_fever: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_absolute_constipation: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_erythema_or_discolouration: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_previously_reducible_now_irreducible: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_tachycardia: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_notes: PatchValue<String>,
+    #[serde(default)]
+    pub hernia_type: PatchValue<String>,
+    #[serde(default)]
+    pub hernia_type_other: PatchValue<String>,
+    #[serde(default)]
+    pub inguinal_subtype: PatchValue<String>,
+    #[serde(default)]
+    pub laterality: PatchValue<String>,
+    #[serde(default)]
+    pub ehs_size_grade: PatchValue<String>,
+    #[serde(default)]
+    pub classification_notes: PatchValue<String>,
+    #[serde(default)]
+    pub ultrasound_performed: PatchValue<String>,
+    #[serde(default)]
+    pub ultrasound_findings: PatchValue<String>,
+    #[serde(default)]
+    pub ct_performed: PatchValue<String>,
+    #[serde(default)]
+    pub ct_findings: PatchValue<String>,
+    #[serde(default)]
+    pub mri_performed: PatchValue<String>,
+    #[serde(default)]
+    pub mri_findings: PatchValue<String>,
+    #[serde(default)]
+    pub imaging_indication: PatchValue<String>,
+    #[serde(default)]
+    pub imaging_notes: PatchValue<String>,
+    #[serde(default)]
+    pub differential_lipoma: PatchValue<String>,
+    #[serde(default)]
+    pub differential_lymphadenopathy: PatchValue<String>,
+    #[serde(default)]
+    pub differential_hydrocele: PatchValue<String>,
+    #[serde(default)]
+    pub differential_undescended_testis: PatchValue<String>,
+    #[serde(default)]
+    pub differential_femoral_aneurysm: PatchValue<String>,
+    #[serde(default)]
+    pub differential_abscess: PatchValue<String>,
+    #[serde(default)]
+    pub differential_other: PatchValue<String>,
+    #[serde(default)]
+    pub differential_notes: PatchValue<String>,
+    #[serde(default)]
+    pub pain_interferes_with_work_or_activity: PatchValue<String>,
+    #[serde(default)]
+    pub functional_impact_scale_0_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub activity_limitation: PatchValue<String>,
+    #[serde(default)]
+    pub management_plan: PatchValue<String>,
+    #[serde(default)]
+    pub conservative_detail: PatchValue<String>,
+    #[serde(default)]
+    pub referral_made: PatchValue<String>,
+    #[serde(default)]
+    pub referral_target_timeframe: PatchValue<String>,
+    #[serde(default)]
+    pub management_notes: PatchValue<String>,
+    #[serde(default)]
+    pub additional_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_time: self.assessment_time.apply(current.assessment_time),
+            site_name: self.site_name.apply(current.site_name),
+            duration_of_bulge: self.duration_of_bulge.apply(current.duration_of_bulge),
+            pain_score_0_10: self.pain_score_0_10.apply(current.pain_score_0_10),
+            pain_onset: self.pain_onset.apply(current.pain_onset),
+            aggravated_by_straining: self.aggravated_by_straining.apply(current.aggravated_by_straining),
+            aggravated_by_lifting: self.aggravated_by_lifting.apply(current.aggravated_by_lifting),
+            aggravated_by_coughing: self.aggravated_by_coughing.apply(current.aggravated_by_coughing),
+            prior_hernia_history: self.prior_hernia_history.apply(current.prior_hernia_history),
+            prior_hernia_repair: self.prior_hernia_repair.apply(current.prior_hernia_repair),
+            prior_hernia_repair_mesh: self.prior_hernia_repair_mesh.apply(current.prior_hernia_repair_mesh),
+            prior_hernia_repair_site: self.prior_hernia_repair_site.apply(current.prior_hernia_repair_site),
+            history_notes: self.history_notes.apply(current.history_notes),
+            risk_chronic_cough: self.risk_chronic_cough.apply(current.risk_chronic_cough),
+            risk_constipation_or_straining: self.risk_constipation_or_straining.apply(current.risk_constipation_or_straining),
+            risk_heavy_lifting_occupation: self.risk_heavy_lifting_occupation.apply(current.risk_heavy_lifting_occupation),
+            risk_obesity: self.risk_obesity.apply(current.risk_obesity),
+            risk_smoking: self.risk_smoking.apply(current.risk_smoking),
+            risk_family_history: self.risk_family_history.apply(current.risk_family_history),
+            risk_prior_abdominal_surgery: self.risk_prior_abdominal_surgery.apply(current.risk_prior_abdominal_surgery),
+            risk_pregnancy: self.risk_pregnancy.apply(current.risk_pregnancy),
+            risk_connective_tissue_disorder: self.risk_connective_tissue_disorder.apply(current.risk_connective_tissue_disorder),
+            risk_ascites: self.risk_ascites.apply(current.risk_ascites),
+            risk_factors_notes: self.risk_factors_notes.apply(current.risk_factors_notes),
+            inspection_location: self.inspection_location.apply(current.inspection_location),
+            inspection_location_other: self.inspection_location_other.apply(current.inspection_location_other),
+            bulge_visible_at_rest: self.bulge_visible_at_rest.apply(current.bulge_visible_at_rest),
+            bulge_enlarges_on_standing_or_straining: self.bulge_enlarges_on_standing_or_straining.apply(current.bulge_enlarges_on_standing_or_straining),
+            skin_changes: self.skin_changes.apply(current.skin_changes),
+            inspection_notes: self.inspection_notes.apply(current.inspection_notes),
+            palpable_mass: self.palpable_mass.apply(current.palpable_mass),
+            cough_impulse_positive: self.cough_impulse_positive.apply(current.cough_impulse_positive),
+            tenderness: self.tenderness.apply(current.tenderness),
+            mass_size_as_cm: self.mass_size_as_cm.apply(current.mass_size_as_cm),
+            palpation_notes: self.palpation_notes.apply(current.palpation_notes),
+            reducibility_status: self.reducibility_status.apply(current.reducibility_status),
+            reduces_spontaneously: self.reduces_spontaneously.apply(current.reduces_spontaneously),
+            reduces_with_manual_pressure: self.reduces_with_manual_pressure.apply(current.reduces_with_manual_pressure),
+            does_not_reduce: self.does_not_reduce.apply(current.does_not_reduce),
+            reducibility_notes: self.reducibility_notes.apply(current.reducibility_notes),
+            red_flag_severe_pain: self.red_flag_severe_pain.apply(current.red_flag_severe_pain),
+            red_flag_vomiting: self.red_flag_vomiting.apply(current.red_flag_vomiting),
+            red_flag_fever: self.red_flag_fever.apply(current.red_flag_fever),
+            red_flag_absolute_constipation: self.red_flag_absolute_constipation.apply(current.red_flag_absolute_constipation),
+            red_flag_erythema_or_discolouration: self.red_flag_erythema_or_discolouration.apply(current.red_flag_erythema_or_discolouration),
+            red_flag_previously_reducible_now_irreducible: self.red_flag_previously_reducible_now_irreducible.apply(current.red_flag_previously_reducible_now_irreducible),
+            red_flag_tachycardia: self.red_flag_tachycardia.apply(current.red_flag_tachycardia),
+            red_flag_notes: self.red_flag_notes.apply(current.red_flag_notes),
+            hernia_type: self.hernia_type.apply(current.hernia_type),
+            hernia_type_other: self.hernia_type_other.apply(current.hernia_type_other),
+            inguinal_subtype: self.inguinal_subtype.apply(current.inguinal_subtype),
+            laterality: self.laterality.apply(current.laterality),
+            ehs_size_grade: self.ehs_size_grade.apply(current.ehs_size_grade),
+            classification_notes: self.classification_notes.apply(current.classification_notes),
+            ultrasound_performed: self.ultrasound_performed.apply(current.ultrasound_performed),
+            ultrasound_findings: self.ultrasound_findings.apply(current.ultrasound_findings),
+            ct_performed: self.ct_performed.apply(current.ct_performed),
+            ct_findings: self.ct_findings.apply(current.ct_findings),
+            mri_performed: self.mri_performed.apply(current.mri_performed),
+            mri_findings: self.mri_findings.apply(current.mri_findings),
+            imaging_indication: self.imaging_indication.apply(current.imaging_indication),
+            imaging_notes: self.imaging_notes.apply(current.imaging_notes),
+            differential_lipoma: self.differential_lipoma.apply(current.differential_lipoma),
+            differential_lymphadenopathy: self.differential_lymphadenopathy.apply(current.differential_lymphadenopathy),
+            differential_hydrocele: self.differential_hydrocele.apply(current.differential_hydrocele),
+            differential_undescended_testis: self.differential_undescended_testis.apply(current.differential_undescended_testis),
+            differential_femoral_aneurysm: self.differential_femoral_aneurysm.apply(current.differential_femoral_aneurysm),
+            differential_abscess: self.differential_abscess.apply(current.differential_abscess),
+            differential_other: self.differential_other.apply(current.differential_other),
+            differential_notes: self.differential_notes.apply(current.differential_notes),
+            pain_interferes_with_work_or_activity: self.pain_interferes_with_work_or_activity.apply(current.pain_interferes_with_work_or_activity),
+            functional_impact_scale_0_10: self.functional_impact_scale_0_10.apply(current.functional_impact_scale_0_10),
+            activity_limitation: self.activity_limitation.apply(current.activity_limitation),
+            management_plan: self.management_plan.apply(current.management_plan),
+            conservative_detail: self.conservative_detail.apply(current.conservative_detail),
+            referral_made: self.referral_made.apply(current.referral_made),
+            referral_target_timeframe: self.referral_target_timeframe.apply(current.referral_target_timeframe),
+            management_notes: self.management_notes.apply(current.management_notes),
+            additional_notes: self.additional_notes.apply(current.additional_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -415,5 +689,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

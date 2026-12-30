@@ -83,6 +83,52 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub lpa_validity_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub rule_id: PatchValue<String>,
+    #[serde(default)]
+    pub severity: PatchValue<String>,
+    #[serde(default)]
+    pub rule_family: PatchValue<String>,
+    #[serde(default)]
+    pub source_citation: PatchValue<String>,
+    #[serde(default)]
+    pub description: PatchValue<String>,
+    #[serde(default)]
+    pub suggested_correction: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            lpa_validity_id: self.lpa_validity_id.apply(current.lpa_validity_id),
+            rule_id: self.rule_id.apply(current.rule_id),
+            severity: self.severity.apply(current.severity),
+            rule_family: self.rule_family.apply(current.rule_family),
+            source_citation: self.source_citation.apply(current.source_citation),
+            description: self.description.apply(current.description),
+            suggested_correction: self.suggested_correction.apply(current.suggested_correction),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -114,5 +160,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

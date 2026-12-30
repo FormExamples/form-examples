@@ -154,6 +154,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub eeg_type: PatchValue<String>,
+    #[serde(default)]
+    pub recording_duration_minutes: PatchNullable<f64>,
+    #[serde(default)]
+    pub recording_quality: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub background_rhythm: PatchValue<String>,
+    #[serde(default)]
+    pub epileptiform_discharges: PatchValue<bool>,
+    #[serde(default)]
+    pub focal_slowing: PatchValue<bool>,
+    #[serde(default)]
+    pub generalised_slowing: PatchValue<bool>,
+    #[serde(default)]
+    pub seizure_recorded: PatchValue<bool>,
+    #[serde(default)]
+    pub status_epilepticus: PatchValue<bool>,
+    #[serde(default)]
+    pub photoparoxysmal_response: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_eeg: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_correlation: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            eeg_type: self.eeg_type.apply(current.eeg_type),
+            recording_duration_minutes: self.recording_duration_minutes.apply(current.recording_duration_minutes),
+            recording_quality: self.recording_quality.apply(current.recording_quality),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            background_rhythm: self.background_rhythm.apply(current.background_rhythm),
+            epileptiform_discharges: self.epileptiform_discharges.apply(current.epileptiform_discharges),
+            focal_slowing: self.focal_slowing.apply(current.focal_slowing),
+            generalised_slowing: self.generalised_slowing.apply(current.generalised_slowing),
+            seizure_recorded: self.seizure_recorded.apply(current.seizure_recorded),
+            status_epilepticus: self.status_epilepticus.apply(current.status_epilepticus),
+            photoparoxysmal_response: self.photoparoxysmal_response.apply(current.photoparoxysmal_response),
+            normal_eeg: self.normal_eeg.apply(current.normal_eeg),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            clinical_correlation: self.clinical_correlation.apply(current.clinical_correlation),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -185,5 +288,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -220,6 +220,145 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub referrer_organisation: PatchValue<String>,
+    #[serde(default)]
+    pub referred_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub relationship_to_child: PatchValue<String>,
+    #[serde(default)]
+    pub child_age: PatchNullable<f64>,
+    #[serde(default)]
+    pub child_setting: PatchValue<String>,
+    #[serde(default)]
+    pub child_reference: PatchValue<String>,
+    #[serde(default)]
+    pub child_ethnicity: PatchValue<String>,
+    #[serde(default)]
+    pub child_first_language: PatchValue<String>,
+    #[serde(default)]
+    pub child_disability: PatchValue<String>,
+    #[serde(default)]
+    pub carers: PatchValue<String>,
+    #[serde(default)]
+    pub household_members: PatchValue<String>,
+    #[serde(default)]
+    pub other_children: PatchValue<String>,
+    #[serde(default)]
+    pub professionals_involved: PatchValue<String>,
+    #[serde(default)]
+    pub concern_description: PatchValue<String>,
+    #[serde(default)]
+    pub concern_onset: PatchValue<String>,
+    #[serde(default)]
+    pub child_disclosed: PatchValue<String>,
+    #[serde(default)]
+    pub referrer_observations: PatchValue<String>,
+    #[serde(default)]
+    pub primary_category: PatchValue<String>,
+    #[serde(default)]
+    pub additional_categories: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub immediate_danger: PatchValue<String>,
+    #[serde(default)]
+    pub child_whereabouts: PatchValue<String>,
+    #[serde(default)]
+    pub who_with_child: PatchValue<String>,
+    #[serde(default)]
+    pub alleged_person_in_contact: PatchValue<String>,
+    #[serde(default)]
+    pub other_children_at_risk: PatchValue<String>,
+    #[serde(default)]
+    pub consent_sought: PatchValue<String>,
+    #[serde(default)]
+    pub consent_status: PatchValue<String>,
+    #[serde(default)]
+    pub sharing_basis_without_consent: PatchValue<String>,
+    #[serde(default)]
+    pub family_aware: PatchValue<String>,
+    #[serde(default)]
+    pub unsafe_to_inform_reason: PatchValue<String>,
+    #[serde(default)]
+    pub agencies_contacted: PatchValue<String>,
+    #[serde(default)]
+    pub strategy_discussion_held: PatchValue<String>,
+    #[serde(default)]
+    pub previous_safeguarding_history: PatchValue<String>,
+    #[serde(default)]
+    pub requested_action: PatchValue<String>,
+    #[serde(default)]
+    pub referrer_declaration: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            referrer_organisation: self.referrer_organisation.apply(current.referrer_organisation),
+            referred_at: self.referred_at.apply(current.referred_at),
+            relationship_to_child: self.relationship_to_child.apply(current.relationship_to_child),
+            child_age: self.child_age.apply(current.child_age),
+            child_setting: self.child_setting.apply(current.child_setting),
+            child_reference: self.child_reference.apply(current.child_reference),
+            child_ethnicity: self.child_ethnicity.apply(current.child_ethnicity),
+            child_first_language: self.child_first_language.apply(current.child_first_language),
+            child_disability: self.child_disability.apply(current.child_disability),
+            carers: self.carers.apply(current.carers),
+            household_members: self.household_members.apply(current.household_members),
+            other_children: self.other_children.apply(current.other_children),
+            professionals_involved: self.professionals_involved.apply(current.professionals_involved),
+            concern_description: self.concern_description.apply(current.concern_description),
+            concern_onset: self.concern_onset.apply(current.concern_onset),
+            child_disclosed: self.child_disclosed.apply(current.child_disclosed),
+            referrer_observations: self.referrer_observations.apply(current.referrer_observations),
+            primary_category: self.primary_category.apply(current.primary_category),
+            additional_categories: self.additional_categories.apply(current.additional_categories),
+            presenting_evidence: self.presenting_evidence.apply(current.presenting_evidence),
+            immediate_danger: self.immediate_danger.apply(current.immediate_danger),
+            child_whereabouts: self.child_whereabouts.apply(current.child_whereabouts),
+            who_with_child: self.who_with_child.apply(current.who_with_child),
+            alleged_person_in_contact: self.alleged_person_in_contact.apply(current.alleged_person_in_contact),
+            other_children_at_risk: self.other_children_at_risk.apply(current.other_children_at_risk),
+            consent_sought: self.consent_sought.apply(current.consent_sought),
+            consent_status: self.consent_status.apply(current.consent_status),
+            sharing_basis_without_consent: self.sharing_basis_without_consent.apply(current.sharing_basis_without_consent),
+            family_aware: self.family_aware.apply(current.family_aware),
+            unsafe_to_inform_reason: self.unsafe_to_inform_reason.apply(current.unsafe_to_inform_reason),
+            agencies_contacted: self.agencies_contacted.apply(current.agencies_contacted),
+            strategy_discussion_held: self.strategy_discussion_held.apply(current.strategy_discussion_held),
+            previous_safeguarding_history: self.previous_safeguarding_history.apply(current.previous_safeguarding_history),
+            requested_action: self.requested_action.apply(current.requested_action),
+            referrer_declaration: self.referrer_declaration.apply(current.referrer_declaration),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -251,5 +390,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

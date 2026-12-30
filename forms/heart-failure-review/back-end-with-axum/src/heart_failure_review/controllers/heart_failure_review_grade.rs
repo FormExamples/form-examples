@@ -97,6 +97,63 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub heart_failure_review_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub nyha_status: PatchValue<String>,
+    #[serde(default)]
+    pub medication_optimisation_status: PatchValue<String>,
+    #[serde(default)]
+    pub review_status: PatchValue<String>,
+    #[serde(default)]
+    pub indicated_pillars: PatchNullable<i32>,
+    #[serde(default)]
+    pub prescribed_pillars: PatchNullable<i32>,
+    #[serde(default)]
+    pub missing_pillars: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            heart_failure_review_id: self.heart_failure_review_id.apply(current.heart_failure_review_id),
+            nyha_status: self.nyha_status.apply(current.nyha_status),
+            medication_optimisation_status: self.medication_optimisation_status.apply(current.medication_optimisation_status),
+            review_status: self.review_status.apply(current.review_status),
+            indicated_pillars: self.indicated_pillars.apply(current.indicated_pillars),
+            prescribed_pillars: self.prescribed_pillars.apply(current.prescribed_pillars),
+            missing_pillars: self.missing_pillars.apply(current.missing_pillars),
+            completeness_score: self.completeness_score.apply(current.completeness_score),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -127,5 +184,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

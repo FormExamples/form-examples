@@ -155,6 +155,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub test_type: PatchValue<String>,
+    #[serde(default)]
+    pub genes_tested: PatchValue<String>,
+    #[serde(default)]
+    pub sample_type: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub inheritance_pattern: PatchValue<String>,
+    #[serde(default)]
+    pub variants_detected: PatchValue<String>,
+    #[serde(default)]
+    pub variant_classification: PatchValue<String>,
+    #[serde(default)]
+    pub zygosity: PatchValue<String>,
+    #[serde(default)]
+    pub pathogenic_variant_found: PatchValue<bool>,
+    #[serde(default)]
+    pub vus_found: PatchValue<bool>,
+    #[serde(default)]
+    pub carrier_status_positive: PatchValue<bool>,
+    #[serde(default)]
+    pub secondary_finding: PatchValue<bool>,
+    #[serde(default)]
+    pub no_clinically_significant_variant: PatchValue<bool>,
+    #[serde(default)]
+    pub interpretation: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_cascade_testing: PatchValue<bool>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            test_type: self.test_type.apply(current.test_type),
+            genes_tested: self.genes_tested.apply(current.genes_tested),
+            sample_type: self.sample_type.apply(current.sample_type),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            inheritance_pattern: self.inheritance_pattern.apply(current.inheritance_pattern),
+            variants_detected: self.variants_detected.apply(current.variants_detected),
+            variant_classification: self.variant_classification.apply(current.variant_classification),
+            zygosity: self.zygosity.apply(current.zygosity),
+            pathogenic_variant_found: self.pathogenic_variant_found.apply(current.pathogenic_variant_found),
+            vus_found: self.vus_found.apply(current.vus_found),
+            carrier_status_positive: self.carrier_status_positive.apply(current.carrier_status_positive),
+            secondary_finding: self.secondary_finding.apply(current.secondary_finding),
+            no_clinically_significant_variant: self.no_clinically_significant_variant.apply(current.no_clinically_significant_variant),
+            interpretation: self.interpretation.apply(current.interpretation),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_cascade_testing: self.recommended_cascade_testing.apply(current.recommended_cascade_testing),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -186,5 +289,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

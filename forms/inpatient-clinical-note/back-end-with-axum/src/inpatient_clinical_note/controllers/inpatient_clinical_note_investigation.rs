@@ -110,6 +110,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub sort_order: PatchValue<i32>,
+    #[serde(default)]
+    pub test_name: PatchValue<String>,
+    #[serde(default)]
+    pub category: PatchValue<String>,
+    #[serde(default)]
+    pub requested_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub result_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub result_summary: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal: PatchValue<String>,
+    #[serde(default)]
+    pub actioned: PatchValue<String>,
+    #[serde(default)]
+    pub action_taken: PatchValue<String>,
+    #[serde(default)]
+    pub inpatient_clinical_note_id: PatchValue<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            sort_order: self.sort_order.apply(current.sort_order),
+            test_name: self.test_name.apply(current.test_name),
+            category: self.category.apply(current.category),
+            requested_date: self.requested_date.apply(current.requested_date),
+            result_date: self.result_date.apply(current.result_date),
+            result_summary: self.result_summary.apply(current.result_summary),
+            abnormal: self.abnormal.apply(current.abnormal),
+            actioned: self.actioned.apply(current.actioned),
+            action_taken: self.action_taken.apply(current.action_taken),
+            inpatient_clinical_note_id: self.inpatient_clinical_note_id.apply(current.inpatient_clinical_note_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update the inpatient clinical note investigation record identified by `id`.
 #[debug_handler]
 pub async fn update(
@@ -145,5 +200,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

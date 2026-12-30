@@ -511,6 +511,304 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub hospital_name: PatchValue<String>,
+    #[serde(default)]
+    pub theatre_number: PatchValue<String>,
+    #[serde(default)]
+    pub list_type: PatchValue<String>,
+    #[serde(default)]
+    pub case_start_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub anaesthesia_start_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub knife_to_skin_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub end_of_surgery_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub case_end_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub consent_status: PatchValue<String>,
+    #[serde(default)]
+    pub side_marked: PatchValue<String>,
+    #[serde(default)]
+    pub sign_in_completed: PatchValue<String>,
+    #[serde(default)]
+    pub asa_physical_status: PatchValue<String>,
+    #[serde(default)]
+    pub pre_operative_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub post_operative_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub indication: PatchValue<String>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub laterality: PatchValue<String>,
+    #[serde(default)]
+    pub anaesthesia_type: PatchValue<String>,
+    #[serde(default)]
+    pub airway_management: PatchValue<String>,
+    #[serde(default)]
+    pub induction_agent: PatchValue<String>,
+    #[serde(default)]
+    pub maintenance_agent: PatchValue<String>,
+    #[serde(default)]
+    pub neuromuscular_blockade: PatchValue<String>,
+    #[serde(default)]
+    pub regional_block_description: PatchValue<String>,
+    #[serde(default)]
+    pub invasive_monitoring: PatchValue<String>,
+    #[serde(default)]
+    pub intraop_crystalloid_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub intraop_colloid_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub intraop_blood_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub intraop_urine_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub anaesthetic_event: PatchValue<String>,
+    #[serde(default)]
+    pub anaesthetic_event_description: PatchValue<String>,
+    #[serde(default)]
+    pub patient_position: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_area_protection_notes: PatchValue<String>,
+    #[serde(default)]
+    pub prep_solution: PatchValue<String>,
+    #[serde(default)]
+    pub drape_type: PatchValue<String>,
+    #[serde(default)]
+    pub surgical_approach: PatchValue<String>,
+    #[serde(default)]
+    pub incision_type: PatchValue<String>,
+    #[serde(default)]
+    pub incision_length_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub table_tilt: PatchValue<String>,
+    #[serde(default)]
+    pub tourniquet_used: PatchValue<String>,
+    #[serde(default)]
+    pub tourniquet_site: PatchValue<String>,
+    #[serde(default)]
+    pub tourniquet_pressure_mmhg: PatchNullable<i32>,
+    #[serde(default)]
+    pub tourniquet_on_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub tourniquet_off_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub converted_to_open: PatchValue<String>,
+    #[serde(default)]
+    pub conversion_reason: PatchValue<String>,
+    #[serde(default)]
+    pub operative_findings_summary: PatchValue<String>,
+    #[serde(default)]
+    pub pathology_found: PatchValue<String>,
+    #[serde(default)]
+    pub anatomical_anomalies: PatchValue<String>,
+    #[serde(default)]
+    pub intraop_photographs_taken: PatchValue<String>,
+    #[serde(default)]
+    pub frozen_section_requested: PatchValue<String>,
+    #[serde(default)]
+    pub swab_count_first_agreed: PatchValue<String>,
+    #[serde(default)]
+    pub swab_count_final_agreed: PatchValue<String>,
+    #[serde(default)]
+    pub needle_count_first_agreed: PatchValue<String>,
+    #[serde(default)]
+    pub needle_count_final_agreed: PatchValue<String>,
+    #[serde(default)]
+    pub instrument_count_first_agreed: PatchValue<String>,
+    #[serde(default)]
+    pub instrument_count_final_agreed: PatchValue<String>,
+    #[serde(default)]
+    pub count_discrepancy_resolution: PatchValue<String>,
+    #[serde(default)]
+    pub estimated_blood_loss_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub transfusion_given: PatchValue<String>,
+    #[serde(default)]
+    pub prbc_units: PatchNullable<i32>,
+    #[serde(default)]
+    pub ffp_units: PatchNullable<i32>,
+    #[serde(default)]
+    pub platelet_units: PatchNullable<i32>,
+    #[serde(default)]
+    pub cryoprecipitate_units: PatchNullable<i32>,
+    #[serde(default)]
+    pub cell_salvage_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub massive_haemorrhage_protocol_activated: PatchValue<String>,
+    #[serde(default)]
+    pub never_event_flagged: PatchValue<String>,
+    #[serde(default)]
+    pub never_event_description: PatchValue<String>,
+    #[serde(default)]
+    pub equipment_problem: PatchValue<String>,
+    #[serde(default)]
+    pub equipment_problem_description: PatchValue<String>,
+    #[serde(default)]
+    pub recovery_destination: PatchValue<String>,
+    #[serde(default)]
+    pub monitoring_frequency: PatchValue<String>,
+    #[serde(default)]
+    pub iv_fluids_plan: PatchValue<String>,
+    #[serde(default)]
+    pub analgesia_plan: PatchValue<String>,
+    #[serde(default)]
+    pub antibiotic_plan: PatchValue<String>,
+    #[serde(default)]
+    pub vte_prophylaxis_plan: PatchValue<String>,
+    #[serde(default)]
+    pub diet_plan: PatchValue<String>,
+    #[serde(default)]
+    pub mobilisation_plan: PatchValue<String>,
+    #[serde(default)]
+    pub wound_care_plan: PatchValue<String>,
+    #[serde(default)]
+    pub follow_up_plan: PatchValue<String>,
+    #[serde(default)]
+    pub special_instructions: PatchValue<String>,
+    #[serde(default)]
+    pub sign_out_completed: PatchValue<String>,
+    #[serde(default)]
+    pub debrief_completed: PatchValue<String>,
+    #[serde(default)]
+    pub surgeon_override_grade: PatchValue<String>,
+    #[serde(default)]
+    pub surgeon_override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub attestation_text: PatchValue<String>,
+    #[serde(default)]
+    pub electronic_signature: PatchValue<String>,
+    #[serde(default)]
+    pub dictated_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub lead_surgeon_id: PatchValue<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            hospital_name: self.hospital_name.apply(current.hospital_name),
+            theatre_number: self.theatre_number.apply(current.theatre_number),
+            list_type: self.list_type.apply(current.list_type),
+            case_start_at: self.case_start_at.apply(current.case_start_at),
+            anaesthesia_start_at: self.anaesthesia_start_at.apply(current.anaesthesia_start_at),
+            knife_to_skin_at: self.knife_to_skin_at.apply(current.knife_to_skin_at),
+            end_of_surgery_at: self.end_of_surgery_at.apply(current.end_of_surgery_at),
+            case_end_at: self.case_end_at.apply(current.case_end_at),
+            consent_status: self.consent_status.apply(current.consent_status),
+            side_marked: self.side_marked.apply(current.side_marked),
+            sign_in_completed: self.sign_in_completed.apply(current.sign_in_completed),
+            asa_physical_status: self.asa_physical_status.apply(current.asa_physical_status),
+            pre_operative_diagnosis: self.pre_operative_diagnosis.apply(current.pre_operative_diagnosis),
+            post_operative_diagnosis: self.post_operative_diagnosis.apply(current.post_operative_diagnosis),
+            indication: self.indication.apply(current.indication),
+            urgency: self.urgency.apply(current.urgency),
+            laterality: self.laterality.apply(current.laterality),
+            anaesthesia_type: self.anaesthesia_type.apply(current.anaesthesia_type),
+            airway_management: self.airway_management.apply(current.airway_management),
+            induction_agent: self.induction_agent.apply(current.induction_agent),
+            maintenance_agent: self.maintenance_agent.apply(current.maintenance_agent),
+            neuromuscular_blockade: self.neuromuscular_blockade.apply(current.neuromuscular_blockade),
+            regional_block_description: self.regional_block_description.apply(current.regional_block_description),
+            invasive_monitoring: self.invasive_monitoring.apply(current.invasive_monitoring),
+            intraop_crystalloid_ml: self.intraop_crystalloid_ml.apply(current.intraop_crystalloid_ml),
+            intraop_colloid_ml: self.intraop_colloid_ml.apply(current.intraop_colloid_ml),
+            intraop_blood_ml: self.intraop_blood_ml.apply(current.intraop_blood_ml),
+            intraop_urine_ml: self.intraop_urine_ml.apply(current.intraop_urine_ml),
+            anaesthetic_event: self.anaesthetic_event.apply(current.anaesthetic_event),
+            anaesthetic_event_description: self.anaesthetic_event_description.apply(current.anaesthetic_event_description),
+            patient_position: self.patient_position.apply(current.patient_position),
+            pressure_area_protection_notes: self.pressure_area_protection_notes.apply(current.pressure_area_protection_notes),
+            prep_solution: self.prep_solution.apply(current.prep_solution),
+            drape_type: self.drape_type.apply(current.drape_type),
+            surgical_approach: self.surgical_approach.apply(current.surgical_approach),
+            incision_type: self.incision_type.apply(current.incision_type),
+            incision_length_cm: self.incision_length_cm.apply(current.incision_length_cm),
+            table_tilt: self.table_tilt.apply(current.table_tilt),
+            tourniquet_used: self.tourniquet_used.apply(current.tourniquet_used),
+            tourniquet_site: self.tourniquet_site.apply(current.tourniquet_site),
+            tourniquet_pressure_mmhg: self.tourniquet_pressure_mmhg.apply(current.tourniquet_pressure_mmhg),
+            tourniquet_on_at: self.tourniquet_on_at.apply(current.tourniquet_on_at),
+            tourniquet_off_at: self.tourniquet_off_at.apply(current.tourniquet_off_at),
+            converted_to_open: self.converted_to_open.apply(current.converted_to_open),
+            conversion_reason: self.conversion_reason.apply(current.conversion_reason),
+            operative_findings_summary: self.operative_findings_summary.apply(current.operative_findings_summary),
+            pathology_found: self.pathology_found.apply(current.pathology_found),
+            anatomical_anomalies: self.anatomical_anomalies.apply(current.anatomical_anomalies),
+            intraop_photographs_taken: self.intraop_photographs_taken.apply(current.intraop_photographs_taken),
+            frozen_section_requested: self.frozen_section_requested.apply(current.frozen_section_requested),
+            swab_count_first_agreed: self.swab_count_first_agreed.apply(current.swab_count_first_agreed),
+            swab_count_final_agreed: self.swab_count_final_agreed.apply(current.swab_count_final_agreed),
+            needle_count_first_agreed: self.needle_count_first_agreed.apply(current.needle_count_first_agreed),
+            needle_count_final_agreed: self.needle_count_final_agreed.apply(current.needle_count_final_agreed),
+            instrument_count_first_agreed: self.instrument_count_first_agreed.apply(current.instrument_count_first_agreed),
+            instrument_count_final_agreed: self.instrument_count_final_agreed.apply(current.instrument_count_final_agreed),
+            count_discrepancy_resolution: self.count_discrepancy_resolution.apply(current.count_discrepancy_resolution),
+            estimated_blood_loss_ml: self.estimated_blood_loss_ml.apply(current.estimated_blood_loss_ml),
+            transfusion_given: self.transfusion_given.apply(current.transfusion_given),
+            prbc_units: self.prbc_units.apply(current.prbc_units),
+            ffp_units: self.ffp_units.apply(current.ffp_units),
+            platelet_units: self.platelet_units.apply(current.platelet_units),
+            cryoprecipitate_units: self.cryoprecipitate_units.apply(current.cryoprecipitate_units),
+            cell_salvage_ml: self.cell_salvage_ml.apply(current.cell_salvage_ml),
+            massive_haemorrhage_protocol_activated: self.massive_haemorrhage_protocol_activated.apply(current.massive_haemorrhage_protocol_activated),
+            never_event_flagged: self.never_event_flagged.apply(current.never_event_flagged),
+            never_event_description: self.never_event_description.apply(current.never_event_description),
+            equipment_problem: self.equipment_problem.apply(current.equipment_problem),
+            equipment_problem_description: self.equipment_problem_description.apply(current.equipment_problem_description),
+            recovery_destination: self.recovery_destination.apply(current.recovery_destination),
+            monitoring_frequency: self.monitoring_frequency.apply(current.monitoring_frequency),
+            iv_fluids_plan: self.iv_fluids_plan.apply(current.iv_fluids_plan),
+            analgesia_plan: self.analgesia_plan.apply(current.analgesia_plan),
+            antibiotic_plan: self.antibiotic_plan.apply(current.antibiotic_plan),
+            vte_prophylaxis_plan: self.vte_prophylaxis_plan.apply(current.vte_prophylaxis_plan),
+            diet_plan: self.diet_plan.apply(current.diet_plan),
+            mobilisation_plan: self.mobilisation_plan.apply(current.mobilisation_plan),
+            wound_care_plan: self.wound_care_plan.apply(current.wound_care_plan),
+            follow_up_plan: self.follow_up_plan.apply(current.follow_up_plan),
+            special_instructions: self.special_instructions.apply(current.special_instructions),
+            sign_out_completed: self.sign_out_completed.apply(current.sign_out_completed),
+            debrief_completed: self.debrief_completed.apply(current.debrief_completed),
+            surgeon_override_grade: self.surgeon_override_grade.apply(current.surgeon_override_grade),
+            surgeon_override_reason: self.surgeon_override_reason.apply(current.surgeon_override_reason),
+            attestation_text: self.attestation_text.apply(current.attestation_text),
+            electronic_signature: self.electronic_signature.apply(current.electronic_signature),
+            dictated_at: self.dictated_at.apply(current.dictated_at),
+            signed_at: self.signed_at.apply(current.signed_at),
+            patient_id: self.patient_id.apply(current.patient_id),
+            lead_surgeon_id: self.lead_surgeon_id.apply(current.lead_surgeon_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update the medical operation note record identified by `id`.
 #[debug_handler]
 pub async fn update(
@@ -546,5 +844,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

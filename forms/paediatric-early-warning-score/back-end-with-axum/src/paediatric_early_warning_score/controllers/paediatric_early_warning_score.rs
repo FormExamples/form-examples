@@ -114,6 +114,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub observation_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub respiratory_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub respiratory_effort: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_saturation: PatchNullable<i32>,
+    #[serde(default)]
+    pub supplemental_oxygen: PatchValue<String>,
+    #[serde(default)]
+    pub heart_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub capillary_refill: PatchValue<String>,
+    #[serde(default)]
+    pub consciousness_acvpu: PatchValue<String>,
+    #[serde(default)]
+    pub nurse_concern: PatchValue<String>,
+    #[serde(default)]
+    pub parent_concern: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            observation_at: self.observation_at.apply(current.observation_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            age_band: self.age_band.apply(current.age_band),
+            respiratory_rate: self.respiratory_rate.apply(current.respiratory_rate),
+            respiratory_effort: self.respiratory_effort.apply(current.respiratory_effort),
+            oxygen_saturation: self.oxygen_saturation.apply(current.oxygen_saturation),
+            supplemental_oxygen: self.supplemental_oxygen.apply(current.supplemental_oxygen),
+            heart_rate: self.heart_rate.apply(current.heart_rate),
+            capillary_refill: self.capillary_refill.apply(current.capillary_refill),
+            consciousness_acvpu: self.consciousness_acvpu.apply(current.consciousness_acvpu),
+            nurse_concern: self.nurse_concern.apply(current.nurse_concern),
+            parent_concern: self.parent_concern.apply(current.parent_concern),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -145,5 +218,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

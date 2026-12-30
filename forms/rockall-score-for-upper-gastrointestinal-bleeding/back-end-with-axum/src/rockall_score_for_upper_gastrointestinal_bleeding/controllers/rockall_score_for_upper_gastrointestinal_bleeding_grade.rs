@@ -102,6 +102,66 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub rockall_score_for_upper_gastrointestinal_bleeding_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub age_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub shock_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub comorbidity_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub clinical_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub diagnosis_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub stigmata_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub full_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            rockall_score_for_upper_gastrointestinal_bleeding_id: self.rockall_score_for_upper_gastrointestinal_bleeding_id.apply(current.rockall_score_for_upper_gastrointestinal_bleeding_id),
+            age_points: self.age_points.apply(current.age_points),
+            shock_points: self.shock_points.apply(current.shock_points),
+            comorbidity_points: self.comorbidity_points.apply(current.comorbidity_points),
+            clinical_score: self.clinical_score.apply(current.clinical_score),
+            diagnosis_points: self.diagnosis_points.apply(current.diagnosis_points),
+            stigmata_points: self.stigmata_points.apply(current.stigmata_points),
+            full_score: self.full_score.apply(current.full_score),
+            risk_band: self.risk_band.apply(current.risk_band),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -132,5 +192,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

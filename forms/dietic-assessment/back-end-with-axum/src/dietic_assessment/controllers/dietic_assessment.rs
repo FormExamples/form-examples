@@ -1050,6 +1050,769 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub dietitian_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_time: PatchNullable<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub service_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub appointment_type: PatchValue<String>,
+    #[serde(default)]
+    pub planned_duration_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub interpreter_required: PatchValue<String>,
+    #[serde(default)]
+    pub interpreter_language: PatchValue<String>,
+    #[serde(default)]
+    pub referral_source: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub referral_reason: PatchValue<String>,
+    #[serde(default)]
+    pub primary_condition: PatchValue<String>,
+    #[serde(default)]
+    pub consent_to_record: PatchValue<String>,
+    #[serde(default)]
+    pub accompanied_by: PatchValue<String>,
+    #[serde(default)]
+    pub condition_diabetes: PatchValue<String>,
+    #[serde(default)]
+    pub condition_coeliac: PatchValue<String>,
+    #[serde(default)]
+    pub condition_inflammatory_bowel_disease: PatchValue<String>,
+    #[serde(default)]
+    pub condition_chronic_kidney_disease: PatchValue<String>,
+    #[serde(default)]
+    pub condition_liver_disease: PatchValue<String>,
+    #[serde(default)]
+    pub condition_cancer: PatchValue<String>,
+    #[serde(default)]
+    pub condition_cardiovascular_disease: PatchValue<String>,
+    #[serde(default)]
+    pub condition_respiratory_disease: PatchValue<String>,
+    #[serde(default)]
+    pub condition_stroke: PatchValue<String>,
+    #[serde(default)]
+    pub condition_dementia: PatchValue<String>,
+    #[serde(default)]
+    pub condition_eating_disorder: PatchValue<String>,
+    #[serde(default)]
+    pub condition_other: PatchValue<String>,
+    #[serde(default)]
+    pub recent_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub recent_surgery_type: PatchValue<String>,
+    #[serde(default)]
+    pub recent_surgery_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub gastrointestinal_surgery: PatchValue<String>,
+    #[serde(default)]
+    pub current_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub family_history: PatchValue<String>,
+    #[serde(default)]
+    pub pregnancy_status: PatchValue<String>,
+    #[serde(default)]
+    pub takes_prescription_medicines: PatchValue<String>,
+    #[serde(default)]
+    pub takes_over_the_counter_medicines: PatchValue<String>,
+    #[serde(default)]
+    pub takes_vitamin_supplements: PatchValue<String>,
+    #[serde(default)]
+    pub takes_mineral_supplements: PatchValue<String>,
+    #[serde(default)]
+    pub takes_herbal_products: PatchValue<String>,
+    #[serde(default)]
+    pub takes_oral_nutritional_supplements: PatchValue<String>,
+    #[serde(default)]
+    pub oral_nutritional_supplement_detail: PatchValue<String>,
+    #[serde(default)]
+    pub enteral_nutrition: PatchValue<String>,
+    #[serde(default)]
+    pub enteral_route: PatchValue<String>,
+    #[serde(default)]
+    pub enteral_tube_problem: PatchValue<String>,
+    #[serde(default)]
+    pub parenteral_nutrition: PatchValue<String>,
+    #[serde(default)]
+    pub drug_nutrient_interaction: PatchValue<String>,
+    #[serde(default)]
+    pub drug_nutrient_interaction_detail: PatchValue<String>,
+    #[serde(default)]
+    pub medication_adherence: PatchValue<String>,
+    #[serde(default)]
+    pub medication_notes: PatchValue<String>,
+    #[serde(default)]
+    pub measurement_method: PatchValue<String>,
+    #[serde(default)]
+    pub height_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_as_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub body_mass_index: PatchNullable<f64>,
+    #[serde(default)]
+    pub mid_upper_arm_circumference_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub calf_circumference_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub waist_as_cm: PatchNullable<f64>,
+    #[serde(default)]
+    pub usual_weight_as_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_3_months_ago_as_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_6_months_ago_as_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_loss_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_loss_is_intentional: PatchValue<String>,
+    #[serde(default)]
+    pub weight_trend: PatchValue<String>,
+    #[serde(default)]
+    pub clothes_or_jewellery_looser: PatchValue<String>,
+    #[serde(default)]
+    pub oedema_present: PatchValue<String>,
+    #[serde(default)]
+    pub oedema_adjustment_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub ascites_present: PatchValue<String>,
+    #[serde(default)]
+    pub amputation_present: PatchValue<String>,
+    #[serde(default)]
+    pub amputation_adjustment_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub anthropometry_notes: PatchValue<String>,
+    #[serde(default)]
+    pub bloods_sample_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub albumin_g_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub c_reactive_protein_mg_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub haemoglobin_g_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub ferritin_ug_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub vitamin_b12_ng_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub folate_ug_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub vitamin_d_nmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub hba1c_mmol_per_mol: PatchNullable<f64>,
+    #[serde(default)]
+    pub sodium_mmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub potassium_mmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub magnesium_mmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub phosphate_mmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub corrected_calcium_mmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub urea_mmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub creatinine_umol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub egfr_ml_per_min: PatchNullable<f64>,
+    #[serde(default)]
+    pub alanine_aminotransferase_u_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub bilirubin_umol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub total_cholesterol_mmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub triglycerides_mmol_per_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub biochemistry_notes: PatchValue<String>,
+    #[serde(default)]
+    pub subcutaneous_fat_loss: PatchValue<String>,
+    #[serde(default)]
+    pub muscle_wasting_temples: PatchValue<String>,
+    #[serde(default)]
+    pub muscle_wasting_clavicles: PatchValue<String>,
+    #[serde(default)]
+    pub muscle_wasting_quadriceps: PatchValue<String>,
+    #[serde(default)]
+    pub muscle_wasting_severity: PatchValue<String>,
+    #[serde(default)]
+    pub peripheral_oedema_severity: PatchValue<String>,
+    #[serde(default)]
+    pub oral_health: PatchValue<String>,
+    #[serde(default)]
+    pub dentition: PatchValue<String>,
+    #[serde(default)]
+    pub chewing_ability: PatchValue<String>,
+    #[serde(default)]
+    pub tongue_and_mucosa: PatchValue<String>,
+    #[serde(default)]
+    pub skin_condition: PatchValue<String>,
+    #[serde(default)]
+    pub hair_condition: PatchValue<String>,
+    #[serde(default)]
+    pub nail_condition: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_present: PatchValue<String>,
+    #[serde(default)]
+    pub pressure_ulcer_category: PatchValue<String>,
+    #[serde(default)]
+    pub hand_grip_strength_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub physical_exam_notes: PatchValue<String>,
+    #[serde(default)]
+    pub meals_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub snacks_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub recall_breakfast: PatchValue<String>,
+    #[serde(default)]
+    pub recall_mid_morning: PatchValue<String>,
+    #[serde(default)]
+    pub recall_lunch: PatchValue<String>,
+    #[serde(default)]
+    pub recall_afternoon: PatchValue<String>,
+    #[serde(default)]
+    pub recall_dinner: PatchValue<String>,
+    #[serde(default)]
+    pub recall_evening: PatchValue<String>,
+    #[serde(default)]
+    pub portion_size: PatchValue<String>,
+    #[serde(default)]
+    pub appetite: PatchValue<String>,
+    #[serde(default)]
+    pub appetite_score_0_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub proportion_of_usual_intake_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub meals_out_per_week: PatchNullable<i32>,
+    #[serde(default)]
+    pub takeaways_per_week: PatchNullable<i32>,
+    #[serde(default)]
+    pub food_diary_completed: PatchValue<String>,
+    #[serde(default)]
+    pub estimated_energy_intake_kcal: PatchNullable<i32>,
+    #[serde(default)]
+    pub estimated_protein_intake_g: PatchNullable<i32>,
+    #[serde(default)]
+    pub eats_alone: PatchValue<String>,
+    #[serde(default)]
+    pub dietary_recall_notes: PatchValue<String>,
+    #[serde(default)]
+    pub fluid_intake_ml_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub fluid_types: PatchValue<String>,
+    #[serde(default)]
+    pub caffeinated_drinks_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub alcohol_units_per_week: PatchNullable<f64>,
+    #[serde(default)]
+    pub thickened_fluids: PatchValue<String>,
+    #[serde(default)]
+    pub thickened_fluids_iddsi_level: PatchValue<String>,
+    #[serde(default)]
+    pub hydration_signs: PatchValue<String>,
+    #[serde(default)]
+    pub fluid_restriction: PatchValue<String>,
+    #[serde(default)]
+    pub fluid_restriction_ml_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub hydration_notes: PatchValue<String>,
+    #[serde(default)]
+    pub has_food_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub has_food_intolerance: PatchValue<String>,
+    #[serde(default)]
+    pub foods_avoided: PatchValue<String>,
+    #[serde(default)]
+    pub avoidance_reason: PatchValue<String>,
+    #[serde(default)]
+    pub dislikes: PatchValue<String>,
+    #[serde(default)]
+    pub therapeutic_diet: PatchValue<String>,
+    #[serde(default)]
+    pub dietary_pattern: PatchValue<String>,
+    #[serde(default)]
+    pub religious_or_cultural_requirement: PatchValue<String>,
+    #[serde(default)]
+    pub fasting_practice: PatchValue<String>,
+    #[serde(default)]
+    pub texture_modified_diet: PatchValue<String>,
+    #[serde(default)]
+    pub texture_modified_iddsi_level: PatchValue<String>,
+    #[serde(default)]
+    pub preferences_notes: PatchValue<String>,
+    #[serde(default)]
+    pub appetite_change: PatchValue<String>,
+    #[serde(default)]
+    pub early_satiety: PatchValue<String>,
+    #[serde(default)]
+    pub nausea: PatchValue<String>,
+    #[serde(default)]
+    pub vomiting: PatchValue<String>,
+    #[serde(default)]
+    pub dysphagia: PatchValue<String>,
+    #[serde(default)]
+    pub dysphagia_screen_outcome: PatchValue<String>,
+    #[serde(default)]
+    pub speech_and_language_therapy: PatchValue<String>,
+    #[serde(default)]
+    pub reflux: PatchValue<String>,
+    #[serde(default)]
+    pub abdominal_pain: PatchValue<String>,
+    #[serde(default)]
+    pub bloating: PatchValue<String>,
+    #[serde(default)]
+    pub bowel_frequency_per_week: PatchNullable<i32>,
+    #[serde(default)]
+    pub bristol_stool_type: PatchValue<String>,
+    #[serde(default)]
+    pub constipation: PatchValue<String>,
+    #[serde(default)]
+    pub diarrhoea: PatchValue<String>,
+    #[serde(default)]
+    pub stoma_present: PatchValue<String>,
+    #[serde(default)]
+    pub stoma_output_ml_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub malabsorption_signs: PatchValue<String>,
+    #[serde(default)]
+    pub gastrointestinal_notes: PatchValue<String>,
+    #[serde(default)]
+    pub living_situation: PatchValue<String>,
+    #[serde(default)]
+    pub who_shops: PatchValue<String>,
+    #[serde(default)]
+    pub who_cooks: PatchValue<String>,
+    #[serde(default)]
+    pub cooking_skills: PatchValue<String>,
+    #[serde(default)]
+    pub cooking_confidence_0_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub has_cooker: PatchValue<String>,
+    #[serde(default)]
+    pub has_fridge: PatchValue<String>,
+    #[serde(default)]
+    pub has_freezer: PatchValue<String>,
+    #[serde(default)]
+    pub has_microwave: PatchValue<String>,
+    #[serde(default)]
+    pub food_budget_per_week: PatchNullable<f64>,
+    #[serde(default)]
+    pub worried_food_would_run_out: PatchValue<String>,
+    #[serde(default)]
+    pub skipped_meals_for_money: PatchValue<String>,
+    #[serde(default)]
+    pub uses_food_bank: PatchValue<String>,
+    #[serde(default)]
+    pub access_to_shops: PatchValue<String>,
+    #[serde(default)]
+    pub has_transport: PatchValue<String>,
+    #[serde(default)]
+    pub work_pattern: PatchValue<String>,
+    #[serde(default)]
+    pub meal_support: PatchValue<String>,
+    #[serde(default)]
+    pub social_support: PatchValue<String>,
+    #[serde(default)]
+    pub environment_notes: PatchValue<String>,
+    #[serde(default)]
+    pub activity_level: PatchValue<String>,
+    #[serde(default)]
+    pub exercise_type: PatchValue<String>,
+    #[serde(default)]
+    pub exercise_minutes_per_week: PatchNullable<i32>,
+    #[serde(default)]
+    pub sedentary_hours_per_day: PatchNullable<f64>,
+    #[serde(default)]
+    pub mobility: PatchValue<String>,
+    #[serde(default)]
+    pub falls_in_last_12_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub sarcf_strength: PatchNullable<i32>,
+    #[serde(default)]
+    pub sarcf_walking: PatchNullable<i32>,
+    #[serde(default)]
+    pub sarcf_rising_from_chair: PatchNullable<i32>,
+    #[serde(default)]
+    pub sarcf_climbing_stairs: PatchNullable<i32>,
+    #[serde(default)]
+    pub sarcf_falls: PatchNullable<i32>,
+    #[serde(default)]
+    pub eats_independently: PatchValue<String>,
+    #[serde(default)]
+    pub feeding_assistance_required: PatchValue<String>,
+    #[serde(default)]
+    pub function_notes: PatchValue<String>,
+    #[serde(default)]
+    pub motivation_0_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub stage_of_change: PatchValue<String>,
+    #[serde(default)]
+    pub self_efficacy_0_10: PatchNullable<i32>,
+    #[serde(default)]
+    pub previous_attempts: PatchValue<String>,
+    #[serde(default)]
+    pub barriers: PatchValue<String>,
+    #[serde(default)]
+    pub scoff_make_yourself_sick: PatchValue<String>,
+    #[serde(default)]
+    pub scoff_lost_control: PatchValue<String>,
+    #[serde(default)]
+    pub scoff_lost_one_stone: PatchValue<String>,
+    #[serde(default)]
+    pub scoff_believe_yourself_fat: PatchValue<String>,
+    #[serde(default)]
+    pub scoff_food_dominates: PatchValue<String>,
+    #[serde(default)]
+    pub mood: PatchValue<String>,
+    #[serde(default)]
+    pub anxiety: PatchValue<String>,
+    #[serde(default)]
+    pub cognitive_impairment: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_concern: PatchValue<String>,
+    #[serde(default)]
+    pub safeguarding_concern: PatchValue<String>,
+    #[serde(default)]
+    pub health_literacy: PatchValue<String>,
+    #[serde(default)]
+    pub preferred_learning_style: PatchValue<String>,
+    #[serde(default)]
+    pub patient_goal_in_own_words: PatchValue<String>,
+    #[serde(default)]
+    pub acutely_ill: PatchValue<String>,
+    #[serde(default)]
+    pub no_nutritional_intake_over_5_days: PatchValue<String>,
+    #[serde(default)]
+    pub days_of_negligible_intake: PatchNullable<i32>,
+    #[serde(default)]
+    pub nrs_2002_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub energy_requirement_kcal: PatchNullable<i32>,
+    #[serde(default)]
+    pub protein_requirement_g: PatchNullable<i32>,
+    #[serde(default)]
+    pub fluid_requirement_ml: PatchNullable<i32>,
+    #[serde(default)]
+    pub requirement_equation: PatchValue<String>,
+    #[serde(default)]
+    pub pes_problem: PatchValue<String>,
+    #[serde(default)]
+    pub pes_etiology: PatchValue<String>,
+    #[serde(default)]
+    pub pes_signs_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub intervention_type: PatchValue<String>,
+    #[serde(default)]
+    pub prescribed_supplement: PatchValue<String>,
+    #[serde(default)]
+    pub prescribed_supplement_dose: PatchValue<String>,
+    #[serde(default)]
+    pub texture_modification_plan: PatchValue<String>,
+    #[serde(default)]
+    pub goal_1: PatchValue<String>,
+    #[serde(default)]
+    pub goal_2: PatchValue<String>,
+    #[serde(default)]
+    pub goal_3: PatchValue<String>,
+    #[serde(default)]
+    pub education_provided: PatchValue<String>,
+    #[serde(default)]
+    pub resources_given: PatchValue<String>,
+    #[serde(default)]
+    pub monitoring_indicators: PatchValue<String>,
+    #[serde(default)]
+    pub review_interval_weeks: PatchNullable<i32>,
+    #[serde(default)]
+    pub review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub onward_referral: PatchValue<String>,
+    #[serde(default)]
+    pub additional_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            dietitian_id: self.dietitian_id.apply(current.dietitian_id),
+            status: self.status.apply(current.status),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_time: self.assessment_time.apply(current.assessment_time),
+            site_name: self.site_name.apply(current.site_name),
+            service_name: self.service_name.apply(current.service_name),
+            setting: self.setting.apply(current.setting),
+            appointment_type: self.appointment_type.apply(current.appointment_type),
+            planned_duration_minutes: self.planned_duration_minutes.apply(current.planned_duration_minutes),
+            interpreter_required: self.interpreter_required.apply(current.interpreter_required),
+            interpreter_language: self.interpreter_language.apply(current.interpreter_language),
+            referral_source: self.referral_source.apply(current.referral_source),
+            referral_date: self.referral_date.apply(current.referral_date),
+            referral_reason: self.referral_reason.apply(current.referral_reason),
+            primary_condition: self.primary_condition.apply(current.primary_condition),
+            consent_to_record: self.consent_to_record.apply(current.consent_to_record),
+            accompanied_by: self.accompanied_by.apply(current.accompanied_by),
+            condition_diabetes: self.condition_diabetes.apply(current.condition_diabetes),
+            condition_coeliac: self.condition_coeliac.apply(current.condition_coeliac),
+            condition_inflammatory_bowel_disease: self.condition_inflammatory_bowel_disease.apply(current.condition_inflammatory_bowel_disease),
+            condition_chronic_kidney_disease: self.condition_chronic_kidney_disease.apply(current.condition_chronic_kidney_disease),
+            condition_liver_disease: self.condition_liver_disease.apply(current.condition_liver_disease),
+            condition_cancer: self.condition_cancer.apply(current.condition_cancer),
+            condition_cardiovascular_disease: self.condition_cardiovascular_disease.apply(current.condition_cardiovascular_disease),
+            condition_respiratory_disease: self.condition_respiratory_disease.apply(current.condition_respiratory_disease),
+            condition_stroke: self.condition_stroke.apply(current.condition_stroke),
+            condition_dementia: self.condition_dementia.apply(current.condition_dementia),
+            condition_eating_disorder: self.condition_eating_disorder.apply(current.condition_eating_disorder),
+            condition_other: self.condition_other.apply(current.condition_other),
+            recent_surgery: self.recent_surgery.apply(current.recent_surgery),
+            recent_surgery_type: self.recent_surgery_type.apply(current.recent_surgery_type),
+            recent_surgery_date: self.recent_surgery_date.apply(current.recent_surgery_date),
+            gastrointestinal_surgery: self.gastrointestinal_surgery.apply(current.gastrointestinal_surgery),
+            current_symptoms: self.current_symptoms.apply(current.current_symptoms),
+            family_history: self.family_history.apply(current.family_history),
+            pregnancy_status: self.pregnancy_status.apply(current.pregnancy_status),
+            takes_prescription_medicines: self.takes_prescription_medicines.apply(current.takes_prescription_medicines),
+            takes_over_the_counter_medicines: self.takes_over_the_counter_medicines.apply(current.takes_over_the_counter_medicines),
+            takes_vitamin_supplements: self.takes_vitamin_supplements.apply(current.takes_vitamin_supplements),
+            takes_mineral_supplements: self.takes_mineral_supplements.apply(current.takes_mineral_supplements),
+            takes_herbal_products: self.takes_herbal_products.apply(current.takes_herbal_products),
+            takes_oral_nutritional_supplements: self.takes_oral_nutritional_supplements.apply(current.takes_oral_nutritional_supplements),
+            oral_nutritional_supplement_detail: self.oral_nutritional_supplement_detail.apply(current.oral_nutritional_supplement_detail),
+            enteral_nutrition: self.enteral_nutrition.apply(current.enteral_nutrition),
+            enteral_route: self.enteral_route.apply(current.enteral_route),
+            enteral_tube_problem: self.enteral_tube_problem.apply(current.enteral_tube_problem),
+            parenteral_nutrition: self.parenteral_nutrition.apply(current.parenteral_nutrition),
+            drug_nutrient_interaction: self.drug_nutrient_interaction.apply(current.drug_nutrient_interaction),
+            drug_nutrient_interaction_detail: self.drug_nutrient_interaction_detail.apply(current.drug_nutrient_interaction_detail),
+            medication_adherence: self.medication_adherence.apply(current.medication_adherence),
+            medication_notes: self.medication_notes.apply(current.medication_notes),
+            measurement_method: self.measurement_method.apply(current.measurement_method),
+            height_as_cm: self.height_as_cm.apply(current.height_as_cm),
+            weight_as_kg: self.weight_as_kg.apply(current.weight_as_kg),
+            body_mass_index: self.body_mass_index.apply(current.body_mass_index),
+            mid_upper_arm_circumference_as_cm: self.mid_upper_arm_circumference_as_cm.apply(current.mid_upper_arm_circumference_as_cm),
+            calf_circumference_as_cm: self.calf_circumference_as_cm.apply(current.calf_circumference_as_cm),
+            waist_as_cm: self.waist_as_cm.apply(current.waist_as_cm),
+            usual_weight_as_kg: self.usual_weight_as_kg.apply(current.usual_weight_as_kg),
+            weight_3_months_ago_as_kg: self.weight_3_months_ago_as_kg.apply(current.weight_3_months_ago_as_kg),
+            weight_6_months_ago_as_kg: self.weight_6_months_ago_as_kg.apply(current.weight_6_months_ago_as_kg),
+            weight_loss_percent: self.weight_loss_percent.apply(current.weight_loss_percent),
+            weight_loss_is_intentional: self.weight_loss_is_intentional.apply(current.weight_loss_is_intentional),
+            weight_trend: self.weight_trend.apply(current.weight_trend),
+            clothes_or_jewellery_looser: self.clothes_or_jewellery_looser.apply(current.clothes_or_jewellery_looser),
+            oedema_present: self.oedema_present.apply(current.oedema_present),
+            oedema_adjustment_kg: self.oedema_adjustment_kg.apply(current.oedema_adjustment_kg),
+            ascites_present: self.ascites_present.apply(current.ascites_present),
+            amputation_present: self.amputation_present.apply(current.amputation_present),
+            amputation_adjustment_percent: self.amputation_adjustment_percent.apply(current.amputation_adjustment_percent),
+            anthropometry_notes: self.anthropometry_notes.apply(current.anthropometry_notes),
+            bloods_sample_date: self.bloods_sample_date.apply(current.bloods_sample_date),
+            albumin_g_per_l: self.albumin_g_per_l.apply(current.albumin_g_per_l),
+            c_reactive_protein_mg_per_l: self.c_reactive_protein_mg_per_l.apply(current.c_reactive_protein_mg_per_l),
+            haemoglobin_g_per_l: self.haemoglobin_g_per_l.apply(current.haemoglobin_g_per_l),
+            ferritin_ug_per_l: self.ferritin_ug_per_l.apply(current.ferritin_ug_per_l),
+            vitamin_b12_ng_per_l: self.vitamin_b12_ng_per_l.apply(current.vitamin_b12_ng_per_l),
+            folate_ug_per_l: self.folate_ug_per_l.apply(current.folate_ug_per_l),
+            vitamin_d_nmol_per_l: self.vitamin_d_nmol_per_l.apply(current.vitamin_d_nmol_per_l),
+            hba1c_mmol_per_mol: self.hba1c_mmol_per_mol.apply(current.hba1c_mmol_per_mol),
+            sodium_mmol_per_l: self.sodium_mmol_per_l.apply(current.sodium_mmol_per_l),
+            potassium_mmol_per_l: self.potassium_mmol_per_l.apply(current.potassium_mmol_per_l),
+            magnesium_mmol_per_l: self.magnesium_mmol_per_l.apply(current.magnesium_mmol_per_l),
+            phosphate_mmol_per_l: self.phosphate_mmol_per_l.apply(current.phosphate_mmol_per_l),
+            corrected_calcium_mmol_per_l: self.corrected_calcium_mmol_per_l.apply(current.corrected_calcium_mmol_per_l),
+            urea_mmol_per_l: self.urea_mmol_per_l.apply(current.urea_mmol_per_l),
+            creatinine_umol_per_l: self.creatinine_umol_per_l.apply(current.creatinine_umol_per_l),
+            egfr_ml_per_min: self.egfr_ml_per_min.apply(current.egfr_ml_per_min),
+            alanine_aminotransferase_u_per_l: self.alanine_aminotransferase_u_per_l.apply(current.alanine_aminotransferase_u_per_l),
+            bilirubin_umol_per_l: self.bilirubin_umol_per_l.apply(current.bilirubin_umol_per_l),
+            total_cholesterol_mmol_per_l: self.total_cholesterol_mmol_per_l.apply(current.total_cholesterol_mmol_per_l),
+            triglycerides_mmol_per_l: self.triglycerides_mmol_per_l.apply(current.triglycerides_mmol_per_l),
+            biochemistry_notes: self.biochemistry_notes.apply(current.biochemistry_notes),
+            subcutaneous_fat_loss: self.subcutaneous_fat_loss.apply(current.subcutaneous_fat_loss),
+            muscle_wasting_temples: self.muscle_wasting_temples.apply(current.muscle_wasting_temples),
+            muscle_wasting_clavicles: self.muscle_wasting_clavicles.apply(current.muscle_wasting_clavicles),
+            muscle_wasting_quadriceps: self.muscle_wasting_quadriceps.apply(current.muscle_wasting_quadriceps),
+            muscle_wasting_severity: self.muscle_wasting_severity.apply(current.muscle_wasting_severity),
+            peripheral_oedema_severity: self.peripheral_oedema_severity.apply(current.peripheral_oedema_severity),
+            oral_health: self.oral_health.apply(current.oral_health),
+            dentition: self.dentition.apply(current.dentition),
+            chewing_ability: self.chewing_ability.apply(current.chewing_ability),
+            tongue_and_mucosa: self.tongue_and_mucosa.apply(current.tongue_and_mucosa),
+            skin_condition: self.skin_condition.apply(current.skin_condition),
+            hair_condition: self.hair_condition.apply(current.hair_condition),
+            nail_condition: self.nail_condition.apply(current.nail_condition),
+            pressure_ulcer_present: self.pressure_ulcer_present.apply(current.pressure_ulcer_present),
+            pressure_ulcer_category: self.pressure_ulcer_category.apply(current.pressure_ulcer_category),
+            hand_grip_strength_kg: self.hand_grip_strength_kg.apply(current.hand_grip_strength_kg),
+            physical_exam_notes: self.physical_exam_notes.apply(current.physical_exam_notes),
+            meals_per_day: self.meals_per_day.apply(current.meals_per_day),
+            snacks_per_day: self.snacks_per_day.apply(current.snacks_per_day),
+            recall_breakfast: self.recall_breakfast.apply(current.recall_breakfast),
+            recall_mid_morning: self.recall_mid_morning.apply(current.recall_mid_morning),
+            recall_lunch: self.recall_lunch.apply(current.recall_lunch),
+            recall_afternoon: self.recall_afternoon.apply(current.recall_afternoon),
+            recall_dinner: self.recall_dinner.apply(current.recall_dinner),
+            recall_evening: self.recall_evening.apply(current.recall_evening),
+            portion_size: self.portion_size.apply(current.portion_size),
+            appetite: self.appetite.apply(current.appetite),
+            appetite_score_0_10: self.appetite_score_0_10.apply(current.appetite_score_0_10),
+            proportion_of_usual_intake_percent: self.proportion_of_usual_intake_percent.apply(current.proportion_of_usual_intake_percent),
+            meals_out_per_week: self.meals_out_per_week.apply(current.meals_out_per_week),
+            takeaways_per_week: self.takeaways_per_week.apply(current.takeaways_per_week),
+            food_diary_completed: self.food_diary_completed.apply(current.food_diary_completed),
+            estimated_energy_intake_kcal: self.estimated_energy_intake_kcal.apply(current.estimated_energy_intake_kcal),
+            estimated_protein_intake_g: self.estimated_protein_intake_g.apply(current.estimated_protein_intake_g),
+            eats_alone: self.eats_alone.apply(current.eats_alone),
+            dietary_recall_notes: self.dietary_recall_notes.apply(current.dietary_recall_notes),
+            fluid_intake_ml_per_day: self.fluid_intake_ml_per_day.apply(current.fluid_intake_ml_per_day),
+            fluid_types: self.fluid_types.apply(current.fluid_types),
+            caffeinated_drinks_per_day: self.caffeinated_drinks_per_day.apply(current.caffeinated_drinks_per_day),
+            alcohol_units_per_week: self.alcohol_units_per_week.apply(current.alcohol_units_per_week),
+            thickened_fluids: self.thickened_fluids.apply(current.thickened_fluids),
+            thickened_fluids_iddsi_level: self.thickened_fluids_iddsi_level.apply(current.thickened_fluids_iddsi_level),
+            hydration_signs: self.hydration_signs.apply(current.hydration_signs),
+            fluid_restriction: self.fluid_restriction.apply(current.fluid_restriction),
+            fluid_restriction_ml_per_day: self.fluid_restriction_ml_per_day.apply(current.fluid_restriction_ml_per_day),
+            hydration_notes: self.hydration_notes.apply(current.hydration_notes),
+            has_food_allergy: self.has_food_allergy.apply(current.has_food_allergy),
+            has_food_intolerance: self.has_food_intolerance.apply(current.has_food_intolerance),
+            foods_avoided: self.foods_avoided.apply(current.foods_avoided),
+            avoidance_reason: self.avoidance_reason.apply(current.avoidance_reason),
+            dislikes: self.dislikes.apply(current.dislikes),
+            therapeutic_diet: self.therapeutic_diet.apply(current.therapeutic_diet),
+            dietary_pattern: self.dietary_pattern.apply(current.dietary_pattern),
+            religious_or_cultural_requirement: self.religious_or_cultural_requirement.apply(current.religious_or_cultural_requirement),
+            fasting_practice: self.fasting_practice.apply(current.fasting_practice),
+            texture_modified_diet: self.texture_modified_diet.apply(current.texture_modified_diet),
+            texture_modified_iddsi_level: self.texture_modified_iddsi_level.apply(current.texture_modified_iddsi_level),
+            preferences_notes: self.preferences_notes.apply(current.preferences_notes),
+            appetite_change: self.appetite_change.apply(current.appetite_change),
+            early_satiety: self.early_satiety.apply(current.early_satiety),
+            nausea: self.nausea.apply(current.nausea),
+            vomiting: self.vomiting.apply(current.vomiting),
+            dysphagia: self.dysphagia.apply(current.dysphagia),
+            dysphagia_screen_outcome: self.dysphagia_screen_outcome.apply(current.dysphagia_screen_outcome),
+            speech_and_language_therapy: self.speech_and_language_therapy.apply(current.speech_and_language_therapy),
+            reflux: self.reflux.apply(current.reflux),
+            abdominal_pain: self.abdominal_pain.apply(current.abdominal_pain),
+            bloating: self.bloating.apply(current.bloating),
+            bowel_frequency_per_week: self.bowel_frequency_per_week.apply(current.bowel_frequency_per_week),
+            bristol_stool_type: self.bristol_stool_type.apply(current.bristol_stool_type),
+            constipation: self.constipation.apply(current.constipation),
+            diarrhoea: self.diarrhoea.apply(current.diarrhoea),
+            stoma_present: self.stoma_present.apply(current.stoma_present),
+            stoma_output_ml_per_day: self.stoma_output_ml_per_day.apply(current.stoma_output_ml_per_day),
+            malabsorption_signs: self.malabsorption_signs.apply(current.malabsorption_signs),
+            gastrointestinal_notes: self.gastrointestinal_notes.apply(current.gastrointestinal_notes),
+            living_situation: self.living_situation.apply(current.living_situation),
+            who_shops: self.who_shops.apply(current.who_shops),
+            who_cooks: self.who_cooks.apply(current.who_cooks),
+            cooking_skills: self.cooking_skills.apply(current.cooking_skills),
+            cooking_confidence_0_10: self.cooking_confidence_0_10.apply(current.cooking_confidence_0_10),
+            has_cooker: self.has_cooker.apply(current.has_cooker),
+            has_fridge: self.has_fridge.apply(current.has_fridge),
+            has_freezer: self.has_freezer.apply(current.has_freezer),
+            has_microwave: self.has_microwave.apply(current.has_microwave),
+            food_budget_per_week: self.food_budget_per_week.apply(current.food_budget_per_week),
+            worried_food_would_run_out: self.worried_food_would_run_out.apply(current.worried_food_would_run_out),
+            skipped_meals_for_money: self.skipped_meals_for_money.apply(current.skipped_meals_for_money),
+            uses_food_bank: self.uses_food_bank.apply(current.uses_food_bank),
+            access_to_shops: self.access_to_shops.apply(current.access_to_shops),
+            has_transport: self.has_transport.apply(current.has_transport),
+            work_pattern: self.work_pattern.apply(current.work_pattern),
+            meal_support: self.meal_support.apply(current.meal_support),
+            social_support: self.social_support.apply(current.social_support),
+            environment_notes: self.environment_notes.apply(current.environment_notes),
+            activity_level: self.activity_level.apply(current.activity_level),
+            exercise_type: self.exercise_type.apply(current.exercise_type),
+            exercise_minutes_per_week: self.exercise_minutes_per_week.apply(current.exercise_minutes_per_week),
+            sedentary_hours_per_day: self.sedentary_hours_per_day.apply(current.sedentary_hours_per_day),
+            mobility: self.mobility.apply(current.mobility),
+            falls_in_last_12_months: self.falls_in_last_12_months.apply(current.falls_in_last_12_months),
+            sarcf_strength: self.sarcf_strength.apply(current.sarcf_strength),
+            sarcf_walking: self.sarcf_walking.apply(current.sarcf_walking),
+            sarcf_rising_from_chair: self.sarcf_rising_from_chair.apply(current.sarcf_rising_from_chair),
+            sarcf_climbing_stairs: self.sarcf_climbing_stairs.apply(current.sarcf_climbing_stairs),
+            sarcf_falls: self.sarcf_falls.apply(current.sarcf_falls),
+            eats_independently: self.eats_independently.apply(current.eats_independently),
+            feeding_assistance_required: self.feeding_assistance_required.apply(current.feeding_assistance_required),
+            function_notes: self.function_notes.apply(current.function_notes),
+            motivation_0_10: self.motivation_0_10.apply(current.motivation_0_10),
+            stage_of_change: self.stage_of_change.apply(current.stage_of_change),
+            self_efficacy_0_10: self.self_efficacy_0_10.apply(current.self_efficacy_0_10),
+            previous_attempts: self.previous_attempts.apply(current.previous_attempts),
+            barriers: self.barriers.apply(current.barriers),
+            scoff_make_yourself_sick: self.scoff_make_yourself_sick.apply(current.scoff_make_yourself_sick),
+            scoff_lost_control: self.scoff_lost_control.apply(current.scoff_lost_control),
+            scoff_lost_one_stone: self.scoff_lost_one_stone.apply(current.scoff_lost_one_stone),
+            scoff_believe_yourself_fat: self.scoff_believe_yourself_fat.apply(current.scoff_believe_yourself_fat),
+            scoff_food_dominates: self.scoff_food_dominates.apply(current.scoff_food_dominates),
+            mood: self.mood.apply(current.mood),
+            anxiety: self.anxiety.apply(current.anxiety),
+            cognitive_impairment: self.cognitive_impairment.apply(current.cognitive_impairment),
+            capacity_concern: self.capacity_concern.apply(current.capacity_concern),
+            safeguarding_concern: self.safeguarding_concern.apply(current.safeguarding_concern),
+            health_literacy: self.health_literacy.apply(current.health_literacy),
+            preferred_learning_style: self.preferred_learning_style.apply(current.preferred_learning_style),
+            patient_goal_in_own_words: self.patient_goal_in_own_words.apply(current.patient_goal_in_own_words),
+            acutely_ill: self.acutely_ill.apply(current.acutely_ill),
+            no_nutritional_intake_over_5_days: self.no_nutritional_intake_over_5_days.apply(current.no_nutritional_intake_over_5_days),
+            days_of_negligible_intake: self.days_of_negligible_intake.apply(current.days_of_negligible_intake),
+            nrs_2002_score: self.nrs_2002_score.apply(current.nrs_2002_score),
+            energy_requirement_kcal: self.energy_requirement_kcal.apply(current.energy_requirement_kcal),
+            protein_requirement_g: self.protein_requirement_g.apply(current.protein_requirement_g),
+            fluid_requirement_ml: self.fluid_requirement_ml.apply(current.fluid_requirement_ml),
+            requirement_equation: self.requirement_equation.apply(current.requirement_equation),
+            pes_problem: self.pes_problem.apply(current.pes_problem),
+            pes_etiology: self.pes_etiology.apply(current.pes_etiology),
+            pes_signs_symptoms: self.pes_signs_symptoms.apply(current.pes_signs_symptoms),
+            intervention_type: self.intervention_type.apply(current.intervention_type),
+            prescribed_supplement: self.prescribed_supplement.apply(current.prescribed_supplement),
+            prescribed_supplement_dose: self.prescribed_supplement_dose.apply(current.prescribed_supplement_dose),
+            texture_modification_plan: self.texture_modification_plan.apply(current.texture_modification_plan),
+            goal_1: self.goal_1.apply(current.goal_1),
+            goal_2: self.goal_2.apply(current.goal_2),
+            goal_3: self.goal_3.apply(current.goal_3),
+            education_provided: self.education_provided.apply(current.education_provided),
+            resources_given: self.resources_given.apply(current.resources_given),
+            monitoring_indicators: self.monitoring_indicators.apply(current.monitoring_indicators),
+            review_interval_weeks: self.review_interval_weeks.apply(current.review_interval_weeks),
+            review_date: self.review_date.apply(current.review_date),
+            onward_referral: self.onward_referral.apply(current.onward_referral),
+            additional_notes: self.additional_notes.apply(current.additional_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -1081,5 +1844,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

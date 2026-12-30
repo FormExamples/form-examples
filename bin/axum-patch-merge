@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""bin/axum-patch-merge — roll out true JSON Merge Patch semantics across Axum crates.
+
+Per Phase 15 P1-04 (`tasks.md`), scaffolded controllers route both `PUT` and
+`PATCH` to `update`, which overwrites every column from `Params` and can clear
+omitted fields. This tool:
+  1. Copies the canonical `support/patch.rs` (`PatchValue` and `PatchNullable`)
+     from `qrisk3-cardiovascular-disease-risk-score` into each crate's `support/`,
+     wires `pub mod patch;` in `support/mod.rs`, and re-exports `PatchValue` and
+     `PatchNullable` in `support/prelude.rs`.
+  2. For every controller routing `.add("{id}", patch(update))` with a
+     `pub struct Params`, generates `PatchParams`, `PatchParams::apply_to(Model)`,
+     and `pub async fn merge_patch(...)` (omitted = keep stored value, explicit
+     `null` clears nullable fields, explicit `null` on non-nullable fields
+     returns `422`), and switches `.add("{id}", patch(update))` to
+     `.add("{id}", patch(merge_patch))`.
+
+Idempotent. `--check` is the CI drift detector.
+
+Usage:
+  bin/axum-patch-merge [--check] [--all|<slug>...]
+  bin/axum-patch-merge --help
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+BIN = Path(__file__).resolve().parent
+REPO_ROOT = BIN.parent
+sys.path.insert(0, str(BIN / "lib"))
+import axum_crate as ac  # noqa: E402
+
+REF_PATCH_RS = (
+    REPO_ROOT
+    / "forms/qrisk3-cardiovascular-disease-risk-score/back-end-with-axum"
+    / "src/qrisk3_cardiovascular_disease_risk_score/support/patch.rs"
+)
+
+STRUCT_RE = re.compile(r"pub struct (Params|Model)\s*\{\n(.*?)\n\}", re.S)
+FIELD_RE = re.compile(r"^\s*pub\s+(r#)?(\w+)\s*:\s*([^,\n]+?)\s*,?\s*$", re.M)
+MODEL_USE_RE = re.compile(r"use\s+crate::models::(\w+)::Model;")
+PATCH_UPDATE_RE = re.compile(r'\.add\(\s*"\{id\}"\s*,\s*patch\(\s*update\s*\)\s*\)')
+
+
+def unwrap_option(ty: str) -> tuple[bool, str]:
+    ty = ty.strip()
+    if ty.startswith("Option<") and ty.endswith(">"):
+        return True, ty[7:-1].strip()
+    return False, ty
+
+
+def parse_struct_fields(text: str, name: str) -> list[tuple[str, str]]:
+    for m in STRUCT_RE.finditer(text):
+        if m.group(1) == name:
+            out: list[tuple[str, str]] = []
+            for fm in FIELD_RE.finditer(m.group(2)):
+                ident = (fm.group(1) or "") + fm.group(2)
+                out.append((ident, fm.group(3).strip()))
+            return out
+    return []
+
+
+def sync_support(src: Path, ref_patch: str, write: bool) -> list[str]:
+    changed: list[str] = []
+    support = src / "support"
+    if not support.is_dir():
+        return changed
+
+    patch_rs = support / "patch.rs"
+    if not patch_rs.is_file() or patch_rs.read_text(encoding="utf-8") != ref_patch:
+        changed.append(str(patch_rs.relative_to(REPO_ROOT)))
+        if write:
+            patch_rs.write_text(ref_patch, encoding="utf-8")
+
+    mod_rs = support / "mod.rs"
+    if mod_rs.is_file():
+        mod_txt = mod_rs.read_text(encoding="utf-8")
+        if "pub mod patch;" not in mod_txt:
+            new_mod = re.sub(
+                r"(pub mod model;\n)",
+                r"\1pub mod patch;\n",
+                mod_txt,
+                count=1,
+            )
+            if new_mod == mod_txt:
+                new_mod = "pub mod patch;\n" + mod_txt
+            changed.append(str(mod_rs.relative_to(REPO_ROOT)))
+            if write:
+                mod_rs.write_text(new_mod, encoding="utf-8")
+
+    prelude_rs = support / "prelude.rs"
+    if prelude_rs.is_file():
+        pre_txt = prelude_rs.read_text(encoding="utf-8")
+        if "PatchNullable" not in pre_txt:
+            new_pre = re.sub(
+                r"(model::\{ModelError, ModelResult\},\n)",
+                r"\1    patch::{PatchNullable, PatchValue},\n",
+                pre_txt,
+                count=1,
+            )
+            if new_pre == pre_txt:
+                new_pre = pre_txt.rstrip() + "\npub use super::patch::{PatchNullable, PatchValue};\n"
+            changed.append(str(prelude_rs.relative_to(REPO_ROOT)))
+            if write:
+                prelude_rs.write_text(new_pre, encoding="utf-8")
+
+    return changed
+
+
+def transform_controller(ctrl_path: Path, src: Path) -> str | None:
+    text = ctrl_path.read_text(encoding="utf-8")
+    if not PATCH_UPDATE_RE.search(text):
+        return None
+    if "pub struct PatchParams" in text or "pub async fn merge_patch" in text:
+        return None
+
+    params_fields = parse_struct_fields(text, "Params")
+    if not params_fields:
+        return None
+    m_model = MODEL_USE_RE.search(text)
+    if not m_model:
+        return None
+    model_path = src / "models" / f"{m_model.group(1)}.rs"
+    if not model_path.is_file():
+        return None
+    model_fields = dict(parse_struct_fields(model_path.read_text(encoding="utf-8"), "Model"))
+    if not model_fields:
+        return None
+
+    has_validate = bool(re.search(r"#\[derive\([^)]*\bValidate\b", text))
+    # Only transform controllers that have `async fn load_item` and `params.update(&db(&ctx), id)`
+    if "async fn load_item(" not in text or "pub async fn update(" not in text:
+        return None
+
+    patch_field_lines: list[str] = []
+    apply_lines: list[str] = []
+    for ident, param_ty in params_fields:
+        model_ty = model_fields.get(ident)
+        if model_ty is None:
+            return None
+        p_opt, p_inner = unwrap_option(param_ty)
+        m_opt, m_inner = unwrap_option(model_ty)
+        if p_opt and m_opt:
+            patch_field_lines.append(f"    #[serde(default)]\n    pub {ident}: PatchNullable<{p_inner}>,")
+            apply_lines.append(f"            {ident}: self.{ident}.apply(current.{ident}),")
+        elif p_opt and not m_opt:
+            patch_field_lines.append(f"    #[serde(default)]\n    pub {ident}: PatchValue<{m_inner}>,")
+            apply_lines.append(f"            {ident}: Some(self.{ident}.apply(current.{ident})),")
+        else:
+            patch_field_lines.append(f"    #[serde(default)]\n    pub {ident}: PatchValue<{param_ty}>,")
+            apply_lines.append(f"            {ident}: self.{ident}.apply(current.{ident}),")
+
+    validate_stmt = "    merged.validate().map_err(|e| unprocessable(&e))?;\n" if has_validate else ""
+    patch_block = (
+        "#[derive(Clone, Debug, Default, Deserialize)]\n"
+        '#[serde(rename_all = "camelCase")]\n'
+        "pub struct PatchParams {\n"
+        + "\n".join(patch_field_lines)
+        + "\n}\n\n"
+        "impl PatchParams {\n"
+        "    fn apply_to(self, current: Model) -> Params {\n"
+        "        Params {\n"
+        + "\n".join(apply_lines)
+        + "\n        }\n"
+        "    }\n"
+        "}\n\n"
+        "#[debug_handler]\n"
+        "pub async fn merge_patch(\n"
+        "    Path(id): Path<Uuid>,\n"
+        "    State(ctx): State<AppContext>,\n"
+        "    Json(patch): Json<PatchParams>,\n"
+        ") -> Result<Response> {\n"
+        "    let existing = load_item(&ctx, id).await?;\n"
+        "    let merged = patch.apply_to(existing);\n"
+        + validate_stmt
+        + "    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;\n"
+        "    format::json(item)\n"
+        "}\n\n"
+    )
+
+    m_upd = re.search(r"(?:^///[^\n]*\n)*#\[debug_handler\]\npub async fn update\(", text, re.M)
+    if not m_upd:
+        return None
+    updated = text[: m_upd.start()] + patch_block + text[m_upd.start() :]
+    updated = PATCH_UPDATE_RE.sub('.add("{id}", patch(merge_patch))', updated)
+    return updated
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+    if not args.all and not args.slugs:
+        parser.error("name forms, or pass --all")
+
+    ref_patch = REF_PATCH_RS.read_text(encoding="utf-8")
+    changed_files: list[str] = []
+    changed_crates = 0
+    for path in ac.crates(REPO_ROOT, args.slugs, args.all):
+        crate = path if path.name == "back-end-with-axum" else path / "back-end-with-axum"
+        if not crate.is_dir():
+            continue
+        src = ac.source_dir(crate)
+        crate_changes = sync_support(src, ref_patch, write=not args.check)
+        for ctrl in sorted((src / "controllers").glob("*.rs")):
+            new_txt = transform_controller(ctrl, src)
+            if new_txt is not None:
+                crate_changes.append(str(ctrl.relative_to(REPO_ROOT)))
+                if not args.check:
+                    ctrl.write_text(new_txt, encoding="utf-8")
+        if crate_changes:
+            changed_crates += 1
+            changed_files.extend(crate_changes)
+
+    if args.check:
+        if changed_files:
+            print(
+                f"axum-patch-merge: {len(changed_files)} file(s) across {changed_crates} crate(s) need update:",
+                file=sys.stderr,
+            )
+            for f in changed_files[:20]:
+                print(f"  {f}", file=sys.stderr)
+            return 1
+        print("axum-patch-merge: all checked crates clean")
+        return 0
+
+    print(f"axum-patch-merge: updated {len(changed_files)} file(s) across {changed_crates} crate(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

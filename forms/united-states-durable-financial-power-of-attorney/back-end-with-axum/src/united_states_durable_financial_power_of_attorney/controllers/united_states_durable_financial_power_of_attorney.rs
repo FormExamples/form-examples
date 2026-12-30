@@ -296,6 +296,169 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub principal_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub agent_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub principal_name: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub state: PatchValue<String>,
+    #[serde(default)]
+    pub principal_address: PatchValue<String>,
+    #[serde(default)]
+    pub capacity_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub durable_statement: PatchValue<String>,
+    #[serde(default)]
+    pub effectiveness: PatchValue<String>,
+    #[serde(default)]
+    pub springing_trigger: PatchValue<String>,
+    #[serde(default)]
+    pub statutory_notice_included: PatchValue<String>,
+    #[serde(default)]
+    pub agent_name: PatchValue<String>,
+    #[serde(default)]
+    pub agent_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub agent_is_adult: PatchValue<String>,
+    #[serde(default)]
+    pub agent_signed_acknowledgment: PatchValue<String>,
+    #[serde(default)]
+    pub successor_agent_name: PatchValue<String>,
+    #[serde(default)]
+    pub co_agents_mode: PatchValue<String>,
+    #[serde(default)]
+    pub compensation: PatchValue<String>,
+    #[serde(default)]
+    pub compensation_amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub grant_banking: PatchValue<String>,
+    #[serde(default)]
+    pub grant_real_estate: PatchValue<String>,
+    #[serde(default)]
+    pub grant_investments: PatchValue<String>,
+    #[serde(default)]
+    pub grant_business: PatchValue<String>,
+    #[serde(default)]
+    pub grant_insurance: PatchValue<String>,
+    #[serde(default)]
+    pub grant_tax_matters: PatchValue<String>,
+    #[serde(default)]
+    pub grant_benefits: PatchValue<String>,
+    #[serde(default)]
+    pub grant_retirement: PatchValue<String>,
+    #[serde(default)]
+    pub grant_claims: PatchValue<String>,
+    #[serde(default)]
+    pub grant_personal_property: PatchValue<String>,
+    #[serde(default)]
+    pub hot_create_trust: PatchValue<String>,
+    #[serde(default)]
+    pub hot_gift: PatchValue<String>,
+    #[serde(default)]
+    pub hot_survivorship: PatchValue<String>,
+    #[serde(default)]
+    pub hot_beneficiary: PatchValue<String>,
+    #[serde(default)]
+    pub hot_delegate: PatchValue<String>,
+    #[serde(default)]
+    pub hot_annuity_waiver: PatchValue<String>,
+    #[serde(default)]
+    pub hot_disclaim: PatchValue<String>,
+    #[serde(default)]
+    pub hot_powers_initialed: PatchValue<String>,
+    #[serde(default)]
+    pub gift_limit_type: PatchValue<String>,
+    #[serde(default)]
+    pub gift_limit_amount: PatchNullable<f64>,
+    #[serde(default)]
+    pub self_gifting_allowed: PatchValue<String>,
+    #[serde(default)]
+    pub notary_arranged: PatchValue<String>,
+    #[serde(default)]
+    pub witness_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub witness_is_agent: PatchValue<String>,
+    #[serde(default)]
+    pub used_for_real_estate: PatchValue<String>,
+    #[serde(default)]
+    pub bank_form_completed: PatchValue<String>,
+    #[serde(default)]
+    pub form2848_status: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            principal_id: self.principal_id.apply(current.principal_id),
+            agent_id: self.agent_id.apply(current.agent_id),
+            principal_name: self.principal_name.apply(current.principal_name),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            state: self.state.apply(current.state),
+            principal_address: Some(self.principal_address.apply(current.principal_address)),
+            capacity_confirmed: Some(self.capacity_confirmed.apply(current.capacity_confirmed)),
+            durable_statement: Some(self.durable_statement.apply(current.durable_statement)),
+            effectiveness: Some(self.effectiveness.apply(current.effectiveness)),
+            springing_trigger: Some(self.springing_trigger.apply(current.springing_trigger)),
+            statutory_notice_included: Some(self.statutory_notice_included.apply(current.statutory_notice_included)),
+            agent_name: Some(self.agent_name.apply(current.agent_name)),
+            agent_relationship: Some(self.agent_relationship.apply(current.agent_relationship)),
+            agent_is_adult: Some(self.agent_is_adult.apply(current.agent_is_adult)),
+            agent_signed_acknowledgment: Some(self.agent_signed_acknowledgment.apply(current.agent_signed_acknowledgment)),
+            successor_agent_name: Some(self.successor_agent_name.apply(current.successor_agent_name)),
+            co_agents_mode: Some(self.co_agents_mode.apply(current.co_agents_mode)),
+            compensation: Some(self.compensation.apply(current.compensation)),
+            compensation_amount: self.compensation_amount.apply(current.compensation_amount),
+            grant_banking: Some(self.grant_banking.apply(current.grant_banking)),
+            grant_real_estate: Some(self.grant_real_estate.apply(current.grant_real_estate)),
+            grant_investments: Some(self.grant_investments.apply(current.grant_investments)),
+            grant_business: Some(self.grant_business.apply(current.grant_business)),
+            grant_insurance: Some(self.grant_insurance.apply(current.grant_insurance)),
+            grant_tax_matters: Some(self.grant_tax_matters.apply(current.grant_tax_matters)),
+            grant_benefits: Some(self.grant_benefits.apply(current.grant_benefits)),
+            grant_retirement: Some(self.grant_retirement.apply(current.grant_retirement)),
+            grant_claims: Some(self.grant_claims.apply(current.grant_claims)),
+            grant_personal_property: Some(self.grant_personal_property.apply(current.grant_personal_property)),
+            hot_create_trust: Some(self.hot_create_trust.apply(current.hot_create_trust)),
+            hot_gift: Some(self.hot_gift.apply(current.hot_gift)),
+            hot_survivorship: Some(self.hot_survivorship.apply(current.hot_survivorship)),
+            hot_beneficiary: Some(self.hot_beneficiary.apply(current.hot_beneficiary)),
+            hot_delegate: Some(self.hot_delegate.apply(current.hot_delegate)),
+            hot_annuity_waiver: Some(self.hot_annuity_waiver.apply(current.hot_annuity_waiver)),
+            hot_disclaim: Some(self.hot_disclaim.apply(current.hot_disclaim)),
+            hot_powers_initialed: Some(self.hot_powers_initialed.apply(current.hot_powers_initialed)),
+            gift_limit_type: Some(self.gift_limit_type.apply(current.gift_limit_type)),
+            gift_limit_amount: self.gift_limit_amount.apply(current.gift_limit_amount),
+            self_gifting_allowed: Some(self.self_gifting_allowed.apply(current.self_gifting_allowed)),
+            notary_arranged: Some(self.notary_arranged.apply(current.notary_arranged)),
+            witness_count: self.witness_count.apply(current.witness_count),
+            witness_is_agent: Some(self.witness_is_agent.apply(current.witness_is_agent)),
+            used_for_real_estate: Some(self.used_for_real_estate.apply(current.used_for_real_estate)),
+            bank_form_completed: Some(self.bank_form_completed.apply(current.bank_form_completed)),
+            form2848_status: Some(self.form2848_status.apply(current.form2848_status)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -327,5 +490,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

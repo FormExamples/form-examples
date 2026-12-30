@@ -88,6 +88,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub donor_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub certificate_provider_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub form_version: PatchValue<String>,
+    #[serde(default)]
+    pub jurisdiction: PatchValue<String>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub opg_reference: PatchValue<String>,
+    #[serde(default)]
+    pub registered_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub effective_from: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            donor_id: self.donor_id.apply(current.donor_id),
+            certificate_provider_id: self.certificate_provider_id.apply(current.certificate_provider_id),
+            form_version: self.form_version.apply(current.form_version),
+            jurisdiction: self.jurisdiction.apply(current.jurisdiction),
+            status: self.status.apply(current.status),
+            opg_reference: self.opg_reference.apply(current.opg_reference),
+            registered_at: self.registered_at.apply(current.registered_at),
+            effective_from: self.effective_from.apply(current.effective_from),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -119,5 +171,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

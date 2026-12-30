@@ -119,6 +119,64 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub eye_prescription_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub eye: PatchValue<String>,
+    #[serde(default)]
+    pub sphere_diopters: PatchNullable<f64>,
+    #[serde(default)]
+    pub cylinder_diopters: PatchNullable<f64>,
+    #[serde(default)]
+    pub axis_degrees: PatchNullable<i32>,
+    #[serde(default)]
+    pub addition_diopters: PatchNullable<f64>,
+    #[serde(default)]
+    pub intermediate_addition_diopters: PatchNullable<f64>,
+    #[serde(default)]
+    pub prism_horizontal_diopters: PatchValue<f64>,
+    #[serde(default)]
+    pub base_horizontal: PatchValue<String>,
+    #[serde(default)]
+    pub prism_vertical_diopters: PatchValue<f64>,
+    #[serde(default)]
+    pub base_vertical: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            eye_prescription_id: self.eye_prescription_id.apply(current.eye_prescription_id),
+            eye: self.eye.apply(current.eye),
+            sphere_diopters: self.sphere_diopters.apply(current.sphere_diopters),
+            cylinder_diopters: self.cylinder_diopters.apply(current.cylinder_diopters),
+            axis_degrees: self.axis_degrees.apply(current.axis_degrees),
+            addition_diopters: self.addition_diopters.apply(current.addition_diopters),
+            intermediate_addition_diopters: self.intermediate_addition_diopters.apply(current.intermediate_addition_diopters),
+            prism_horizontal_diopters: self.prism_horizontal_diopters.apply(current.prism_horizontal_diopters),
+            base_horizontal: self.base_horizontal.apply(current.base_horizontal),
+            prism_vertical_diopters: self.prism_vertical_diopters.apply(current.prism_vertical_diopters),
+            base_vertical: self.base_vertical.apply(current.base_vertical),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -154,5 +212,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

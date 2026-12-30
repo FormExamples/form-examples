@@ -197,6 +197,136 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub medical_practice_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_method: PatchValue<String>,
+    #[serde(default)]
+    pub general_fitness_considered: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_text: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_snomed_code: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_snomed_display: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_category: PatchValue<String>,
+    #[serde(default)]
+    pub condition_first_recorded_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub is_automatic_disability: PatchValue<String>,
+    #[serde(default)]
+    pub is_non_medical: PatchValue<String>,
+    #[serde(default)]
+    pub fitness_for_work: PatchValue<String>,
+    #[serde(default)]
+    pub adaptation_phased_return: PatchValue<String>,
+    #[serde(default)]
+    pub adaptation_altered_hours: PatchValue<String>,
+    #[serde(default)]
+    pub adaptation_amended_duties: PatchValue<String>,
+    #[serde(default)]
+    pub adaptation_workplace_adaptations: PatchValue<String>,
+    #[serde(default)]
+    pub comments: PatchValue<String>,
+    #[serde(default)]
+    pub period_type: PatchValue<String>,
+    #[serde(default)]
+    pub period_duration_value: PatchNullable<i32>,
+    #[serde(default)]
+    pub period_duration_unit: PatchValue<String>,
+    #[serde(default)]
+    pub period_from: PatchNullable<Date>,
+    #[serde(default)]
+    pub period_to: PatchNullable<Date>,
+    #[serde(default)]
+    pub will_assess_again: PatchValue<String>,
+    #[serde(default)]
+    pub planned_review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub issued_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub issued_via: PatchValue<String>,
+    #[serde(default)]
+    pub issue_setting: PatchValue<String>,
+    #[serde(default)]
+    pub safeguarding_concern: PatchValue<String>,
+    #[serde(default)]
+    pub safeguarding_notes: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_signature_svg: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub is_duplicate_of: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            medical_practice_id: self.medical_practice_id.apply(current.medical_practice_id),
+            status: self.status.apply(current.status),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_method: self.assessment_method.apply(current.assessment_method),
+            general_fitness_considered: self.general_fitness_considered.apply(current.general_fitness_considered),
+            diagnosis_text: self.diagnosis_text.apply(current.diagnosis_text),
+            diagnosis_snomed_code: self.diagnosis_snomed_code.apply(current.diagnosis_snomed_code),
+            diagnosis_snomed_display: self.diagnosis_snomed_display.apply(current.diagnosis_snomed_display),
+            diagnosis_category: self.diagnosis_category.apply(current.diagnosis_category),
+            condition_first_recorded_date: self.condition_first_recorded_date.apply(current.condition_first_recorded_date),
+            is_automatic_disability: self.is_automatic_disability.apply(current.is_automatic_disability),
+            is_non_medical: self.is_non_medical.apply(current.is_non_medical),
+            fitness_for_work: self.fitness_for_work.apply(current.fitness_for_work),
+            adaptation_phased_return: self.adaptation_phased_return.apply(current.adaptation_phased_return),
+            adaptation_altered_hours: self.adaptation_altered_hours.apply(current.adaptation_altered_hours),
+            adaptation_amended_duties: self.adaptation_amended_duties.apply(current.adaptation_amended_duties),
+            adaptation_workplace_adaptations: self.adaptation_workplace_adaptations.apply(current.adaptation_workplace_adaptations),
+            comments: self.comments.apply(current.comments),
+            period_type: self.period_type.apply(current.period_type),
+            period_duration_value: self.period_duration_value.apply(current.period_duration_value),
+            period_duration_unit: self.period_duration_unit.apply(current.period_duration_unit),
+            period_from: self.period_from.apply(current.period_from),
+            period_to: self.period_to.apply(current.period_to),
+            will_assess_again: self.will_assess_again.apply(current.will_assess_again),
+            planned_review_date: self.planned_review_date.apply(current.planned_review_date),
+            issued_at: self.issued_at.apply(current.issued_at),
+            issued_via: self.issued_via.apply(current.issued_via),
+            issue_setting: self.issue_setting.apply(current.issue_setting),
+            safeguarding_concern: self.safeguarding_concern.apply(current.safeguarding_concern),
+            safeguarding_notes: self.safeguarding_notes.apply(current.safeguarding_notes),
+            clinician_signature_svg: self.clinician_signature_svg.apply(current.clinician_signature_svg),
+            clinician_signed_at: self.clinician_signed_at.apply(current.clinician_signed_at),
+            is_duplicate_of: self.is_duplicate_of.apply(current.is_duplicate_of),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -228,5 +358,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

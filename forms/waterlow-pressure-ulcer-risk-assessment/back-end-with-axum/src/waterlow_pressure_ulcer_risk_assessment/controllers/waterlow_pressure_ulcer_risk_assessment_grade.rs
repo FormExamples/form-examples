@@ -129,6 +129,85 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub waterlow_pressure_ulcer_risk_assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub build_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub skin_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub sex_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub age_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub continence_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub mobility_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub tissue_malnutrition_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub neurological_deficit_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub major_surgery_trauma_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub medication_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub prevention_actions: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub nutrition_points: PatchNullable<i32>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            waterlow_pressure_ulcer_risk_assessment_id: self.waterlow_pressure_ulcer_risk_assessment_id.apply(current.waterlow_pressure_ulcer_risk_assessment_id),
+            build_points: self.build_points.apply(current.build_points),
+            skin_points: self.skin_points.apply(current.skin_points),
+            sex_points: self.sex_points.apply(current.sex_points),
+            age_points: self.age_points.apply(current.age_points),
+            continence_points: self.continence_points.apply(current.continence_points),
+            mobility_points: self.mobility_points.apply(current.mobility_points),
+            tissue_malnutrition_points: self.tissue_malnutrition_points.apply(current.tissue_malnutrition_points),
+            neurological_deficit_points: self.neurological_deficit_points.apply(current.neurological_deficit_points),
+            major_surgery_trauma_points: self.major_surgery_trauma_points.apply(current.major_surgery_trauma_points),
+            medication_points: self.medication_points.apply(current.medication_points),
+            total_score: self.total_score.apply(current.total_score),
+            risk_band: self.risk_band.apply(current.risk_band),
+            prevention_actions: self.prevention_actions.apply(current.prevention_actions),
+            graded_at: self.graded_at.apply(current.graded_at),
+            nutrition_points: self.nutrition_points.apply(current.nutrition_points),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -160,5 +239,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

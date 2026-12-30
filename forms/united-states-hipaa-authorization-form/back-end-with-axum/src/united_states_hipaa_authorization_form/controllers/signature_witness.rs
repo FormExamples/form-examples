@@ -112,6 +112,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub hipaa_authorization_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub individual_signature_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub individual_signature_image_uri: PatchValue<String>,
+    #[serde(default)]
+    pub signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub signed_at_location: PatchValue<String>,
+    #[serde(default)]
+    pub parent_guardian_co_signature_required: PatchValue<String>,
+    #[serde(default)]
+    pub parent_guardian_name: PatchValue<String>,
+    #[serde(default)]
+    pub parent_guardian_signature_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub parent_guardian_signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub witness_name: PatchValue<String>,
+    #[serde(default)]
+    pub witness_signature_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub witness_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub witness_role: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            hipaa_authorization_id: self.hipaa_authorization_id.apply(current.hipaa_authorization_id),
+            individual_signature_confirmed: self.individual_signature_confirmed.apply(current.individual_signature_confirmed),
+            individual_signature_image_uri: self.individual_signature_image_uri.apply(current.individual_signature_image_uri),
+            signature_date: self.signature_date.apply(current.signature_date),
+            signed_at_location: self.signed_at_location.apply(current.signed_at_location),
+            parent_guardian_co_signature_required: self.parent_guardian_co_signature_required.apply(current.parent_guardian_co_signature_required),
+            parent_guardian_name: self.parent_guardian_name.apply(current.parent_guardian_name),
+            parent_guardian_signature_confirmed: self.parent_guardian_signature_confirmed.apply(current.parent_guardian_signature_confirmed),
+            parent_guardian_signature_date: self.parent_guardian_signature_date.apply(current.parent_guardian_signature_date),
+            witness_name: self.witness_name.apply(current.witness_name),
+            witness_signature_confirmed: self.witness_signature_confirmed.apply(current.witness_signature_confirmed),
+            witness_date: self.witness_date.apply(current.witness_date),
+            witness_role: self.witness_role.apply(current.witness_role),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -143,5 +207,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -131,6 +131,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub sample_taker_role: PatchValue<String>,
+    #[serde(default)]
+    pub sample_taken_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age: PatchNullable<i32>,
+    #[serde(default)]
+    pub recall_interval: PatchValue<String>,
+    #[serde(default)]
+    pub screen_due_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub last_screen_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub overdue: PatchValue<String>,
+    #[serde(default)]
+    pub previously_ceased: PatchValue<String>,
+    #[serde(default)]
+    pub consent_given: PatchValue<String>,
+    #[serde(default)]
+    pub symptomatic: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_detail: PatchValue<String>,
+    #[serde(default)]
+    pub sample_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub inadequate_reason: PatchValue<String>,
+    #[serde(default)]
+    pub hpv_result: PatchValue<String>,
+    #[serde(default)]
+    pub cytology_grade: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_context: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            care_setting: self.care_setting.apply(current.care_setting),
+            sample_taker_role: self.sample_taker_role.apply(current.sample_taker_role),
+            sample_taken_at: self.sample_taken_at.apply(current.sample_taken_at),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age: self.age.apply(current.age),
+            recall_interval: self.recall_interval.apply(current.recall_interval),
+            screen_due_date: self.screen_due_date.apply(current.screen_due_date),
+            last_screen_date: self.last_screen_date.apply(current.last_screen_date),
+            overdue: self.overdue.apply(current.overdue),
+            previously_ceased: self.previously_ceased.apply(current.previously_ceased),
+            consent_given: self.consent_given.apply(current.consent_given),
+            symptomatic: self.symptomatic.apply(current.symptomatic),
+            symptom_detail: self.symptom_detail.apply(current.symptom_detail),
+            sample_adequacy: self.sample_adequacy.apply(current.sample_adequacy),
+            inadequate_reason: self.inadequate_reason.apply(current.inadequate_reason),
+            hpv_result: self.hpv_result.apply(current.hpv_result),
+            cytology_grade: self.cytology_grade.apply(current.cytology_grade),
+            clinical_context: self.clinical_context.apply(current.clinical_context),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -162,5 +247,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -150,6 +150,103 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub assessor_name: PatchValue<String>,
+    #[serde(default)]
+    pub assessor_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub reason: PatchValue<String>,
+    #[serde(default)]
+    pub intubated: PatchValue<String>,
+    #[serde(default)]
+    pub sedated: PatchValue<String>,
+    #[serde(default)]
+    pub paralysed: PatchValue<String>,
+    #[serde(default)]
+    pub eye_response: PatchValue<String>,
+    #[serde(default)]
+    pub eye_not_testable_reason: PatchValue<String>,
+    #[serde(default)]
+    pub verbal_response: PatchValue<String>,
+    #[serde(default)]
+    pub verbal_not_testable_reason: PatchValue<String>,
+    #[serde(default)]
+    pub motor_response: PatchValue<String>,
+    #[serde(default)]
+    pub motor_not_testable_reason: PatchValue<String>,
+    #[serde(default)]
+    pub left_pupil_reactivity: PatchValue<String>,
+    #[serde(default)]
+    pub right_pupil_reactivity: PatchValue<String>,
+    #[serde(default)]
+    pub left_pupil_size_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub right_pupil_size_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub previous_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub previous_motor_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub previous_assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            assessor_name: self.assessor_name.apply(current.assessor_name),
+            assessor_role: self.assessor_role.apply(current.assessor_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            setting: self.setting.apply(current.setting),
+            reason: self.reason.apply(current.reason),
+            intubated: self.intubated.apply(current.intubated),
+            sedated: self.sedated.apply(current.sedated),
+            paralysed: self.paralysed.apply(current.paralysed),
+            eye_response: self.eye_response.apply(current.eye_response),
+            eye_not_testable_reason: self.eye_not_testable_reason.apply(current.eye_not_testable_reason),
+            verbal_response: self.verbal_response.apply(current.verbal_response),
+            verbal_not_testable_reason: self.verbal_not_testable_reason.apply(current.verbal_not_testable_reason),
+            motor_response: self.motor_response.apply(current.motor_response),
+            motor_not_testable_reason: self.motor_not_testable_reason.apply(current.motor_not_testable_reason),
+            left_pupil_reactivity: self.left_pupil_reactivity.apply(current.left_pupil_reactivity),
+            right_pupil_reactivity: self.right_pupil_reactivity.apply(current.right_pupil_reactivity),
+            left_pupil_size_mm: self.left_pupil_size_mm.apply(current.left_pupil_size_mm),
+            right_pupil_size_mm: self.right_pupil_size_mm.apply(current.right_pupil_size_mm),
+            previous_total: self.previous_total.apply(current.previous_total),
+            previous_motor_score: self.previous_motor_score.apply(current.previous_motor_score),
+            previous_assessed_at: self.previous_assessed_at.apply(current.previous_assessed_at),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -181,5 +278,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

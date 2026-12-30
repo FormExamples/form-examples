@@ -173,6 +173,121 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub echo_type: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub study_quality: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub lv_ejection_fraction_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub lv_function: PatchValue<String>,
+    #[serde(default)]
+    pub lv_internal_diameter_diastole_mm: PatchNullable<f64>,
+    #[serde(default)]
+    pub aortic_stenosis: PatchValue<String>,
+    #[serde(default)]
+    pub aortic_regurgitation: PatchValue<String>,
+    #[serde(default)]
+    pub mitral_stenosis: PatchValue<String>,
+    #[serde(default)]
+    pub mitral_regurgitation: PatchValue<String>,
+    #[serde(default)]
+    pub pulmonary_artery_systolic_pressure_mmhg: PatchNullable<f64>,
+    #[serde(default)]
+    pub lv_hypertrophy: PatchValue<bool>,
+    #[serde(default)]
+    pub regional_wall_motion_abnormality: PatchValue<bool>,
+    #[serde(default)]
+    pub pericardial_effusion: PatchValue<bool>,
+    #[serde(default)]
+    pub vegetation: PatchValue<bool>,
+    #[serde(default)]
+    pub intracardiac_thrombus: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_study: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            echo_type: self.echo_type.apply(current.echo_type),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            report_status: self.report_status.apply(current.report_status),
+            study_quality: self.study_quality.apply(current.study_quality),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            lv_ejection_fraction_percent: self.lv_ejection_fraction_percent.apply(current.lv_ejection_fraction_percent),
+            lv_function: self.lv_function.apply(current.lv_function),
+            lv_internal_diameter_diastole_mm: self.lv_internal_diameter_diastole_mm.apply(current.lv_internal_diameter_diastole_mm),
+            aortic_stenosis: self.aortic_stenosis.apply(current.aortic_stenosis),
+            aortic_regurgitation: self.aortic_regurgitation.apply(current.aortic_regurgitation),
+            mitral_stenosis: self.mitral_stenosis.apply(current.mitral_stenosis),
+            mitral_regurgitation: self.mitral_regurgitation.apply(current.mitral_regurgitation),
+            pulmonary_artery_systolic_pressure_mmhg: self.pulmonary_artery_systolic_pressure_mmhg.apply(current.pulmonary_artery_systolic_pressure_mmhg),
+            lv_hypertrophy: self.lv_hypertrophy.apply(current.lv_hypertrophy),
+            regional_wall_motion_abnormality: self.regional_wall_motion_abnormality.apply(current.regional_wall_motion_abnormality),
+            pericardial_effusion: self.pericardial_effusion.apply(current.pericardial_effusion),
+            vegetation: self.vegetation.apply(current.vegetation),
+            intracardiac_thrombus: self.intracardiac_thrombus.apply(current.intracardiac_thrombus),
+            normal_study: self.normal_study.apply(current.normal_study),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -204,5 +319,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

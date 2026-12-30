@@ -151,6 +151,85 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub eye_prescription_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub right_eye_sphere_class: PatchValue<String>,
+    #[serde(default)]
+    pub right_eye_cylinder_class: PatchValue<String>,
+    #[serde(default)]
+    pub left_eye_sphere_class: PatchValue<String>,
+    #[serde(default)]
+    pub left_eye_cylinder_class: PatchValue<String>,
+    #[serde(default)]
+    pub presbyopia_class: PatchValue<String>,
+    #[serde(default)]
+    pub anisometropia_diopters: PatchNullable<f64>,
+    #[serde(default)]
+    pub anisometropia_significant: PatchValue<bool>,
+    #[serde(default)]
+    pub prism_present: PatchValue<bool>,
+    #[serde(default)]
+    pub computed_complexity: PatchValue<String>,
+    #[serde(default)]
+    pub final_complexity: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub follow_up_interval_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub prescriber_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            eye_prescription_id: self.eye_prescription_id.apply(current.eye_prescription_id),
+            right_eye_sphere_class: self.right_eye_sphere_class.apply(current.right_eye_sphere_class),
+            right_eye_cylinder_class: self.right_eye_cylinder_class.apply(current.right_eye_cylinder_class),
+            left_eye_sphere_class: self.left_eye_sphere_class.apply(current.left_eye_sphere_class),
+            left_eye_cylinder_class: self.left_eye_cylinder_class.apply(current.left_eye_cylinder_class),
+            presbyopia_class: self.presbyopia_class.apply(current.presbyopia_class),
+            anisometropia_diopters: self.anisometropia_diopters.apply(current.anisometropia_diopters),
+            anisometropia_significant: self.anisometropia_significant.apply(current.anisometropia_significant),
+            prism_present: self.prism_present.apply(current.prism_present),
+            computed_complexity: self.computed_complexity.apply(current.computed_complexity),
+            final_complexity: self.final_complexity.apply(current.final_complexity),
+            override_reason: self.override_reason.apply(current.override_reason),
+            follow_up_interval_months: self.follow_up_interval_months.apply(current.follow_up_interval_months),
+            prescriber_notes: self.prescriber_notes.apply(current.prescriber_notes),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -186,5 +265,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

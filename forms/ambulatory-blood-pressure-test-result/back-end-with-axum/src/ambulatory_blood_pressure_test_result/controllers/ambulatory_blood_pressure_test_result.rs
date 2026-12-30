@@ -184,6 +184,124 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub monitoring_type: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub valid_readings_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub recording_adequate: PatchValue<bool>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub daytime_average_systolic: PatchNullable<f64>,
+    #[serde(default)]
+    pub daytime_average_diastolic: PatchNullable<f64>,
+    #[serde(default)]
+    pub nighttime_average_systolic: PatchNullable<f64>,
+    #[serde(default)]
+    pub nighttime_average_diastolic: PatchNullable<f64>,
+    #[serde(default)]
+    pub twenty_four_hour_average_systolic: PatchNullable<f64>,
+    #[serde(default)]
+    pub twenty_four_hour_average_diastolic: PatchNullable<f64>,
+    #[serde(default)]
+    pub nocturnal_dip_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub dipper_status: PatchValue<String>,
+    #[serde(default)]
+    pub hypertension_confirmed: PatchValue<bool>,
+    #[serde(default)]
+    pub white_coat_effect: PatchValue<bool>,
+    #[serde(default)]
+    pub masked_hypertension: PatchValue<bool>,
+    #[serde(default)]
+    pub severe_hypertension: PatchValue<bool>,
+    #[serde(default)]
+    pub nocturnal_hypertension: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_study: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            monitoring_type: self.monitoring_type.apply(current.monitoring_type),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            valid_readings_percent: self.valid_readings_percent.apply(current.valid_readings_percent),
+            recording_adequate: self.recording_adequate.apply(current.recording_adequate),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            daytime_average_systolic: self.daytime_average_systolic.apply(current.daytime_average_systolic),
+            daytime_average_diastolic: self.daytime_average_diastolic.apply(current.daytime_average_diastolic),
+            nighttime_average_systolic: self.nighttime_average_systolic.apply(current.nighttime_average_systolic),
+            nighttime_average_diastolic: self.nighttime_average_diastolic.apply(current.nighttime_average_diastolic),
+            twenty_four_hour_average_systolic: self.twenty_four_hour_average_systolic.apply(current.twenty_four_hour_average_systolic),
+            twenty_four_hour_average_diastolic: self.twenty_four_hour_average_diastolic.apply(current.twenty_four_hour_average_diastolic),
+            nocturnal_dip_percent: self.nocturnal_dip_percent.apply(current.nocturnal_dip_percent),
+            dipper_status: self.dipper_status.apply(current.dipper_status),
+            hypertension_confirmed: self.hypertension_confirmed.apply(current.hypertension_confirmed),
+            white_coat_effect: self.white_coat_effect.apply(current.white_coat_effect),
+            masked_hypertension: self.masked_hypertension.apply(current.masked_hypertension),
+            severe_hypertension: self.severe_hypertension.apply(current.severe_hypertension),
+            nocturnal_hypertension: self.nocturnal_hypertension.apply(current.nocturnal_hypertension),
+            normal_study: self.normal_study.apply(current.normal_study),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -215,5 +333,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

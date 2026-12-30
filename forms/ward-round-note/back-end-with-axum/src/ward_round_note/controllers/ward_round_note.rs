@@ -178,6 +178,121 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_grade: PatchValue<String>,
+    #[serde(default)]
+    pub reviewed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub ward: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub admission_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub primary_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub overnight_events: PatchValue<String>,
+    #[serde(default)]
+    pub no_overnight_events: PatchValue<String>,
+    #[serde(default)]
+    pub problem_list: PatchValue<String>,
+    #[serde(default)]
+    pub examination_summary: PatchValue<String>,
+    #[serde(default)]
+    pub news2_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub news2_single_param_three: PatchValue<String>,
+    #[serde(default)]
+    pub observation_trend: PatchValue<String>,
+    #[serde(default)]
+    pub investigations_reviewed: PatchValue<String>,
+    #[serde(default)]
+    pub no_investigations_outstanding: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal_result_flagged: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal_result_actioned: PatchValue<String>,
+    #[serde(default)]
+    pub vte_status: PatchValue<String>,
+    #[serde(default)]
+    pub vte_prophylaxis_in_place: PatchValue<String>,
+    #[serde(default)]
+    pub medication_changes: PatchValue<String>,
+    #[serde(default)]
+    pub no_medication_changes: PatchValue<String>,
+    #[serde(default)]
+    pub plan_and_jobs: PatchValue<String>,
+    #[serde(default)]
+    pub escalation_status: PatchValue<String>,
+    #[serde(default)]
+    pub senior_review_present: PatchValue<String>,
+    #[serde(default)]
+    pub estimated_discharge_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub discharge_not_estimable: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_grade: self.clinician_grade.apply(current.clinician_grade),
+            reviewed_at: self.reviewed_at.apply(current.reviewed_at),
+            ward: self.ward.apply(current.ward),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            admission_date: self.admission_date.apply(current.admission_date),
+            primary_diagnosis: self.primary_diagnosis.apply(current.primary_diagnosis),
+            overnight_events: self.overnight_events.apply(current.overnight_events),
+            no_overnight_events: self.no_overnight_events.apply(current.no_overnight_events),
+            problem_list: self.problem_list.apply(current.problem_list),
+            examination_summary: self.examination_summary.apply(current.examination_summary),
+            news2_total: self.news2_total.apply(current.news2_total),
+            news2_single_param_three: self.news2_single_param_three.apply(current.news2_single_param_three),
+            observation_trend: self.observation_trend.apply(current.observation_trend),
+            investigations_reviewed: self.investigations_reviewed.apply(current.investigations_reviewed),
+            no_investigations_outstanding: self.no_investigations_outstanding.apply(current.no_investigations_outstanding),
+            abnormal_result_flagged: self.abnormal_result_flagged.apply(current.abnormal_result_flagged),
+            abnormal_result_actioned: self.abnormal_result_actioned.apply(current.abnormal_result_actioned),
+            vte_status: self.vte_status.apply(current.vte_status),
+            vte_prophylaxis_in_place: self.vte_prophylaxis_in_place.apply(current.vte_prophylaxis_in_place),
+            medication_changes: self.medication_changes.apply(current.medication_changes),
+            no_medication_changes: self.no_medication_changes.apply(current.no_medication_changes),
+            plan_and_jobs: self.plan_and_jobs.apply(current.plan_and_jobs),
+            escalation_status: self.escalation_status.apply(current.escalation_status),
+            senior_review_present: self.senior_review_present.apply(current.senior_review_present),
+            estimated_discharge_date: self.estimated_discharge_date.apply(current.estimated_discharge_date),
+            discharge_not_estimable: self.discharge_not_estimable.apply(current.discharge_not_estimable),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -209,5 +324,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

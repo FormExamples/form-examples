@@ -157,6 +157,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub biopsy_site: PatchValue<String>,
+    #[serde(default)]
+    pub biopsy_method: PatchValue<String>,
+    #[serde(default)]
+    pub specimen_adequacy: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub macroscopic_description: PatchValue<String>,
+    #[serde(default)]
+    pub microscopic_description: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub malignancy_present: PatchValue<bool>,
+    #[serde(default)]
+    pub tumour_type: PatchValue<String>,
+    #[serde(default)]
+    pub histological_grade: PatchValue<String>,
+    #[serde(default)]
+    pub resection_margins: PatchValue<String>,
+    #[serde(default)]
+    pub lymphovascular_invasion: PatchValue<bool>,
+    #[serde(default)]
+    pub immunohistochemistry: PatchValue<String>,
+    #[serde(default)]
+    pub molecular_results: PatchValue<String>,
+    #[serde(default)]
+    pub snomed_code: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            biopsy_site: self.biopsy_site.apply(current.biopsy_site),
+            biopsy_method: self.biopsy_method.apply(current.biopsy_method),
+            specimen_adequacy: self.specimen_adequacy.apply(current.specimen_adequacy),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            macroscopic_description: self.macroscopic_description.apply(current.macroscopic_description),
+            microscopic_description: self.microscopic_description.apply(current.microscopic_description),
+            diagnosis: self.diagnosis.apply(current.diagnosis),
+            malignancy_present: self.malignancy_present.apply(current.malignancy_present),
+            tumour_type: self.tumour_type.apply(current.tumour_type),
+            histological_grade: self.histological_grade.apply(current.histological_grade),
+            resection_margins: self.resection_margins.apply(current.resection_margins),
+            lymphovascular_invasion: self.lymphovascular_invasion.apply(current.lymphovascular_invasion),
+            immunohistochemistry: self.immunohistochemistry.apply(current.immunohistochemistry),
+            molecular_results: self.molecular_results.apply(current.molecular_results),
+            snomed_code: self.snomed_code.apply(current.snomed_code),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -188,5 +294,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

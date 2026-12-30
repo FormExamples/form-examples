@@ -99,6 +99,63 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub newborn_and_infant_physical_examination_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub eyes_result: PatchValue<String>,
+    #[serde(default)]
+    pub heart_result: PatchValue<String>,
+    #[serde(default)]
+    pub hips_result: PatchValue<String>,
+    #[serde(default)]
+    pub testes_result: PatchValue<String>,
+    #[serde(default)]
+    pub overall_outcome: PatchValue<String>,
+    #[serde(default)]
+    pub completeness: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_percent: PatchNullable<i32>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            newborn_and_infant_physical_examination_id: self.newborn_and_infant_physical_examination_id.apply(current.newborn_and_infant_physical_examination_id),
+            eyes_result: self.eyes_result.apply(current.eyes_result),
+            heart_result: self.heart_result.apply(current.heart_result),
+            hips_result: self.hips_result.apply(current.hips_result),
+            testes_result: self.testes_result.apply(current.testes_result),
+            overall_outcome: self.overall_outcome.apply(current.overall_outcome),
+            completeness: self.completeness.apply(current.completeness),
+            completeness_percent: self.completeness_percent.apply(current.completeness_percent),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -129,5 +186,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -179,6 +179,124 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub test_type: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub test_quality: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub fev1_litres: PatchNullable<f64>,
+    #[serde(default)]
+    pub fev1_percent_predicted: PatchNullable<f64>,
+    #[serde(default)]
+    pub fvc_litres: PatchNullable<f64>,
+    #[serde(default)]
+    pub fvc_percent_predicted: PatchNullable<f64>,
+    #[serde(default)]
+    pub fev1_fvc_ratio: PatchNullable<f64>,
+    #[serde(default)]
+    pub peak_expiratory_flow: PatchNullable<f64>,
+    #[serde(default)]
+    pub dlco_percent_predicted: PatchNullable<f64>,
+    #[serde(default)]
+    pub ventilatory_pattern: PatchValue<String>,
+    #[serde(default)]
+    pub severity: PatchValue<String>,
+    #[serde(default)]
+    pub bronchodilator_reversibility: PatchValue<String>,
+    #[serde(default)]
+    pub airflow_obstruction: PatchValue<bool>,
+    #[serde(default)]
+    pub restriction: PatchValue<bool>,
+    #[serde(default)]
+    pub reduced_gas_transfer: PatchValue<bool>,
+    #[serde(default)]
+    pub significant_reversibility: PatchValue<bool>,
+    #[serde(default)]
+    pub normal_spirometry: PatchValue<bool>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            test_type: self.test_type.apply(current.test_type),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            report_status: self.report_status.apply(current.report_status),
+            test_quality: self.test_quality.apply(current.test_quality),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            fev1_litres: self.fev1_litres.apply(current.fev1_litres),
+            fev1_percent_predicted: self.fev1_percent_predicted.apply(current.fev1_percent_predicted),
+            fvc_litres: self.fvc_litres.apply(current.fvc_litres),
+            fvc_percent_predicted: self.fvc_percent_predicted.apply(current.fvc_percent_predicted),
+            fev1_fvc_ratio: self.fev1_fvc_ratio.apply(current.fev1_fvc_ratio),
+            peak_expiratory_flow: self.peak_expiratory_flow.apply(current.peak_expiratory_flow),
+            dlco_percent_predicted: self.dlco_percent_predicted.apply(current.dlco_percent_predicted),
+            ventilatory_pattern: self.ventilatory_pattern.apply(current.ventilatory_pattern),
+            severity: self.severity.apply(current.severity),
+            bronchodilator_reversibility: self.bronchodilator_reversibility.apply(current.bronchodilator_reversibility),
+            airflow_obstruction: self.airflow_obstruction.apply(current.airflow_obstruction),
+            restriction: self.restriction.apply(current.restriction),
+            reduced_gas_transfer: self.reduced_gas_transfer.apply(current.reduced_gas_transfer),
+            significant_reversibility: self.significant_reversibility.apply(current.significant_reversibility),
+            normal_spirometry: self.normal_spirometry.apply(current.normal_spirometry),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -210,5 +328,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

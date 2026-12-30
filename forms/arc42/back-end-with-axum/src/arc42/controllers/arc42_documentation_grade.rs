@@ -165,6 +165,85 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub arc42_documentation_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub computed_maturity: PatchValue<String>,
+    #[serde(default)]
+    pub final_maturity: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_1: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_2: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_3: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_4: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_5: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_6: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_7: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_8: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_9: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_10: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_11: PatchValue<String>,
+    #[serde(default)]
+    pub completeness_section_12: PatchValue<String>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            arc42_documentation_id: self.arc42_documentation_id.apply(current.arc42_documentation_id),
+            computed_maturity: self.computed_maturity.apply(current.computed_maturity),
+            final_maturity: self.final_maturity.apply(current.final_maturity),
+            override_reason: self.override_reason.apply(current.override_reason),
+            completeness_section_1: self.completeness_section_1.apply(current.completeness_section_1),
+            completeness_section_2: self.completeness_section_2.apply(current.completeness_section_2),
+            completeness_section_3: self.completeness_section_3.apply(current.completeness_section_3),
+            completeness_section_4: self.completeness_section_4.apply(current.completeness_section_4),
+            completeness_section_5: self.completeness_section_5.apply(current.completeness_section_5),
+            completeness_section_6: self.completeness_section_6.apply(current.completeness_section_6),
+            completeness_section_7: self.completeness_section_7.apply(current.completeness_section_7),
+            completeness_section_8: self.completeness_section_8.apply(current.completeness_section_8),
+            completeness_section_9: self.completeness_section_9.apply(current.completeness_section_9),
+            completeness_section_10: self.completeness_section_10.apply(current.completeness_section_10),
+            completeness_section_11: self.completeness_section_11.apply(current.completeness_section_11),
+            completeness_section_12: self.completeness_section_12.apply(current.completeness_section_12),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -200,5 +279,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

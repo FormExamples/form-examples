@@ -360,6 +360,268 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub review_type: PatchValue<String>,
+    #[serde(default)]
+    pub last_review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub year_of_diagnosis: PatchNullable<i32>,
+    #[serde(default)]
+    pub heart_failure_type: PatchValue<String>,
+    #[serde(default)]
+    pub latest_lvef: PatchNullable<f64>,
+    #[serde(default)]
+    pub last_echo_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub aetiology: PatchValue<String>,
+    #[serde(default)]
+    pub nyha_class: PatchNullable<i32>,
+    #[serde(default)]
+    pub breathlessness: PatchValue<String>,
+    #[serde(default)]
+    pub orthopnoea: PatchValue<String>,
+    #[serde(default)]
+    pub paroxysmal_nocturnal_dyspnoea: PatchValue<String>,
+    #[serde(default)]
+    pub fatigue: PatchValue<String>,
+    #[serde(default)]
+    pub change_since_last_review: PatchValue<String>,
+    #[serde(default)]
+    pub decompensation: PatchValue<String>,
+    #[serde(default)]
+    pub weight_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub weight_change_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub peripheral_oedema: PatchValue<String>,
+    #[serde(default)]
+    pub raised_jvp: PatchValue<String>,
+    #[serde(default)]
+    pub lung_crackles: PatchValue<String>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub diastolic_blood_pressure: PatchNullable<i32>,
+    #[serde(default)]
+    pub heart_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub heart_rhythm: PatchValue<String>,
+    #[serde(default)]
+    pub nt_pro_bnp: PatchNullable<f64>,
+    #[serde(default)]
+    pub sodium: PatchNullable<f64>,
+    #[serde(default)]
+    pub potassium: PatchNullable<f64>,
+    #[serde(default)]
+    pub urea: PatchNullable<f64>,
+    #[serde(default)]
+    pub creatinine: PatchNullable<f64>,
+    #[serde(default)]
+    pub egfr: PatchNullable<f64>,
+    #[serde(default)]
+    pub haemoglobin: PatchNullable<f64>,
+    #[serde(default)]
+    pub ferritin: PatchNullable<f64>,
+    #[serde(default)]
+    pub transferrin_saturation: PatchNullable<f64>,
+    #[serde(default)]
+    pub hba1c: PatchNullable<f64>,
+    #[serde(default)]
+    pub bloods_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub raas_inhibitor_status: PatchValue<String>,
+    #[serde(default)]
+    pub raas_inhibitor_agent: PatchValue<String>,
+    #[serde(default)]
+    pub raas_inhibitor_dose: PatchValue<String>,
+    #[serde(default)]
+    pub raas_inhibitor_at_target_dose: PatchValue<String>,
+    #[serde(default)]
+    pub raas_inhibitor_adherence: PatchValue<String>,
+    #[serde(default)]
+    pub beta_blocker_status: PatchValue<String>,
+    #[serde(default)]
+    pub beta_blocker_agent: PatchValue<String>,
+    #[serde(default)]
+    pub beta_blocker_dose: PatchValue<String>,
+    #[serde(default)]
+    pub beta_blocker_at_target_dose: PatchValue<String>,
+    #[serde(default)]
+    pub beta_blocker_adherence: PatchValue<String>,
+    #[serde(default)]
+    pub mra_status: PatchValue<String>,
+    #[serde(default)]
+    pub mra_agent: PatchValue<String>,
+    #[serde(default)]
+    pub mra_dose: PatchValue<String>,
+    #[serde(default)]
+    pub mra_at_target_dose: PatchValue<String>,
+    #[serde(default)]
+    pub mra_adherence: PatchValue<String>,
+    #[serde(default)]
+    pub sglt2_inhibitor_status: PatchValue<String>,
+    #[serde(default)]
+    pub sglt2_inhibitor_agent: PatchValue<String>,
+    #[serde(default)]
+    pub sglt2_inhibitor_dose: PatchValue<String>,
+    #[serde(default)]
+    pub sglt2_inhibitor_at_target_dose: PatchValue<String>,
+    #[serde(default)]
+    pub sglt2_inhibitor_adherence: PatchValue<String>,
+    #[serde(default)]
+    pub loop_diuretic_agent: PatchValue<String>,
+    #[serde(default)]
+    pub loop_diuretic_dose: PatchValue<String>,
+    #[serde(default)]
+    pub other_medications: PatchValue<String>,
+    #[serde(default)]
+    pub icd: PatchValue<String>,
+    #[serde(default)]
+    pub crt: PatchValue<String>,
+    #[serde(default)]
+    pub pacemaker: PatchValue<String>,
+    #[serde(default)]
+    pub device_check_status: PatchValue<String>,
+    #[serde(default)]
+    pub influenza_vaccination: PatchValue<String>,
+    #[serde(default)]
+    pub pneumococcal_vaccination: PatchValue<String>,
+    #[serde(default)]
+    pub covid_vaccination: PatchValue<String>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub alcohol_status: PatchValue<String>,
+    #[serde(default)]
+    pub daily_weights: PatchValue<String>,
+    #[serde(default)]
+    pub self_management_plan: PatchValue<String>,
+    #[serde(default)]
+    pub cardiac_rehab: PatchValue<String>,
+    #[serde(default)]
+    pub review_context: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            review_date: self.review_date.apply(current.review_date),
+            care_setting: self.care_setting.apply(current.care_setting),
+            review_type: self.review_type.apply(current.review_type),
+            last_review_date: self.last_review_date.apply(current.last_review_date),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            year_of_diagnosis: self.year_of_diagnosis.apply(current.year_of_diagnosis),
+            heart_failure_type: self.heart_failure_type.apply(current.heart_failure_type),
+            latest_lvef: self.latest_lvef.apply(current.latest_lvef),
+            last_echo_date: self.last_echo_date.apply(current.last_echo_date),
+            aetiology: self.aetiology.apply(current.aetiology),
+            nyha_class: self.nyha_class.apply(current.nyha_class),
+            breathlessness: self.breathlessness.apply(current.breathlessness),
+            orthopnoea: self.orthopnoea.apply(current.orthopnoea),
+            paroxysmal_nocturnal_dyspnoea: self.paroxysmal_nocturnal_dyspnoea.apply(current.paroxysmal_nocturnal_dyspnoea),
+            fatigue: self.fatigue.apply(current.fatigue),
+            change_since_last_review: self.change_since_last_review.apply(current.change_since_last_review),
+            decompensation: self.decompensation.apply(current.decompensation),
+            weight_kg: self.weight_kg.apply(current.weight_kg),
+            weight_change_kg: self.weight_change_kg.apply(current.weight_change_kg),
+            peripheral_oedema: self.peripheral_oedema.apply(current.peripheral_oedema),
+            raised_jvp: self.raised_jvp.apply(current.raised_jvp),
+            lung_crackles: self.lung_crackles.apply(current.lung_crackles),
+            systolic_blood_pressure: self.systolic_blood_pressure.apply(current.systolic_blood_pressure),
+            diastolic_blood_pressure: self.diastolic_blood_pressure.apply(current.diastolic_blood_pressure),
+            heart_rate: self.heart_rate.apply(current.heart_rate),
+            heart_rhythm: self.heart_rhythm.apply(current.heart_rhythm),
+            nt_pro_bnp: self.nt_pro_bnp.apply(current.nt_pro_bnp),
+            sodium: self.sodium.apply(current.sodium),
+            potassium: self.potassium.apply(current.potassium),
+            urea: self.urea.apply(current.urea),
+            creatinine: self.creatinine.apply(current.creatinine),
+            egfr: self.egfr.apply(current.egfr),
+            haemoglobin: self.haemoglobin.apply(current.haemoglobin),
+            ferritin: self.ferritin.apply(current.ferritin),
+            transferrin_saturation: self.transferrin_saturation.apply(current.transferrin_saturation),
+            hba1c: self.hba1c.apply(current.hba1c),
+            bloods_date: self.bloods_date.apply(current.bloods_date),
+            raas_inhibitor_status: self.raas_inhibitor_status.apply(current.raas_inhibitor_status),
+            raas_inhibitor_agent: self.raas_inhibitor_agent.apply(current.raas_inhibitor_agent),
+            raas_inhibitor_dose: self.raas_inhibitor_dose.apply(current.raas_inhibitor_dose),
+            raas_inhibitor_at_target_dose: self.raas_inhibitor_at_target_dose.apply(current.raas_inhibitor_at_target_dose),
+            raas_inhibitor_adherence: self.raas_inhibitor_adherence.apply(current.raas_inhibitor_adherence),
+            beta_blocker_status: self.beta_blocker_status.apply(current.beta_blocker_status),
+            beta_blocker_agent: self.beta_blocker_agent.apply(current.beta_blocker_agent),
+            beta_blocker_dose: self.beta_blocker_dose.apply(current.beta_blocker_dose),
+            beta_blocker_at_target_dose: self.beta_blocker_at_target_dose.apply(current.beta_blocker_at_target_dose),
+            beta_blocker_adherence: self.beta_blocker_adherence.apply(current.beta_blocker_adherence),
+            mra_status: self.mra_status.apply(current.mra_status),
+            mra_agent: self.mra_agent.apply(current.mra_agent),
+            mra_dose: self.mra_dose.apply(current.mra_dose),
+            mra_at_target_dose: self.mra_at_target_dose.apply(current.mra_at_target_dose),
+            mra_adherence: self.mra_adherence.apply(current.mra_adherence),
+            sglt2_inhibitor_status: self.sglt2_inhibitor_status.apply(current.sglt2_inhibitor_status),
+            sglt2_inhibitor_agent: self.sglt2_inhibitor_agent.apply(current.sglt2_inhibitor_agent),
+            sglt2_inhibitor_dose: self.sglt2_inhibitor_dose.apply(current.sglt2_inhibitor_dose),
+            sglt2_inhibitor_at_target_dose: self.sglt2_inhibitor_at_target_dose.apply(current.sglt2_inhibitor_at_target_dose),
+            sglt2_inhibitor_adherence: self.sglt2_inhibitor_adherence.apply(current.sglt2_inhibitor_adherence),
+            loop_diuretic_agent: self.loop_diuretic_agent.apply(current.loop_diuretic_agent),
+            loop_diuretic_dose: self.loop_diuretic_dose.apply(current.loop_diuretic_dose),
+            other_medications: self.other_medications.apply(current.other_medications),
+            icd: self.icd.apply(current.icd),
+            crt: self.crt.apply(current.crt),
+            pacemaker: self.pacemaker.apply(current.pacemaker),
+            device_check_status: self.device_check_status.apply(current.device_check_status),
+            influenza_vaccination: self.influenza_vaccination.apply(current.influenza_vaccination),
+            pneumococcal_vaccination: self.pneumococcal_vaccination.apply(current.pneumococcal_vaccination),
+            covid_vaccination: self.covid_vaccination.apply(current.covid_vaccination),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            alcohol_status: self.alcohol_status.apply(current.alcohol_status),
+            daily_weights: self.daily_weights.apply(current.daily_weights),
+            self_management_plan: self.self_management_plan.apply(current.self_management_plan),
+            cardiac_rehab: self.cardiac_rehab.apply(current.cardiac_rehab),
+            review_context: self.review_context.apply(current.review_context),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -391,5 +653,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -372,6 +372,7 @@ jobs:
           bin/axum-cursor-pagination --check --all
           bin/axum-sql-columns --check --all
           bin/axum-sql-constraints --check --all
+          bin/axum-patch-merge --check --all
           bin/axum-msrv-set --msrv 1.99 --check --all
           bin/axum-mutants-profile --check --all
           GATES

@@ -107,6 +107,69 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub psqi_global_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub psqi_component1_subjective_quality: PatchNullable<i32>,
+    #[serde(default)]
+    pub psqi_component2_sleep_latency: PatchNullable<i32>,
+    #[serde(default)]
+    pub psqi_component3_sleep_duration: PatchNullable<i32>,
+    #[serde(default)]
+    pub psqi_component4_sleep_efficiency: PatchNullable<i32>,
+    #[serde(default)]
+    pub psqi_component5_sleep_disturbances: PatchNullable<i32>,
+    #[serde(default)]
+    pub psqi_component6_sleep_medication: PatchNullable<i32>,
+    #[serde(default)]
+    pub psqi_component7_daytime_dysfunction: PatchNullable<i32>,
+    #[serde(default)]
+    pub sleep_quality_category: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            psqi_global_score: self.psqi_global_score.apply(current.psqi_global_score),
+            psqi_component1_subjective_quality: self.psqi_component1_subjective_quality.apply(current.psqi_component1_subjective_quality),
+            psqi_component2_sleep_latency: self.psqi_component2_sleep_latency.apply(current.psqi_component2_sleep_latency),
+            psqi_component3_sleep_duration: self.psqi_component3_sleep_duration.apply(current.psqi_component3_sleep_duration),
+            psqi_component4_sleep_efficiency: self.psqi_component4_sleep_efficiency.apply(current.psqi_component4_sleep_efficiency),
+            psqi_component5_sleep_disturbances: self.psqi_component5_sleep_disturbances.apply(current.psqi_component5_sleep_disturbances),
+            psqi_component6_sleep_medication: self.psqi_component6_sleep_medication.apply(current.psqi_component6_sleep_medication),
+            psqi_component7_daytime_dysfunction: self.psqi_component7_daytime_dysfunction.apply(current.psqi_component7_daytime_dysfunction),
+            sleep_quality_category: self.sleep_quality_category.apply(current.sleep_quality_category),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -137,5 +200,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

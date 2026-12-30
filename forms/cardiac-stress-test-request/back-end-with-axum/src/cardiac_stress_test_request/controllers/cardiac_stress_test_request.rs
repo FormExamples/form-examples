@@ -155,6 +155,109 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub site_name: PatchValue<String>,
+    #[serde(default)]
+    pub setting: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub requested_by_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub test_type: PatchValue<String>,
+    #[serde(default)]
+    pub primary_indication: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_question: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_chest_pain: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_breathlessness: PatchValue<bool>,
+    #[serde(default)]
+    pub symptom_palpitations: PatchValue<bool>,
+    #[serde(default)]
+    pub able_to_exercise: PatchValue<bool>,
+    #[serde(default)]
+    pub resting_ecg_findings: PatchValue<String>,
+    #[serde(default)]
+    pub known_coronary_artery_disease: PatchValue<bool>,
+    #[serde(default)]
+    pub recent_acute_coronary_syndrome: PatchValue<bool>,
+    #[serde(default)]
+    pub aortic_stenosis: PatchValue<String>,
+    #[serde(default)]
+    pub uncontrolled_hypertension: PatchValue<bool>,
+    #[serde(default)]
+    pub beta_blocker: PatchValue<bool>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub supervising_consultant: PatchValue<String>,
+    #[serde(default)]
+    pub requester_contact: PatchValue<String>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+    #[serde(default)]
+    pub screen_complete: PatchValue<bool>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            site_name: self.site_name.apply(current.site_name),
+            setting: self.setting.apply(current.setting),
+            referral_date: self.referral_date.apply(current.referral_date),
+            requested_by_date: self.requested_by_date.apply(current.requested_by_date),
+            test_type: self.test_type.apply(current.test_type),
+            primary_indication: self.primary_indication.apply(current.primary_indication),
+            clinical_question: self.clinical_question.apply(current.clinical_question),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            symptom_chest_pain: self.symptom_chest_pain.apply(current.symptom_chest_pain),
+            symptom_breathlessness: self.symptom_breathlessness.apply(current.symptom_breathlessness),
+            symptom_palpitations: self.symptom_palpitations.apply(current.symptom_palpitations),
+            able_to_exercise: self.able_to_exercise.apply(current.able_to_exercise),
+            resting_ecg_findings: self.resting_ecg_findings.apply(current.resting_ecg_findings),
+            known_coronary_artery_disease: self.known_coronary_artery_disease.apply(current.known_coronary_artery_disease),
+            recent_acute_coronary_syndrome: self.recent_acute_coronary_syndrome.apply(current.recent_acute_coronary_syndrome),
+            aortic_stenosis: self.aortic_stenosis.apply(current.aortic_stenosis),
+            uncontrolled_hypertension: self.uncontrolled_hypertension.apply(current.uncontrolled_hypertension),
+            beta_blocker: self.beta_blocker.apply(current.beta_blocker),
+            urgency: self.urgency.apply(current.urgency),
+            supervising_consultant: self.supervising_consultant.apply(current.supervising_consultant),
+            requester_contact: self.requester_contact.apply(current.requester_contact),
+            notes: self.notes.apply(current.notes),
+            screen_complete: Some(self.screen_complete.apply(current.screen_complete)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -186,5 +289,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

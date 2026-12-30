@@ -115,6 +115,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub casualty_card_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub general_appearance: PatchValue<String>,
+    #[serde(default)]
+    pub head_and_face: PatchValue<String>,
+    #[serde(default)]
+    pub neck: PatchValue<String>,
+    #[serde(default)]
+    pub chest_cardiovascular: PatchValue<String>,
+    #[serde(default)]
+    pub chest_respiratory: PatchValue<String>,
+    #[serde(default)]
+    pub abdomen: PatchValue<String>,
+    #[serde(default)]
+    pub pelvis: PatchValue<String>,
+    #[serde(default)]
+    pub musculoskeletal_limbs: PatchValue<String>,
+    #[serde(default)]
+    pub neurological: PatchValue<String>,
+    #[serde(default)]
+    pub skin: PatchValue<String>,
+    #[serde(default)]
+    pub mental_state: PatchValue<String>,
+    #[serde(default)]
+    pub body_diagram_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            casualty_card_id: self.casualty_card_id.apply(current.casualty_card_id),
+            general_appearance: self.general_appearance.apply(current.general_appearance),
+            head_and_face: self.head_and_face.apply(current.head_and_face),
+            neck: self.neck.apply(current.neck),
+            chest_cardiovascular: self.chest_cardiovascular.apply(current.chest_cardiovascular),
+            chest_respiratory: self.chest_respiratory.apply(current.chest_respiratory),
+            abdomen: self.abdomen.apply(current.abdomen),
+            pelvis: self.pelvis.apply(current.pelvis),
+            musculoskeletal_limbs: self.musculoskeletal_limbs.apply(current.musculoskeletal_limbs),
+            neurological: self.neurological.apply(current.neurological),
+            skin: self.skin.apply(current.skin),
+            mental_state: self.mental_state.apply(current.mental_state),
+            body_diagram_notes: self.body_diagram_notes.apply(current.body_diagram_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -146,5 +210,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

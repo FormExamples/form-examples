@@ -120,6 +120,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub outpatient_outcome_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub item1_general_health: PatchNullable<i32>,
+    #[serde(default)]
+    pub item2_quality_of_life: PatchNullable<i32>,
+    #[serde(default)]
+    pub item3_physical_health: PatchNullable<i32>,
+    #[serde(default)]
+    pub item4_mental_health: PatchNullable<i32>,
+    #[serde(default)]
+    pub item5_social_activities: PatchNullable<i32>,
+    #[serde(default)]
+    pub item6_carry_out_physical: PatchNullable<i32>,
+    #[serde(default)]
+    pub item7_emotional_problems: PatchNullable<i32>,
+    #[serde(default)]
+    pub item8_fatigue: PatchNullable<i32>,
+    #[serde(default)]
+    pub item9_pain: PatchNullable<i32>,
+    #[serde(default)]
+    pub item10_everyday_activities: PatchNullable<i32>,
+    #[serde(default)]
+    pub global_physical_health_t_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub global_mental_health_t_score: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            outpatient_outcome_id: self.outpatient_outcome_id.apply(current.outpatient_outcome_id),
+            item1_general_health: self.item1_general_health.apply(current.item1_general_health),
+            item2_quality_of_life: self.item2_quality_of_life.apply(current.item2_quality_of_life),
+            item3_physical_health: self.item3_physical_health.apply(current.item3_physical_health),
+            item4_mental_health: self.item4_mental_health.apply(current.item4_mental_health),
+            item5_social_activities: self.item5_social_activities.apply(current.item5_social_activities),
+            item6_carry_out_physical: self.item6_carry_out_physical.apply(current.item6_carry_out_physical),
+            item7_emotional_problems: self.item7_emotional_problems.apply(current.item7_emotional_problems),
+            item8_fatigue: self.item8_fatigue.apply(current.item8_fatigue),
+            item9_pain: self.item9_pain.apply(current.item9_pain),
+            item10_everyday_activities: self.item10_everyday_activities.apply(current.item10_everyday_activities),
+            global_physical_health_t_score: self.global_physical_health_t_score.apply(current.global_physical_health_t_score),
+            global_mental_health_t_score: self.global_mental_health_t_score.apply(current.global_mental_health_t_score),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -151,5 +215,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

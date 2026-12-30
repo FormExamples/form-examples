@@ -119,6 +119,64 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub lpa_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub applicant_kind: PatchValue<String>,
+    #[serde(default)]
+    pub payment_method: PatchValue<String>,
+    #[serde(default)]
+    pub card_payment_phone: PatchValue<String>,
+    #[serde(default)]
+    pub reduced_fee_requested: PatchValue<bool>,
+    #[serde(default)]
+    pub has_lpa120a_evidence: PatchValue<bool>,
+    #[serde(default)]
+    pub is_repeat_application: PatchValue<bool>,
+    #[serde(default)]
+    pub repeat_case_number: PatchValue<String>,
+    #[serde(default)]
+    pub payment_reference: PatchValue<String>,
+    #[serde(default)]
+    pub payment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub payment_amount: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            lpa_id: self.lpa_id.apply(current.lpa_id),
+            applicant_kind: self.applicant_kind.apply(current.applicant_kind),
+            payment_method: self.payment_method.apply(current.payment_method),
+            card_payment_phone: self.card_payment_phone.apply(current.card_payment_phone),
+            reduced_fee_requested: self.reduced_fee_requested.apply(current.reduced_fee_requested),
+            has_lpa120a_evidence: self.has_lpa120a_evidence.apply(current.has_lpa120a_evidence),
+            is_repeat_application: self.is_repeat_application.apply(current.is_repeat_application),
+            repeat_case_number: self.repeat_case_number.apply(current.repeat_case_number),
+            payment_reference: self.payment_reference.apply(current.payment_reference),
+            payment_date: self.payment_date.apply(current.payment_date),
+            payment_amount: self.payment_amount.apply(current.payment_amount),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -154,5 +212,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

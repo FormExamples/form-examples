@@ -461,6 +461,322 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub submitter_name: PatchValue<String>,
+    #[serde(default)]
+    pub submitter_role: PatchValue<String>,
+    #[serde(default)]
+    pub submitter_email: PatchValue<String>,
+    #[serde(default)]
+    pub submitter_phone: PatchValue<String>,
+    #[serde(default)]
+    pub submitter_organisation: PatchValue<String>,
+    #[serde(default)]
+    pub airline_booking_reference: PatchValue<String>,
+    #[serde(default)]
+    pub airline_iata_code: PatchValue<String>,
+    #[serde(default)]
+    pub airline_name: PatchValue<String>,
+    #[serde(default)]
+    pub outbound_flight_number: PatchValue<String>,
+    #[serde(default)]
+    pub outbound_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub outbound_origin_iata: PatchValue<String>,
+    #[serde(default)]
+    pub outbound_destination_iata: PatchValue<String>,
+    #[serde(default)]
+    pub return_flight_number: PatchValue<String>,
+    #[serde(default)]
+    pub return_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub cabin_class: PatchValue<String>,
+    #[serde(default)]
+    pub sector_duration_minutes: PatchNullable<i32>,
+    #[serde(default)]
+    pub transit_airports_iata: PatchValue<String>,
+    #[serde(default)]
+    pub special_assistance_codes: PatchValue<String>,
+    #[serde(default)]
+    pub reason_equipment: PatchValue<String>,
+    #[serde(default)]
+    pub reason_recent_acute_event: PatchValue<String>,
+    #[serde(default)]
+    pub reason_unstable_condition: PatchValue<String>,
+    #[serde(default)]
+    pub reason_communicable_disease: PatchValue<String>,
+    #[serde(default)]
+    pub reason_pregnancy: PatchValue<String>,
+    #[serde(default)]
+    pub reason_mobility_escort: PatchValue<String>,
+    #[serde(default)]
+    pub reason_psychiatric: PatchValue<String>,
+    #[serde(default)]
+    pub primary_diagnosis: PatchValue<String>,
+    #[serde(default)]
+    pub icd10_codes: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub current_treatment: PatchValue<String>,
+    #[serde(default)]
+    pub last_admission_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub last_discharge_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub last_specialist_review_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub resting_systolic_bp: PatchNullable<i32>,
+    #[serde(default)]
+    pub resting_diastolic_bp: PatchNullable<i32>,
+    #[serde(default)]
+    pub resting_heart_rate: PatchNullable<i32>,
+    #[serde(default)]
+    pub nyha_class: PatchValue<String>,
+    #[serde(default)]
+    pub recent_mi_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub recent_stent_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub on_anticoagulant: PatchValue<String>,
+    #[serde(default)]
+    pub pacemaker_or_icd: PatchValue<String>,
+    #[serde(default)]
+    pub exercise_tolerance_metres: PatchNullable<i32>,
+    #[serde(default)]
+    pub unstable_angina: PatchValue<String>,
+    #[serde(default)]
+    pub resting_spo2_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub predicted_inflight_spo2_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub hypoxic_challenge_result: PatchValue<String>,
+    #[serde(default)]
+    pub recent_pneumothorax_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub asthma_severity: PatchValue<String>,
+    #[serde(default)]
+    pub copd_severity: PatchValue<String>,
+    #[serde(default)]
+    pub cpap_or_bipap_use: PatchValue<String>,
+    #[serde(default)]
+    pub recent_pulmonary_embolism_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub last_surgery_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub last_surgery_site: PatchValue<String>,
+    #[serde(default)]
+    pub cabin_gas_risk: PatchValue<String>,
+    #[serde(default)]
+    pub recent_fracture_cast: PatchValue<String>,
+    #[serde(default)]
+    pub recent_dvt_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub scuba_diving_within_24h: PatchValue<String>,
+    #[serde(default)]
+    pub recent_stroke_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub is_pregnant: PatchValue<String>,
+    #[serde(default)]
+    pub gestation_weeks: PatchNullable<i32>,
+    #[serde(default)]
+    pub pregnancy_type: PatchValue<String>,
+    #[serde(default)]
+    pub pregnancy_complications: PatchValue<String>,
+    #[serde(default)]
+    pub expected_delivery_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub obstetrician_contact: PatchValue<String>,
+    #[serde(default)]
+    pub communicable_disease_status: PatchValue<String>,
+    #[serde(default)]
+    pub last_symptom_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub isolation_required: PatchValue<String>,
+    #[serde(default)]
+    pub vaccination_status: PatchValue<String>,
+    #[serde(default)]
+    pub current_antimicrobials: PatchValue<String>,
+    #[serde(default)]
+    pub requires_supplemental_oxygen: PatchValue<String>,
+    #[serde(default)]
+    pub oxygen_flow_rate_lpm: PatchNullable<f64>,
+    #[serde(default)]
+    pub oxygen_duration: PatchValue<String>,
+    #[serde(default)]
+    pub requires_poc: PatchValue<String>,
+    #[serde(default)]
+    pub poc_make_model: PatchValue<String>,
+    #[serde(default)]
+    pub poc_battery_hours: PatchNullable<f64>,
+    #[serde(default)]
+    pub requires_stretcher: PatchValue<String>,
+    #[serde(default)]
+    pub requires_incubator: PatchValue<String>,
+    #[serde(default)]
+    pub requires_iv_pump: PatchValue<String>,
+    #[serde(default)]
+    pub requires_medical_escort: PatchValue<String>,
+    #[serde(default)]
+    pub requires_extra_seat: PatchValue<String>,
+    #[serde(default)]
+    pub requires_accessible_lavatory: PatchValue<String>,
+    #[serde(default)]
+    pub wheelchair_type: PatchValue<String>,
+    #[serde(default)]
+    pub accompanying_carer: PatchValue<String>,
+    #[serde(default)]
+    pub regular_medications: PatchValue<String>,
+    #[serde(default)]
+    pub controlled_drugs: PatchValue<String>,
+    #[serde(default)]
+    pub dangerous_goods_battery_declaration: PatchValue<String>,
+    #[serde(default)]
+    pub sharps_in_cabin: PatchValue<String>,
+    #[serde(default)]
+    pub refrigerated_medication: PatchValue<String>,
+    #[serde(default)]
+    pub customs_documentation_available: PatchValue<String>,
+    #[serde(default)]
+    pub haemoglobin_g_per_l: PatchNullable<i32>,
+    #[serde(default)]
+    pub physician_declaration: PatchValue<String>,
+    #[serde(default)]
+    pub physician_signature_name: PatchValue<String>,
+    #[serde(default)]
+    pub physician_signature_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub valid_until_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub additional_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            submitter_name: self.submitter_name.apply(current.submitter_name),
+            submitter_role: self.submitter_role.apply(current.submitter_role),
+            submitter_email: self.submitter_email.apply(current.submitter_email),
+            submitter_phone: self.submitter_phone.apply(current.submitter_phone),
+            submitter_organisation: self.submitter_organisation.apply(current.submitter_organisation),
+            airline_booking_reference: self.airline_booking_reference.apply(current.airline_booking_reference),
+            airline_iata_code: self.airline_iata_code.apply(current.airline_iata_code),
+            airline_name: self.airline_name.apply(current.airline_name),
+            outbound_flight_number: self.outbound_flight_number.apply(current.outbound_flight_number),
+            outbound_date: self.outbound_date.apply(current.outbound_date),
+            outbound_origin_iata: self.outbound_origin_iata.apply(current.outbound_origin_iata),
+            outbound_destination_iata: self.outbound_destination_iata.apply(current.outbound_destination_iata),
+            return_flight_number: self.return_flight_number.apply(current.return_flight_number),
+            return_date: self.return_date.apply(current.return_date),
+            cabin_class: self.cabin_class.apply(current.cabin_class),
+            sector_duration_minutes: self.sector_duration_minutes.apply(current.sector_duration_minutes),
+            transit_airports_iata: self.transit_airports_iata.apply(current.transit_airports_iata),
+            special_assistance_codes: self.special_assistance_codes.apply(current.special_assistance_codes),
+            reason_equipment: self.reason_equipment.apply(current.reason_equipment),
+            reason_recent_acute_event: self.reason_recent_acute_event.apply(current.reason_recent_acute_event),
+            reason_unstable_condition: self.reason_unstable_condition.apply(current.reason_unstable_condition),
+            reason_communicable_disease: self.reason_communicable_disease.apply(current.reason_communicable_disease),
+            reason_pregnancy: self.reason_pregnancy.apply(current.reason_pregnancy),
+            reason_mobility_escort: self.reason_mobility_escort.apply(current.reason_mobility_escort),
+            reason_psychiatric: self.reason_psychiatric.apply(current.reason_psychiatric),
+            primary_diagnosis: self.primary_diagnosis.apply(current.primary_diagnosis),
+            icd10_codes: self.icd10_codes.apply(current.icd10_codes),
+            diagnosis_date: self.diagnosis_date.apply(current.diagnosis_date),
+            current_treatment: self.current_treatment.apply(current.current_treatment),
+            last_admission_date: self.last_admission_date.apply(current.last_admission_date),
+            last_discharge_date: self.last_discharge_date.apply(current.last_discharge_date),
+            last_specialist_review_date: self.last_specialist_review_date.apply(current.last_specialist_review_date),
+            resting_systolic_bp: self.resting_systolic_bp.apply(current.resting_systolic_bp),
+            resting_diastolic_bp: self.resting_diastolic_bp.apply(current.resting_diastolic_bp),
+            resting_heart_rate: self.resting_heart_rate.apply(current.resting_heart_rate),
+            nyha_class: self.nyha_class.apply(current.nyha_class),
+            recent_mi_date: self.recent_mi_date.apply(current.recent_mi_date),
+            recent_stent_date: self.recent_stent_date.apply(current.recent_stent_date),
+            on_anticoagulant: self.on_anticoagulant.apply(current.on_anticoagulant),
+            pacemaker_or_icd: self.pacemaker_or_icd.apply(current.pacemaker_or_icd),
+            exercise_tolerance_metres: self.exercise_tolerance_metres.apply(current.exercise_tolerance_metres),
+            unstable_angina: self.unstable_angina.apply(current.unstable_angina),
+            resting_spo2_percent: self.resting_spo2_percent.apply(current.resting_spo2_percent),
+            predicted_inflight_spo2_percent: self.predicted_inflight_spo2_percent.apply(current.predicted_inflight_spo2_percent),
+            hypoxic_challenge_result: self.hypoxic_challenge_result.apply(current.hypoxic_challenge_result),
+            recent_pneumothorax_date: self.recent_pneumothorax_date.apply(current.recent_pneumothorax_date),
+            asthma_severity: self.asthma_severity.apply(current.asthma_severity),
+            copd_severity: self.copd_severity.apply(current.copd_severity),
+            cpap_or_bipap_use: self.cpap_or_bipap_use.apply(current.cpap_or_bipap_use),
+            recent_pulmonary_embolism_date: self.recent_pulmonary_embolism_date.apply(current.recent_pulmonary_embolism_date),
+            last_surgery_date: self.last_surgery_date.apply(current.last_surgery_date),
+            last_surgery_site: self.last_surgery_site.apply(current.last_surgery_site),
+            cabin_gas_risk: self.cabin_gas_risk.apply(current.cabin_gas_risk),
+            recent_fracture_cast: self.recent_fracture_cast.apply(current.recent_fracture_cast),
+            recent_dvt_date: self.recent_dvt_date.apply(current.recent_dvt_date),
+            scuba_diving_within_24h: self.scuba_diving_within_24h.apply(current.scuba_diving_within_24h),
+            recent_stroke_date: self.recent_stroke_date.apply(current.recent_stroke_date),
+            is_pregnant: self.is_pregnant.apply(current.is_pregnant),
+            gestation_weeks: self.gestation_weeks.apply(current.gestation_weeks),
+            pregnancy_type: self.pregnancy_type.apply(current.pregnancy_type),
+            pregnancy_complications: self.pregnancy_complications.apply(current.pregnancy_complications),
+            expected_delivery_date: self.expected_delivery_date.apply(current.expected_delivery_date),
+            obstetrician_contact: self.obstetrician_contact.apply(current.obstetrician_contact),
+            communicable_disease_status: self.communicable_disease_status.apply(current.communicable_disease_status),
+            last_symptom_date: self.last_symptom_date.apply(current.last_symptom_date),
+            isolation_required: self.isolation_required.apply(current.isolation_required),
+            vaccination_status: self.vaccination_status.apply(current.vaccination_status),
+            current_antimicrobials: self.current_antimicrobials.apply(current.current_antimicrobials),
+            requires_supplemental_oxygen: self.requires_supplemental_oxygen.apply(current.requires_supplemental_oxygen),
+            oxygen_flow_rate_lpm: self.oxygen_flow_rate_lpm.apply(current.oxygen_flow_rate_lpm),
+            oxygen_duration: self.oxygen_duration.apply(current.oxygen_duration),
+            requires_poc: self.requires_poc.apply(current.requires_poc),
+            poc_make_model: self.poc_make_model.apply(current.poc_make_model),
+            poc_battery_hours: self.poc_battery_hours.apply(current.poc_battery_hours),
+            requires_stretcher: self.requires_stretcher.apply(current.requires_stretcher),
+            requires_incubator: self.requires_incubator.apply(current.requires_incubator),
+            requires_iv_pump: self.requires_iv_pump.apply(current.requires_iv_pump),
+            requires_medical_escort: self.requires_medical_escort.apply(current.requires_medical_escort),
+            requires_extra_seat: self.requires_extra_seat.apply(current.requires_extra_seat),
+            requires_accessible_lavatory: self.requires_accessible_lavatory.apply(current.requires_accessible_lavatory),
+            wheelchair_type: self.wheelchair_type.apply(current.wheelchair_type),
+            accompanying_carer: self.accompanying_carer.apply(current.accompanying_carer),
+            regular_medications: self.regular_medications.apply(current.regular_medications),
+            controlled_drugs: self.controlled_drugs.apply(current.controlled_drugs),
+            dangerous_goods_battery_declaration: self.dangerous_goods_battery_declaration.apply(current.dangerous_goods_battery_declaration),
+            sharps_in_cabin: self.sharps_in_cabin.apply(current.sharps_in_cabin),
+            refrigerated_medication: self.refrigerated_medication.apply(current.refrigerated_medication),
+            customs_documentation_available: self.customs_documentation_available.apply(current.customs_documentation_available),
+            haemoglobin_g_per_l: self.haemoglobin_g_per_l.apply(current.haemoglobin_g_per_l),
+            physician_declaration: self.physician_declaration.apply(current.physician_declaration),
+            physician_signature_name: self.physician_signature_name.apply(current.physician_signature_name),
+            physician_signature_date: self.physician_signature_date.apply(current.physician_signature_date),
+            valid_until_date: self.valid_until_date.apply(current.valid_until_date),
+            additional_notes: self.additional_notes.apply(current.additional_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -492,5 +808,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -169,6 +169,115 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub specimen_condition: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub on_anticoagulant: PatchValue<bool>,
+    #[serde(default)]
+    pub anticoagulant_agent: PatchValue<String>,
+    #[serde(default)]
+    pub prothrombin_time_seconds: PatchNullable<f64>,
+    #[serde(default)]
+    pub inr: PatchNullable<f64>,
+    #[serde(default)]
+    pub activated_partial_thromboplastin_time_seconds: PatchNullable<f64>,
+    #[serde(default)]
+    pub aptt_ratio: PatchNullable<f64>,
+    #[serde(default)]
+    pub fibrinogen_g_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub d_dimer: PatchNullable<f64>,
+    #[serde(default)]
+    pub thrombin_time_seconds: PatchNullable<f64>,
+    #[serde(default)]
+    pub factor_assays: PatchValue<String>,
+    #[serde(default)]
+    pub overall_result_status: PatchValue<String>,
+    #[serde(default)]
+    pub critical_value_present: PatchValue<bool>,
+    #[serde(default)]
+    pub critical_value_detail: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            specimen_condition: self.specimen_condition.apply(current.specimen_condition),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            on_anticoagulant: self.on_anticoagulant.apply(current.on_anticoagulant),
+            anticoagulant_agent: self.anticoagulant_agent.apply(current.anticoagulant_agent),
+            prothrombin_time_seconds: self.prothrombin_time_seconds.apply(current.prothrombin_time_seconds),
+            inr: self.inr.apply(current.inr),
+            activated_partial_thromboplastin_time_seconds: self.activated_partial_thromboplastin_time_seconds.apply(current.activated_partial_thromboplastin_time_seconds),
+            aptt_ratio: self.aptt_ratio.apply(current.aptt_ratio),
+            fibrinogen_g_l: self.fibrinogen_g_l.apply(current.fibrinogen_g_l),
+            d_dimer: self.d_dimer.apply(current.d_dimer),
+            thrombin_time_seconds: self.thrombin_time_seconds.apply(current.thrombin_time_seconds),
+            factor_assays: self.factor_assays.apply(current.factor_assays),
+            overall_result_status: self.overall_result_status.apply(current.overall_result_status),
+            critical_value_present: self.critical_value_present.apply(current.critical_value_present),
+            critical_value_detail: self.critical_value_detail.apply(current.critical_value_detail),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -200,5 +309,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

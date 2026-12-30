@@ -97,6 +97,63 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub physical_fitness_level: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_skills_level: PatchValue<String>,
+    #[serde(default)]
+    pub equipment_vehicle_level: PatchValue<String>,
+    #[serde(default)]
+    pub communication_level: PatchValue<String>,
+    #[serde(default)]
+    pub psychological_level: PatchValue<String>,
+    #[serde(default)]
+    pub overall_competency: PatchValue<String>,
+    #[serde(default)]
+    pub overall_fitness: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            physical_fitness_level: self.physical_fitness_level.apply(current.physical_fitness_level),
+            clinical_skills_level: self.clinical_skills_level.apply(current.clinical_skills_level),
+            equipment_vehicle_level: self.equipment_vehicle_level.apply(current.equipment_vehicle_level),
+            communication_level: self.communication_level.apply(current.communication_level),
+            psychological_level: self.psychological_level.apply(current.psychological_level),
+            overall_competency: self.overall_competency.apply(current.overall_competency),
+            overall_fitness: self.overall_fitness.apply(current.overall_fitness),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -127,5 +184,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

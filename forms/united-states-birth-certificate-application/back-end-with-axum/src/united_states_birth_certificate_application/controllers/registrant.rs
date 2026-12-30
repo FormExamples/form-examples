@@ -95,6 +95,64 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub birth_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub place_of_birth: PatchValue<String>,
+    #[serde(default)]
+    pub county_of_birth: PatchValue<String>,
+    #[serde(default)]
+    pub birth_state: PatchNullable<String>,
+    #[serde(default)]
+    pub birth_facility: PatchValue<String>,
+    #[serde(default)]
+    pub mother_name_before_first_marriage: PatchValue<String>,
+    #[serde(default)]
+    pub father_name: PatchValue<String>,
+    #[serde(default)]
+    pub is_deceased: PatchValue<String>,
+    #[serde(default)]
+    pub is_adopted: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            name: self.name.apply(current.name),
+            birth_date: self.birth_date.apply(current.birth_date),
+            sex: self.sex.apply(current.sex),
+            place_of_birth: self.place_of_birth.apply(current.place_of_birth),
+            county_of_birth: self.county_of_birth.apply(current.county_of_birth),
+            birth_state: self.birth_state.apply(current.birth_state),
+            birth_facility: self.birth_facility.apply(current.birth_facility),
+            mother_name_before_first_marriage: self.mother_name_before_first_marriage.apply(current.mother_name_before_first_marriage),
+            father_name: self.father_name.apply(current.father_name),
+            is_deceased: self.is_deceased.apply(current.is_deceased),
+            is_adopted: self.is_adopted.apply(current.is_adopted),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -126,5 +184,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -274,6 +274,157 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub applicant_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub caseworker_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub application_type: PatchValue<String>,
+    #[serde(default)]
+    pub application_mode: PatchValue<String>,
+    #[serde(default)]
+    pub stage: PatchValue<String>,
+    #[serde(default)]
+    pub as_of_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub domestic_abuse_risk: PatchValue<String>,
+    #[serde(default)]
+    pub marriage_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub marriage_place: PatchValue<String>,
+    #[serde(default)]
+    pub marriage_country: PatchValue<String>,
+    #[serde(default)]
+    pub legally_recognised: PatchValue<String>,
+    #[serde(default)]
+    pub breakdown_confirmed: PatchValue<String>,
+    #[serde(default)]
+    pub marriage_certificate_type: PatchValue<String>,
+    #[serde(default)]
+    pub certificate_in_english: PatchValue<String>,
+    #[serde(default)]
+    pub certified_translation: PatchValue<String>,
+    #[serde(default)]
+    pub name_changed: PatchValue<String>,
+    #[serde(default)]
+    pub name_change_proof: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_habitual_resident: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_residence_months: PatchNullable<i32>,
+    #[serde(default)]
+    pub applicant_domiciled: PatchValue<String>,
+    #[serde(default)]
+    pub respondent_habitual_resident: PatchValue<String>,
+    #[serde(default)]
+    pub respondent_domiciled: PatchValue<String>,
+    #[serde(default)]
+    pub last_habitually_resident_together: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_name: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_address: PatchValue<String>,
+    #[serde(default)]
+    pub applicant_email: PatchValue<String>,
+    #[serde(default)]
+    pub respondent_name: PatchValue<String>,
+    #[serde(default)]
+    pub respondent_address: PatchValue<String>,
+    #[serde(default)]
+    pub respondent_email: PatchValue<String>,
+    #[serde(default)]
+    pub respondent_address_known: PatchValue<String>,
+    #[serde(default)]
+    pub service_method: PatchValue<String>,
+    #[serde(default)]
+    pub children_under_18: PatchValue<String>,
+    #[serde(default)]
+    pub children_count: PatchNullable<i32>,
+    #[serde(default)]
+    pub children_arrangements: PatchValue<String>,
+    #[serde(default)]
+    pub children_note: PatchValue<String>,
+    #[serde(default)]
+    pub financial_order_intended: PatchValue<String>,
+    #[serde(default)]
+    pub financial_order_applied: PatchValue<String>,
+    #[serde(default)]
+    pub fee_status: PatchValue<String>,
+    #[serde(default)]
+    pub application_issued_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub respondent_acknowledged: PatchValue<String>,
+    #[serde(default)]
+    pub conditional_order_granted_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub final_order_delay_explained: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            applicant_id: self.applicant_id.apply(current.applicant_id),
+            caseworker_id: self.caseworker_id.apply(current.caseworker_id),
+            application_type: self.application_type.apply(current.application_type),
+            application_mode: self.application_mode.apply(current.application_mode),
+            stage: self.stage.apply(current.stage),
+            as_of_date: self.as_of_date.apply(current.as_of_date),
+            domestic_abuse_risk: self.domestic_abuse_risk.apply(current.domestic_abuse_risk),
+            marriage_date: self.marriage_date.apply(current.marriage_date),
+            marriage_place: self.marriage_place.apply(current.marriage_place),
+            marriage_country: self.marriage_country.apply(current.marriage_country),
+            legally_recognised: self.legally_recognised.apply(current.legally_recognised),
+            breakdown_confirmed: self.breakdown_confirmed.apply(current.breakdown_confirmed),
+            marriage_certificate_type: self.marriage_certificate_type.apply(current.marriage_certificate_type),
+            certificate_in_english: self.certificate_in_english.apply(current.certificate_in_english),
+            certified_translation: self.certified_translation.apply(current.certified_translation),
+            name_changed: self.name_changed.apply(current.name_changed),
+            name_change_proof: self.name_change_proof.apply(current.name_change_proof),
+            applicant_habitual_resident: self.applicant_habitual_resident.apply(current.applicant_habitual_resident),
+            applicant_residence_months: self.applicant_residence_months.apply(current.applicant_residence_months),
+            applicant_domiciled: self.applicant_domiciled.apply(current.applicant_domiciled),
+            respondent_habitual_resident: self.respondent_habitual_resident.apply(current.respondent_habitual_resident),
+            respondent_domiciled: self.respondent_domiciled.apply(current.respondent_domiciled),
+            last_habitually_resident_together: self.last_habitually_resident_together.apply(current.last_habitually_resident_together),
+            applicant_name: self.applicant_name.apply(current.applicant_name),
+            applicant_address: self.applicant_address.apply(current.applicant_address),
+            applicant_email: self.applicant_email.apply(current.applicant_email),
+            respondent_name: self.respondent_name.apply(current.respondent_name),
+            respondent_address: self.respondent_address.apply(current.respondent_address),
+            respondent_email: self.respondent_email.apply(current.respondent_email),
+            respondent_address_known: self.respondent_address_known.apply(current.respondent_address_known),
+            service_method: self.service_method.apply(current.service_method),
+            children_under_18: self.children_under_18.apply(current.children_under_18),
+            children_count: self.children_count.apply(current.children_count),
+            children_arrangements: self.children_arrangements.apply(current.children_arrangements),
+            children_note: self.children_note.apply(current.children_note),
+            financial_order_intended: self.financial_order_intended.apply(current.financial_order_intended),
+            financial_order_applied: self.financial_order_applied.apply(current.financial_order_applied),
+            fee_status: self.fee_status.apply(current.fee_status),
+            application_issued_date: self.application_issued_date.apply(current.application_issued_date),
+            respondent_acknowledged: self.respondent_acknowledged.apply(current.respondent_acknowledged),
+            conditional_order_granted_date: self.conditional_order_granted_date.apply(current.conditional_order_granted_date),
+            final_order_delay_explained: self.final_order_delay_explained.apply(current.final_order_delay_explained),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -309,5 +460,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

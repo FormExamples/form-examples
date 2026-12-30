@@ -222,6 +222,154 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub location: PatchValue<String>,
+    #[serde(default)]
+    pub referral_source: PatchValue<String>,
+    #[serde(default)]
+    pub reason_for_assessment: PatchValue<String>,
+    #[serde(default)]
+    pub person_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_band: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub first_language: PatchValue<String>,
+    #[serde(default)]
+    pub amhp_name: PatchValue<String>,
+    #[serde(default)]
+    pub amhp_approved: PatchValue<String>,
+    #[serde(default)]
+    pub doctor1_name: PatchValue<String>,
+    #[serde(default)]
+    pub doctor1_gmc_number: PatchValue<String>,
+    #[serde(default)]
+    pub doctor1_section12_approved: PatchValue<String>,
+    #[serde(default)]
+    pub doctor1_examined_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub doctor2_name: PatchValue<String>,
+    #[serde(default)]
+    pub doctor2_gmc_number: PatchValue<String>,
+    #[serde(default)]
+    pub doctor2_section12_approved: PatchValue<String>,
+    #[serde(default)]
+    pub doctor2_examined_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub prior_acquaintance: PatchValue<String>,
+    #[serde(default)]
+    pub mental_disorder_present: PatchValue<String>,
+    #[serde(default)]
+    pub mental_disorder_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub risk_to_own_health: PatchValue<String>,
+    #[serde(default)]
+    pub risk_to_own_safety: PatchValue<String>,
+    #[serde(default)]
+    pub risk_to_others: PatchValue<String>,
+    #[serde(default)]
+    pub risk_evidence: PatchValue<String>,
+    #[serde(default)]
+    pub risk_imminence: PatchValue<String>,
+    #[serde(default)]
+    pub least_restrictive_met: PatchValue<String>,
+    #[serde(default)]
+    pub alternatives_considered: PatchValue<String>,
+    #[serde(default)]
+    pub appropriate_treatment_available: PatchValue<String>,
+    #[serde(default)]
+    pub treatment_plan_summary: PatchValue<String>,
+    #[serde(default)]
+    pub nearest_relative_identified: PatchValue<String>,
+    #[serde(default)]
+    pub nearest_relative_consulted: PatchValue<String>,
+    #[serde(default)]
+    pub nearest_relative_objection: PatchValue<String>,
+    #[serde(default)]
+    pub consultation_record: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_section: PatchValue<String>,
+    #[serde(default)]
+    pub outcome: PatchValue<String>,
+    #[serde(default)]
+    pub bed_identified: PatchValue<String>,
+    #[serde(default)]
+    pub conveyance: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_legal_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            location: self.location.apply(current.location),
+            referral_source: self.referral_source.apply(current.referral_source),
+            reason_for_assessment: self.reason_for_assessment.apply(current.reason_for_assessment),
+            person_identifier: self.person_identifier.apply(current.person_identifier),
+            age_band: self.age_band.apply(current.age_band),
+            sex: self.sex.apply(current.sex),
+            first_language: self.first_language.apply(current.first_language),
+            amhp_name: self.amhp_name.apply(current.amhp_name),
+            amhp_approved: self.amhp_approved.apply(current.amhp_approved),
+            doctor1_name: self.doctor1_name.apply(current.doctor1_name),
+            doctor1_gmc_number: self.doctor1_gmc_number.apply(current.doctor1_gmc_number),
+            doctor1_section12_approved: self.doctor1_section12_approved.apply(current.doctor1_section12_approved),
+            doctor1_examined_at: self.doctor1_examined_at.apply(current.doctor1_examined_at),
+            doctor2_name: self.doctor2_name.apply(current.doctor2_name),
+            doctor2_gmc_number: self.doctor2_gmc_number.apply(current.doctor2_gmc_number),
+            doctor2_section12_approved: self.doctor2_section12_approved.apply(current.doctor2_section12_approved),
+            doctor2_examined_at: self.doctor2_examined_at.apply(current.doctor2_examined_at),
+            prior_acquaintance: self.prior_acquaintance.apply(current.prior_acquaintance),
+            mental_disorder_present: self.mental_disorder_present.apply(current.mental_disorder_present),
+            mental_disorder_evidence: self.mental_disorder_evidence.apply(current.mental_disorder_evidence),
+            risk_to_own_health: self.risk_to_own_health.apply(current.risk_to_own_health),
+            risk_to_own_safety: self.risk_to_own_safety.apply(current.risk_to_own_safety),
+            risk_to_others: self.risk_to_others.apply(current.risk_to_others),
+            risk_evidence: self.risk_evidence.apply(current.risk_evidence),
+            risk_imminence: self.risk_imminence.apply(current.risk_imminence),
+            least_restrictive_met: self.least_restrictive_met.apply(current.least_restrictive_met),
+            alternatives_considered: self.alternatives_considered.apply(current.alternatives_considered),
+            appropriate_treatment_available: self.appropriate_treatment_available.apply(current.appropriate_treatment_available),
+            treatment_plan_summary: self.treatment_plan_summary.apply(current.treatment_plan_summary),
+            nearest_relative_identified: self.nearest_relative_identified.apply(current.nearest_relative_identified),
+            nearest_relative_consulted: self.nearest_relative_consulted.apply(current.nearest_relative_consulted),
+            nearest_relative_objection: self.nearest_relative_objection.apply(current.nearest_relative_objection),
+            consultation_record: self.consultation_record.apply(current.consultation_record),
+            recommended_section: self.recommended_section.apply(current.recommended_section),
+            outcome: self.outcome.apply(current.outcome),
+            bed_identified: self.bed_identified.apply(current.bed_identified),
+            conveyance: self.conveyance.apply(current.conveyance),
+            clinical_legal_note: self.clinical_legal_note.apply(current.clinical_legal_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -253,5 +401,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

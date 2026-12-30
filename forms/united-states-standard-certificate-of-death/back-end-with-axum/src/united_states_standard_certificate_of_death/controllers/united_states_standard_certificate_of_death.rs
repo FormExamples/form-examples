@@ -317,6 +317,193 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub certifier_name: PatchValue<String>,
+    #[serde(default)]
+    pub certifier_type: PatchValue<String>,
+    #[serde(default)]
+    pub certifier_license_number: PatchValue<String>,
+    #[serde(default)]
+    pub disposition_place: PatchValue<String>,
+    #[serde(default)]
+    pub certification_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub attended_deceased: PatchValue<String>,
+    #[serde(default)]
+    pub last_seen_alive_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub decedent_name: PatchValue<String>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_birth: PatchNullable<Date>,
+    #[serde(default)]
+    pub age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub marital_status: PatchValue<String>,
+    #[serde(default)]
+    pub date_of_death: PatchNullable<Date>,
+    #[serde(default)]
+    pub time_of_death: PatchNullable<String>,
+    #[serde(default)]
+    pub place_of_death_facility: PatchValue<String>,
+    #[serde(default)]
+    pub place_of_death_type: PatchValue<String>,
+    #[serde(default)]
+    pub cause_ia_condition: PatchValue<String>,
+    #[serde(default)]
+    pub cause_ia_interval: PatchValue<String>,
+    #[serde(default)]
+    pub cause_ib_condition: PatchValue<String>,
+    #[serde(default)]
+    pub cause_ib_interval: PatchValue<String>,
+    #[serde(default)]
+    pub cause_ic_condition: PatchValue<String>,
+    #[serde(default)]
+    pub cause_ic_interval: PatchValue<String>,
+    #[serde(default)]
+    pub part_ii_conditions: PatchValue<String>,
+    #[serde(default)]
+    pub injury_description: PatchValue<String>,
+    #[serde(default)]
+    pub referred_to_medical_examiner: PatchValue<String>,
+    #[serde(default)]
+    pub referral_reason: PatchValue<String>,
+    #[serde(default)]
+    pub manner_of_death: PatchValue<String>,
+    #[serde(default)]
+    pub certifier_note: PatchValue<String>,
+    #[serde(default)]
+    pub state: PatchValue<String>,
+    #[serde(default)]
+    pub veteran_status: PatchValue<String>,
+    #[serde(default)]
+    pub state_of_residence: PatchValue<String>,
+    #[serde(default)]
+    pub cause_id_condition: PatchValue<String>,
+    #[serde(default)]
+    pub cause_id_interval: PatchValue<String>,
+    #[serde(default)]
+    pub autopsy_performed: PatchValue<String>,
+    #[serde(default)]
+    pub autopsy_findings_available: PatchValue<String>,
+    #[serde(default)]
+    pub tobacco_use_contributed: PatchValue<String>,
+    #[serde(default)]
+    pub pregnancy_status: PatchValue<String>,
+    #[serde(default)]
+    pub injury_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub injury_time: PatchNullable<Time>,
+    #[serde(default)]
+    pub injury_place: PatchValue<String>,
+    #[serde(default)]
+    pub injury_at_work: PatchValue<String>,
+    #[serde(default)]
+    pub injury_location: PatchValue<String>,
+    #[serde(default)]
+    pub transportation_injury_role: PatchValue<String>,
+    #[serde(default)]
+    pub funeral_director_name: PatchValue<String>,
+    #[serde(default)]
+    pub funeral_director_license_number: PatchValue<String>,
+    #[serde(default)]
+    pub disposition_method: PatchValue<String>,
+    #[serde(default)]
+    pub disposition_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub filed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub certified_copies_requested: PatchNullable<i32>,
+    #[serde(default)]
+    pub requester_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub requester_identity_verified: PatchValue<String>,
+    #[serde(default)]
+    pub fee_paid_in_usd: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            certifier_name: self.certifier_name.apply(current.certifier_name),
+            certifier_type: self.certifier_type.apply(current.certifier_type),
+            certifier_license_number: self.certifier_license_number.apply(current.certifier_license_number),
+            disposition_place: self.disposition_place.apply(current.disposition_place),
+            certification_date: self.certification_date.apply(current.certification_date),
+            attended_deceased: self.attended_deceased.apply(current.attended_deceased),
+            last_seen_alive_date: self.last_seen_alive_date.apply(current.last_seen_alive_date),
+            decedent_name: self.decedent_name.apply(current.decedent_name),
+            sex: self.sex.apply(current.sex),
+            date_of_birth: self.date_of_birth.apply(current.date_of_birth),
+            age_years: self.age_years.apply(current.age_years),
+            marital_status: self.marital_status.apply(current.marital_status),
+            date_of_death: self.date_of_death.apply(current.date_of_death),
+            time_of_death: self.time_of_death.apply(current.time_of_death),
+            place_of_death_facility: self.place_of_death_facility.apply(current.place_of_death_facility),
+            place_of_death_type: self.place_of_death_type.apply(current.place_of_death_type),
+            cause_ia_condition: self.cause_ia_condition.apply(current.cause_ia_condition),
+            cause_ia_interval: self.cause_ia_interval.apply(current.cause_ia_interval),
+            cause_ib_condition: self.cause_ib_condition.apply(current.cause_ib_condition),
+            cause_ib_interval: self.cause_ib_interval.apply(current.cause_ib_interval),
+            cause_ic_condition: self.cause_ic_condition.apply(current.cause_ic_condition),
+            cause_ic_interval: self.cause_ic_interval.apply(current.cause_ic_interval),
+            part_ii_conditions: self.part_ii_conditions.apply(current.part_ii_conditions),
+            injury_description: self.injury_description.apply(current.injury_description),
+            referred_to_medical_examiner: self.referred_to_medical_examiner.apply(current.referred_to_medical_examiner),
+            referral_reason: self.referral_reason.apply(current.referral_reason),
+            manner_of_death: self.manner_of_death.apply(current.manner_of_death),
+            certifier_note: self.certifier_note.apply(current.certifier_note),
+            state: Some(self.state.apply(current.state)),
+            veteran_status: Some(self.veteran_status.apply(current.veteran_status)),
+            state_of_residence: Some(self.state_of_residence.apply(current.state_of_residence)),
+            cause_id_condition: Some(self.cause_id_condition.apply(current.cause_id_condition)),
+            cause_id_interval: Some(self.cause_id_interval.apply(current.cause_id_interval)),
+            autopsy_performed: Some(self.autopsy_performed.apply(current.autopsy_performed)),
+            autopsy_findings_available: Some(self.autopsy_findings_available.apply(current.autopsy_findings_available)),
+            tobacco_use_contributed: Some(self.tobacco_use_contributed.apply(current.tobacco_use_contributed)),
+            pregnancy_status: Some(self.pregnancy_status.apply(current.pregnancy_status)),
+            injury_date: self.injury_date.apply(current.injury_date),
+            injury_time: self.injury_time.apply(current.injury_time),
+            injury_place: Some(self.injury_place.apply(current.injury_place)),
+            injury_at_work: Some(self.injury_at_work.apply(current.injury_at_work)),
+            injury_location: Some(self.injury_location.apply(current.injury_location)),
+            transportation_injury_role: Some(self.transportation_injury_role.apply(current.transportation_injury_role)),
+            funeral_director_name: Some(self.funeral_director_name.apply(current.funeral_director_name)),
+            funeral_director_license_number: Some(self.funeral_director_license_number.apply(current.funeral_director_license_number)),
+            disposition_method: Some(self.disposition_method.apply(current.disposition_method)),
+            disposition_date: self.disposition_date.apply(current.disposition_date),
+            filed_date: self.filed_date.apply(current.filed_date),
+            certified_copies_requested: self.certified_copies_requested.apply(current.certified_copies_requested),
+            requester_relationship: Some(self.requester_relationship.apply(current.requester_relationship)),
+            requester_identity_verified: Some(self.requester_identity_verified.apply(current.requester_identity_verified)),
+            fee_paid_in_usd: self.fee_paid_in_usd.apply(current.fee_paid_in_usd),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -348,5 +535,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

@@ -131,6 +131,91 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age_years: PatchNullable<i32>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub tonsillar_exudate: PatchValue<String>,
+    #[serde(default)]
+    pub tender_anterior_cervical_nodes: PatchValue<String>,
+    #[serde(default)]
+    pub fever_over_38: PatchValue<String>,
+    #[serde(default)]
+    pub measured_temperature_celsius: PatchNullable<f64>,
+    #[serde(default)]
+    pub absence_of_cough: PatchValue<String>,
+    #[serde(default)]
+    pub stridor_or_breathing_difficulty: PatchValue<String>,
+    #[serde(default)]
+    pub drooling_or_cannot_swallow: PatchValue<String>,
+    #[serde(default)]
+    pub trismus: PatchValue<String>,
+    #[serde(default)]
+    pub muffled_voice: PatchValue<String>,
+    #[serde(default)]
+    pub unilateral_neck_swelling: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age_years: self.age_years.apply(current.age_years),
+            sex: self.sex.apply(current.sex),
+            tonsillar_exudate: self.tonsillar_exudate.apply(current.tonsillar_exudate),
+            tender_anterior_cervical_nodes: self.tender_anterior_cervical_nodes.apply(current.tender_anterior_cervical_nodes),
+            fever_over_38: self.fever_over_38.apply(current.fever_over_38),
+            measured_temperature_celsius: self.measured_temperature_celsius.apply(current.measured_temperature_celsius),
+            absence_of_cough: self.absence_of_cough.apply(current.absence_of_cough),
+            stridor_or_breathing_difficulty: self.stridor_or_breathing_difficulty.apply(current.stridor_or_breathing_difficulty),
+            drooling_or_cannot_swallow: self.drooling_or_cannot_swallow.apply(current.drooling_or_cannot_swallow),
+            trismus: self.trismus.apply(current.trismus),
+            muffled_voice: self.muffled_voice.apply(current.muffled_voice),
+            unilateral_neck_swelling: self.unilateral_neck_swelling.apply(current.unilateral_neck_swelling),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -162,5 +247,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

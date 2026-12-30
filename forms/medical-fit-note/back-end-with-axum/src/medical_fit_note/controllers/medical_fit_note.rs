@@ -164,6 +164,94 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub employee_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub assessment_method: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_primary: PatchValue<String>,
+    #[serde(default)]
+    pub diagnosis_additional: PatchValue<String>,
+    #[serde(default)]
+    pub fitness_advice: PatchValue<String>,
+    #[serde(default)]
+    pub period_from: PatchNullable<Date>,
+    #[serde(default)]
+    pub period_to: PatchNullable<Date>,
+    #[serde(default)]
+    pub period_duration_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub reassessment_required: PatchValue<String>,
+    #[serde(default)]
+    pub adjustment_phased_return: PatchValue<String>,
+    #[serde(default)]
+    pub adjustment_altered_hours: PatchValue<String>,
+    #[serde(default)]
+    pub adjustment_amended_duties: PatchValue<String>,
+    #[serde(default)]
+    pub adjustment_workplace_adaptations: PatchValue<String>,
+    #[serde(default)]
+    pub functional_effects: PatchValue<String>,
+    #[serde(default)]
+    pub comments: PatchValue<String>,
+    #[serde(default)]
+    pub employee_consent_to_share: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_declaration: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            employee_id: self.employee_id.apply(current.employee_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            status: self.status.apply(current.status),
+            assessment_date: self.assessment_date.apply(current.assessment_date),
+            assessment_method: self.assessment_method.apply(current.assessment_method),
+            diagnosis_primary: self.diagnosis_primary.apply(current.diagnosis_primary),
+            diagnosis_additional: self.diagnosis_additional.apply(current.diagnosis_additional),
+            fitness_advice: self.fitness_advice.apply(current.fitness_advice),
+            period_from: self.period_from.apply(current.period_from),
+            period_to: self.period_to.apply(current.period_to),
+            period_duration_days: self.period_duration_days.apply(current.period_duration_days),
+            reassessment_required: self.reassessment_required.apply(current.reassessment_required),
+            adjustment_phased_return: self.adjustment_phased_return.apply(current.adjustment_phased_return),
+            adjustment_altered_hours: self.adjustment_altered_hours.apply(current.adjustment_altered_hours),
+            adjustment_amended_duties: self.adjustment_amended_duties.apply(current.adjustment_amended_duties),
+            adjustment_workplace_adaptations: self.adjustment_workplace_adaptations.apply(current.adjustment_workplace_adaptations),
+            functional_effects: self.functional_effects.apply(current.functional_effects),
+            comments: self.comments.apply(current.comments),
+            employee_consent_to_share: self.employee_consent_to_share.apply(current.employee_consent_to_share),
+            clinician_declaration: self.clinician_declaration.apply(current.clinician_declaration),
+            signed_at: self.signed_at.apply(current.signed_at),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -199,5 +287,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

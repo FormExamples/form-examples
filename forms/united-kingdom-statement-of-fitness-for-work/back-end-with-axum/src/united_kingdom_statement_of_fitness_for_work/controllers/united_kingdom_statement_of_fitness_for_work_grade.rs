@@ -121,6 +121,79 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub united_kingdom_statement_of_fitness_for_work_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub fitness_category: PatchValue<String>,
+    #[serde(default)]
+    pub adaptation_intensity: PatchValue<String>,
+    #[serde(default)]
+    pub adaptation_count: PatchValue<i32>,
+    #[serde(default)]
+    pub period_days: PatchNullable<i32>,
+    #[serde(default)]
+    pub period_compliance: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub is_within_first_six_months_of_condition: PatchValue<String>,
+    #[serde(default)]
+    pub is_valid: PatchValue<String>,
+    #[serde(default)]
+    pub grader_notes: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub clinician_override: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_final_recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            united_kingdom_statement_of_fitness_for_work_id: self.united_kingdom_statement_of_fitness_for_work_id.apply(current.united_kingdom_statement_of_fitness_for_work_id),
+            fitness_category: self.fitness_category.apply(current.fitness_category),
+            adaptation_intensity: self.adaptation_intensity.apply(current.adaptation_intensity),
+            adaptation_count: self.adaptation_count.apply(current.adaptation_count),
+            period_days: self.period_days.apply(current.period_days),
+            period_compliance: self.period_compliance.apply(current.period_compliance),
+            recommendation: self.recommendation.apply(current.recommendation),
+            is_within_first_six_months_of_condition: self.is_within_first_six_months_of_condition.apply(current.is_within_first_six_months_of_condition),
+            is_valid: self.is_valid.apply(current.is_valid),
+            grader_notes: self.grader_notes.apply(current.grader_notes),
+            graded_at: self.graded_at.apply(current.graded_at),
+            clinician_override: self.clinician_override.apply(current.clinician_override),
+            clinician_override_reason: self.clinician_override_reason.apply(current.clinician_override_reason),
+            clinician_final_recommendation: self.clinician_final_recommendation.apply(current.clinician_final_recommendation),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -152,5 +225,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

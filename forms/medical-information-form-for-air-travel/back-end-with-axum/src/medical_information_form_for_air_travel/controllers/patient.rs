@@ -131,6 +131,82 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub name: PatchValue<String>,
+    #[serde(default)]
+    pub birth_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub sex_at_birth: PatchValue<String>,
+    #[serde(default)]
+    pub nationality_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    #[serde(default)]
+    pub passport_number: PatchValue<String>,
+    #[serde(default)]
+    pub united_kingdom_nhs_number: PatchNullable<String>,
+    #[serde(default)]
+    pub national_health_id: PatchValue<String>,
+    #[serde(default)]
+    pub email: PatchValue<String>,
+    #[serde(default)]
+    pub phone: PatchValue<String>,
+    #[serde(default)]
+    pub postal_address_as_full_text: PatchValue<String>,
+    #[serde(default)]
+    pub country_as_iso_3166_1_alpha_2: PatchNullable<String>,
+    #[serde(default)]
+    pub postcode: PatchValue<String>,
+    #[serde(default)]
+    pub emergency_contact_name: PatchValue<String>,
+    #[serde(default)]
+    pub emergency_contact_relationship: PatchValue<String>,
+    #[serde(default)]
+    pub emergency_contact_phone: PatchValue<String>,
+    #[serde(default)]
+    pub weight_as_kg: PatchNullable<f64>,
+    #[serde(default)]
+    pub height_as_cm: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            name: self.name.apply(current.name),
+            birth_date: self.birth_date.apply(current.birth_date),
+            sex_at_birth: self.sex_at_birth.apply(current.sex_at_birth),
+            nationality_as_iso_3166_1_alpha_2: self.nationality_as_iso_3166_1_alpha_2.apply(current.nationality_as_iso_3166_1_alpha_2),
+            passport_number: self.passport_number.apply(current.passport_number),
+            united_kingdom_nhs_number: self.united_kingdom_nhs_number.apply(current.united_kingdom_nhs_number),
+            national_health_id: self.national_health_id.apply(current.national_health_id),
+            email: self.email.apply(current.email),
+            phone: self.phone.apply(current.phone),
+            postal_address_as_full_text: self.postal_address_as_full_text.apply(current.postal_address_as_full_text),
+            country_as_iso_3166_1_alpha_2: self.country_as_iso_3166_1_alpha_2.apply(current.country_as_iso_3166_1_alpha_2),
+            postcode: self.postcode.apply(current.postcode),
+            emergency_contact_name: self.emergency_contact_name.apply(current.emergency_contact_name),
+            emergency_contact_relationship: self.emergency_contact_relationship.apply(current.emergency_contact_relationship),
+            emergency_contact_phone: self.emergency_contact_phone.apply(current.emergency_contact_phone),
+            weight_as_kg: self.weight_as_kg.apply(current.weight_as_kg),
+            height_as_cm: self.height_as_cm.apply(current.height_as_cm),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -162,5 +238,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

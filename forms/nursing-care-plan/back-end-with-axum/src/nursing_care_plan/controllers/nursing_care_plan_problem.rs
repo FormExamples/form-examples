@@ -93,6 +93,58 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub nursing_care_plan_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub problem_statement: PatchValue<String>,
+    #[serde(default)]
+    pub adl_category: PatchValue<String>,
+    #[serde(default)]
+    pub actual_or_potential: PatchValue<String>,
+    #[serde(default)]
+    pub assessment_data: PatchValue<String>,
+    #[serde(default)]
+    pub linked_risk: PatchValue<String>,
+    #[serde(default)]
+    pub evaluation_note: PatchValue<String>,
+    #[serde(default)]
+    pub goal_met: PatchValue<String>,
+    #[serde(default)]
+    pub next_review_date: PatchNullable<Date>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            nursing_care_plan_id: self.nursing_care_plan_id.apply(current.nursing_care_plan_id),
+            problem_statement: self.problem_statement.apply(current.problem_statement),
+            adl_category: self.adl_category.apply(current.adl_category),
+            actual_or_potential: self.actual_or_potential.apply(current.actual_or_potential),
+            assessment_data: self.assessment_data.apply(current.assessment_data),
+            linked_risk: self.linked_risk.apply(current.linked_risk),
+            evaluation_note: self.evaluation_note.apply(current.evaluation_note),
+            goal_met: self.goal_met.apply(current.goal_met),
+            next_review_date: self.next_review_date.apply(current.next_review_date),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -124,5 +176,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

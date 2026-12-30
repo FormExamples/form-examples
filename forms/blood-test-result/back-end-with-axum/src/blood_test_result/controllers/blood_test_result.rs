@@ -218,6 +218,148 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub originating_request_reference: PatchValue<String>,
+    #[serde(default)]
+    pub report_status: PatchValue<String>,
+    #[serde(default)]
+    pub performed_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub reported_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub specimen_type: PatchValue<String>,
+    #[serde(default)]
+    pub specimen_condition: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_history: PatchValue<String>,
+    #[serde(default)]
+    pub haemoglobin_g_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub white_cell_count: PatchNullable<f64>,
+    #[serde(default)]
+    pub platelets: PatchNullable<f64>,
+    #[serde(default)]
+    pub neutrophils: PatchNullable<f64>,
+    #[serde(default)]
+    pub sodium_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub potassium_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub urea_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub creatinine_umol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub egfr: PatchNullable<f64>,
+    #[serde(default)]
+    pub alt_u_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub alkaline_phosphatase: PatchNullable<f64>,
+    #[serde(default)]
+    pub bilirubin_umol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub albumin_g_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub c_reactive_protein: PatchNullable<f64>,
+    #[serde(default)]
+    pub hba1c_mmol_mol: PatchNullable<f64>,
+    #[serde(default)]
+    pub glucose_mmol_l: PatchNullable<f64>,
+    #[serde(default)]
+    pub tsh: PatchNullable<f64>,
+    #[serde(default)]
+    pub ferritin: PatchNullable<f64>,
+    #[serde(default)]
+    pub inr: PatchNullable<f64>,
+    #[serde(default)]
+    pub overall_result_status: PatchValue<String>,
+    #[serde(default)]
+    pub abnormal_results_present: PatchValue<bool>,
+    #[serde(default)]
+    pub critical_value_present: PatchValue<bool>,
+    #[serde(default)]
+    pub critical_value_detail: PatchValue<String>,
+    #[serde(default)]
+    pub findings_narrative: PatchValue<String>,
+    #[serde(default)]
+    pub comparison_with_previous: PatchValue<String>,
+    #[serde(default)]
+    pub impression: PatchValue<String>,
+    #[serde(default)]
+    pub reporting_category: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_follow_up: PatchValue<String>,
+    #[serde(default)]
+    pub critical_result_communicated: PatchValue<bool>,
+    #[serde(default)]
+    pub reported_to: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            originating_request_reference: self.originating_request_reference.apply(current.originating_request_reference),
+            report_status: self.report_status.apply(current.report_status),
+            performed_date: self.performed_date.apply(current.performed_date),
+            reported_date: self.reported_date.apply(current.reported_date),
+            specimen_type: self.specimen_type.apply(current.specimen_type),
+            specimen_condition: self.specimen_condition.apply(current.specimen_condition),
+            clinical_history: self.clinical_history.apply(current.clinical_history),
+            haemoglobin_g_l: self.haemoglobin_g_l.apply(current.haemoglobin_g_l),
+            white_cell_count: self.white_cell_count.apply(current.white_cell_count),
+            platelets: self.platelets.apply(current.platelets),
+            neutrophils: self.neutrophils.apply(current.neutrophils),
+            sodium_mmol_l: self.sodium_mmol_l.apply(current.sodium_mmol_l),
+            potassium_mmol_l: self.potassium_mmol_l.apply(current.potassium_mmol_l),
+            urea_mmol_l: self.urea_mmol_l.apply(current.urea_mmol_l),
+            creatinine_umol_l: self.creatinine_umol_l.apply(current.creatinine_umol_l),
+            egfr: self.egfr.apply(current.egfr),
+            alt_u_l: self.alt_u_l.apply(current.alt_u_l),
+            alkaline_phosphatase: self.alkaline_phosphatase.apply(current.alkaline_phosphatase),
+            bilirubin_umol_l: self.bilirubin_umol_l.apply(current.bilirubin_umol_l),
+            albumin_g_l: self.albumin_g_l.apply(current.albumin_g_l),
+            c_reactive_protein: self.c_reactive_protein.apply(current.c_reactive_protein),
+            hba1c_mmol_mol: self.hba1c_mmol_mol.apply(current.hba1c_mmol_mol),
+            glucose_mmol_l: self.glucose_mmol_l.apply(current.glucose_mmol_l),
+            tsh: self.tsh.apply(current.tsh),
+            ferritin: self.ferritin.apply(current.ferritin),
+            inr: self.inr.apply(current.inr),
+            overall_result_status: self.overall_result_status.apply(current.overall_result_status),
+            abnormal_results_present: self.abnormal_results_present.apply(current.abnormal_results_present),
+            critical_value_present: self.critical_value_present.apply(current.critical_value_present),
+            critical_value_detail: self.critical_value_detail.apply(current.critical_value_detail),
+            findings_narrative: self.findings_narrative.apply(current.findings_narrative),
+            comparison_with_previous: self.comparison_with_previous.apply(current.comparison_with_previous),
+            impression: self.impression.apply(current.impression),
+            reporting_category: self.reporting_category.apply(current.reporting_category),
+            recommended_follow_up: self.recommended_follow_up.apply(current.recommended_follow_up),
+            critical_result_communicated: self.critical_result_communicated.apply(current.critical_result_communicated),
+            reported_to: self.reported_to.apply(current.reported_to),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -249,5 +391,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

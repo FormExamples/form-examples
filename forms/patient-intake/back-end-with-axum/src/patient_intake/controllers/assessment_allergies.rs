@@ -109,6 +109,61 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub has_drug_allergies: PatchValue<String>,
+    #[serde(default)]
+    pub has_food_allergies: PatchValue<String>,
+    #[serde(default)]
+    pub has_environmental_allergies: PatchValue<String>,
+    #[serde(default)]
+    pub has_latex_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub has_contrast_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub has_anaesthetic_allergy: PatchValue<String>,
+    #[serde(default)]
+    pub history_of_anaphylaxis: PatchValue<String>,
+    #[serde(default)]
+    pub carries_epipen: PatchValue<String>,
+    #[serde(default)]
+    pub allergies_notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            has_drug_allergies: self.has_drug_allergies.apply(current.has_drug_allergies),
+            has_food_allergies: self.has_food_allergies.apply(current.has_food_allergies),
+            has_environmental_allergies: self.has_environmental_allergies.apply(current.has_environmental_allergies),
+            has_latex_allergy: self.has_latex_allergy.apply(current.has_latex_allergy),
+            has_contrast_allergy: self.has_contrast_allergy.apply(current.has_contrast_allergy),
+            has_anaesthetic_allergy: self.has_anaesthetic_allergy.apply(current.has_anaesthetic_allergy),
+            history_of_anaphylaxis: self.history_of_anaphylaxis.apply(current.history_of_anaphylaxis),
+            carries_epipen: self.carries_epipen.apply(current.carries_epipen),
+            allergies_notes: self.allergies_notes.apply(current.allergies_notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -144,5 +199,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

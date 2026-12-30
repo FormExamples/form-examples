@@ -116,6 +116,64 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub prescriber_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub examination_date: PatchValue<Date>,
+    #[serde(default)]
+    pub examination_time: PatchNullable<Time>,
+    #[serde(default)]
+    pub issue_date: PatchValue<Date>,
+    #[serde(default)]
+    pub expiry_date: PatchValue<Date>,
+    #[serde(default)]
+    pub reason_for_sight_test: PatchValue<String>,
+    #[serde(default)]
+    pub prior_prescription_on_file: PatchValue<bool>,
+    #[serde(default)]
+    pub prior_prescription_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub notes: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            prescriber_id: self.prescriber_id.apply(current.prescriber_id),
+            status: self.status.apply(current.status),
+            examination_date: self.examination_date.apply(current.examination_date),
+            examination_time: self.examination_time.apply(current.examination_time),
+            issue_date: self.issue_date.apply(current.issue_date),
+            expiry_date: self.expiry_date.apply(current.expiry_date),
+            reason_for_sight_test: self.reason_for_sight_test.apply(current.reason_for_sight_test),
+            prior_prescription_on_file: self.prior_prescription_on_file.apply(current.prior_prescription_on_file),
+            prior_prescription_date: self.prior_prescription_date.apply(current.prior_prescription_date),
+            notes: self.notes.apply(current.notes),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -151,5 +209,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

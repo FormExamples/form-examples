@@ -79,6 +79,49 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub cigarettes_per_day: PatchNullable<i32>,
+    #[serde(default)]
+    pub years_since_quit: PatchNullable<i32>,
+    #[serde(default)]
+    pub alcohol_units_per_week: PatchNullable<f64>,
+    #[serde(default)]
+    pub alcohol_frequency: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            cigarettes_per_day: self.cigarettes_per_day.apply(current.cigarettes_per_day),
+            years_since_quit: self.years_since_quit.apply(current.years_since_quit),
+            alcohol_units_per_week: self.alcohol_units_per_week.apply(current.alcohol_units_per_week),
+            alcohol_frequency: self.alcohol_frequency.apply(current.alcohol_frequency),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -110,5 +153,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

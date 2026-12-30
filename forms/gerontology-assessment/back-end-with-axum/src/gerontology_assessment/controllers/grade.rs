@@ -113,6 +113,63 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub assessment_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub cfs_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub cfs_category: PatchValue<String>,
+    #[serde(default)]
+    pub functional_domain_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub cognitive_domain_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub mobility_domain_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub nutrition_domain_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub polypharmacy_domain_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            assessment_id: self.assessment_id.apply(current.assessment_id),
+            cfs_score: self.cfs_score.apply(current.cfs_score),
+            cfs_category: self.cfs_category.apply(current.cfs_category),
+            functional_domain_score: self.functional_domain_score.apply(current.functional_domain_score),
+            cognitive_domain_score: self.cognitive_domain_score.apply(current.cognitive_domain_score),
+            mobility_domain_score: self.mobility_domain_score.apply(current.mobility_domain_score),
+            nutrition_domain_score: self.nutrition_domain_score.apply(current.nutrition_domain_score),
+            polypharmacy_domain_score: self.polypharmacy_domain_score.apply(current.polypharmacy_domain_score),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -147,5 +204,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

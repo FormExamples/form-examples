@@ -176,6 +176,112 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub referrer_role: PatchValue<String>,
+    #[serde(default)]
+    pub referring_practice: PatchValue<String>,
+    #[serde(default)]
+    pub referral_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub access_needs: PatchValue<String>,
+    #[serde(default)]
+    pub referral_specialty: PatchValue<String>,
+    #[serde(default)]
+    pub named_clinician: PatchValue<String>,
+    #[serde(default)]
+    pub receiving_organisation: PatchValue<String>,
+    #[serde(default)]
+    pub urgency: PatchValue<String>,
+    #[serde(default)]
+    pub urgency_reason: PatchValue<String>,
+    #[serde(default)]
+    pub suspected_cancer_criterion: PatchValue<String>,
+    #[serde(default)]
+    pub suspected_cancer_pathway: PatchValue<String>,
+    #[serde(default)]
+    pub reason_for_referral: PatchValue<String>,
+    #[serde(default)]
+    pub relevant_history: PatchValue<String>,
+    #[serde(default)]
+    pub presenting_problem: PatchValue<String>,
+    #[serde(default)]
+    pub symptom_duration: PatchValue<String>,
+    #[serde(default)]
+    pub red_flag_symptoms: PatchValue<String>,
+    #[serde(default)]
+    pub examination_findings: PatchValue<String>,
+    #[serde(default)]
+    pub investigation_results: PatchValue<String>,
+    #[serde(default)]
+    pub current_medications: PatchValue<String>,
+    #[serde(default)]
+    pub allergies: PatchValue<String>,
+    #[serde(default)]
+    pub patient_expectations: PatchValue<String>,
+    #[serde(default)]
+    pub consent_to_share: PatchValue<String>,
+    #[serde(default)]
+    pub safety_netting: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            referrer_role: self.referrer_role.apply(current.referrer_role),
+            referring_practice: self.referring_practice.apply(current.referring_practice),
+            referral_date: self.referral_date.apply(current.referral_date),
+            access_needs: self.access_needs.apply(current.access_needs),
+            referral_specialty: self.referral_specialty.apply(current.referral_specialty),
+            named_clinician: self.named_clinician.apply(current.named_clinician),
+            receiving_organisation: self.receiving_organisation.apply(current.receiving_organisation),
+            urgency: self.urgency.apply(current.urgency),
+            urgency_reason: self.urgency_reason.apply(current.urgency_reason),
+            suspected_cancer_criterion: self.suspected_cancer_criterion.apply(current.suspected_cancer_criterion),
+            suspected_cancer_pathway: self.suspected_cancer_pathway.apply(current.suspected_cancer_pathway),
+            reason_for_referral: self.reason_for_referral.apply(current.reason_for_referral),
+            relevant_history: self.relevant_history.apply(current.relevant_history),
+            presenting_problem: self.presenting_problem.apply(current.presenting_problem),
+            symptom_duration: self.symptom_duration.apply(current.symptom_duration),
+            red_flag_symptoms: self.red_flag_symptoms.apply(current.red_flag_symptoms),
+            examination_findings: self.examination_findings.apply(current.examination_findings),
+            investigation_results: self.investigation_results.apply(current.investigation_results),
+            current_medications: self.current_medications.apply(current.current_medications),
+            allergies: self.allergies.apply(current.allergies),
+            patient_expectations: self.patient_expectations.apply(current.patient_expectations),
+            consent_to_share: self.consent_to_share.apply(current.consent_to_share),
+            safety_netting: self.safety_netting.apply(current.safety_netting),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -207,5 +313,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

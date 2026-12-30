@@ -128,6 +128,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub okr_objective_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub position: PatchValue<i32>,
+    #[serde(default)]
+    pub title: PatchValue<String>,
+    #[serde(default)]
+    pub kr_type: PatchValue<String>,
+    #[serde(default)]
+    pub unit: PatchValue<String>,
+    #[serde(default)]
+    pub start_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub current_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub target_value: PatchNullable<f64>,
+    #[serde(default)]
+    pub milestones_json: PatchNullable<serde_json::Value>,
+    #[serde(default)]
+    pub binary_done: PatchNullable<bool>,
+    #[serde(default)]
+    pub owner_name: PatchValue<String>,
+    #[serde(default)]
+    pub due_date: PatchNullable<Date>,
+    #[serde(default)]
+    pub progress_fraction: PatchNullable<f64>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            okr_objective_id: self.okr_objective_id.apply(current.okr_objective_id),
+            position: self.position.apply(current.position),
+            title: self.title.apply(current.title),
+            kr_type: self.kr_type.apply(current.kr_type),
+            unit: self.unit.apply(current.unit),
+            start_value: self.start_value.apply(current.start_value),
+            current_value: self.current_value.apply(current.current_value),
+            target_value: self.target_value.apply(current.target_value),
+            milestones_json: self.milestones_json.apply(current.milestones_json),
+            binary_done: self.binary_done.apply(current.binary_done),
+            owner_name: self.owner_name.apply(current.owner_name),
+            due_date: self.due_date.apply(current.due_date),
+            progress_fraction: self.progress_fraction.apply(current.progress_fraction),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -163,5 +227,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

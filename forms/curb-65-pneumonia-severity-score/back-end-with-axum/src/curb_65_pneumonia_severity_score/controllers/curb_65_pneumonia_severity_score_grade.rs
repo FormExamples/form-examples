@@ -108,6 +108,70 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub curb_65_pneumonia_severity_score_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub confusion_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub urea_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub respiratory_rate_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub blood_pressure_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub age_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub total_score: PatchNullable<i32>,
+    #[serde(default)]
+    pub score_variant: PatchValue<String>,
+    #[serde(default)]
+    pub risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_setting: PatchValue<String>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            curb_65_pneumonia_severity_score_id: self.curb_65_pneumonia_severity_score_id.apply(current.curb_65_pneumonia_severity_score_id),
+            confusion_score: self.confusion_score.apply(current.confusion_score),
+            urea_score: self.urea_score.apply(current.urea_score),
+            respiratory_rate_score: self.respiratory_rate_score.apply(current.respiratory_rate_score),
+            blood_pressure_score: self.blood_pressure_score.apply(current.blood_pressure_score),
+            age_score: self.age_score.apply(current.age_score),
+            total_score: self.total_score.apply(current.total_score),
+            score_variant: self.score_variant.apply(current.score_variant),
+            risk_band: self.risk_band.apply(current.risk_band),
+            recommended_setting: self.recommended_setting.apply(current.recommended_setting),
+            graded_at: self.graded_at.apply(current.graded_at),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -139,5 +203,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

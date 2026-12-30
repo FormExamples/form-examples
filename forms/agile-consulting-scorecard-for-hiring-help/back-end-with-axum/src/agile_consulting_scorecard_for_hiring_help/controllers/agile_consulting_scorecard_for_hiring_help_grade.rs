@@ -135,6 +135,76 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub score_total: PatchNullable<i32>,
+    #[serde(default)]
+    pub manifesto_subtotal: PatchNullable<i32>,
+    #[serde(default)]
+    pub principles_subtotal: PatchNullable<i32>,
+    #[serde(default)]
+    pub computed_band: PatchValue<String>,
+    #[serde(default)]
+    pub final_band: PatchValue<String>,
+    #[serde(default)]
+    pub override_reason: PatchValue<String>,
+    #[serde(default)]
+    pub recommendation: PatchValue<String>,
+    #[serde(default)]
+    pub recommended_focus_areas: PatchValue<String>,
+    #[serde(default)]
+    pub review_notes: PatchValue<String>,
+    #[serde(default)]
+    pub signed_by: PatchValue<String>,
+    #[serde(default)]
+    pub signed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub agile_consulting_scorecard_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub provisional: PatchValue<bool>,
+    #[serde(default)]
+    pub missing_items: PatchValue<serde_json::Value>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            score_total: self.score_total.apply(current.score_total),
+            manifesto_subtotal: self.manifesto_subtotal.apply(current.manifesto_subtotal),
+            principles_subtotal: self.principles_subtotal.apply(current.principles_subtotal),
+            computed_band: self.computed_band.apply(current.computed_band),
+            final_band: self.final_band.apply(current.final_band),
+            override_reason: self.override_reason.apply(current.override_reason),
+            recommendation: self.recommendation.apply(current.recommendation),
+            recommended_focus_areas: self.recommended_focus_areas.apply(current.recommended_focus_areas),
+            review_notes: self.review_notes.apply(current.review_notes),
+            signed_by: self.signed_by.apply(current.signed_by),
+            signed_at: self.signed_at.apply(current.signed_at),
+            graded_at: self.graded_at.apply(current.graded_at),
+            agile_consulting_scorecard_id: self.agile_consulting_scorecard_id.apply(current.agile_consulting_scorecard_id),
+            provisional: Some(self.provisional.apply(current.provisional)),
+            missing_items: Some(self.missing_items.apply(current.missing_items)),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
 /// Update.
 #[debug_handler]
 pub async fn update(
@@ -170,5 +240,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }
