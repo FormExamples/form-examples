@@ -48,26 +48,26 @@ Resume B10 and B14 together. Completed in this session:
 `predicting-risk-of-cardiovascular-disease-events` (`190adc67b7`),
 `prescription-request` (`9833aaf9eb`), `return-to-work` (`62a9215c13`),
 `systematic-coronary-risk-evaluation-2-diabetes` (`32e0f53082`),
-`tumor-marker-test-result` (`f43115ec9d`), and `ultrasound-test-request`
-(`ce05c56950`),
-all at >=99% HTML and Svelte line coverage, with 588 new single-cleared-answer
-checks (941 total across 66 forms), Playwright edited-report browser tests, and
-updated `etc/engine-coverage-baseline.tsv` (109 forms at >=99% on both stacks).
+`tumor-marker-test-result` (`f43115ec9d`), `ultrasound-test-request`
+(`ce05c56950`), `united-kingdom-council-tax-discount-application` (`3b4f05e73f`),
+`united-kingdom-lasting-power-of-attorney-for-financial-decisions` (`8ac865debb`),
+`urinalysis-test-result` (`a6898d78fd`), and `vaccinations-checklist`
+(`39c1935507`),
+all at >=99% HTML and Svelte line coverage, with 630 new single-cleared-answer
+checks (983 total across 70 forms), Playwright edited-report browser tests, and
+updated `etc/engine-coverage-baseline.tsv` (112 forms at >=99% on both stacks).
 
-Of the 4 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with
-`united-kingdom-council-tax-discount-application`,
-`united-kingdom-lasting-power-of-attorney-for-financial-decisions`,
-`urinalysis-test-result`, and `vaccinations-checklist`.
+All 48 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+are now complete.
 
-- [ ] Reproduce each omission from a normal persona. Decide which inputs
+- [x] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec
   before changing either engine. Preserve raised findings and urgent flags.
-- [ ] Add required omissions to `etc/single-cleared-answers.json` and cover
+- [x] Add required omissions to `etc/single-cleared-answers.json` and cover
   conditional inputs in each form's `examples/engine-checks.cjs`. Use
   `bin/test-engine-coverage --missed` to target the remaining branches and
   aim for 99% on both stacks.
-- [ ] Verify both engines, browser reports, edited answers, and mutation
+- [x] Verify both engines, browser reports, edited answers, and mutation
   baselines. Review changed reports before updating fixtures.
 
 ### Earlier 29 December 2026 batch (completed)
@@ -279,7 +279,7 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. Check 12 coagulation result omissions and 13 colonoscopy request
   omissions. Cover specimen quality, the DIC alert, individual assays,
   conflicting FIT results and emergency triage on incomplete requests.
-- [ ] B10. Review the other 48 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
+- [x] B10. Review the other 48 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
   Start with `colonoscopy-test-result` and `cytology-test-result`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).

@@ -5,6 +5,80 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of [
+  'united-kingdom-council-tax-discount-application',
+  'united-kingdom-lasting-power-of-attorney-for-financial-decisions',
+  'urinalysis-test-result',
+  'vaccinations-checklist'
+]) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const name =
+        slug === 'united-kingdom-council-tax-discount-application'
+          ? 'Single person, likely eligible'
+          : slug === 'united-kingdom-lasting-power-of-attorney-for-financial-decisions'
+            ? 'Clean LP1F, submitted for registration'
+            : slug === 'urinalysis-test-result'
+              ? 'normal-satisfactory-specimen'
+              : 'Fully immunised primary-school teacher';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (slug === 'united-kingdom-council-tax-discount-application') {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toContainText(/likely eligible/i);
+        await page.fill('#claim-billingAuthority', '');
+        await submit.click();
+        await expect(result).toContainText(/incomplete/i);
+        await page.fill('#claim-billingAuthority', 'Leeds City Council');
+        await page.check('input[name="property-mainResidence"][value="no"]');
+        await submit.click();
+        await expect(result).toContainText(/likely ineligible/i);
+      } else if (slug === 'united-kingdom-lasting-power-of-attorney-for-financial-decisions') {
+        const risk = report.locator('.risk-value').first();
+        await expect(risk).toContainText(/low/i);
+        await page.getByLabel('First names').first().fill('');
+        await submit.click();
+        await expect(risk).toContainText(/high/i);
+        await page.getByLabel('First names').first().fill('Eleanor');
+        await page.getByLabel('Date of birth').first().fill('2015-01-01');
+        await submit.click();
+        await expect(risk).toContainText(/critical/i);
+      } else if (slug === 'urinalysis-test-result') {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.selectOption('#leucocytes', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await page.selectOption('#leucocytes', 'negative');
+        await page.selectOption('#specimenCondition', 'insufficient');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.selectOption('#specimenCondition', 'satisfactory');
+        await page.check('#suspectedUrosepsis');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+      } else {
+        const badge = report.locator('.compliance-badge').first();
+        await expect(badge).toContainText(/fully/i);
+        await page.check('input[name="scheduleCompliance-activeExposureIncident"][value="yes"]');
+        await submit.click();
+        await expect(report.locator('.risk-badge').first()).toContainText(/critical/i);
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['systematic-coronary-risk-evaluation-2-diabetes', 'tumor-marker-test-result', 'ultrasound-test-request']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

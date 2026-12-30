@@ -35,10 +35,10 @@ run at any time; its settings changes need the maintainer. The rest of Phase 15
 ### Status, 2026-12-29
 
 S1, S2 and most of S4 are done, including the fixes for A16 to A19.
-S3 is in progress. Across 380 scored forms, line coverage averages 87.1%
-in HTML and 89.8% in Svelte. Both engines reach 99% in 109 forms.
-The blank-assessment gate also tests 941 individual omissions in 66
-forms on both stacks, including all examples in the audit's B10 table. The HTML
+S3 is in progress. Across 380 scored forms, line coverage averages 87.2%
+in HTML and 89.9% in Svelte. Both engines reach 99% in 112 forms.
+The blank-assessment gate also tests 983 individual omissions in 70
+forms on both stacks, including all 48 candidates in the audit's B10 table. The HTML
 browser suite now checks that editing a submitted answer clears the report.
 The corrected scores still need [clinical review](docs/clinical-review.md).
 

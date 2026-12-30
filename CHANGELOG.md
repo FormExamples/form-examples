@@ -18,6 +18,15 @@ for them.
 
 ### Fixed
 
+- Complete the remaining four B10 single-answer audit candidates (48 of 48 done):
+  flag incomplete LP1F deeds (`RequiredDeedDetailsIncomplete`, `high` priority)
+  in `united-kingdom-lasting-power-of-attorney-for-financial-decisions`,
+  withhold `abnormalitySeverity` on `inconclusive` reports and remove
+  unreachable branches in `urinalysis-test-result`, remove dead branches in
+  `united-kingdom-council-tax-discount-application` and `vaccinations-checklist`,
+  add 42 single-cleared-answer omission checks (983 total across 70 forms),
+  Playwright edited-report tests, and `examples/engine-checks.cjs`, covering
+  all four engines to >=99% on both stacks (112 forms fleet-wide).
 - Require `completenessPercent === 100` before `accept` (preserving `redirect`
   on `limited` suitability), raise `F-INCOMPLETE-REQUEST-001`, and withhold
   unspecified `triageTier` (`R-TRIAGE-UNSPECIFIED`) in `ultrasound-test-request`;

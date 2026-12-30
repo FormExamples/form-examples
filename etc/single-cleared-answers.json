@@ -1598,5 +1598,120 @@
         "triage": ["urgency"]
       }
     }
+  ],
+  "united-kingdom-council-tax-discount-application": [
+    {
+      "persona": "Single person, likely eligible",
+      "before": {"eligibilityClass": "likely-eligible", "indicativeOutcome": "25-percent-discount"},
+      "after": {"eligibilityClass": "incomplete", "indicativeOutcome": "25-percent-discount"},
+      "flag": "F-INCOMPLETE-APPLICATION-001",
+      "required": {
+        "claim": ["billingAuthority", "effectiveDate"],
+        "applicant": ["name"],
+        "property": ["postcode", "band"]
+      }
+    },
+    {
+      "persona": "Single person, likely eligible",
+      "before": {"eligibilityClass": "likely-eligible", "indicativeOutcome": "25-percent-discount"},
+      "after": {"eligibilityClass": "incomplete", "indicativeOutcome": ""},
+      "flag": "F-INCOMPLETE-APPLICATION-001",
+      "required": {
+        "claim": ["claimType"]
+      }
+    },
+    {
+      "persona": "Single person, likely eligible",
+      "before": {"eligibilityClass": "likely-eligible"},
+      "after": {"eligibilityClass": "incomplete"},
+      "flag": "F-DUTY-TO-REPORT-CHANGES-001",
+      "required": {
+        "declaration": ["agreesToReportChanges"]
+      }
+    },
+    {
+      "persona": "Single person, likely eligible",
+      "before": {"eligibilityClass": "likely-eligible"},
+      "after": {"eligibilityClass": "incomplete"},
+      "flag": "F-FRAUD-WARNING-001",
+      "required": {
+        "declaration": ["fraudWarningAcknowledged"]
+      }
+    }
+  ],
+  "united-kingdom-lasting-power-of-attorney-for-financial-decisions": [
+    {
+      "persona": "Clean LP1F, submitted for registration",
+      "before": {"compositeRisk": "low"},
+      "after": {"compositeRisk": "high"},
+      "flag": "RequiredDeedDetailsIncomplete",
+      "required": {
+        "donor": ["givenName", "familyName", "dateOfBirth"],
+        "$": ["decisionMode", "whenAttorneysCanAct"],
+        "certificateProvider.person": ["givenName", "familyName", "dateOfBirth"],
+        "registrationApplication": ["applicantKind", "paymentMethod"]
+      }
+    }
+  ],
+  "urinalysis-test-result": [
+    {
+      "persona": "normal-satisfactory-specimen",
+      "before": {
+        "resultClassification": "normal",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "normal",
+        "followUpUrgency": "routine",
+        "recommendation": "no-action"
+      },
+      "after": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "followUpUrgency": "",
+        "recommendation": ""
+      },
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {
+        "$": [
+          "specimenCondition",
+          "leucocytes",
+          "nitrites",
+          "protein",
+          "blood",
+          "glucose",
+          "overallResultStatus",
+          "impression"
+        ]
+      }
+    }
+  ],
+  "vaccinations-checklist": [
+    {
+      "persona": "Fully immunised primary-school teacher",
+      "before": {"complianceStatus": "fully-immunised", "overallRisk": "low"},
+      "after": {"complianceStatus": "", "overallRisk": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "demographics": ["occupationCategory"],
+        "vaccinationHistory": [
+          "previousAdverseReaction",
+          "immunocompromised",
+          "pregnantOrPlanning"
+        ],
+        "childhoodImmunisations": [
+          "mmrDose1",
+          "mmrDose2",
+          "dtpPrimaryCourse",
+          "dtpBooster",
+          "polioPrimaryCourse",
+          "polioBooster"
+        ],
+        "travelVaccines": ["travelPlanned"],
+        "covid19Vaccination": ["covidPrimaryCourse", "covidBooster1"],
+        "influenzaVaccination": ["fluVaccineCurrentSeason"],
+        "contraindicationsAllergies": ["liveVaccineContraindicated"],
+        "scheduleCompliance": ["activeExposureIncident"]
+      }
+    }
   ]
 }

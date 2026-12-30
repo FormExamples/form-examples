@@ -243,6 +243,13 @@ record the decision in that form's spec.
   `redirect` on `limited` suitability), raising `F-INCOMPLETE-REQUEST-001`,
   and withholding `triageTier` (`R-TRIAGE-UNSPECIFIED`) when `urgency` is blank
   and no red flag fires.
+- Review [urinalysis test result](../forms/urinalysis-test-result/spec/index.md)
+  severity withholding (`abnormalitySeverity: ''`) on `inconclusive` reports
+  with no abnormal finding.
+- Review [UK Lasting Power of Attorney (LP1F)](../forms/united-kingdom-lasting-power-of-attorney-for-financial-decisions/spec/index.md)
+  completeness flag (`RequiredDeedDetailsIncomplete`, `high` priority) covering
+  donor, attorney-authority, certificate-provider, legal-rights, and submitted
+  registration fields.
 - **First responder**: "not competent" gives "permanently unfit"; the documentation says temporarily.
 - **Semaglutide**: past pancreatitis rules treatment out here; the documentation calls it a caution. Kidney and liver function are not asked about.
 - **Blood donation**: the limits were not checked against JPAC.
