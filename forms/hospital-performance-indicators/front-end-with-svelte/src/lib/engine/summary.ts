@@ -4,6 +4,7 @@ import type {
   IndicatorsSummaryResult
 } from './types.js';
 import { CATEGORIES, PERFORMANCE_INDICATORS } from '#lib/config/indicators.js';
+export { indicatorsForCategory, indicatorById, categoryTitleFor } from '#lib/config/indicators.js';
 
 /**
  * Pure completeness tally over the 50 Balanced Scorecard indicators — no
